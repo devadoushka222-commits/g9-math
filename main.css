@@ -5881,4 +5881,16 @@ body {
   color: var(--ds-success);
   font-weight: 600;
 }
+.app-offline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(216, 183, 106, 0.18);
+  border: 1px solid rgba(216, 183, 106, 0.45);
+  color: #7a5a1c;
+  font-size: 13px;
+  line-height: 21px;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
