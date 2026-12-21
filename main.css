@@ -5917,13 +5917,14 @@ body {
   min-width: 34px;
   text-align: center;
 }
-.app-lang-btn.is-on {
+.app-lang-btn:hover {
+  color: var(--ds-ink);
+}
+.app-lang-btn.is-on,
+.app-lang-btn.is-on:hover {
   background: var(--ds-ink);
   color: #fbfafa;
   font-weight: 600;
-}
-.app-lang-btn:hover {
-  color: var(--ds-ink);
 }
 .app-topline {
   display: flex;
@@ -5949,5 +5950,54 @@ body {
     min-width: 30px;
     font-size: 11px;
   }
+}
+.app-explain {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.app-explain-line {
+  margin: 0;
+  font-size: 15px;
+  line-height: 26px;
+  color: var(--ds-ink);
+}
+.app-mistake {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.app-mistake-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+.app-mistake-row.is-wrong {
+  background: rgba(184, 60, 60, 0.06);
+  border: 1px solid rgba(184, 60, 60, 0.18);
+}
+.app-mistake-row.is-fix {
+  background: rgba(28, 110, 84, 0.06);
+  border: 1px solid rgba(28, 110, 84, 0.18);
+}
+.app-mistake-tag {
+  flex: none;
+  min-width: 54px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.is-wrong .app-mistake-tag {
+  color: var(--ds-red);
+}
+.is-fix .app-mistake-tag {
+  color: var(--ds-success);
+}
+.app-mistake-body {
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--ds-ink);
 }
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/

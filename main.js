@@ -12562,7 +12562,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     marksFact: "{n} \u062A\u0645\u0631\u064A\u0646 \u0645\u062D\u0644\u0648\u0644",
     marksIntro: "\u0639\u0644\u0627\u0645\u0627\u062A\u0643 \u0641\u064A \u0643\u0644 \u0648\u062D\u062F\u0629: \u0643\u0645 \u062A\u0645\u0631\u064A\u0646\u0627\u064B \u0645\u0646 \u062E\u0645\u0633\u0629 \u062D\u0644\u0651\u064A\u062A. \u0648\u0627\u0644\u0648\u062D\u062F\u0629 \u062A\u064F\u0639\u062F\u0651 \u0645\u0643\u062A\u0645\u0644\u0629 \u0639\u0646\u062F\u0645\u0627 \u062A\u062D\u0644\u0651 \u062A\u0645\u0627\u0631\u064A\u0646\u0647\u0627 \u0627\u0644\u062E\u0645\u0633\u0629.",
     notTranslatedTitle: "\u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0628\u0639\u062F\u0647\u0627 \u0628\u0627\u0644\u0639\u0631\u0628\u064A\u0629 \u0641\u0642\u0637",
-    notTranslatedBody: "\u062A\u0631\u062C\u0645\u0629 \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0625\u0644\u0649 \u0627\u0644\u0641\u0631\u0646\u0633\u064A\u0629 \u0648\u0627\u0644\u0625\u0646\u0643\u0644\u064A\u0632\u064A\u0629 \u0642\u064A\u062F \u0627\u0644\u0625\u0639\u062F\u0627\u062F\u060C \u0641\u0647\u064A \u062A\u064F\u0639\u0631\u0636 \u0627\u0644\u0622\u0646 \u0628\u0646\u0635\u0651\u0647\u0627 \u0627\u0644\u0639\u0631\u0628\u064A. \u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u0645\u062A\u0631\u062C\u0645\u0629 \u062D\u0627\u0644\u064A\u0627\u064B \u0647\u064A \u0648\u062D\u062F\u0627\u062A \u0627\u0644\u0631\u064A\u0627\u0636\u064A\u0627\u062A \u0627\u0644\u0627\u062B\u0646\u062A\u0627 \u0639\u0634\u0631\u0629.",
+    notTranslatedBody: "\u062A\u0631\u062C\u0645\u0629 \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0625\u0644\u0649 \u0627\u0644\u0641\u0631\u0646\u0633\u064A\u0629 \u0648\u0627\u0644\u0625\u0646\u0643\u0644\u064A\u0632\u064A\u0629 \u0642\u064A\u062F \u0627\u0644\u0625\u0639\u062F\u0627\u062F\u060C \u0641\u0647\u064A \u062A\u064F\u0639\u0631\u0636 \u0627\u0644\u0622\u0646 \u0628\u0646\u0635\u0651\u0647\u0627 \u0627\u0644\u0639\u0631\u0628\u064A. \u0648\u062D\u062F\u0627\u062A \u0627\u0644\u0631\u064A\u0627\u0636\u064A\u0627\u062A \u0627\u0644\u0627\u062B\u0646\u062A\u0627 \u0639\u0634\u0631\u0629 \u0647\u064A \u0627\u0644\u062A\u064A \u062A\u064F\u062A\u0631\u062C\u0645 \u0623\u0648\u0644\u0627\u064B.",
     twoHours: "\u0633\u0627\u0639\u062A\u0627\u0646",
     unitsCompleted: "\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u0645\u0643\u062A\u0645\u0644\u0629",
     countOf: "{a} \u0645\u0646 {b}",
@@ -12577,7 +12577,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     heroKicker: "\u062A\u0637\u0628\u064A\u0642 \u062F\u0631\u0627\u0633\u0629",
     heroTitle: "\u0627\u0644\u0635\u0641 \u0627\u0644\u062A\u0627\u0633\u0639 \u0627\u0644\u0623\u0633\u0627\u0633\u064A",
     heroSub: "\u0627\u0644\u0631\u064A\u0627\u0636\u064A\u0627\u062A \u0648\u0627\u0644\u0641\u064A\u0632\u064A\u0627\u0621 \u0648\u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621",
-    heroIntro: "\u0643\u0644 \u0648\u062D\u062F\u0629 \u062A\u0641\u062A\u062D \u0639\u0644\u0649 \u0645\u0635\u0637\u0644\u062D\u0627\u062A \u0648\u0642\u0648\u0627\u0639\u062F \u0648\u0645\u062B\u0627\u0644 \u0645\u062D\u0644\u0648\u0644 \u062E\u0637\u0648\u0629 \u062E\u0637\u0648\u0629\u060C \u0648\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
+    heroIntro: "\u0643\u0644 \u0648\u062D\u062F\u0629 \u062A\u0641\u062A\u062D \u0639\u0644\u0649 \u0634\u0631\u062D \u0642\u0635\u064A\u0631\u060C \u062B\u0645 \u0627\u0644\u0645\u0635\u0637\u0644\u062D\u0627\u062A \u0648\u0627\u0644\u0642\u0648\u0627\u0639\u062F\u060C \u0648\u0645\u062B\u0627\u0644 \u0645\u062D\u0644\u0648\u0644 \u062E\u0637\u0648\u0629 \u062E\u0637\u0648\u0629\u060C \u0648\u062E\u0637\u0623 \u0634\u0627\u0626\u0639 \u062A\u062A\u062C\u0646\u0651\u0628\u0647\u060C \u0648\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
     statExercises: "\u062A\u0645\u0631\u064A\u0646\u0627\u064B",
     yourProgress: "\u062A\u0642\u062F\u0651\u0645\u0643",
     unitsComplete: "{n} \u0645\u0646 {m} \u0648\u062D\u062F\u0629 \u0645\u0643\u062A\u0645\u0644\u0629",
@@ -12616,6 +12616,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     lessonComplete: "\u0623\u0643\u0645\u0644\u062A \u062A\u0645\u0627\u0631\u064A\u0646 \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629\u060C \u0648\u0639\u0644\u0627\u0645\u062A\u0647\u0627 \u0645\u062D\u0641\u0648\u0638\u0629 \u0641\u064A \u0645\u0644\u0641\u0651\u0643.",
     lessonSaved: "\u062A\u0642\u062F\u0651\u0645\u0643 \u0645\u062D\u0641\u0648\u0638 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632\u060C \u0648\u062A\u0631\u062C\u0639 \u062A\u0643\u0645\u0644 \u0645\u0646 \u0647\u0646\u0627.",
     lessonSession: "\u0627\u0644\u062A\u0642\u062F\u0651\u0645 \u064A\u0628\u0642\u0649 \u0644\u0647\u0630\u0647 \u0627\u0644\u062C\u0644\u0633\u0629 \u0641\u0642\u0637 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D.",
+    groupExplain: "\u0627\u0644\u0634\u0631\u062D",
+    groupMistake: "\u062E\u0637\u0623 \u0634\u0627\u0626\u0639",
+    mistakeWrong: "\u0627\u0644\u062E\u0637\u0623",
+    mistakeFix: "\u0627\u0644\u0635\u0648\u0627\u0628",
     groupTerms: "\u0627\u0644\u0645\u0635\u0637\u0644\u062D\u0627\u062A",
     groupRules: "\u0627\u0644\u0642\u0648\u0627\u0639\u062F",
     groupExample: "\u0645\u062B\u0627\u0644 \u0645\u062D\u0644\u0648\u0644",
@@ -12748,7 +12752,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     marksFact: "{n} exercices faits",
     marksIntro: "Vos notes unit\xE9 par unit\xE9 : combien d\u2019exercices sur cinq vous avez faits. Une unit\xE9 est compl\xE8te quand ses cinq exercices sont faits.",
     notTranslatedTitle: "Cette unit\xE9 n\u2019est pas encore traduite",
-    notTranslatedBody: "La traduction de cette unit\xE9 est en pr\xE9paration; elle s\u2019affiche pour l\u2019instant dans sa version arabe. Les unit\xE9s d\xE9j\xE0 traduites sont les douze unit\xE9s de math\xE9matiques.",
+    notTranslatedBody: "La traduction de cette unit\xE9 est en pr\xE9paration ; elle s\u2019affiche pour l\u2019instant dans sa version arabe. Les douze unit\xE9s de math\xE9matiques sont traduites en premier.",
     twoHours: "deux heures",
     unitsCompleted: "Unit\xE9s compl\xE8tes",
     countOf: "{a} sur {b}",
@@ -12762,7 +12766,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     heroKicker: "application d\u2019\xE9tude",
     heroTitle: "Classe de 9e ann\xE9e",
     heroSub: "Math\xE9matiques, physique et chimie",
-    heroIntro: "Chaque unit\xE9 s\u2019ouvre sur le vocabulaire, les r\xE8gles et un exemple r\xE9solu pas \xE0 pas, puis cinq exercices corrig\xE9s aussit\xF4t.",
+    heroIntro: "Chaque unit\xE9 s\u2019ouvre sur une courte explication, puis le vocabulaire, les r\xE8gles, un exemple r\xE9solu pas \xE0 pas, l\u2019erreur fr\xE9quente \xE0 \xE9viter et cinq exercices corrig\xE9s aussit\xF4t.",
     statExercises: "exercices",
     yourProgress: "Votre progression",
     unitsComplete: "{n} unit\xE9s compl\xE8tes sur {m}",
@@ -12800,6 +12804,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     lessonComplete: "Vous avez termin\xE9 les exercices de cette unit\xE9 ; la note est enregistr\xE9e dans votre dossier.",
     lessonSaved: "Votre progression est enregistr\xE9e sur cet appareil ; vous reprenez d\u2019ici.",
     lessonSession: "La progression ne dure que cette s\xE9ance dans ce navigateur.",
+    groupExplain: "L\u2019id\xE9e",
+    groupMistake: "Erreur fr\xE9quente",
+    mistakeWrong: "L\u2019erreur",
+    mistakeFix: "La correction",
     groupTerms: "Vocabulaire",
     groupRules: "R\xE8gles",
     groupExample: "Exemple r\xE9solu",
@@ -12932,7 +12940,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     marksFact: "{n} exercises done",
     marksIntro: "Your marks unit by unit: how many of the five exercises you did. A unit counts as complete when all five are done.",
     notTranslatedTitle: "This unit is not translated yet",
-    notTranslatedBody: "The translation of this unit is in preparation, so it is shown in its Arabic version for now. The units already translated are the twelve maths units.",
+    notTranslatedBody: "The translation of this unit is in preparation, so it is shown in its Arabic version for now. The twelve maths units are being translated first.",
     twoHours: "two hours",
     unitsCompleted: "Units completed",
     countOf: "{a} of {b}",
@@ -12946,7 +12954,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     heroKicker: "study app",
     heroTitle: "Grade 9",
     heroSub: "Mathematics, physics and chemistry",
-    heroIntro: "Each unit opens with the vocabulary, the rules and a worked example step by step, then five exercises checked instantly.",
+    heroIntro: "Each unit opens with a short explanation, then the vocabulary, the rules, a worked example step by step, the common mistake to avoid, and five exercises checked instantly.",
     statExercises: "exercises",
     yourProgress: "Your progress",
     unitsComplete: "{n} of {m} units complete",
@@ -12984,6 +12992,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     lessonComplete: "You finished the exercises of this unit; the mark is saved in your file.",
     lessonSaved: "Your progress is saved on this device; you carry on from here.",
     lessonSession: "Progress lasts only for this session in this browser.",
+    groupExplain: "The idea",
+    groupMistake: "Common mistake",
+    mistakeWrong: "The mistake",
+    mistakeFix: "The fix",
     groupTerms: "Vocabulary",
     groupRules: "Rules",
     groupExample: "Worked example",
@@ -13184,6 +13196,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "app-progress-note", children: solved.length === lesson.exercises.length ? t("lessonComplete") : saved ? t("lessonSaved") : t("lessonSession") })
       ] }),
+      lesson.explain && lesson.explain.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: t("groupExplain"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "app-explain", children: lesson.explain.map((line, index) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "app-explain-line", children: line }, index)) }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: t("groupTerms"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("dl", { className: "app-terms", children: lesson.terms.map((term) => /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-term", children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("dt", { className: "app-term-head", children: [
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "app-term-name", children: term.name }),
@@ -13203,6 +13216,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "app-step-count", children: t("stepCount", { n: stepsShown, m: lesson.example.steps.length }) })
         ] })
       ] }),
+      lesson.mistake && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: t("groupMistake"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-mistake", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-mistake-row is-wrong", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "app-mistake-tag", children: t("mistakeWrong") }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "app-mistake-body", children: lesson.mistake.wrong })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-mistake-row is-fix", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "app-mistake-tag", children: t("mistakeFix") }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "app-mistake-body", children: lesson.mistake.fix })
+        ] })
+      ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: t("groupExercises"), heading: true, children: lesson.exercises.map((exercise) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
         ExerciseCard,
         {
@@ -14002,6 +14025,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     title: "\u0627\u0644\u0623\u0639\u062F\u0627\u062F \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629",
     fact: "\u0631\u064A\u0627\u0636\u064A\u0627\u062A \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 1 \xB7 Les nombres r\xE9els",
     intro: "\u062A\u062A\u0639\u0631\u0641 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0639\u0644\u0649 \u0645\u062C\u0645\u0648\u0639\u0627\u062A \u0627\u0644\u0623\u0639\u062F\u0627\u062F\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u0641\u0631\u0642 \u0628\u064A\u0646 \u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0646\u0627\u0637\u0642 \u0648\u063A\u064A\u0631 \u0627\u0644\u0646\u0627\u0637\u0642\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0645\u0637\u0644\u0642\u0629\u060C \u0648\u0639\u0644\u0649 \u062A\u0645\u062B\u064A\u0644 \u0627\u0644\u0623\u0639\u062F\u0627\u062F \u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645. \u0648\u062A\u0646\u062A\u0647\u064A \u0628\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
+    explain: [
+      "\u0643\u0644 \u0639\u062F\u062F \u062A\u0633\u062A\u0639\u0645\u0644\u0647 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0635\u0641 \u0647\u0648 \u0639\u062F\u062F \u062D\u0642\u064A\u0642\u064A\u060C \u0648\u0644\u0647 \u0646\u0642\u0637\u0629 \u0648\u0627\u062D\u062F\u0629 \u0639\u0644\u0649 \u0645\u0633\u062A\u0642\u064A\u0645 \u0627\u0644\u0623\u0639\u062F\u0627\u062F.",
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_jsx_runtime31.Fragment, { children: "\u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0627\u062A \u0627\u0644\u0623\u0631\u0628\u0639 \u0645\u062A\u062F\u0627\u062E\u0644\u0629: \u0643\u0644 \u0639\u062F\u062F \u0637\u0628\u064A\u0639\u064A \u0647\u0648 \u0635\u062D\u064A\u062D\u060C \u0648\u0643\u0644 \u0635\u062D\u064A\u062D \u0647\u0648 \u0646\u0627\u0637\u0642\u060C \u0648\u0643\u0644 \u0646\u0627\u0637\u0642 \u0647\u0648 \u062D\u0642\u064A\u0642\u064A." }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        "\u0627\u0644\u0639\u062F\u062F \u0646\u0627\u0637\u0642 \u0625\u0630\u0627 \u0623\u0645\u0643\u0646 \u0643\u062A\u0627\u0628\u062A\u0647 \u0643\u0633\u0631\u0627\u064B \u0628\u0628\u0633\u0637 \u0648\u0645\u0642\u0627\u0645 \u0635\u062D\u064A\u062D\u064A\u0646\u061B \u0648\u0625\u0646 \u0644\u0645 \u064A\u0645\u0643\u0646\u060C \u0641\u0647\u0648 \u063A\u064A\u0631 \u0646\u0627\u0637\u0642 \u0645\u062B\u0644 ",
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "\u221A2" }),
+        "."
+      ] }),
+      "\u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0645\u0637\u0644\u0642\u0629 \u062A\u0642\u064A\u0633 \u0627\u0644\u0628\u064F\u0639\u062F \u0639\u0646 \u0627\u0644\u0635\u0641\u0631\u060C \u0641\u062A\u064F\u0643\u062A\u0628 \u062F\u0627\u0626\u0645\u0627\u064B \u0645\u0648\u062C\u0628\u0629 \u0623\u0648 \u0635\u0641\u0631\u0627\u064B.",
+      "\u0644\u0643\u0644 \u0639\u062F\u062F \u0645\u0642\u0627\u0628\u0644 \u064A\u0642\u0644\u0628 \u0625\u0634\u0627\u0631\u062A\u0647\u060C \u0648\u0645\u0642\u0644\u0648\u0628 \u064A\u0642\u0644\u0628 \u0627\u0644\u0643\u0633\u0631 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0627\u0644\u0639\u062F\u062F \u063A\u064A\u0631 \u0645\u0639\u062F\u0648\u0645."
+    ],
     terms: [
       { name: "\u0639\u062F\u062F \u0637\u0628\u064A\u0639\u064A", sym: "\u2115", def: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
         "\u0627\u0644\u0623\u0639\u062F\u0627\u062F \u0627\u0644\u062A\u064A \u0646\u0639\u062F\u0651 \u0628\u0647\u0627: ",
@@ -14036,6 +14070,31 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] })
       }
     ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        "\u0627\u0644\u062E\u0644\u0637 \u0628\u064A\u0646 \u0627\u0644\u0645\u0642\u0627\u0628\u0644 \u0648\u0627\u0644\u0645\u0642\u0644\u0648\u0628: \u064A\u0639\u062A\u0628\u0631 \u0627\u0644\u0637\u0627\u0644\u0628 \u0623\u0646 \u0645\u0642\u0627\u0628\u0644 ",
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "3/4" }),
+        " \u0647\u0648 ",
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "4/3" }),
+        "."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        "\u0627\u0644\u0645\u0642\u0627\u0628\u0644 \u064A\u063A\u064A\u0651\u0631 \u0627\u0644\u0625\u0634\u0627\u0631\u0629 \u0641\u0642\u0637\u060C \u0641\u064A\u0628\u0642\u0649 \u0627\u0644\u0643\u0633\u0631 \u0643\u0645\u0627 \u0647\u0648: \u0645\u0642\u0627\u0628\u0644 ",
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "3/4" }),
+        " \u0647\u0648 ",
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "\u22123/4" }),
+          "."
+        ] }),
+        " \u0648\u0627\u0644\u0645\u0642\u0644\u0648\u0628 \u064A\u0642\u0644\u0628 \u0627\u0644\u0628\u0633\u0637 \u0648\u0627\u0644\u0645\u0642\u0627\u0645: \u0645\u0642\u0644\u0648\u0628 ",
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "3/4" }),
+        " \u0647\u0648 ",
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "4/3" }),
+          "."
+        ] })
+      ] })
+    },
     rules: [
       /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
         "\u0643\u0644 \u0639\u062F\u062F \u0637\u0628\u064A\u0639\u064A \u0647\u0648 \u0639\u062F\u062F \u0635\u062D\u064A\u062D\u060C \u0648\u0643\u0644 \u0639\u062F\u062F \u0635\u062D\u064A\u062D \u0647\u0648 \u0639\u062F\u062F \u0646\u0627\u0637\u0642\u060C \u0648\u0643\u0644 \u0639\u062F\u062F \u0646\u0627\u0637\u0642 \u0647\u0648 \u0639\u062F\u062F \u062D\u0642\u064A\u0642\u064A. \u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0627\u062A \u0645\u062A\u062F\u0631\u062C\u0629.",
