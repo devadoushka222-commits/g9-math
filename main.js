@@ -15046,6 +15046,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     title: "\u0627\u0644\u062A\u0646\u0627\u0633\u0628 \u0648\u0627\u0644\u0645\u0639\u0644\u0645",
     fact: "\u0631\u064A\u0627\u0636\u064A\u0627\u062A \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 4 \xB7 Proportionnalit\xE9 et rep\xE8re",
     intro: "\u062A\u062A\u0639\u0631\u0641 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0639\u0644\u0649 \u0627\u0644\u062A\u0646\u0627\u0633\u0628 \u0641\u064A \u0627\u0644\u062C\u062F\u0648\u0644\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u0639\u0644\u0627\u0642\u0629 \u0627\u0644\u062C\u0628\u0631\u064A\u0629 \u0627\u0644\u062A\u064A \u062A\u0643\u062A\u0628\u0647\u060C \u0648\u0639\u0644\u0649 \u062A\u0645\u062B\u064A\u0644\u0647 \u0627\u0644\u0628\u064A\u0627\u0646\u064A \u0641\u064A \u0645\u0639\u0644\u0645. \u0648\u062A\u0646\u062A\u0647\u064A \u0628\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
+    explain: [
+      "\u0627\u0644\u062A\u0646\u0627\u0633\u0628 \u064A\u0639\u0646\u064A \u0623\u0646 \u0627\u0644\u0645\u0642\u062F\u0627\u0631\u064A\u0646 \u064A\u062A\u063A\u064A\u0631\u0627\u0646 \u0628\u0627\u0644\u0646\u0633\u0628\u0629 \u0646\u0641\u0633\u0647\u0627: \u0625\u0630\u0627 \u062A\u0636\u0627\u0639\u0641 \u0627\u0644\u0623\u0648\u0644 \u062A\u0636\u0627\u0639\u0641 \u0627\u0644\u062B\u0627\u0646\u064A\u060C \u0648\u0625\u0630\u0627 \u0627\u0646\u062E\u0641\u0636 \u0625\u0644\u0649 \u0627\u0644\u0646\u0635\u0641 \u0627\u0646\u062E\u0641\u0636 \u0627\u0644\u0622\u062E\u0631.",
+      "\u0646\u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u062A\u0646\u0627\u0633\u0628 \u0628\u0642\u0633\u0645\u0629 \u0643\u0644 \u0639\u062F\u062F \u0641\u064A \u0627\u0644\u0635\u0641 \u0627\u0644\u062B\u0627\u0646\u064A \u0639\u0644\u0649 \u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0630\u064A \u0641\u0648\u0642\u0647\u061B \u0641\u0625\u0630\u0627 \u062E\u0631\u062C\u062A \u0643\u0644 \u0627\u0644\u0642\u0633\u0645\u0627\u062A \u0628\u0627\u0644\u0639\u062F\u062F \u0646\u0641\u0633\u0647 \u0641\u0627\u0644\u062C\u062F\u0648\u0644 \u062C\u062F\u0648\u0644 \u062A\u0646\u0627\u0633\u0628.",
+      "\u0647\u0630\u0627 \u0627\u0644\u062E\u0627\u0631\u062C \u0627\u0644\u062B\u0627\u0628\u062A \u0647\u0648 \u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u062A\u0646\u0627\u0633\u0628 k\u060C \u0648\u062A\u0643\u062A\u0628 \u0627\u0644\u0639\u0644\u0627\u0642\u0629 \u0639\u0644\u0649 \u0627\u0644\u0634\u0643\u0644 y = kx.",
+      "\u0641\u064A \u0627\u0644\u0645\u0639\u0644\u0645\u060C \u062A\u0645\u062B\u064A\u0644 y = kx \u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0645\u0631 \u0628\u0645\u0628\u062F\u0623 \u0627\u0644\u0645\u0639\u0644\u0645 O\u061B \u0641\u0625\u0630\u0627 \u0643\u0627\u0646 k \u0645\u0648\u062C\u0628\u0627\u064B \u0635\u0639\u062F \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u060C \u0648\u0625\u0630\u0627 \u0643\u0627\u0646 \u0633\u0627\u0644\u0628\u0627\u064B \u0647\u0628\u0637.",
+      "\u0644\u0641\u062D\u0635 \u0646\u0642\u0637\u0629\u060C \u0646\u0639\u0648\u0651\u0636 \u0625\u062D\u062F\u0627\u062B\u064A\u064A\u0647\u0627 \u0641\u064A \u0627\u0644\u0639\u0644\u0627\u0642\u0629: \u0625\u0630\u0627 \u062A\u062D\u0642\u0642\u062A \u0627\u0644\u0645\u0633\u0627\u0648\u0627\u0629 \u0641\u0627\u0644\u0646\u0642\u0637\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u060C \u0648\u0625\u0644\u0627 \u0641\u0644\u0627."
+    ],
     terms: [
       { name: "\u0627\u0644\u062A\u0646\u0627\u0633\u0628", def: "\u0639\u0644\u0627\u0642\u0629 \u0628\u064A\u0646 \u0645\u0642\u062F\u0627\u0631\u064A\u0646\u060C \u0625\u0630\u0627 \u062A\u0636\u0627\u0639\u0641 \u0623\u062D\u062F\u0647\u0645\u0627 \u062A\u0636\u0627\u0639\u0641 \u0627\u0644\u0622\u062E\u0631 \u0628\u0627\u0644\u0646\u0633\u0628\u0629 \u0646\u0641\u0633\u0647\u0627." },
       { name: "\u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u062A\u0646\u0627\u0633\u0628", sym: "k", def: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
@@ -15071,6 +15078,24 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] }) },
       { name: "\u0627\u0644\u0639\u0644\u0627\u0642\u0629 y = kx", def: "\u0627\u0644\u0635\u064A\u063A\u0629 \u0627\u0644\u062C\u0628\u0631\u064A\u0629 \u0644\u0644\u062A\u0646\u0627\u0633\u0628\u060C \u062D\u064A\u062B k \u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u062A\u0646\u0627\u0633\u0628 \u0648\u0647\u0648 \u0639\u062F\u062F \u062B\u0627\u0628\u062A \u063A\u064A\u0631 \u0645\u0639\u062F\u0648\u0645." }
     ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        "\u064A\u0642\u0633\u0645 \u0628\u0627\u0644\u0639\u0643\u0633 \u0641\u064A\u062D\u0633\u0628 ",
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "x/y" }),
+        " \u0628\u062F\u0644 ",
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "y/x" }),
+        "\u060C \u0623\u0648 \u064A\u0639\u062A\u0628\u0631 \u0643\u0644 \u0645\u0633\u062A\u0642\u064A\u0645 \u0631\u0633\u0645\u0627\u064B \u0644\u0644\u062A\u0646\u0627\u0633\u0628 \u0648\u0644\u0648 \u0644\u0645 \u064A\u0645\u0631 \u0628\u0645\u0628\u062F\u0623 \u0627\u0644\u0645\u0639\u0644\u0645."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        "\u0627\u062D\u0633\u0628 \u062F\u0627\u0626\u0645\u0627\u064B \u0627\u0644\u062E\u0627\u0631\u062C ",
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "y/x" }),
+        "\u060C \u0648\u062A\u0630\u0643\u0651\u0631 \u0623\u0646 ",
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "k" }),
+        " \u0639\u062F\u062F \u062B\u0627\u0628\u062A \u063A\u064A\u0631 \u0645\u0639\u062F\u0648\u0645 \u0648\u0642\u062F \u064A\u0643\u0648\u0646 \u0633\u0627\u0644\u0628\u0627\u064B. \u0648\u0645\u0633\u062A\u0642\u064A\u0645 \u0627\u0644\u062A\u0646\u0627\u0633\u0628 \u064A\u0645\u0631 \u0628\u0627\u0644\u0645\u0628\u062F\u0623 ",
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "O" }),
+        "\u061B \u0641\u0625\u0646 \u0644\u0645 \u064A\u0645\u0631 \u0628\u0647 \u0641\u0644\u064A\u0633 \u062A\u0646\u0627\u0633\u0628\u0627\u064B."
+      ] })
+    },
     rules: [
       /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
         "\u064A\u0643\u0648\u0646 \u0627\u0644\u062C\u062F\u0648\u0644 \u062C\u062F\u0648\u0644 \u062A\u0646\u0627\u0633\u0628 \u0625\u0630\u0627 \u0643\u0627\u0646\u062A \u0627\u0644\u062E\u0648\u0627\u0631\u062C ",
@@ -22388,15 +22413,672 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     examLead: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(import_jsx_runtime64.Fragment, { children: "The third unit is on the Grade 9 exam list according to the last published official list." })
   };
 
+  // src/units/m4.fr.tsx
+  var import_jsx_runtime65 = __toESM(require_jsx_runtime());
+  var m4fr = {
+    title: "Proportionnalit\xE9 et rep\xE8re",
+    fact: "Math\xE9matiques \xB7 Unit\xE9 4 \xB7 Proportionnalit\xE9 et rep\xE8re",
+    intro: "Cette unit\xE9 pr\xE9sente la proportionnalit\xE9 dans un tableau, la relation alg\xE9brique qui l\u2019\xE9crit et sa repr\xE9sentation dans un rep\xE8re. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "Deux grandeurs sont proportionnelles lorsqu\u2019elles varient dans le m\xEAme rapport : si l\u2019une double, l\u2019autre double ; si l\u2019une est divis\xE9e par deux, l\u2019autre aussi.",
+      "On v\xE9rifie la proportionnalit\xE9 en divisant chaque nombre de la deuxi\xE8me ligne par celui qui est au-dessus : si tous les quotients donnent le m\xEAme nombre, le tableau est un tableau de proportionnalit\xE9.",
+      "Ce quotient constant est le coefficient de proportionnalit\xE9 k, et la relation s\u2019\xE9crit y = kx.",
+      "Dans un rep\xE8re, la repr\xE9sentation de y = kx est une droite qui passe par l\u2019origine O ; si k est positif la droite monte, si k est n\xE9gatif elle descend.",
+      "Pour tester un point, on remplace ses coordonn\xE9es dans la relation : si l\u2019\xE9galit\xE9 est vraie, le point est sur la droite, sinon il n\u2019y est pas."
+    ],
+    terms: [
+      { name: "Proportionnalit\xE9", def: "Une relation entre deux grandeurs : si l\u2019une est multipli\xE9e par un nombre, l\u2019autre est multipli\xE9e par le m\xEAme nombre." },
+      { name: "Coefficient de proportionnalit\xE9", sym: "k", def: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+        "Le quotient d\u2019une valeur par celle qui lui correspond : ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "k = y/x" }),
+        ", avec ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "x \u2260 0" }),
+        "."
+      ] }) },
+      { name: "Tableau de proportionnalit\xE9", def: "Un tableau \xE0 deux lignes o\xF9 le quotient de chaque nombre de la deuxi\xE8me ligne par celui qui est au-dessus est constant." },
+      { name: "Rep\xE8re", def: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+        "Deux axes perpendiculaires qui se coupent \xE0 l\u2019origine ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "O" }),
+        " : l\u2019axe des abscisses (horizontal) et l\u2019axe des ordonn\xE9es (vertical)."
+      ] }) },
+      { name: "Coordonn\xE9es d\u2019un point", def: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+        "Le couple ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "(x ; y)" }),
+        " qui rep\xE8re la position du point : ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "x" }),
+        " sur l\u2019axe des abscisses et ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "y" }),
+        " sur l\u2019axe des ordonn\xE9es."
+      ] }) },
+      { name: "Relation y = kx", def: "L\u2019\xE9criture alg\xE9brique de la proportionnalit\xE9, o\xF9 k est le coefficient de proportionnalit\xE9, un nombre constant non nul." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+        "Diviser dans le mauvais sens et calculer ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "x/y" }),
+        " au lieu de ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "y/x" }),
+        ", ou prendre n\u2019importe quelle droite pour la repr\xE9sentation d\u2019une proportionnalit\xE9 m\xEAme si elle ne passe pas par l\u2019origine."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+        "Calculez toujours le quotient ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "y/x" }),
+        ", et rappelez-vous que ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "k" }),
+        " est un nombre constant non nul, qui peut \xEAtre n\xE9gatif. La droite d\u2019une proportionnalit\xE9 passe par l\u2019origine ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "O" }),
+        " ; si elle n\u2019y passe pas, ce n\u2019est pas une proportionnalit\xE9."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+        "Un tableau est un tableau de proportionnalit\xE9 si tous les quotients ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "y/x" }),
+        " sont \xE9gaux au m\xEAme nombre ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "k" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+        "La relation ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "y = kx" }),
+        " avec ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "k \u2260 0" }),
+        " \xE9crit la proportionnalit\xE9. On en tire ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "y" }),
+        " si l\u2019on conna\xEEt ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "x" }),
+        ", et ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "x = y/k" }),
+        " si l\u2019on conna\xEEt ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "y" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+        "La repr\xE9sentation graphique de la relation ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "y = kx" }),
+        " est une droite qui passe par l\u2019origine du rep\xE8re."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+        "Si ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "k > 0" }),
+        " la droite monte et ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "y" }),
+        " augmente avec ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "x" }),
+          "."
+        ] }),
+        " Si ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "k < 0" }),
+        " la droite descend et ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "y" }),
+        " diminue avec ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "x" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+        "Le point ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "(x ; y)" }),
+        " appartient \xE0 la droite si l\u2019\xE9galit\xE9 ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "y = kx" }),
+        " est vraie, et il n\u2019y appartient pas sinon."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+        "Pour tracer la droite, il suffit de l\u2019origine ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "O" }),
+        " et d\u2019un deuxi\xE8me point qui v\xE9rifie la relation."
+      ] })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+        "Le prix de l\u2019essence est proportionnel au nombre de litres : ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "4" }),
+        " litres co\xFBtent ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "8" }),
+        " dollars. Quel est le coefficient de proportionnalit\xE9 ? Compl\xE9tez le tableau pour ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "6" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "10" }),
+        " litres, \xE9crivez la relation, puis v\xE9rifiez si le point ",
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "(7 ; 15)" }),
+        " appartient \xE0 la droite."
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+          "On calcule le quotient : ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "8/4 = 2" }),
+          ", donc le coefficient de proportionnalit\xE9 est ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "k = 2" }),
+          " : c\u2019est le prix d\u2019un litre en dollars."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+          "On compl\xE8te le tableau en multipliant par ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "2" }),
+          " : ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "6" }),
+          " litres co\xFBtent ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "12" }),
+          " dollars et ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "10" }),
+          " litres co\xFBtent ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "20" }),
+          " dollars."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+          "La relation alg\xE9brique est ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "y = 2x" }),
+          ", o\xF9 ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "x" }),
+          " est le nombre de litres et ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "y" }),
+          " le prix en dollars."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+          "La repr\xE9sentation est une droite qui passe par l\u2019origine ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "O(0 ; 0)" }),
+          " et par le point ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "(5 ; 10)" }),
+          " ; elle monte car ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "k = 2 > 0" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+          "On teste le point ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "(7 ; 15)" }),
+          " : ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "2 \xD7 7 = 14" }),
+          ", et ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "14 \u2260 15" }),
+          ", donc ce point n\u2019appartient pas \xE0 la droite. En revanche ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "(7 ; 14)" }),
+          " lui appartient."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+          "Dans l\u2019autre sens : celui qui a pay\xE9 ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "30" }),
+          " dollars a pris ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "x = 30/2 = 15" }),
+          " litres."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+          "Le prix de ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "5" }),
+          " livres est proportionnel \xE0 leur nombre, et le prix est ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "15" }),
+          " dollars. Quel est le coefficient de proportionnalit\xE9, c\u2019est-\xE0-dire le prix d\u2019un livre ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+          "Le coefficient est le quotient du prix par le nombre : ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "15/5" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "k = 15/5 = 3" }),
+          ", donc un livre co\xFBte ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "3" }),
+          " dollars."
+        ] }),
+        accept: m4.exercises[0].accept,
+        target: m4.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+          "Dans un tableau de proportionnalit\xE9 : ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "x = 2" }),
+          " correspond \xE0 ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "y = 7" }),
+            "."
+          ] }),
+          " Quelle est la valeur de ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "y" }),
+          " lorsque ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "x = 8" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+          "Trouvez ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "k = 7/2 = 3,5" }),
+          ", puis multipliez ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "8" }),
+          " par ce coefficient."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "k = 7/2 = 3,5" }),
+          ", et ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "y = 3,5 \xD7 8 = 28" }),
+          "."
+        ] }),
+        accept: m4.exercises[1].accept,
+        target: m4.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+          "La droite de proportionnalit\xE9 ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "y = kx" }),
+          " passe par le point ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "(6 ; 15)" }),
+            "."
+          ] }),
+          " Quelle est la valeur du coefficient de proportionnalit\xE9 ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+          "Remplacez les coordonn\xE9es du point dans la relation, puis divisez par ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "6" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "15 = k \xD7 6" }),
+          ", donc le coefficient est ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "k = 15/6 = 2,5" }),
+          "."
+        ] }),
+        accept: m4.exercises[2].accept,
+        target: m4.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+          "Une voiture roule \xE0 vitesse constante et parcourt ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "240" }),
+          " kilom\xE8tres en ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "3" }),
+          " heures. Combien de kilom\xE8tres parcourt-elle en ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "5" }),
+          " heures \xE0 la m\xEAme vitesse ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(import_jsx_runtime65.Fragment, { children: "La distance est proportionnelle au temps. Cherchez d\u2019abord la distance parcourue en une heure." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+          "En une heure elle parcourt ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "240/3 = 80" }),
+          " kilom\xE8tres. En ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "5" }),
+          " heures : ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "80 \xD7 5 = 400" }),
+          " kilom\xE8tres."
+        ] }),
+        accept: m4.exercises[3].accept,
+        target: m4.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+          "Avec la relation ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "y = \u22123x" }),
+          ", quelle est la valeur de ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "y" }),
+          " lorsque ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "x = 4" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+          "Remplacez ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "x = 4" }),
+          " et faites attention au signe n\xE9gatif."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "y = \u22123 \xD7 4 = \u221212" }),
+            "."
+          ] }),
+          " La droite descend car ",
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "k = \u22123 < 0" }),
+          "."
+        ] }),
+        accept: m4.exercises[4].accept,
+        target: m4.exercises[4].target
+      }
+    ],
+    examIncluded: m4.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(import_jsx_runtime65.Fragment, { children: "La quatri\xE8me unit\xE9 figure au programme de l\u2019examen de la classe de 9e selon la derni\xE8re liste officielle publi\xE9e." })
+  };
+
+  // src/units/m4.en.tsx
+  var import_jsx_runtime66 = __toESM(require_jsx_runtime());
+  var m4en = {
+    title: "Proportion and coordinates",
+    fact: "Mathematics \xB7 Unit 4 \xB7 Proportionnalit\xE9 et rep\xE8re",
+    intro: "This unit covers proportion in a table, the algebraic relation that writes it, and its graph in a coordinate system. It ends with five exercises checked instantly.",
+    explain: [
+      "Two quantities are in proportion when they change by the same factor: if one doubles, the other doubles; if one is halved, the other is halved.",
+      "We check a table by dividing each number in the second row by the number above it: if every quotient gives the same number, the table is a table of proportion.",
+      "That constant quotient is the coefficient of proportion k, and the relation is written y = kx.",
+      "In a coordinate system the graph of y = kx is a straight line through the origin O; if k is positive the line rises, if k is negative it falls.",
+      "To test a point, put its coordinates into the relation: if the equality holds the point is on the line, otherwise it is not."
+    ],
+    terms: [
+      { name: "Proportion", def: "A relation between two quantities: when one is multiplied by a number, the other is multiplied by the same number." },
+      { name: "Coefficient of proportion", sym: "k", def: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+        "The quotient of one value by the matching value: ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "k = y/x" }),
+        ", with ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "x \u2260 0" }),
+        "."
+      ] }) },
+      { name: "Table of proportion", def: "A two-row table where the quotient of each number in the second row by the number above it is constant." },
+      { name: "Coordinate system", def: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+        "Two perpendicular axes meeting at the origin ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "O" }),
+        ": the x-axis (horizontal) and the y-axis (vertical)."
+      ] }) },
+      { name: "Coordinates of a point", def: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+        "The pair ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "(x ; y)" }),
+        " that fixes the position of the point: ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "x" }),
+        " on the x-axis and ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "y" }),
+        " on the y-axis."
+      ] }) },
+      { name: "The relation y = kx", def: "The algebraic form of proportion, where k is the coefficient of proportion, a constant number that is not zero." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+        "Dividing the wrong way round and working out ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "x/y" }),
+        " instead of ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "y/x" }),
+        ", or taking any straight line as the graph of a proportion even when it does not pass through the origin."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+        "Always work out the quotient ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "y/x" }),
+        ", and remember that ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "k" }),
+        " is a constant number that is not zero and may be negative. The line of a proportion passes through the origin ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "O" }),
+        "; if it does not, it is not a proportion."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+        "A table is a table of proportion if all the quotients ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "y/x" }),
+        " are equal to the same number ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "k" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+        "The relation ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "y = kx" }),
+        " with ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "k \u2260 0" }),
+        " writes the proportion. It gives ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "y" }),
+        " when ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "x" }),
+        " is known, and ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "x = y/k" }),
+        " when ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "y" }),
+        " is known."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+        "The graph of the relation ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "y = kx" }),
+        " is a straight line through the origin of the coordinate system."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+        "If ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "k > 0" }),
+        " the line rises and ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "y" }),
+        " increases with ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "x" }),
+          "."
+        ] }),
+        " If ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "k < 0" }),
+        " the line falls and ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "y" }),
+        " decreases with ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "x" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+        "The point ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "(x ; y)" }),
+        " lies on the line if the equality ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "y = kx" }),
+        " holds, and it does not lie on it if the equality fails."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+        "To draw the line it is enough to have the origin ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "O" }),
+        " and a second point that satisfies the relation."
+      ] })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+        "The price of petrol is proportional to the number of litres: ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "4" }),
+        " litres cost ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "8" }),
+        " dollars. What is the coefficient of proportion? Complete the table for ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "6" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "10" }),
+        " litres, write the relation, then check whether the point ",
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "(7 ; 15)" }),
+        " lies on the line."
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+          "We work out the quotient: ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "8/4 = 2" }),
+          ", so the coefficient of proportion is ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "k = 2" }),
+          ", the price of one litre in dollars."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+          "We complete the table by multiplying by ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "2" }),
+          ": ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "6" }),
+          " litres cost ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "12" }),
+          " dollars and ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "10" }),
+          " litres cost ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "20" }),
+          " dollars."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+          "The algebraic relation is ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "y = 2x" }),
+          ", where ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "x" }),
+          " is the number of litres and ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "y" }),
+          " the price in dollars."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+          "The graph is a straight line through the origin ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "O(0 ; 0)" }),
+          " and through the point ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "(5 ; 10)" }),
+          "; it rises because ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "k = 2 > 0" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+          "We test the point ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "(7 ; 15)" }),
+          ": ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "2 \xD7 7 = 14" }),
+          ", and ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "14 \u2260 15" }),
+          ", so the point is not on the line. The point ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "(7 ; 14)" }),
+          " is on it."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+          "The other way round: someone who paid ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "30" }),
+          " dollars took ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "x = 30/2 = 15" }),
+          " litres."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+          "The price of ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "5" }),
+          " books is proportional to their number, and the price is ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "15" }),
+          " dollars. What is the coefficient of proportion, that is the price of one book?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+          "The coefficient is the price divided by the number: ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "15/5" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "k = 15/5 = 3" }),
+          ", so one book costs ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "3" }),
+          " dollars."
+        ] }),
+        accept: m4.exercises[0].accept,
+        target: m4.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+          "In a table of proportion: ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "x = 2" }),
+          " matches ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "y = 7" }),
+            "."
+          ] }),
+          " What is the value of ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "y" }),
+          " when ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "x = 8" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+          "Find ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "k = 7/2 = 3.5" }),
+          ", then multiply ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "8" }),
+          " by it."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "k = 7/2 = 3.5" }),
+          ", and ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "y = 3.5 \xD7 8 = 28" }),
+          "."
+        ] }),
+        accept: m4.exercises[1].accept,
+        target: m4.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+          "The line of proportion ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "y = kx" }),
+          " passes through the point ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "(6 ; 15)" }),
+            "."
+          ] }),
+          " What is the coefficient of proportion?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+          "Put the coordinates of the point into the relation, then divide by ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "6" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "15 = k \xD7 6" }),
+          ", so the coefficient is ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "k = 15/6 = 2.5" }),
+          "."
+        ] }),
+        accept: m4.exercises[2].accept,
+        target: m4.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+          "A car drives at constant speed and covers ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "240" }),
+          " kilometres in ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "3" }),
+          " hours. How many kilometres does it cover in ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "5" }),
+          " hours at the same speed?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(import_jsx_runtime66.Fragment, { children: "The distance is proportional to the time. First find the distance covered in one hour." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+          "In one hour it covers ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "240/3 = 80" }),
+          " kilometres. In ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "5" }),
+          " hours: ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "80 \xD7 5 = 400" }),
+          " kilometres."
+        ] }),
+        accept: m4.exercises[3].accept,
+        target: m4.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+          "From the relation ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "y = \u22123x" }),
+          ", what is the value of ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "y" }),
+          " when ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "x = 4" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+          "Put ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "x = 4" }),
+          " in and watch the negative sign."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(import_jsx_runtime66.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "y = \u22123 \xD7 4 = \u221212" }),
+            "."
+          ] }),
+          " The line falls because ",
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(F2, { children: "k = \u22123 < 0" }),
+          "."
+        ] }),
+        accept: m4.exercises[4].accept,
+        target: m4.exercises[4].target
+      }
+    ],
+    examIncluded: m4.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(import_jsx_runtime66.Fragment, { children: "The fourth unit is on the Grade 9 exam list according to the last published official list." })
+  };
+
   // src/units/maths-translations.ts
   var mathsTranslations = {
     "1": { fr: m1fr, en: m1en },
     "2": { fr: m2fr, en: m2en },
-    "3": { fr: m3fr, en: m3en }
+    "3": { fr: m3fr, en: m3en },
+    "4": { fr: m4fr, en: m4en }
   };
 
   // src/App.tsx
-  var import_jsx_runtime65 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime67 = __toESM(require_jsx_runtime());
   function localize(ar3, translated) {
     return { ar: ar3, fr: translated?.fr, en: translated?.en };
   }
@@ -22494,52 +23176,52 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const { t, lang } = useI18n();
     const name = unitTitle(subjectId, unit, lang);
     const showOriginal = unit.original.trim() !== name.trim();
-    const body = /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("span", { className: "app-unit-number", children: unit.number }),
-      /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("div", { className: "app-unit-body", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("div", { className: "app-unit-name", children: name }),
-        showOriginal && /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("bdi", { children: unit.original }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("div", { className: "app-unit-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("span", { className: "app-hours", children: [
+    const body = /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(import_jsx_runtime67.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("span", { className: "app-unit-number", children: unit.number }),
+      /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)("div", { className: "app-unit-body", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("div", { className: "app-unit-name", children: name }),
+        showOriginal && /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("bdi", { children: unit.original }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)("div", { className: "app-unit-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)("span", { className: "app-hours", children: [
             t("hours"),
             " ",
-            /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("bdi", { dir: "ltr", children: unit.hours })
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("bdi", { dir: "ltr", children: unit.hours })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
-          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
-          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: solved }),
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
+          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(F2, { children: solved }),
             " / ",
-            /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "5" })
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(F2, { children: "5" })
           ] })
         ] }),
-        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("p", { className: "app-unit-note", children: unit.note })
+        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("p", { className: "app-unit-note", children: unit.note })
       ] })
     ] });
     if (!unit.ready) {
-      return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("div", { className: "app-unit is-todo", children: body });
+      return /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("div", { className: "app-unit is-todo", children: body });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
+    return /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
   }
   function SubjectCard({ subject, onOpen }) {
     const { t, lang } = useI18n();
     const id2 = subject.id;
     const ready = subject.units.filter((unit) => unit.ready).length;
-    return /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("button", { type: "button", className: "app-subject-card", "data-subject": id2, onClick: onOpen, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-      /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("span", { className: "app-subject-text", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
-        /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("span", { className: "app-subject-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: subject.units.length }),
+    return /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)("button", { type: "button", className: "app-subject-card", "data-subject": id2, onClick: onOpen, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+      /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)("span", { className: "app-subject-text", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
+        /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)("span", { className: "app-subject-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(F2, { children: subject.units.length }),
           " ",
           t("units"),
           " \xB7 ",
-          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: ready }),
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(F2, { children: ready }),
           " ",
           t("ready")
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("span", { className: "app-subject-chevron", "aria-hidden": "true" })
+      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("span", { className: "app-subject-chevron", "aria-hidden": "true" })
     ] });
   }
   function Home({
@@ -22551,15 +23233,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }) {
     const { t, lang, dir } = useI18n();
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("div", { className: "app-shell", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("header", { className: "app-hero is-compact", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
-        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
-        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("p", { className: "app-hero-sub", children: t("heroSub") })
+    return /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)("div", { className: "app-shell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
+      /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)("header", { className: "app-hero is-compact", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
+        /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("p", { className: "app-hero-sub", children: t("heroSub") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("p", { className: "app-choose", children: t("chooseSubject") }),
-      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("p", { className: "app-choose", children: t("chooseSubject") }),
+      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
         SubjectCard,
         {
           subject,
@@ -22567,7 +23249,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         subject.id
       )) }),
-      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Jo, { children: t("homeClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Jo, { children: t("homeClosing", { year }) })
     ] }) });
   }
   function SubjectPage({
@@ -22584,12 +23266,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const ready = subject.units.filter((unit) => unit.ready).length;
     const intro = id2 === "physics" ? t("introPhysics") : id2 === "chemistry" ? t("introChemistry") : t("introMath");
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("div", { className: "app-subject-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
+      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)("div", { className: "app-subject-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+        /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
           Fo,
           {
             title: subjectTitle(id2, t),
@@ -22598,7 +23280,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Vo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Vo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
         UnitRow,
         {
           subjectId: id2,
@@ -22608,8 +23290,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         unit.number
       )) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Go, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Jo, { children: t("subjectClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Go, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Jo, { children: t("subjectClosing", { year }) })
     ] }) });
   }
   var LANG_KEY = "g9.lang.v1";
@@ -22636,7 +23318,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       document.documentElement.lang = lang;
       document.documentElement.dir = dirOf(lang);
     }, [lang]);
-    return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
   }
   function AppShell({
     student: account,
@@ -22680,7 +23362,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (student) commit(markOpened(store, student.id, unitKey(id2, number)));
     };
     if (!student) {
-      return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
         NameScreen,
         {
           onStart: (name) => {
@@ -22692,7 +23374,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     const bar = { onMarks: () => setView({ kind: "marks" }), onSwitch: () => setView({ kind: "students" }), onLogout };
     if (view.kind === "students") {
-      return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
         StudentsScreen,
         {
           store,
@@ -22711,7 +23393,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       );
     }
     if (view.kind === "marks") {
-      return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
         MarksScreen,
         {
           student,
@@ -22729,7 +23411,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const nextNumber = position >= 0 && position + 1 < order.length ? order[position + 1] : void 0;
       const nextLocalized = nextNumber ? lessonsBySubject[view.id][nextNumber] : void 0;
       const key = unitKey(view.id, view.number);
-      return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
         LessonPage,
         {
           lesson: picked.lesson,
@@ -22738,7 +23420,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           solved: student.units[key]?.solved ?? [],
           onSolve: (n) => commit(markSolved(store, student.id, key, n)),
           saved: storageWorks(),
-          studentBar: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
+          studentBar: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
           onBack: () => setView({ kind: "subject", id: view.id }),
           onNext: nextNumber ? () => openUnit(view.id, nextNumber) : void 0,
           nextLabel: nextLocalized ? pickLesson(nextLocalized, lang).lesson.title : void 0
@@ -22748,7 +23430,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     if (view.kind === "subject") {
       const subject = subjects.find((entry) => entry.id === view.id) ?? subjects[0];
-      return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
         SubjectPage,
         {
           subject,
@@ -22763,7 +23445,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
       );
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
       Home,
       {
         student,
@@ -22776,8 +23458,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/main.tsx
-  var import_jsx_runtime66 = __toESM(require_jsx_runtime());
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime66.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(App, {}) }));
+  var import_jsx_runtime68 = __toESM(require_jsx_runtime());
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime68.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime68.jsx)(App, {}) }));
 })();
 /*! Bundled license information:
 
