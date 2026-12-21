@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <title>الصف التاسع الأساسي</title>
+        <meta name="description" content="تطبيق دراسة للصف التاسع الأساسي: ثمان وعشرون وحدة في الرياضيات والفيزياء والكيمياء، بمصطلحات وقواعد ومثال محلول وخمسة تمارين تتحقق فوراً." />
+        <meta name="theme-color" content="#fbfafa" />
+        <meta name="color-scheme" content="light" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content="تاسع أساسي" />
+        <link rel="manifest" href="./manifest.webmanifest" />
+        <link rel="icon" href="./icons/favicon.ico" sizes="any" />
+        <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+        <link rel="stylesheet" href="./main.css" />
+        <style>
+            html, body, #root { margin: 0; min-height: 100%; }
+            body { background: var(--ds-page, #fbfafa); -webkit-text-size-adjust: 100%; }
+        </style>
+    </head>
+    <body>
+        <div id="root"></div>
+        <noscript>هذا التطبيق يحتاج جافاسكريبت في المتصفح.</noscript>
+        <script>
+            (function () {
+                var initial = (location.hash || '').replace(/^#/, '') || new URLSearchParams(location.search).get('route') || '/';
+                window.instinctFile = {
+                    initialRoute: initial,
+                    route: function (path) {
+                        try { history.replaceState(null, '', '#' + path); } catch (error) {}
+                    }
+                };
+                window.addEventListener('hashchange', function () {
+                    window.dispatchEvent(new CustomEvent('instinct-route', { detail: (location.hash || '').replace(/^#/, '') || '/' }));
+                });
+            })();
+        </script>
+        <script type="module" src="./main.js"></script>
+        <script>
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function () {
+                    navigator.serviceWorker.register('./sw.js', { scope: './' }).then(function (reg) {
+                        reg.addEventListener('updatefound', function () {
+                            var sw = reg.installing;
+                            if (!sw) return;
+                            sw.addEventListener('statechange', function () {
+                                if (sw.state === 'installed' && navigator.serviceWorker.controller) {
+                                    sw.postMessage({ type: 'SKIP_WAITING' });
+                                }
+                            });
+                        });
+                    }).catch(function () {});
+                    var reloaded = false;
+                    navigator.serviceWorker.addEventListener('controllerchange', function () {
+                        if (reloaded) return;
+                        reloaded = true;
+                        window.location.reload();
+                    });
+                });
+            }
+        </script>
+    </body>
+</html>

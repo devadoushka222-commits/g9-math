@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="الصف التاسع الأساسي">
+    <rect width="512" height="512" rx="113" fill="#14514e" />
+    <g fill="#f7f2e9">
+        <path d="M246 150c-34-14-70-21-107-21v230c37 0 73 7 107 21z" />
+        <path d="M266 150c34-14 70-21 107-21v230c-37 0-73 7-107 21z" />
+    </g>
+</svg>
