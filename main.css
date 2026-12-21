@@ -6006,7 +6006,10 @@ body {
   unicode-bidi: isolate;
 }
 .app-hero.is-compact {
-  padding-bottom: 0;
+  padding: 22px 20px 20px;
+}
+.app-hero.is-compact .app-hero-kicker {
+  margin-bottom: 4px;
 }
 .app-hero.is-compact .app-hero-title {
   font-size: 27px;
@@ -6029,7 +6032,9 @@ body {
 }
 .app-subject-card {
   display: flex;
+  flex-direction: row;
   align-items: center;
+  justify-content: flex-start;
   gap: 14px;
   width: 100%;
   margin: 0;
