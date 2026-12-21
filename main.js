@@ -12443,7 +12443,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/App.tsx
-  var import_react31 = __toESM(require_react());
+  var import_react32 = __toESM(require_react());
 
   // src/lesson.tsx
   var import_react30 = __toESM(require_react());
@@ -12540,17 +12540,19 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function LessonPage({
     lesson,
+    subjectId,
+    solved,
+    onSolve,
+    saved,
+    studentBar,
     onBack,
     onNext,
     nextLabel
   }) {
-    const [solved, setSolved] = (0, import_react30.useState)([]);
     const [stepsShown, setStepsShown] = (0, import_react30.useState)(1);
-    const markSolved = (n) => {
-      setSolved((current) => current.includes(n) ? current : [...current, n]);
-    };
     const progress = Math.round(solved.length / lesson.exercises.length * 100);
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(cu, { lang: "ar", dir: "rtl", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "app-shell", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(cu, { lang: "ar", dir: "rtl", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": subjectId, children: [
+      studentBar,
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { type: "button", className: "app-back-link", onClick: onBack, children: [
         "\u0631\u062C\u0648\u0639 \u0625\u0644\u0649 \u0648\u062D\u062F\u0627\u062A ",
         lesson.subjectName ?? "\u0627\u0644\u0631\u064A\u0627\u0636\u064A\u0627\u062A"
@@ -12578,7 +12580,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "app-progress-fill", style: { width: `${progress}%` } })
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "app-progress-note", children: solved.length === lesson.exercises.length ? "\u0623\u0643\u0645\u0644\u062A \u062A\u0645\u0627\u0631\u064A\u0646 \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629." : "\u0627\u0644\u062A\u0642\u062F\u0651\u0645 \u0644\u0627 \u064A\u064F\u062D\u0641\u0638 \u0628\u0639\u062F \u0625\u0639\u0627\u062F\u0629 \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u0635\u0641\u062D\u0629." })
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "app-progress-note", children: solved.length === lesson.exercises.length ? "\u0623\u0643\u0645\u0644\u062A \u062A\u0645\u0627\u0631\u064A\u0646 \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629\u060C \u0648\u0639\u0644\u0627\u0645\u062A\u0647\u0627 \u0645\u062D\u0641\u0648\u0638\u0629 \u0641\u064A \u0645\u0644\u0641\u0651\u0643." : saved ? "\u062A\u0642\u062F\u0651\u0645\u0643 \u0645\u062D\u0641\u0648\u0638 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632\u060C \u0648\u062A\u0631\u062C\u0639 \u062A\u0643\u0645\u0644 \u0645\u0646 \u0647\u0646\u0627." : "\u0627\u0644\u062A\u0642\u062F\u0651\u0645 \u064A\u0628\u0642\u0649 \u0644\u0647\u0630\u0647 \u0627\u0644\u062C\u0644\u0633\u0629 \u0641\u0642\u0637 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D." })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "\u0627\u0644\u0645\u0635\u0637\u0644\u062D\u0627\u062A", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("dl", { className: "app-terms", children: lesson.terms.map((term) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "app-term", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("dt", { className: "app-term-head", children: [
@@ -12609,7 +12611,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         {
           exercise,
           solved: solved.includes(exercise.n),
-          onSolved: () => markSolved(exercise.n)
+          onSolved: () => onSolve(exercise.n)
         },
         exercise.n
       )) }),
@@ -12754,242 +12756,568 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   );
   var unitCount = subjects.reduce((total, subject) => total + subject.units.length, 0);
 
-  // src/units/m1.tsx
+  // src/students.tsx
+  var import_react31 = __toESM(require_react());
   var import_jsx_runtime28 = __toESM(require_jsx_runtime());
+  var KEY = "g9.students.v1";
+  var memory = { active: null, students: [] };
+  var persistent = true;
+  try {
+    window.localStorage.setItem("g9.probe", "1");
+    window.localStorage.removeItem("g9.probe");
+  } catch (error) {
+    persistent = false;
+  }
+  function storageWorks() {
+    return persistent;
+  }
+  function emptyStore() {
+    return { active: null, students: [] };
+  }
+  function loadStore() {
+    if (!persistent) return memory;
+    try {
+      const raw = window.localStorage.getItem(KEY);
+      if (!raw) return emptyStore();
+      const parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.students)) return emptyStore();
+      return { active: parsed.active ?? null, students: parsed.students };
+    } catch (error) {
+      return emptyStore();
+    }
+  }
+  function saveStore(store) {
+    memory = store;
+    if (!persistent) return;
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify(store));
+    } catch (error) {
+    }
+  }
+  function unitKey(subjectId, number) {
+    return `${subjectId}/${number}`;
+  }
+  function activeStudent(store) {
+    return store.students.find((student) => student.id === store.active) ?? null;
+  }
+  function newId() {
+    return `s${Math.random().toString(36).slice(2, 9)}${Date.now().toString(36).slice(-3)}`;
+  }
+  function addStudent(store, name) {
+    const clean = name.trim().replace(/\s+/g, " ").slice(0, 40);
+    if (!clean) return store;
+    const student = { id: newId(), name: clean, created: Date.now(), units: {} };
+    return { active: student.id, students: [...store.students, student] };
+  }
+  function switchStudent(store, id2) {
+    return store.students.some((student) => student.id === id2) ? { ...store, active: id2 } : store;
+  }
+  function removeStudent(store, id2) {
+    const students = store.students.filter((student) => student.id !== id2);
+    const active = store.active === id2 ? students[0]?.id ?? null : store.active;
+    return { active, students };
+  }
+  function patchStudent(store, id2, patch) {
+    return { ...store, students: store.students.map((student) => student.id === id2 ? patch(student) : student) };
+  }
+  function markOpened(store, id2, key) {
+    return patchStudent(store, id2, (student) => {
+      const current = student.units[key];
+      if (current && current.opened) return student;
+      return {
+        ...student,
+        units: { ...student.units, [key]: { opened: true, solved: current?.solved ?? [], at: Date.now() } }
+      };
+    });
+  }
+  function markSolved(store, id2, key, exercise) {
+    return patchStudent(store, id2, (student) => {
+      const current = student.units[key] ?? { opened: true, solved: [], at: Date.now() };
+      if (current.solved.includes(exercise)) return student;
+      return {
+        ...student,
+        units: { ...student.units, [key]: { ...current, opened: true, solved: [...current.solved, exercise], at: Date.now() } }
+      };
+    });
+  }
+  function studentTotals(student) {
+    const rows = Object.values(student.units);
+    return {
+      opened: rows.filter((row) => row.opened).length,
+      finished: rows.filter((row) => row.solved.length >= 5).length,
+      solved: rows.reduce((total, row) => total + row.solved.length, 0)
+    };
+  }
+  function StudentBar({
+    student,
+    onMarks,
+    onSwitch
+  }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-student-bar", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "app-student-chip", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "app-student-label", children: "\u0627\u0644\u0637\u0627\u0644\u0628" }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "app-student-name", children: student.name })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "app-student-actions", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "app-link", onClick: onMarks, children: "\u0639\u0644\u0627\u0645\u0627\u062A\u064A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "app-link", onClick: onSwitch, children: "\u062A\u0628\u062F\u064A\u0644 \u0627\u0644\u0637\u0627\u0644\u0628" })
+      ] })
+    ] });
+  }
+  function NameScreen({ onStart }) {
+    const [name, setName] = (0, import_react31.useState)("");
+    const ready = name.trim().length > 0;
+    const go2 = () => {
+      if (ready) onStart(name);
+    };
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(cu, { lang: "ar", dir: "rtl", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-shell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
+        Fo,
+        {
+          title: "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643",
+          fact: "\u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632",
+          intro: "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u064A\u062A\u0630\u0643\u0651\u0631 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0648\u062D\u062F\u0627\u062A\u0643 \u0648\u0639\u0644\u0627\u0645\u0627\u062A\u0643 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632\u060C \u0641\u062A\u0631\u062C\u0639 \u062A\u0643\u0645\u0644 \u0645\u0646 \u062D\u064A\u062B \u062A\u0648\u0642\u0641\u062A."
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Vo, { label: "\u0627\u0644\u0627\u0633\u0645", heading: true, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "app-field", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
+          Kc,
+          {
+            label: "\u0627\u0633\u0645 \u0627\u0644\u0637\u0627\u0644\u0628",
+            value: name,
+            onChange: setName,
+            onKeyDown: (event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                go2();
+              }
+            },
+            autoComplete: "off",
+            inputMode: "text"
+          }
+        ) }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "app-actions", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ne2, { variant: "primary", onClick: go2, children: "\u0627\u0628\u062F\u0623 \u0627\u0644\u062F\u0631\u0627\u0633\u0629" }) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0643\u064A\u0641 \u064A\u0639\u0645\u0644", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Go, { title: "\u062D\u0633\u0627\u0628 \u0645\u062D\u0644\u0651\u064A \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632", tone: "note", children: [
+        "\u0644\u0627 \u062D\u0633\u0627\u0628 \u0648\u0644\u0627 \u0643\u0644\u0645\u0629 \u0633\u0631 \u0648\u0644\u0627 \u0627\u062A\u0635\u0627\u0644 \u0628\u0627\u0644\u0634\u0628\u0643\u0629: \u0627\u0644\u0627\u0633\u0645 \u0648\u0627\u0644\u062A\u0642\u062F\u0651\u0645 \u0648\u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062A \u062A\u064F\u062D\u0641\u0638 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632 \u0648\u062D\u062F\u0647. \u0648\u0625\u0630\u0627 \u0643\u0627\u0646 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u0646\u0641\u0633\u0647 \u0623\u0643\u062B\u0631 \u0645\u0646 \u0637\u0627\u0644\u0628\u060C \u064A\u0643\u062A\u0628 \u0643\u0644 \u0648\u0627\u062D\u062F \u0627\u0633\u0645\u0647 \u0648\u064A\u0628\u0642\u0649 \u062A\u0642\u062F\u0651\u0645 \u0643\u0644 \u0648\u0627\u062D\u062F \u0645\u0646\u0647\u0645\u0627 \u0645\u0646\u0641\u0635\u0644\u0627\u064B \u0639\u0646 \u0627\u0644\u0622\u062E\u0631.",
+        !storageWorks() && " \u0648\u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0644\u0627 \u064A\u0633\u0645\u062D \u0628\u0627\u0644\u062D\u0641\u0638 \u0627\u0644\u0622\u0646\u060C \u0641\u064A\u0628\u0642\u0649 \u0627\u0644\u062A\u0642\u062F\u0651\u0645 \u0644\u0647\u0630\u0647 \u0627\u0644\u062C\u0644\u0633\u0629 \u0641\u0642\u0637."
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Jo, { children: "\u0627\u0633\u0645\u0643 \u0648\u0639\u0644\u0627\u0645\u0627\u062A\u0643 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632\u060C \u0648\u0644\u0627 \u062A\u064F\u0631\u0633\u0644 \u0625\u0644\u0649 \u0623\u062D\u062F." })
+    ] }) });
+  }
+  function StudentsScreen({
+    store,
+    onSwitch,
+    onAdd,
+    onRemove,
+    onBack
+  }) {
+    const [name, setName] = (0, import_react31.useState)("");
+    const [confirming, setConfirming] = (0, import_react31.useState)(null);
+    const ready = name.trim().length > 0;
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(cu, { lang: "ar", dir: "rtl", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-shell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: "\u0631\u062C\u0648\u0639" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
+        Fo,
+        {
+          title: "\u0627\u0644\u0637\u0644\u0627\u0628 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632",
+          fact: `${store.students.length} \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632`,
+          intro: "\u0644\u0643\u0644 \u0637\u0627\u0644\u0628 \u0645\u0644\u0641\u0651\u0647 \u0627\u0644\u062E\u0627\u0635: \u0648\u062D\u062F\u0627\u062A\u0647 \u0627\u0644\u0645\u0641\u062A\u0648\u062D\u0629 \u0648\u0639\u0644\u0627\u0645\u0627\u062A\u0647 \u0641\u064A \u0627\u0644\u062A\u0645\u0627\u0631\u064A\u0646. \u0627\u062E\u062A\u0631 \u0637\u0627\u0644\u0628\u0627\u064B \u0644\u062A\u0641\u062A\u062D \u0645\u0644\u0641\u0651\u0647\u060C \u0623\u0648 \u0623\u0636\u0641 \u0637\u0627\u0644\u0628\u0627\u064B \u062C\u062F\u064A\u062F\u0627\u064B."
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u0645\u0644\u0641\u0627\u062A", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "app-students", children: store.students.map((student) => {
+        const totals = studentTotals(student);
+        const isActive = student.id === store.active;
+        return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: isActive ? "app-student-row is-active" : "app-student-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-student-main", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "app-student-row-name", children: student.name }),
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "app-student-meta", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: totals.opened }),
+              " \u0648\u062D\u062F\u0629 \u0645\u0641\u062A\u0648\u062D\u0629 \xB7 ",
+              /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: totals.solved }),
+              " \u062A\u0645\u0631\u064A\u0646 \u0645\u062D\u0644\u0648\u0644"
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-student-row-actions", children: [
+            isActive ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "app-badge is-ready", children: "\u0645\u0641\u062A\u0648\u062D \u0627\u0644\u0622\u0646" }) : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "app-link", onClick: () => onSwitch(student.id), children: "\u0627\u0641\u062A\u062D" }),
+            confirming === student.id ? /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "app-link is-danger", onClick: () => {
+                onRemove(student.id);
+                setConfirming(null);
+              }, children: "\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u062D\u0630\u0641" }),
+              /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "app-link", onClick: () => setConfirming(null), children: "\u0625\u0644\u063A\u0627\u0621" })
+            ] }) : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "app-link", onClick: () => setConfirming(student.id), children: "\u062D\u0630\u0641" })
+          ] })
+        ] }, student.id);
+      }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Vo, { label: "\u0637\u0627\u0644\u0628 \u062C\u062F\u064A\u062F", heading: true, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "app-field", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
+          Kc,
+          {
+            label: "\u0627\u0633\u0645 \u0627\u0644\u0637\u0627\u0644\u0628 \u0627\u0644\u062C\u062F\u064A\u062F",
+            value: name,
+            onChange: setName,
+            onKeyDown: (event) => {
+              if (event.key === "Enter" && ready) {
+                event.preventDefault();
+                onAdd(name);
+                setName("");
+              }
+            },
+            autoComplete: "off",
+            inputMode: "text"
+          }
+        ) }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "app-actions", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
+          ne2,
+          {
+            variant: "primary",
+            onClick: () => {
+              if (!ready) return;
+              onAdd(name);
+              setName("");
+            },
+            children: "\u0623\u0636\u0641 \u0637\u0627\u0644\u0628\u0627\u064B"
+          }
+        ) }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "app-progress-note", children: "\u062D\u0630\u0641 \u0645\u0644\u0641 \u064A\u062D\u0630\u0641 \u0639\u0644\u0627\u0645\u0627\u062A\u0647 \u0645\u0646 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632\u060C \u0648\u0644\u0627 \u064A\u0645\u0643\u0646 \u0627\u0644\u0631\u062C\u0648\u0639 \u0639\u0646\u0647." })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Jo, { children: "\u0643\u0644 \u0645\u0644\u0641 \u0645\u062D\u0641\u0648\u0638 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632 \u0648\u062D\u062F\u0647." })
+    ] }) });
+  }
+  function MarksScreen({
+    student,
+    plan,
+    onOpenUnit,
+    onBack
+  }) {
+    const totals = studentTotals(student);
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(cu, { lang: "ar", dir: "rtl", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-shell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: "\u0631\u062C\u0648\u0639" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
+        Fo,
+        {
+          title: `\u0639\u0644\u0627\u0645\u0627\u062A ${student.name}`,
+          fact: `${totals.solved} \u062A\u0645\u0631\u064A\u0646 \u0645\u062D\u0644\u0648\u0644`,
+          intro: "\u0639\u0644\u0627\u0645\u0627\u062A\u0643 \u0641\u064A \u0643\u0644 \u0648\u062D\u062F\u0629: \u0643\u0645 \u062A\u0645\u0631\u064A\u0646\u0627\u064B \u0645\u0646 \u062E\u0645\u0633\u0629 \u062D\u0644\u0651\u064A\u062A. \u0648\u0627\u0644\u0648\u062D\u062F\u0629 \u062A\u064F\u0639\u062F\u0651 \u0645\u0643\u062A\u0645\u0644\u0629 \u0639\u0646\u062F\u0645\u0627 \u062A\u062D\u0644\u0651 \u062A\u0645\u0627\u0631\u064A\u0646\u0647\u0627 \u0627\u0644\u062E\u0645\u0633\u0629."
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-progress", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-progress-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "app-progress-label", children: "\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u0645\u0643\u062A\u0645\u0644\u0629" }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "app-progress-count", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: totals.finished }),
+            " \u0645\u0646 ",
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: plan.reduce((total, subject) => total + subject.units.length, 0) })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
+          "div",
+          {
+            className: "app-progress-track",
+            role: "progressbar",
+            "aria-valuemin": 0,
+            "aria-valuemax": plan.reduce((total, subject) => total + subject.units.length, 0),
+            "aria-valuenow": totals.finished,
+            "aria-label": "\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u0645\u0643\u062A\u0645\u0644\u0629",
+            children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
+              "div",
+              {
+                className: "app-progress-fill",
+                style: {
+                  width: `${Math.round(
+                    totals.finished / Math.max(1, plan.reduce((total, subject) => total + subject.units.length, 0)) * 100
+                  )}%`
+                }
+              }
+            )
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("p", { className: "app-progress-note", children: [
+          "\u0641\u062A\u062D\u062A ",
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: totals.opened }),
+          " \u0648\u062D\u062F\u0629\u060C \u0648\u062D\u0644\u0651\u064A\u062A ",
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: totals.solved }),
+          " \u062A\u0645\u0631\u064A\u0646\u0627\u064B. \u0648\u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062A \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632."
+        ] })
+      ] }),
+      plan.map((subject) => {
+        const rows = subject.units.map((unit) => {
+          const progress = student.units[unit.key];
+          return { unit, solved: progress?.solved.length ?? 0, opened: Boolean(progress?.opened) };
+        });
+        const subjectSolved = rows.reduce((total, row) => total + row.solved, 0);
+        const subjectTotal = rows.reduce((total, row) => total + row.unit.total, 0);
+        return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: subject.name, heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-marks-subject", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("p", { className: "app-marks-sum", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: subjectSolved }),
+            " \u0645\u0646 ",
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: subjectTotal }),
+            " \u062A\u0645\u0631\u064A\u0646\u0627\u064B \u0641\u064A \u0627\u0644\u0645\u0627\u062F\u0629"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "app-marks-list", children: rows.map(({ unit, solved, opened }) => /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(
+            "button",
+            {
+              type: "button",
+              className: "app-mark is-open",
+              onClick: () => onOpenUnit(subject.id, unit.number),
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "app-mark-name", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: unit.number }),
+                  " ",
+                  unit.arabic
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: solved >= unit.total ? "app-mark-score is-full" : "app-mark-score", children: opened ? /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: solved }),
+                  " \u0645\u0646 ",
+                  /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: unit.total })
+                ] }) : "\u0644\u0645 \u062A\u0628\u062F\u0623" })
+              ]
+            },
+            unit.key
+          )) })
+        ] }) }, subject.id);
+      }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Jo, { children: "\u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062A \u0645\u062D\u0641\u0648\u0638\u0629 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632\u060C \u0648\u062A\u0628\u0642\u0649 \u0628\u0639\u062F \u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u062A\u0637\u0628\u064A\u0642." })
+    ] }) });
+  }
+
+  // src/units/m1.tsx
+  var import_jsx_runtime29 = __toESM(require_jsx_runtime());
   var m1 = {
     title: "\u0627\u0644\u0623\u0639\u062F\u0627\u062F \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629",
     fact: "\u0631\u064A\u0627\u0636\u064A\u0627\u062A \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 1 \xB7 Les nombres r\xE9els",
     intro: "\u062A\u062A\u0639\u0631\u0641 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0639\u0644\u0649 \u0645\u062C\u0645\u0648\u0639\u0627\u062A \u0627\u0644\u0623\u0639\u062F\u0627\u062F\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u0641\u0631\u0642 \u0628\u064A\u0646 \u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0646\u0627\u0637\u0642 \u0648\u063A\u064A\u0631 \u0627\u0644\u0646\u0627\u0637\u0642\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0645\u0637\u0644\u0642\u0629\u060C \u0648\u0639\u0644\u0649 \u062A\u0645\u062B\u064A\u0644 \u0627\u0644\u0623\u0639\u062F\u0627\u062F \u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645. \u0648\u062A\u0646\u062A\u0647\u064A \u0628\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
     terms: [
-      { name: "\u0639\u062F\u062F \u0637\u0628\u064A\u0639\u064A", sym: "\u2115", def: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+      { name: "\u0639\u062F\u062F \u0637\u0628\u064A\u0639\u064A", sym: "\u2115", def: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
         "\u0627\u0644\u0623\u0639\u062F\u0627\u062F \u0627\u0644\u062A\u064A \u0646\u0639\u062F\u0651 \u0628\u0647\u0627: ",
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { ltr: true, children: "0\u060C 1\u060C 2\u060C 3\u060C \u2026" })
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { ltr: true, children: "0\u060C 1\u060C 2\u060C 3\u060C \u2026" })
       ] }) },
-      { name: "\u0639\u062F\u062F \u0635\u062D\u064A\u062D", sym: "\u2124", def: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+      { name: "\u0639\u062F\u062F \u0635\u062D\u064A\u062D", sym: "\u2124", def: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
         "\u0627\u0644\u0623\u0639\u062F\u0627\u062F \u0627\u0644\u0637\u0628\u064A\u0639\u064A\u0629 \u0648\u0645\u0642\u0627\u0628\u0644\u0627\u062A\u0647\u0627: ",
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { ltr: true, children: "\u2026\u060C \u22122\u060C \u22121\u060C 0\u060C 1\u060C 2\u060C \u2026" })
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { ltr: true, children: "\u2026\u060C \u22122\u060C \u22121\u060C 0\u060C 1\u060C 2\u060C \u2026" })
       ] }) },
       { name: "\u0639\u062F\u062F \u0646\u0627\u0637\u0642", sym: "\u211A", def: "\u0643\u0644 \u0639\u062F\u062F \u064A\u0645\u0643\u0646 \u0643\u062A\u0627\u0628\u062A\u0647 \u0639\u0644\u0649 \u0634\u0643\u0644 \u0643\u0633\u0631\u060C \u0628\u0633\u0637\u0647 \u0648\u0645\u0642\u0627\u0645\u0647 \u0639\u062F\u062F\u0627\u0646 \u0635\u062D\u064A\u062D\u0627\u0646 \u0648\u0627\u0644\u0645\u0642\u0627\u0645 \u063A\u064A\u0631 \u0645\u0639\u062F\u0648\u0645." },
       {
         name: "\u0639\u062F\u062F \u063A\u064A\u0631 \u0646\u0627\u0637\u0642",
-        def: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        def: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0639\u062F\u062F \u0644\u064A\u0633 \u0646\u0627\u0637\u0642\u0627\u064B. \u0644\u0627 \u064A\u0645\u0643\u0646 \u0643\u062A\u0627\u0628\u062A\u0647 \u0643\u0633\u0631\u0627\u064B\u060C \u0648\u062A\u0648\u0633\u064A\u0639\u0647 \u0627\u0644\u0639\u0634\u0631\u064A \u063A\u064A\u0631 \u0645\u0646\u062A\u0647\u064D \u0648\u063A\u064A\u0631 \u062F\u0648\u0631\u064A\u060C \u0645\u062B\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u221A2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u221A2" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u03C0" })
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u03C0" })
         ] })
       },
       { name: "\u0639\u062F\u062F \u062D\u0642\u064A\u0642\u064A", sym: "\u211D", def: "\u0643\u0644 \u0627\u0644\u0623\u0639\u062F\u0627\u062F \u0627\u0644\u0646\u0627\u0637\u0642\u0629 \u0648\u063A\u064A\u0631 \u0627\u0644\u0646\u0627\u0637\u0642\u0629. \u0644\u0643\u0644 \u0639\u062F\u062F \u062D\u0642\u064A\u0642\u064A \u0646\u0642\u0637\u0629 \u0648\u0627\u062D\u062F\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645." },
       { name: "\u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0645\u0637\u0644\u0642\u0629", sym: "|x|", def: "\u0628\u064F\u0639\u062F \u0627\u0644\u0639\u062F\u062F \u0639\u0646 \u0627\u0644\u0635\u0641\u0631 \u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645. \u0644\u0627 \u062A\u0643\u0648\u0646 \u0633\u0627\u0644\u0628\u0629 \u0623\u0628\u062F\u0627\u064B." },
       {
         name: "\u0627\u0644\u0645\u0642\u0627\u0628\u0644 \u0648\u0627\u0644\u0645\u0642\u0644\u0648\u0628",
-        def: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        def: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0645\u0642\u0627\u0628\u0644 \u0627\u0644\u0639\u062F\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "x" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "x" }),
           " \u0647\u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u2212x" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u2212x" }),
           " \u0648\u0645\u062C\u0645\u0648\u0639\u0647\u0645\u0627 \u0635\u0641\u0631. \u0648\u0645\u0642\u0644\u0648\u0628\u0647 \u0647\u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "1/x" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "1/x" }),
           " \u0648\u062D\u0627\u0635\u0644 \u0636\u0631\u0628\u0647\u0645\u0627 \u0648\u0627\u062D\u062F \u0625\u0630\u0627 \u0643\u0627\u0646 \u0627\u0644\u0639\u062F\u062F \u063A\u064A\u0631 \u0645\u0639\u062F\u0648\u0645."
         ] })
       }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
         "\u0643\u0644 \u0639\u062F\u062F \u0637\u0628\u064A\u0639\u064A \u0647\u0648 \u0639\u062F\u062F \u0635\u062D\u064A\u062D\u060C \u0648\u0643\u0644 \u0639\u062F\u062F \u0635\u062D\u064A\u062D \u0647\u0648 \u0639\u062F\u062F \u0646\u0627\u0637\u0642\u060C \u0648\u0643\u0644 \u0639\u062F\u062F \u0646\u0627\u0637\u0642 \u0647\u0648 \u0639\u062F\u062F \u062D\u0642\u064A\u0642\u064A. \u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0627\u062A \u0645\u062A\u062F\u0631\u062C\u0629.",
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "app-formula", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { ltr: true, children: "\u2115 \u2282 \u2124 \u2282 \u211A \u2282 \u211D" }) })
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "app-formula", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { ltr: true, children: "\u2115 \u2282 \u2124 \u2282 \u211A \u2282 \u211D" }) })
       ] }),
       "\u0627\u0644\u0639\u062F\u062F \u0646\u0627\u0637\u0642 \u0625\u0630\u0627 \u0623\u0645\u0643\u0646 \u0643\u062A\u0627\u0628\u062A\u0647 \u0639\u0644\u0649 \u0634\u0643\u0644 \u0643\u0633\u0631 \u0628\u0633\u0637\u0647 \u0648\u0645\u0642\u0627\u0645\u0647 \u0635\u062D\u064A\u062D\u0627\u0646 \u0648\u0627\u0644\u0645\u0642\u0627\u0645 \u063A\u064A\u0631 \u0645\u0639\u062F\u0648\u0645. \u0648\u062A\u0648\u0633\u064A\u0639\u0647 \u0627\u0644\u0639\u0634\u0631\u064A \u0645\u0646\u062A\u0647\u064D \u0623\u0648 \u062F\u0648\u0631\u064A.",
       "\u0627\u0644\u0639\u062F\u062F \u063A\u064A\u0631 \u0627\u0644\u0646\u0627\u0637\u0642 \u0644\u0627 \u064A\u0645\u0643\u0646 \u0643\u062A\u0627\u0628\u062A\u0647 \u0639\u0644\u0649 \u0634\u0643\u0644 \u0643\u0633\u0631\u060C \u0648\u062A\u0648\u0633\u064A\u0639\u0647 \u0627\u0644\u0639\u0634\u0631\u064A \u063A\u064A\u0631 \u0645\u0646\u062A\u0647\u064D \u0648\u063A\u064A\u0631 \u062F\u0648\u0631\u064A.",
       "\u0644\u0643\u0644 \u0639\u062F\u062F \u062D\u0642\u064A\u0642\u064A \u0646\u0642\u0637\u0629 \u0648\u0627\u062D\u062F\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u060C \u0648\u0644\u0643\u0644 \u0646\u0642\u0637\u0629 \u0639\u062F\u062F \u062D\u0642\u064A\u0642\u064A \u0648\u0627\u062D\u062F. \u0648\u062A\u0631\u062A\u064A\u0628 \u0627\u0644\u0623\u0639\u062F\u0627\u062F \u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0648\u0627\u0641\u0642 \u062A\u0631\u062A\u064A\u0628 \u0642\u064A\u0645\u0647\u0627.",
       "\u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0645\u0637\u0644\u0642\u0629 \u0644\u0644\u0639\u062F\u062F \u0627\u0644\u0645\u0648\u062C\u0628 \u0623\u0648 \u0644\u0644\u0635\u0641\u0631 \u0647\u064A \u0627\u0644\u0639\u062F\u062F \u0646\u0641\u0633\u0647\u060C \u0648\u0644\u0644\u0639\u062F\u062F \u0627\u0644\u0633\u0627\u0644\u0628 \u0647\u064A \u0645\u0642\u0627\u0628\u0644\u0647. \u0641\u0647\u064A \u0644\u0627 \u062A\u0643\u0648\u0646 \u0633\u0627\u0644\u0628\u0629 \u0623\u0628\u062F\u0627\u064B.",
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
         "\u0627\u0644\u062C\u0630\u0631 \u0627\u0644\u062A\u0631\u0628\u064A\u0639\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u221Aa" }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u221Aa" }),
         " \u0645\u0639\u0631\u0651\u0641 \u0645\u0646 \u0623\u062C\u0644 ",
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "a \u2265 0" }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "a \u2265 0" }),
         "\u060C \u0648\u0645\u0631\u0628\u0639\u0647 \u064A\u0639\u064A\u062F \u0627\u0644\u0639\u062F\u062F \u0646\u0641\u0633\u0647: ",
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "(\u221Aa)\xB2 = a" }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "(\u221Aa)\xB2 = a" }),
           "."
         ] }),
         " \u0648\u0627\u0646\u062A\u0628\u0647\u060C ",
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u221A(a\xB2)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u221A(a\xB2)" }),
         " \u064A\u0633\u0627\u0648\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "|a|" }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "|a|" }),
         " \u0648\u0644\u064A\u0633 ",
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "a" }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "a" }),
         " \u0639\u0646\u062F\u0645\u0627 \u064A\u0643\u0648\u0646 \u0627\u0644\u0639\u062F\u062F \u0633\u0627\u0644\u0628\u0627\u064B."
       ] })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
         "\u0635\u0646\u0651\u0641 \u0627\u0644\u0623\u0639\u062F\u0627\u062F \u0627\u0644\u062A\u0627\u0644\u064A\u0629\u060C \u062B\u0645 \u0631\u062A\u0651\u0628\u0647\u0627 \u062A\u0635\u0627\u0639\u062F\u064A\u0627\u064B: ",
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u22123" }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u22123" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "7/4" }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "7/4" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u221A9" }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u221A9" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u221A5" }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u221A5" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { ltr: true, children: "0,121212\u2026" }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { ltr: true, children: "0,121212\u2026" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u03C0" })
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u03C0" })
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0627\u0644\u0639\u062F\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u22123" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u22123" }),
           " \u0635\u062D\u064A\u062D \u0633\u0627\u0644\u0628\u060C \u0641\u0647\u0648 \u0646\u0627\u0637\u0642 \u0648\u062D\u0642\u064A\u0642\u064A."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0627\u0644\u0639\u062F\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "7/4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "7/4" }),
           " \u0643\u0633\u0631 \u0628\u0633\u0637\u0647 \u0648\u0645\u0642\u0627\u0645\u0647 \u0635\u062D\u064A\u062D\u0627\u0646\u060C \u0641\u0647\u0648 \u0646\u0627\u0637\u0642. \u0648\u0642\u064A\u0645\u062A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "1,75" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "1,75" }),
           "\u060C \u0648\u062A\u0648\u0633\u064A\u0639\u0647 \u0627\u0644\u0639\u0634\u0631\u064A \u0645\u0646\u062A\u0647\u064D."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0627\u0644\u0639\u062F\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u221A9" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u221A9" }),
           " \u064A\u0633\u0627\u0648\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "3" }),
           "\u060C \u0641\u0647\u0648 \u0637\u0628\u064A\u0639\u064A\u060C \u0648\u0628\u0627\u0644\u062A\u0627\u0644\u064A \u0635\u062D\u064A\u062D \u0648\u0646\u0627\u0637\u0642."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0627\u0644\u0639\u062F\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u221A5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u221A5" }),
           " \u063A\u064A\u0631 \u0646\u0627\u0637\u0642\u060C \u0644\u0623\u0646 \u062A\u0648\u0633\u064A\u0639\u0647 \u0627\u0644\u0639\u0634\u0631\u064A \u063A\u064A\u0631 \u0645\u0646\u062A\u0647\u064D \u0648\u063A\u064A\u0631 \u062F\u0648\u0631\u064A. \u0648\u0642\u064A\u0645\u062A\u0647 \u062A\u0642\u0631\u064A\u0628\u0627\u064B ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "2,2360679" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "2,2360679" }),
           "\u060C \u0648\u062A\u0648\u0633\u064A\u0639\u0647 \u0644\u0627 \u064A\u0646\u062A\u0647\u064A \u0648\u0644\u0627 \u064A\u062A\u0643\u0631\u0631."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0627\u0644\u0639\u062F\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { ltr: true, children: "0,121212\u2026" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { ltr: true, children: "0,121212\u2026" }),
           " \u062F\u0648\u0631\u064A\u060C \u0641\u0647\u0648 \u0646\u0627\u0637\u0642\u060C \u0648\u064A\u0633\u0627\u0648\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "4/33" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "4/33" }),
           " \u0628\u0639\u062F \u0627\u0644\u0627\u062E\u062A\u0632\u0627\u0644."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0627\u0644\u0639\u062F\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u03C0" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u03C0" }),
           " \u063A\u064A\u0631 \u0646\u0627\u0637\u0642\u060C \u0644\u0623\u0646 \u062A\u0648\u0633\u064A\u0639\u0647 \u0627\u0644\u0639\u0634\u0631\u064A \u063A\u064A\u0631 \u0645\u0646\u062A\u0647\u064D \u0648\u063A\u064A\u0631 \u062F\u0648\u0631\u064A. \u0648\u0642\u064A\u0645\u062A\u0647 \u062A\u0642\u0631\u064A\u0628\u0627\u064B ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "3,14159265" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "3,14159265" }),
           "\u060C \u0648\u062A\u0648\u0633\u064A\u0639\u0647 \u0644\u0627 \u064A\u0646\u062A\u0647\u064A \u0648\u0644\u0627 \u064A\u062A\u0643\u0631\u0631."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0627\u0644\u062A\u0631\u062A\u064A\u0628 \u0627\u0644\u062A\u0635\u0627\u0639\u062F\u064A \u0644\u0644\u0623\u0639\u062F\u0627\u062F \u0627\u0644\u0633\u062A\u0629:",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "app-formula", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { ltr: true, children: "\u22123 < 0,121212\u2026 < 7/4 < \u221A5 < \u03C0" }) })
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "app-formula", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { ltr: true, children: "\u22123 < 0,121212\u2026 < 7/4 < \u221A5 < \u03C0" }) })
         ] })
       ]
     },
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0627\u0644\u0639\u062F\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u22127" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u22127" }),
           " \u0639\u062F\u062F \u0635\u062D\u064A\u062D \u0633\u0627\u0644\u0628. \u0645\u0627 \u0623\u0635\u063A\u0631 \u0645\u062C\u0645\u0648\u0639\u0629 \u0645\u0646 \u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0627\u062A \u0627\u0644\u062B\u0644\u0627\u062B \u064A\u0646\u062A\u0645\u064A \u0625\u0644\u064A\u0647\u0627\u061F \u0627\u0643\u062A\u0628: \u0637\u0628\u064A\u0639\u064A\u060C \u0623\u0648 \u0635\u062D\u064A\u062D\u060C \u0623\u0648 \u0646\u0627\u0637\u0642."
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0627\u0644\u0623\u0639\u062F\u0627\u062F \u0627\u0644\u0637\u0628\u064A\u0639\u064A\u0629 \u062A\u0628\u062F\u0623 \u0645\u0646 \u0627\u0644\u0635\u0641\u0631 \u0648\u062A\u0643\u0628\u0631\u060C \u0641\u0647\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u22127" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u22127" }),
           " \u0648\u0627\u062D\u062F \u0645\u0646\u0647\u0627\u061F"
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        answer: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0623\u0635\u063A\u0631 \u0645\u062C\u0645\u0648\u0639\u0629 \u064A\u0646\u062A\u0645\u064A \u0625\u0644\u064A\u0647\u0627 \u0647\u064A \u0627\u0644\u0623\u0639\u062F\u0627\u062F \u0627\u0644\u0635\u062D\u064A\u062D\u0629. \u0627\u0644\u0639\u062F\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u22127" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u22127" }),
           " \u0635\u062D\u064A\u062D\u060C \u0644\u0643\u0646\u0647 \u0644\u064A\u0633 \u0637\u0628\u064A\u0639\u064A\u0627\u064B \u0644\u0623\u0646\u0647 \u0633\u0627\u0644\u0628. \u0648\u0647\u0648 \u0623\u064A\u0636\u0627\u064B \u0646\u0627\u0637\u0642 \u0648\u062D\u0642\u064A\u0642\u064A\u060C \u0644\u0623\u0646 \u0643\u0644 \u0639\u062F\u062F \u0635\u062D\u064A\u062D \u0647\u0648 \u0639\u062F\u062F \u0646\u0627\u0637\u0642."
         ] }),
         accept: ["\u0635\u062D\u064A\u062D", "\u0639\u062F\u062F \u0635\u062D\u064A\u062D", "\u0635\u062D\u064A\u062D\u0629", "\u0639\u062F\u062F\u0635\u062D\u064A\u062D", "z", "\u2124"]
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0627\u0644\u0639\u062F\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { ltr: true, children: "0,454545\u2026" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { ltr: true, children: "0,454545\u2026" }),
           " \u062A\u0648\u0633\u064A\u0639\u0647 \u0627\u0644\u0639\u0634\u0631\u064A \u062F\u0648\u0631\u064A. \u0627\u0643\u062A\u0628\u0647 \u0639\u0644\u0649 \u0634\u0643\u0644 \u0643\u0633\u0631 \u0641\u064A \u0623\u0628\u0633\u0637 \u0635\u0648\u0631\u0629."
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0633\u0645\u0651 \u0627\u0644\u0639\u062F\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "x" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "x" }),
           "\u060C \u062B\u0645 \u0627\u0636\u0631\u0628 \u0627\u0644\u0637\u0631\u0641\u064A\u0646 \u0641\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "100" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "100" }),
           " \u0648\u0627\u0637\u0631\u062D ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "x" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "x" }),
           " \u0645\u0646 \u0627\u0644\u0646\u0627\u062A\u062C."
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        answer: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0646\u0641\u0631\u0636 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "x = 0,454545\u2026" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "x = 0,454545\u2026" }),
           "\u060C \u0625\u0630\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "100x = 45,454545\u2026" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "100x = 45,454545\u2026" }),
             "."
           ] }),
           " \u0628\u0627\u0644\u0637\u0631\u062D: ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "99x = 45" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "99x = 45" }),
           "\u060C \u0648\u0645\u0646\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "x = 45/99" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "x = 45/99" }),
           "\u060C \u0648\u0628\u0627\u0644\u0642\u0633\u0645\u0629 \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "9" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "9" }),
           " \u0646\u062D\u0635\u0644 \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "5/11" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "5/11" }),
           "\u060C \u0648\u0647\u0648 \u0623\u0628\u0633\u0637 \u0634\u0643\u0644 \u0644\u0644\u0643\u0633\u0631."
         ] }),
         accept: ["5/11"],
         target: "5/11",
-        closeMessage: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        closeMessage: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0627\u0644\u0642\u064A\u0645\u0629 \u0635\u062D\u064A\u062D\u0629\u060C \u0644\u0643\u0646 \u0627\u0644\u0643\u0633\u0631 \u0644\u064A\u0633 \u0641\u064A \u0623\u0628\u0633\u0637 \u0635\u0648\u0631\u0629. \u0627\u0642\u0633\u0645 \u0627\u0644\u0628\u0633\u0637 \u0648\u0627\u0644\u0645\u0642\u0627\u0645 \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "9" })
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "9" })
         ] })
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0623\u064A \u0627\u0644\u0639\u062F\u062F\u064A\u0646 \u0623\u0643\u0628\u0631: ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u221A50" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u221A50" }),
           " \u0623\u0645 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "7" }),
           "\u061F \u0627\u0643\u062A\u0628 \u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0623\u0643\u0628\u0631."
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0642\u0627\u0631\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "50" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "50" }),
           " \u0645\u0639 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "49" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "49" }),
           "\u060C \u0648\u062A\u0630\u0643\u0651\u0631 \u0623\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u221A49 = 7" })
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u221A49 = 7" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u221A50" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u221A50" }),
           " \u0623\u0643\u0628\u0631. \u0628\u0645\u0627 \u0623\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "50 > 49" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "50 > 49" }),
           " \u0641\u0625\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u221A50 > \u221A49 = 7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u221A50 > \u221A49 = 7" }),
             "."
           ] }),
           " \u0648\u0642\u064A\u0645\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u221A50" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u221A50" }),
           " \u062A\u0642\u0631\u064A\u0628\u0627\u064B ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "7,07" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "7,07" }),
           "\u060C \u0648\u0647\u064A \u0623\u0643\u0628\u0631 \u0645\u0646 \u0633\u0628\u0639\u0629."
         ] }),
         accept: ["\u221A50", "\u062C\u0630\u063150", "\u062C\u0630\u0631 50", "sqrt50", "\u221A\u0665\u0660"]
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0627\u062D\u0633\u0628 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "|2 \u2212 9|" })
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "|2 \u2212 9|" })
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_jsx_runtime28.Fragment, { children: "\u0627\u062D\u0633\u0628 \u0645\u0627 \u0628\u064A\u0646 \u0627\u0644\u062E\u0637\u064A\u0646 \u0623\u0648\u0644\u0627\u064B\u060C \u062B\u0645 \u062E\u0630 \u0628\u064F\u0639\u062F \u0627\u0644\u0646\u0627\u062A\u062C \u0639\u0646 \u0627\u0644\u0635\u0641\u0631." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "2 \u2212 9 = \u22127" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_jsx_runtime29.Fragment, { children: "\u0627\u062D\u0633\u0628 \u0645\u0627 \u0628\u064A\u0646 \u0627\u0644\u062E\u0637\u064A\u0646 \u0623\u0648\u0644\u0627\u064B\u060C \u062B\u0645 \u062E\u0630 \u0628\u064F\u0639\u062F \u0627\u0644\u0646\u0627\u062A\u062C \u0639\u0646 \u0627\u0644\u0635\u0641\u0631." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "2 \u2212 9 = \u22127" }),
           "\u060C \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "|\u22127| = 7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "|\u22127| = 7" }),
           "\u060C \u0644\u0623\u0646 \u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0645\u0637\u0644\u0642\u0629 \u0647\u064A \u0627\u0644\u0628\u0639\u062F \u0639\u0646 \u0627\u0644\u0635\u0641\u0631."
         ] }),
         accept: ["7"],
@@ -12997,210 +13325,210 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0627\u062D\u0633\u0628 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "(\u221A5)\xB2 \u2212 \u221A36" })
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "(\u221A5)\xB2 \u2212 \u221A36" })
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
           "\u0645\u0631\u0628\u0639 \u0627\u0644\u062C\u0630\u0631 \u064A\u0644\u063A\u064A \u0627\u0644\u062C\u0630\u0631\u060C \u0648\u062C\u0630\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "36" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "36" }),
           " \u0639\u062F\u062F \u0635\u062D\u064A\u062D."
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "(\u221A5)\xB2 = 5" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "(\u221A5)\xB2 = 5" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "\u221A36 = 6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u221A36 = 6" }),
           "\u060C \u0625\u0630\u0646 \u0627\u0644\u0646\u0627\u062A\u062C ",
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(F2, { children: "5 \u2212 6 = \u22121" })
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "5 \u2212 6 = \u22121" })
         ] }),
         accept: ["-1"],
         target: "-1"
       }
     ],
     examIncluded: true,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_jsx_runtime28.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u0623\u0648\u0644\u0649 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_jsx_runtime29.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u0623\u0648\u0644\u0649 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
   };
 
   // src/units/m2.tsx
-  var import_jsx_runtime29 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime30 = __toESM(require_jsx_runtime());
   var m2 = {
     title: "\u0627\u0644\u062A\u0639\u0627\u0628\u064A\u0631 \u0627\u0644\u062C\u0628\u0631\u064A\u0629",
     fact: "\u0631\u064A\u0627\u0636\u064A\u0627\u062A \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 2 \xB7 Expressions alg\xE9briques",
     intro: "\u062A\u062A\u0639\u0631\u0641 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0639\u0644\u0649 \u0643\u062B\u064A\u0631 \u0627\u0644\u062D\u062F\u0648\u062F \u0648\u0639\u0646\u0627\u0635\u0631\u0647\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u0639\u0645\u0644\u064A\u0627\u062A \u0639\u0644\u064A\u0647\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0639\u062F\u062F\u064A\u0629 \u0648\u0627\u0644\u062C\u0630\u0648\u0631\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u062A\u0639\u0627\u0628\u064A\u0631 \u0627\u0644\u0643\u0633\u0631\u064A\u0629 \u0648\u0645\u0639\u0627\u062F\u0644\u0629 \u0645\u0646 \u0627\u0644\u0634\u0643\u0644 (ax+b)/(cx+d)=0. \u0648\u062A\u0646\u062A\u0647\u064A \u0628\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
     terms: [
-      { name: "\u0643\u062B\u064A\u0631 \u0627\u0644\u062D\u062F\u0648\u062F", def: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+      { name: "\u0643\u062B\u064A\u0631 \u0627\u0644\u062D\u062F\u0648\u062F", def: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
         "\u0645\u062C\u0645\u0648\u0639 \u062D\u062F\u0648\u062F \u0645\u0646 \u0627\u0644\u0634\u0643\u0644 ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "a\xB7x\u207F" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "a\xB7x\u207F" }),
         "\u060C \u062D\u064A\u062B ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "a" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "a" }),
         " \u0639\u062F\u062F \u062D\u0642\u064A\u0642\u064A \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "n" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "n" }),
         " \u0639\u062F\u062F \u0637\u0628\u064A\u0639\u064A."
       ] }) },
-      { name: "\u062F\u0631\u062C\u0629 \u0643\u062B\u064A\u0631 \u0627\u0644\u062D\u062F\u0648\u062F", def: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+      { name: "\u062F\u0631\u062C\u0629 \u0643\u062B\u064A\u0631 \u0627\u0644\u062D\u062F\u0648\u062F", def: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
         "\u0623\u0643\u0628\u0631 \u0623\u0633 \u0644\u0644\u0645\u062C\u0647\u0648\u0644 \u064A\u0643\u0648\u0646 \u0645\u0639\u0627\u0645\u0644\u0647 \u063A\u064A\u0631 \u0645\u0639\u062F\u0648\u0645. \u0645\u062B\u0627\u0644: \u062F\u0631\u062C\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "4x\xB2 \u2212 x \u2212 4" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "4x\xB2 \u2212 x \u2212 4" }),
         " \u0647\u064A 2."
       ] }) },
-      { name: "\u0627\u0644\u0645\u0639\u0627\u0645\u0644", def: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+      { name: "\u0627\u0644\u0645\u0639\u0627\u0645\u0644", def: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
         "\u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0645\u0636\u0631\u0648\u0628 \u0628\u0627\u0644\u0645\u062C\u0647\u0648\u0644 \u0641\u064A \u0627\u0644\u062D\u062F. \u0641\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "3x\xB2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "3x\xB2" }),
         " \u0627\u0644\u0645\u0639\u0627\u0645\u0644 \u0647\u0648 3."
       ] }) },
-      { name: "\u0627\u0644\u062D\u062F \u0627\u0644\u062B\u0627\u0628\u062A", def: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+      { name: "\u0627\u0644\u062D\u062F \u0627\u0644\u062B\u0627\u0628\u062A", def: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
         "\u0627\u0644\u062D\u062F \u0627\u0644\u0630\u064A \u0644\u0627 \u064A\u062D\u062A\u0648\u064A \u0645\u062C\u0647\u0648\u0644\u0627\u064B. \u0641\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "2x\xB2 \u2212 3x + 1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "2x\xB2 \u2212 3x + 1" }),
         " \u0627\u0644\u062D\u062F \u0627\u0644\u062B\u0627\u0628\u062A \u0647\u0648 1."
       ] }) },
-      { name: "\u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0639\u062F\u062F\u064A\u0629", def: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+      { name: "\u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0639\u062F\u062F\u064A\u0629", def: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
         "\u0627\u0644\u0646\u0627\u062A\u062C \u0627\u0644\u0630\u064A \u0646\u062D\u0635\u0644 \u0639\u0644\u064A\u0647 \u0639\u0646\u062F\u0645\u0627 \u0646\u0639\u0648\u0651\u0636 \u0627\u0644\u0645\u062C\u0647\u0648\u0644 \u0628\u0639\u062F\u062F \u0645\u0639\u064A\u0651\u0646. \u0646\u0643\u062A\u0628 ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "P(2)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "P(2)" }),
         " \u0644\u0642\u064A\u0645\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "P" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "P" }),
         " \u0639\u0646\u062F ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "x = 2" })
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "x = 2" })
       ] }) },
-      { name: "\u062C\u0630\u0631 \u0643\u062B\u064A\u0631 \u0627\u0644\u062D\u062F\u0648\u062F", def: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+      { name: "\u062C\u0630\u0631 \u0643\u062B\u064A\u0631 \u0627\u0644\u062D\u062F\u0648\u062F", def: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
         "\u0627\u0644\u0639\u062F\u062F ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "a" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "a" }),
         " \u0627\u0644\u0630\u064A \u064A\u062C\u0639\u0644 ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "P(a) = 0" })
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "P(a) = 0" })
       ] }) },
       {
         name: "\u062A\u0639\u0628\u064A\u0631 \u0643\u0633\u0631\u064A \u0648\u0645\u062C\u0627\u0644 \u062A\u0639\u0631\u064A\u0641\u0647",
-        def: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_jsx_runtime29.Fragment, { children: "\u062A\u0639\u0628\u064A\u0631 \u0628\u0633\u0637\u0647 \u0648\u0645\u0642\u0627\u0645\u0647 \u0643\u062B\u064A\u0631\u0627 \u062D\u062F\u0648\u062F. \u0648\u0647\u0648 \u0645\u0639\u0631\u0651\u0641 \u0644\u0643\u0644 \u0642\u064A\u0645\u0629 \u0644\u0644\u0645\u062C\u0647\u0648\u0644 \u0644\u0627 \u064A\u064F\u0639\u062F\u0645 \u0639\u0646\u062F\u0647\u0627 \u0627\u0644\u0645\u0642\u0627\u0645." })
+        def: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(import_jsx_runtime30.Fragment, { children: "\u062A\u0639\u0628\u064A\u0631 \u0628\u0633\u0637\u0647 \u0648\u0645\u0642\u0627\u0645\u0647 \u0643\u062B\u064A\u0631\u0627 \u062D\u062F\u0648\u062F. \u0648\u0647\u0648 \u0645\u0639\u0631\u0651\u0641 \u0644\u0643\u0644 \u0642\u064A\u0645\u0629 \u0644\u0644\u0645\u062C\u0647\u0648\u0644 \u0644\u0627 \u064A\u064F\u0639\u062F\u0645 \u0639\u0646\u062F\u0647\u0627 \u0627\u0644\u0645\u0642\u0627\u0645." })
       }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
         "\u0643\u062B\u064A\u0631 \u0627\u0644\u062D\u062F\u0648\u062F \u0645\u062C\u0645\u0648\u0639 \u062D\u062F\u0648\u062F \u0645\u0646 \u0627\u0644\u0634\u0643\u0644 ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "a\xB7x\u207F" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "a\xB7x\u207F" }),
           "."
         ] }),
         " \u0648\u062F\u0631\u062C\u062A\u0647 \u0623\u0643\u0628\u0631 \u0623\u0633 \u0644\u0644\u0645\u062C\u0647\u0648\u0644 \u0628\u0645\u0639\u0627\u0645\u0644 \u063A\u064A\u0631 \u0645\u0639\u062F\u0648\u0645."
       ] }),
       "\u0644\u062C\u0645\u0639 \u0643\u062B\u064A\u0631\u064E\u064A \u062D\u062F\u0648\u062F \u0623\u0648 \u0637\u0631\u062D\u0647\u0645\u0627 \u0646\u062C\u0645\u0639 \u0627\u0644\u062D\u062F\u0648\u062F \u0627\u0644\u0645\u062A\u0634\u0627\u0628\u0647\u0629 \u0641\u0642\u0637: \u0646\u0641\u0633 \u0627\u0644\u0623\u0633\u060C \u0641\u0646\u062C\u0645\u0639 \u0627\u0644\u0645\u0639\u0627\u0645\u0644\u0627\u062A \u0648\u0646\u062D\u062A\u0641\u0638 \u0628\u0627\u0644\u0623\u0633.",
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
         "\u0644\u0646\u0634\u0631 \u062C\u062F\u0627\u0621 \u0646\u0648\u0632\u0651\u0639 \u0643\u0644 \u062D\u062F \u0639\u0644\u0649 \u0627\u0644\u0622\u062E\u0631. \u0648\u0646\u0633\u062A\u0639\u0645\u0644 \u0627\u0644\u0645\u062A\u0637\u0627\u0628\u0642\u0627\u062A:",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "app-formula", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { ltr: true, children: "(a + b)\xB2 = a\xB2 + 2ab + b\xB2" }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "app-formula", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { ltr: true, children: "(a \u2212 b)\xB2 = a\xB2 \u2212 2ab + b\xB2" }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "app-formula", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { ltr: true, children: "(a + b)(a \u2212 b) = a\xB2 \u2212 b\xB2" }) })
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "app-formula", children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { ltr: true, children: "(a + b)\xB2 = a\xB2 + 2ab + b\xB2" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "app-formula", children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { ltr: true, children: "(a \u2212 b)\xB2 = a\xB2 \u2212 2ab + b\xB2" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "app-formula", children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { ltr: true, children: "(a + b)(a \u2212 b) = a\xB2 \u2212 b\xB2" }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
         "\u0644\u062D\u0633\u0627\u0628 \u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0639\u062F\u062F\u064A\u0629 \u0646\u0639\u0648\u0651\u0636 \u0627\u0644\u0645\u062C\u0647\u0648\u0644 \u0628\u0627\u0644\u0639\u062F\u062F\u060C \u0648\u0646\u0646\u062A\u0628\u0647 \u0625\u0644\u0649 \u0625\u0634\u0627\u0631\u0629 \u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0633\u0627\u0644\u0628: ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "(\u22122)\xB2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "(\u22122)\xB2" }),
         " \u062A\u0633\u0627\u0648\u064A 4\u060C \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u22122\xB2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "\u22122\xB2" }),
         " \u062A\u0633\u0627\u0648\u064A \u22124."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
         "\u0627\u0644\u0639\u062F\u062F ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "a" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "a" }),
         " \u062C\u0630\u0631 \u0644\u0643\u062B\u064A\u0631 \u0627\u0644\u062D\u062F\u0648\u062F ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "P" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "P" }),
         " \u0625\u0630\u0627 \u0648\u0641\u0642\u0637 \u0625\u0630\u0627 \u0643\u0627\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "P(a) = 0" })
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "P(a) = 0" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
         "\u0627\u0644\u062A\u0639\u0628\u064A\u0631 \u0627\u0644\u0643\u0633\u0631\u064A \u0645\u0639\u0631\u0651\u0641 \u0639\u0646\u062F\u0645\u0627 \u064A\u0643\u0648\u0646 \u0627\u0644\u0645\u0642\u0627\u0645 \u063A\u064A\u0631 \u0645\u0639\u062F\u0648\u0645. \u0648\u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "(ax+b)/(cx+d) = 0" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "(ax+b)/(cx+d) = 0" }),
         " \u062A\u0643\u0627\u0641\u0626 ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "ax+b = 0" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "ax+b = 0" }),
         " \u0628\u0634\u0631\u0637 ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "cx+d \u2260 0" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "cx+d \u2260 0" }),
         "\u060C \u0641\u0644\u0627 \u0646\u0642\u0628\u0644 \u062D\u0644\u0627\u064B \u064A\u064F\u0639\u062F\u0645 \u0627\u0644\u0645\u0642\u0627\u0645."
       ] })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
         "\u0644\u064A\u0643\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "A(x) = (x+3)(x\u22122) \u2212 (x\u22121)\xB2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "A(x) = (x+3)(x\u22122) \u2212 (x\u22121)\xB2" }),
           "."
         ] }),
         " \u0627\u0646\u0634\u0631 ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "A(x)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "A(x)" }),
         " \u0648\u0628\u0633\u0651\u0637\u060C \u062B\u0645 \u0627\u062D\u0633\u0628 ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "A(0)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "A(0)" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "A(5)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "A(5)" }),
         "\u060C \u062B\u0645 \u062D\u0644\u0651 ",
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "A(x) = 0" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "A(x) = 0" }),
           "."
         ] })
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
           "\u0646\u0646\u0634\u0631 \u0627\u0644\u062C\u062F\u0627\u0621 \u0627\u0644\u0623\u0648\u0644: ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "(x+3)(x\u22122) = x\xB2 \u2212 2x + 3x \u2212 6 = x\xB2 + x \u2212 6" })
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "(x+3)(x\u22122) = x\xB2 \u2212 2x + 3x \u2212 6 = x\xB2 + x \u2212 6" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
           "\u0646\u0646\u0634\u0631 \u0627\u0644\u0645\u0631\u0628\u0639: ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "(x\u22121)\xB2 = x\xB2 \u2212 2x + 1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "(x\u22121)\xB2 = x\xB2 \u2212 2x + 1" }),
           "\u060C \u0644\u0623\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "(a\u2212b)\xB2 = a\xB2 \u2212 2ab + b\xB2" })
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "(a\u2212b)\xB2 = a\xB2 \u2212 2ab + b\xB2" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
           "\u0646\u0637\u0631\u062D \u0645\u0639 \u0627\u0644\u0627\u0646\u062A\u0628\u0627\u0647 \u0625\u0644\u0649 \u0627\u0644\u0623\u0642\u0648\u0627\u0633: ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "A(x) = x\xB2 + x \u2212 6 \u2212 x\xB2 + 2x \u2212 1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "A(x) = x\xB2 + x \u2212 6 \u2212 x\xB2 + 2x \u2212 1" }),
             "."
           ] }),
           " \u0625\u0634\u0627\u0631\u062A\u0627 \u0627\u0644\u062D\u062F\u0651\u064A\u0646 \u0627\u0644\u0623\u062E\u064A\u0631\u064A\u0646 \u062A\u0646\u0642\u0644\u0628\u0627\u0646."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
           "\u0646\u0628\u0633\u0651\u0637: ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "A(x) = 3x \u2212 7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "A(x) = 3x \u2212 7" }),
             "."
           ] }),
           " \u0627\u0644\u062D\u062F\u0651\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "x\xB2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "x\xB2" }),
           " \u064A\u062A\u0644\u0627\u0634\u064A\u0627\u0646\u060C \u0641\u062F\u0631\u062C\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "A" }),
           " \u0647\u064A 1 \u0648\u0644\u064A\u0633\u062A 2."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
           "\u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0639\u062F\u062F\u064A\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "A(0) = \u22127" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "A(0) = \u22127" }),
           "\u060C \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "A(5) = 15 \u2212 7 = 8" })
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "A(5) = 15 \u2212 7 = 8" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
           "\u0646\u062D\u0644\u0651 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "A(x) = 0" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "A(x) = 0" }),
           ": \u0623\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "3x \u2212 7 = 0" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "3x \u2212 7 = 0" }),
           "\u060C \u0648\u0645\u0646\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "x = 7/3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "x = 7/3" }),
             "."
           ] }),
           " \u0648\u0647\u0630\u0627 \u0627\u0644\u0639\u062F\u062F \u0647\u0648 \u062C\u0630\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "A" }),
             "."
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
           "\u062A\u0639\u0628\u064A\u0631 \u0643\u0633\u0631\u064A: ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "B(x) = (2x\u22126)/(x\u22124)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "B(x) = (2x\u22126)/(x\u22124)" }),
           " \u0645\u0639\u0631\u0651\u0641 \u0645\u0646 \u0623\u062C\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "x \u2260 4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "x \u2260 4" }),
             "."
           ] }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "B(x) = 0" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "B(x) = 0" }),
           " \u064A\u0643\u0627\u0641\u0626 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "2x \u2212 6 = 0" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "2x \u2212 6 = 0" }),
           "\u060C \u0623\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "x = 3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "x = 3" }),
           "\u060C \u0648\u0647\u0648 \u0645\u0642\u0628\u0648\u0644 \u0644\u0623\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "3 \u2260 4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "3 \u2260 4" }),
             "."
           ] })
         ] })
@@ -13209,29 +13537,29 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "P(x) = (x\xB2\u22121)(x+4) \u2212 x\xB3" }),
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "P(x) = (x\xB2\u22121)(x+4) \u2212 x\xB3" }),
             "."
           ] }),
           " \u0645\u0627 \u062F\u0631\u062C\u0629 \u0643\u062B\u064A\u0631 \u0627\u0644\u062D\u062F\u0648\u062F\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
           "\u0627\u0646\u0634\u0631 \u0627\u0644\u062C\u062F\u0627\u0621 \u0623\u0648\u0644\u0627\u064B\u060C \u062B\u0645 \u0627\u0637\u0631\u062D. \u0631\u0627\u0642\u0628 \u0645\u0627\u0630\u0627 \u064A\u062D\u0635\u0644 \u0644\u0644\u062D\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "x\xB3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "x\xB3" }),
           " \u0639\u0646\u062F\u0645\u0627 \u062A\u0637\u0631\u062D."
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "(x\xB2\u22121)(x+4) = x\xB3 + 4x\xB2 \u2212 x \u2212 4" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "(x\xB2\u22121)(x+4) = x\xB3 + 4x\xB2 \u2212 x \u2212 4" }),
             "."
           ] }),
           " \u0648\u0628\u0627\u0644\u0637\u0631\u062D: ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "P(x) = 4x\xB2 \u2212 x \u2212 4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "P(x) = 4x\xB2 \u2212 x \u2212 4" }),
           "\u060C \u0641\u0627\u0644\u062D\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "x\xB3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "x\xB3" }),
           " \u062A\u0644\u0627\u0634\u0649 \u0648\u062F\u0631\u062C\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "P" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "P" }),
           " \u0647\u064A 2."
         ] }),
         accept: ["2", "\u0627\u062B\u0646\u0627\u0646", "\u0662"],
@@ -13239,27 +13567,27 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "P(x) = 2x\xB2 \u2212 3x + 1" }),
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "P(x) = 2x\xB2 \u2212 3x + 1" }),
             "."
           ] }),
           " \u0627\u062D\u0633\u0628 \u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0639\u062F\u062F\u064A\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "P(\u22122)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "P(\u22122)" }),
           " \u0644\u0647\u0630\u0627 \u0643\u062B\u064A\u0631 \u0627\u0644\u062D\u062F\u0648\u062F."
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
           "\u0639\u0648\u0651\u0636 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "x" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "x" }),
           " \u0628\u0627\u0644\u0639\u062F\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u22122" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "\u22122" }),
           " \u0628\u064A\u0646 \u0642\u0648\u0633\u064A\u0646\u060C \u0644\u0623\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "(\u22122)\xB2 = 4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "(\u22122)\xB2 = 4" }),
           " \u0648\u0644\u064A\u0633 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "\u22124" })
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "\u22124" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "P(\u22122) = 2(4) \u2212 3(\u22122) + 1 = 8 + 6 + 1 = 15" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "P(\u22122) = 2(4) \u2212 3(\u22122) + 1 = 8 + 6 + 1 = 15" }),
           "\u060C \u0641\u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0639\u062F\u062F\u064A\u0629 \u0647\u064A 15."
         ] }),
         accept: ["15"],
@@ -13267,38 +13595,38 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
           "\u0623\u062D\u062F \u062C\u0630\u0631\u064A \u0643\u062B\u064A\u0631 \u0627\u0644\u062D\u062F\u0648\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "P(x) = x\xB2 \u2212 5x + 6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "P(x) = x\xB2 \u2212 5x + 6" }),
           " \u0647\u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "2" }),
             "."
           ] }),
           " \u0645\u0627 \u0627\u0644\u062C\u0630\u0631 \u0627\u0644\u0622\u062E\u0631\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
           "\u062A\u062D\u0642\u0642: ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "P(2) = 4 \u2212 10 + 6 = 0" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "P(2) = 4 \u2212 10 + 6 = 0" }),
             "."
           ] }),
           " \u0627\u0628\u062D\u062B \u0639\u0646 \u0639\u062F\u062F \u0622\u062E\u0631 \u0645\u062C\u0645\u0648\u0639\u0647\u0645\u0627 \u0645\u0639 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "2" }),
           " \u064A\u0633\u0627\u0648\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "5" }),
           " \u0648\u062C\u062F\u0627\u0624\u0647\u0645\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "6" })
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "6" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "P(x) = (x\u22122)(x\u22123)" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "P(x) = (x\u22122)(x\u22123)" }),
           "\u060C \u0641\u0627\u0644\u062C\u0630\u0631 \u0627\u0644\u0622\u062E\u0631 \u0647\u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "3" }),
             "."
           ] }),
           " \u0648\u062A\u062D\u0642\u0642: ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "P(3) = 9 \u2212 15 + 6 = 0" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "P(3) = 9 \u2212 15 + 6 = 0" }),
           "\u060C \u0641\u0627\u0644\u062C\u0630\u0631 \u0635\u062D\u064A\u062D."
         ] }),
         accept: ["3", "\u062B\u0644\u0627\u062B\u0629", "\u0663"],
@@ -13306,23 +13634,23 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "(2x\u22128)/(x\u22121) = 0" }),
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "(2x\u22128)/(x\u22121) = 0" }),
             "."
           ] }),
           " \u062D\u0644\u0651 \u0647\u0630\u0647 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629."
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_jsx_runtime29.Fragment, { children: "\u0627\u0644\u0643\u0633\u0631 \u064A\u0633\u0627\u0648\u064A \u0635\u0641\u0631\u0627\u064B \u0639\u0646\u062F\u0645\u0627 \u064A\u0633\u0627\u0648\u064A \u0628\u0633\u0637\u0647 \u0635\u0641\u0631\u0627\u064B\u060C \u0628\u0634\u0631\u0637 \u0623\u0644\u0627 \u064A\u064F\u0639\u062F\u0645 \u0627\u0644\u0645\u0642\u0627\u0645." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "2x \u2212 8 = 0" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(import_jsx_runtime30.Fragment, { children: "\u0627\u0644\u0643\u0633\u0631 \u064A\u0633\u0627\u0648\u064A \u0635\u0641\u0631\u0627\u064B \u0639\u0646\u062F\u0645\u0627 \u064A\u0633\u0627\u0648\u064A \u0628\u0633\u0637\u0647 \u0635\u0641\u0631\u0627\u064B\u060C \u0628\u0634\u0631\u0637 \u0623\u0644\u0627 \u064A\u064F\u0639\u062F\u0645 \u0627\u0644\u0645\u0642\u0627\u0645." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "2x \u2212 8 = 0" }),
           "\u060C \u0625\u0630\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "x = 4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "x = 4" }),
             "."
           ] }),
           " \u0648\u0646\u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u0645\u0642\u0627\u0645: ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "4 \u2212 1 = 3 \u2260 0" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "4 \u2212 1 = 3 \u2260 0" }),
           "\u060C \u0641\u0627\u0644\u062D\u0644 \u0645\u0642\u0628\u0648\u0644."
         ] }),
         accept: ["4", "\u0627\u0631\u0628\u0639\u0629", "\u0623\u0631\u0628\u0639\u0629", "\u0664"],
@@ -13330,224 +13658,224 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "(x+4)\xB2 \u2212 (x\u22121)(x+2)" }),
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "(x+4)\xB2 \u2212 (x\u22121)(x+2)" }),
             "."
           ] }),
           " \u0627\u0646\u0634\u0631 \u0647\u0630\u0627 \u0627\u0644\u062A\u0639\u0628\u064A\u0631 \u062B\u0645 \u0628\u0633\u0651\u0637."
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
           "\u0627\u0633\u062A\u0639\u0645\u0644 \u0627\u0644\u0645\u062A\u0637\u0627\u0628\u0642\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "(a+b)\xB2 = a\xB2 + 2ab + b\xB2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "(a+b)\xB2 = a\xB2 + 2ab + b\xB2" }),
           " \u0644\u0644\u062D\u062F \u0627\u0644\u0623\u0648\u0644\u060C \u0648\u0648\u0632\u0651\u0639 \u0641\u064A \u0627\u0644\u062B\u0627\u0646\u064A\u060C \u062B\u0645 \u0627\u0637\u0631\u062D \u0645\u0639 \u0642\u0644\u0628 \u0627\u0644\u0625\u0634\u0627\u0631\u0627\u062A."
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "(x+4)\xB2 = x\xB2 + 8x + 16" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "(x+4)\xB2 = x\xB2 + 8x + 16" }),
           "\u060C \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "(x\u22121)(x+2) = x\xB2 + x \u2212 2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "(x\u22121)(x+2) = x\xB2 + x \u2212 2" }),
             "."
           ] }),
           " \u0648\u0628\u0627\u0644\u0637\u0631\u062D \u0646\u062D\u0635\u0644 \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "x\xB2 + 8x + 16 \u2212 x\xB2 \u2212 x + 2 = 7x + 18" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "x\xB2 + 8x + 16 \u2212 x\xB2 \u2212 x + 2 = 7x + 18" }),
           "\u060C \u0648\u0647\u0648 \u062A\u0639\u0628\u064A\u0631 \u0645\u0646 \u0627\u0644\u062F\u0631\u062C\u0629 \u0627\u0644\u0623\u0648\u0644\u0649."
         ] }),
         accept: ["7x+18", "18+7x", "7x + 18"],
         target: "7x+18",
-        closeMessage: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+        closeMessage: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
           "\u0627\u0644\u062D\u062F\u0651\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "x\xB2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "x\xB2" }),
           " \u064A\u062A\u0644\u0627\u0634\u064A\u0627\u0646. \u0623\u0639\u062F \u062C\u0645\u0639 \u0627\u0644\u062D\u062F\u0648\u062F \u0627\u0644\u0645\u062A\u0634\u0627\u0628\u0647\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "8x \u2212 x" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "8x \u2212 x" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(F2, { children: "16 + 2" })
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "16 + 2" })
         ] })
       }
     ],
     examIncluded: true,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_jsx_runtime29.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062B\u0627\u0646\u064A\u0629 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(import_jsx_runtime30.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062B\u0627\u0646\u064A\u0629 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
   };
 
   // src/units/m3.tsx
-  var import_jsx_runtime30 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime31 = __toESM(require_jsx_runtime());
   var m3 = {
     title: "\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u0627\u062A \u0648\u0627\u0644\u062F\u0648\u0627\u0626\u0631",
     fact: "\u0631\u064A\u0627\u0636\u064A\u0627\u062A \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 3 \xB7 Droites et cercles",
     intro: "\u062A\u062A\u0639\u0631\u0641 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0648\u0636\u0627\u0639 \u0627\u0644\u0646\u0633\u0628\u064A\u0629 \u0628\u064A\u0646 \u0645\u0633\u062A\u0642\u064A\u0645 \u0648\u062F\u0627\u0626\u0631\u0629\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0645\u0646 \u0646\u0642\u0637\u0629 \u0625\u0644\u0649 \u0645\u0633\u062A\u0642\u064A\u0645\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u0645\u0645\u0627\u0633\u0627\u062A \u0627\u0644\u0645\u0631\u0633\u0648\u0645\u0629 \u0645\u0646 \u0646\u0642\u0637\u0629 \u0625\u0644\u0649 \u062F\u0627\u0626\u0631\u0629. \u0648\u062A\u0646\u062A\u0647\u064A \u0628\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
     terms: [
-      { name: "\u0627\u0644\u062F\u0627\u0626\u0631\u0629", def: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+      { name: "\u0627\u0644\u062F\u0627\u0626\u0631\u0629", def: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
         "\u0645\u062C\u0645\u0648\u0639\u0629 \u0627\u0644\u0646\u0642\u0627\u0637 \u0627\u0644\u062A\u064A \u062A\u0628\u0639\u062F \u0639\u0646 \u0646\u0642\u0637\u0629 \u062B\u0627\u0628\u062A\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "O" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "O" }),
         " \u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0646\u0641\u0633\u0647\u0627. \u0627\u0644\u0646\u0642\u0637\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "O" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "O" }),
         " \u0647\u064A \u0627\u0644\u0645\u0631\u0643\u0632."
       ] }) },
       { name: "\u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631", sym: "r", def: "\u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0645\u0646 \u0627\u0644\u0645\u0631\u0643\u0632 \u0625\u0644\u0649 \u0623\u064A \u0646\u0642\u0637\u0629 \u0639\u0644\u0649 \u0627\u0644\u062F\u0627\u0626\u0631\u0629." },
       { name: "\u0627\u0644\u0648\u062A\u0631", def: "\u0642\u0637\u0639\u0629 \u0645\u0633\u062A\u0642\u064A\u0645\u0629 \u062A\u0635\u0644 \u0646\u0642\u0637\u062A\u064A\u0646 \u0645\u0646 \u0627\u0644\u062F\u0627\u0626\u0631\u0629." },
       { name: "\u0627\u0644\u0642\u0637\u0631", def: "\u0648\u062A\u0631 \u064A\u0645\u0631 \u0628\u0627\u0644\u0645\u0631\u0643\u0632\u060C \u0648\u0637\u0648\u0644\u0647 \u0636\u0639\u0641 \u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631." },
-      { name: "\u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0645\u0646 \u0646\u0642\u0637\u0629 \u0625\u0644\u0649 \u0645\u0633\u062A\u0642\u064A\u0645", def: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+      { name: "\u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0645\u0646 \u0646\u0642\u0637\u0629 \u0625\u0644\u0649 \u0645\u0633\u062A\u0642\u064A\u0645", def: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
         "\u0637\u0648\u0644 \u0627\u0644\u0642\u0637\u0639\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "[OH]" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "[OH]" }),
         " \u062D\u064A\u062B ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "H" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "H" }),
         " \u0627\u0644\u0645\u0633\u0642\u0637 \u0627\u0644\u0639\u0645\u0648\u062F\u064A \u0644\u0644\u0646\u0642\u0637\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "O" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "O" }),
         " \u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645. \u0648\u0647\u064A \u0623\u0642\u0635\u0631 \u0645\u0633\u0627\u0641\u0629 \u0628\u064A\u0646\u0647\u0645\u0627."
       ] }) },
       { name: "\u0627\u0644\u0645\u0645\u0627\u0633", def: "\u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0644\u062A\u0642\u064A \u0627\u0644\u062F\u0627\u0626\u0631\u0629 \u0641\u064A \u0646\u0642\u0637\u0629 \u0648\u0627\u062D\u062F\u0629 \u0641\u0642\u0637. \u062A\u0644\u0643 \u0627\u0644\u0646\u0642\u0637\u0629 \u0647\u064A \u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u0645\u0627\u0633." },
       { name: "\u0627\u0644\u0642\u0627\u0637\u0639", def: "\u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0644\u062A\u0642\u064A \u0627\u0644\u062F\u0627\u0626\u0631\u0629 \u0641\u064A \u0646\u0642\u0637\u062A\u064A\u0646." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
         "\u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0645\u0646 \u0646\u0642\u0637\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "O" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "O" }),
         " \u0625\u0644\u0649 \u0645\u0633\u062A\u0642\u064A\u0645 \u0647\u064A \u0637\u0648\u0644 \u0627\u0644\u0639\u0645\u0648\u062F \u0627\u0644\u0646\u0627\u0632\u0644 \u0645\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "O" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "O" }),
         " \u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u060C \u0648\u0647\u064A \u0623\u0642\u0635\u0631 \u0645\u0633\u0627\u0641\u0629 \u0628\u064A\u0646 \u0627\u0644\u0646\u0642\u0637\u0629 \u0648\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
         "\u0644\u064A\u0643\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "d" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "d" }),
         " \u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0645\u0646 \u0645\u0631\u0643\u0632 \u0627\u0644\u062F\u0627\u0626\u0631\u0629 \u0625\u0644\u0649 \u0645\u0633\u062A\u0642\u064A\u0645\u060C \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "r" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "r" }),
         " \u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631:",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-case", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "app-case-code", children: "d > r" }),
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "app-case-text", children: "\u0644\u0627 \u0646\u0642\u0637\u0629 \u0645\u0634\u062A\u0631\u0643\u0629\u060C \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u062E\u0627\u0631\u062C \u0627\u0644\u062F\u0627\u0626\u0631\u0629." })
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-case", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "app-case-code", children: "d > r" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "app-case-text", children: "\u0644\u0627 \u0646\u0642\u0637\u0629 \u0645\u0634\u062A\u0631\u0643\u0629\u060C \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u062E\u0627\u0631\u062C \u0627\u0644\u062F\u0627\u0626\u0631\u0629." })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-case", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "app-case-code", children: "d = r" }),
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "app-case-text", children: "\u0646\u0642\u0637\u0629 \u0645\u0634\u062A\u0631\u0643\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0645\u0645\u0627\u0633." })
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-case", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "app-case-code", children: "d = r" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "app-case-text", children: "\u0646\u0642\u0637\u0629 \u0645\u0634\u062A\u0631\u0643\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0645\u0645\u0627\u0633." })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-case", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "app-case-code", children: "d < r" }),
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "app-case-text", children: "\u0646\u0642\u0637\u062A\u0627\u0646 \u0645\u0634\u062A\u0631\u0643\u062A\u0627\u0646\u060C \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0642\u0627\u0637\u0639." })
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-case", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "app-case-code", children: "d < r" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "app-case-text", children: "\u0646\u0642\u0637\u062A\u0627\u0646 \u0645\u0634\u062A\u0631\u0643\u062A\u0627\u0646\u060C \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0642\u0627\u0637\u0639." })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(import_jsx_runtime30.Fragment, { children: "\u0627\u0644\u0645\u0645\u0627\u0633 \u0644\u062F\u0627\u0626\u0631\u0629 \u0639\u0645\u0648\u062F\u064A \u0639\u0644\u0649 \u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631 \u0639\u0646\u062F \u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u0645\u0627\u0633. \u0648\u0628\u0627\u0644\u0639\u0643\u0633\u060C \u0625\u0630\u0627 \u0643\u0627\u0646 \u0645\u0633\u062A\u0642\u064A\u0645 \u0639\u0645\u0648\u062F\u064A\u0627\u064B \u0639\u0644\u0649 \u0646\u0635\u0641 \u0642\u0637\u0631 \u0639\u0646\u062F \u0646\u0647\u0627\u064A\u062A\u0647 \u0641\u0647\u0648 \u0645\u0645\u0627\u0633 \u0644\u0644\u062F\u0627\u0626\u0631\u0629." }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_jsx_runtime31.Fragment, { children: "\u0627\u0644\u0645\u0645\u0627\u0633 \u0644\u062F\u0627\u0626\u0631\u0629 \u0639\u0645\u0648\u062F\u064A \u0639\u0644\u0649 \u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631 \u0639\u0646\u062F \u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u0645\u0627\u0633. \u0648\u0628\u0627\u0644\u0639\u0643\u0633\u060C \u0625\u0630\u0627 \u0643\u0627\u0646 \u0645\u0633\u062A\u0642\u064A\u0645 \u0639\u0645\u0648\u062F\u064A\u0627\u064B \u0639\u0644\u0649 \u0646\u0635\u0641 \u0642\u0637\u0631 \u0639\u0646\u062F \u0646\u0647\u0627\u064A\u062A\u0647 \u0641\u0647\u0648 \u0645\u0645\u0627\u0633 \u0644\u0644\u062F\u0627\u0626\u0631\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
         "\u0645\u0646 \u0646\u0642\u0637\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "M" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "M" }),
         " \u062E\u0627\u0631\u062C \u0627\u0644\u062F\u0627\u0626\u0631\u0629 \u064A\u064F\u0631\u0633\u0645 \u0645\u0645\u0627\u0633\u0627\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "[MA]" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "[MA]" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "[MB]" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "[MB]" }),
         "\u060C \u0648\u0637\u0648\u0644\u0647\u0645\u0627 \u0645\u062A\u0633\u0627\u0648\u064D: ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "MA = MB" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "MA = MB" }),
           "."
         ] }),
         " \u0648\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "(MO)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "(MO)" }),
         " \u064A\u0646\u0635\u0651\u0641 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "AMB" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "AMB" }),
           "."
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
         "\u0627\u0644\u0645\u062B\u0644\u062B ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "OMA" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "OMA" }),
         " \u0642\u0627\u0626\u0645 \u0641\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "A" }),
         "\u060C \u0641\u064A\u0646\u0637\u0628\u0642 \u0641\u064A\u0647 \u0641\u064A\u062B\u0627\u063A\u0648\u0631\u0633: ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "OM\xB2 = OA\xB2 + MA\xB2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "OM\xB2 = OA\xB2 + MA\xB2" }),
           "."
         ] }),
         " \u0648\u0645\u0646\u0647 \u0646\u062D\u0633\u0628 \u0637\u0648\u0644 \u0627\u0644\u0645\u0645\u0627\u0633 \u0625\u0630\u0627 \u0639\u0631\u0641\u0646\u0627 ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "OM" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "OM" }),
         " \u0648\u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631."
       ] }),
       "\u0627\u0644\u0639\u0645\u0648\u062F \u0627\u0644\u0646\u0627\u0632\u0644 \u0645\u0646 \u0627\u0644\u0645\u0631\u0643\u0632 \u0639\u0644\u0649 \u0648\u062A\u0631 \u064A\u0645\u0631 \u0628\u0645\u0646\u062A\u0635\u0641 \u0630\u0644\u0643 \u0627\u0644\u0648\u062A\u0631. \u0641\u0646\u0635\u0641 \u0627\u0644\u0648\u062A\u0631 \u064A\u0633\u0627\u0648\u064A \u062C\u0630\u0631 \u0645\u0631\u0628\u0639 \u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631 \u0646\u0627\u0642\u0635 \u0645\u0631\u0628\u0639 \u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0645\u0646 \u0627\u0644\u0645\u0631\u0643\u0632 \u0625\u0644\u0649 \u0627\u0644\u0648\u062A\u0631."
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
         "\u062F\u0627\u0626\u0631\u0629 \u0645\u0631\u0643\u0632\u0647\u0627 ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "O" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "O" }),
         " \u0648\u0646\u0635\u0641 \u0642\u0637\u0631\u0647\u0627 ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "5" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "5" }),
         "\u060C \u0648\u0645\u0633\u062A\u0642\u064A\u0645 ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "(\u0394)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "(\u0394)" }),
         " \u0628\u0639\u062F\u0647 \u0639\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "O" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "O" }),
         " \u064A\u0633\u0627\u0648\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "3" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "3" }),
           "."
         ] }),
         " \u0645\u0627 \u0648\u0636\u0639 ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "(\u0394)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "(\u0394)" }),
         " \u0628\u0627\u0644\u0646\u0633\u0628\u0629 \u0625\u0644\u0649 \u0627\u0644\u062F\u0627\u0626\u0631\u0629\u060C \u0648\u0645\u0627 \u0637\u0648\u0644 \u0627\u0644\u0648\u062A\u0631 \u0627\u0644\u0646\u0627\u062A\u062C\u061F \u062B\u0645 \u0645\u0646 \u0646\u0642\u0637\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "M" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "M" }),
         " \u062D\u064A\u062B ",
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "OM = 13" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "OM = 13" }),
         "\u060C \u0645\u0627 \u0637\u0648\u0644 \u0627\u0644\u0645\u0645\u0627\u0633\u061F"
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
           "\u0627\u0644\u0645\u0633\u0627\u0641\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "d = 3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "d = 3" }),
           " \u0648\u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "r = 5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "r = 5" }),
             "."
           ] }),
           " \u0628\u0645\u0627 \u0623\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "3 < 5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "3 < 5" }),
           " \u0641\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0642\u0627\u0637\u0639\u060C \u0623\u064A \u064A\u0644\u062A\u0642\u064A \u0627\u0644\u062F\u0627\u0626\u0631\u0629 \u0641\u064A \u0646\u0642\u0637\u062A\u064A\u0646."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
           "\u0644\u064A\u0643\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "H" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "H" }),
           " \u0627\u0644\u0645\u0633\u0642\u0637 \u0627\u0644\u0639\u0645\u0648\u062F\u064A \u0644\u0644\u0645\u0631\u0643\u0632 \u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u060C \u0648\u0644\u064A\u0643\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "A" }),
           " \u0625\u062D\u062F\u0649 \u0646\u0642\u0637\u062A\u064A \u0627\u0644\u062A\u0642\u0627\u0637\u0639. \u0627\u0644\u0645\u062B\u0644\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "OHA" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "OHA" }),
           " \u0642\u0627\u0626\u0645 \u0641\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "H" })
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "H" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
           "\u0628\u0641\u064A\u062B\u0627\u063A\u0648\u0631\u0633: ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "OA\xB2 = OH\xB2 + AH\xB2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "OA\xB2 = OH\xB2 + AH\xB2" }),
           "\u060C \u0623\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "25 = 9 + AH\xB2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "25 = 9 + AH\xB2" }),
           "\u060C \u0648\u0645\u0646\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "AH\xB2 = 16" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "AH\xB2 = 16" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "AH = 4" })
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "AH = 4" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
           "\u0627\u0644\u0639\u0645\u0648\u062F \u0645\u0646 \u0627\u0644\u0645\u0631\u0643\u0632 \u0639\u0644\u0649 \u0627\u0644\u0648\u062A\u0631 \u064A\u0645\u0631 \u0628\u0645\u0646\u062A\u0635\u0641\u0647\u060C \u0641\u0627\u0644\u0648\u062A\u0631 \u064A\u0633\u0627\u0648\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "2 \xD7 4 = 8" })
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "2 \xD7 4 = 8" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
           "\u0644\u0644\u0645\u0645\u0627\u0633 \u0645\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "M" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "M" }),
           ": \u0644\u064A\u0643\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "A" }),
           " \u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u0645\u0627\u0633. \u0627\u0644\u0645\u062B\u0644\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "OMA" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "OMA" }),
           " \u0642\u0627\u0626\u0645 \u0641\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "A" }),
           "\u060C \u0644\u0623\u0646 \u0627\u0644\u0645\u0645\u0627\u0633 \u0639\u0645\u0648\u062F\u064A \u0639\u0644\u0649 \u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
           "\u0628\u0641\u064A\u062B\u0627\u063A\u0648\u0631\u0633: ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "OM\xB2 = OA\xB2 + MA\xB2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "OM\xB2 = OA\xB2 + MA\xB2" }),
           "\u060C \u0623\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "169 = 25 + MA\xB2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "169 = 25 + MA\xB2" }),
           "\u060C \u0648\u0645\u0646\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "MA\xB2 = 144" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "MA\xB2 = 144" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "MA = 12" })
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "MA = 12" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
           "\u0648\u0644\u0644\u0645\u0645\u0627\u0633 \u0627\u0644\u062B\u0627\u0646\u064A \u0645\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "M" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "M" }),
           " \u0627\u0644\u0637\u0648\u0644 \u0646\u0641\u0633\u0647\u060C ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "12" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "12" }),
           "\u060C \u0644\u0623\u0646 \u0627\u0644\u0645\u0645\u0627\u0633\u064A\u0646 \u0627\u0644\u0645\u0631\u0633\u0648\u0645\u064A\u0646 \u0645\u0646 \u0646\u0642\u0637\u0629 \u062E\u0627\u0631\u062C\u064A\u0629 \u0645\u062A\u0633\u0627\u0648\u064A\u0627\u0646."
         ] })
       ]
@@ -13555,27 +13883,27 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
           "\u062F\u0627\u0626\u0631\u0629 \u0646\u0635\u0641 \u0642\u0637\u0631\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "4" }),
           "\u060C \u0648\u0645\u0633\u062A\u0642\u064A\u0645 \u0628\u0639\u062F\u0647 \u0639\u0646 \u0627\u0644\u0645\u0631\u0643\u0632 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "6" }),
             "."
           ] }),
           " \u0643\u0645 \u0646\u0642\u0637\u0629 \u0645\u0634\u062A\u0631\u0643\u0629 \u0628\u064A\u0646\u0647\u0645\u0627\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
           "\u0642\u0627\u0631\u0646 \u0627\u0644\u0645\u0633\u0627\u0641\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "d" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "d" }),
           " \u0628\u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "r" })
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "r" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+        answer: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
           "\u0628\u0645\u0627 \u0623\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "6 > 4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "6 > 4" }),
           "\u060C \u0623\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "d > r" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "d > r" }),
           "\u060C \u0641\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u062E\u0627\u0631\u062C \u0627\u0644\u062F\u0627\u0626\u0631\u0629. \u0639\u062F\u062F \u0627\u0644\u0646\u0642\u0627\u0637 \u0627\u0644\u0645\u0634\u062A\u0631\u0643\u0629 \u0635\u0641\u0631."
         ] }),
         accept: ["0", "\u0635\u0641\u0631", "\u0660", "\u0644\u0627 \u0634\u064A\u0621", "\u0644\u0627\u0634\u064A\u0621"],
@@ -13583,20 +13911,20 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
           "\u062F\u0627\u0626\u0631\u0629 \u0646\u0635\u0641 \u0642\u0637\u0631\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "5" }),
           "\u060C \u0648\u0645\u0633\u062A\u0642\u064A\u0645 \u0628\u0639\u062F\u0647 \u0639\u0646 \u0627\u0644\u0645\u0631\u0643\u0632 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "5" }),
             "."
           ] }),
           " \u0643\u0645 \u0646\u0642\u0637\u0629 \u0645\u0634\u062A\u0631\u0643\u0629 \u0628\u064A\u0646\u0647\u0645\u0627\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(import_jsx_runtime30.Fragment, { children: "\u0627\u0646\u062A\u0628\u0647 \u0625\u0644\u0649 \u0627\u0644\u062D\u0627\u0644\u0629 \u0627\u0644\u062A\u064A \u062A\u062A\u0633\u0627\u0648\u0649 \u0641\u064A\u0647\u0627 \u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0648\u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_jsx_runtime31.Fragment, { children: "\u0627\u0646\u062A\u0628\u0647 \u0625\u0644\u0649 \u0627\u0644\u062D\u0627\u0644\u0629 \u0627\u0644\u062A\u064A \u062A\u062A\u0633\u0627\u0648\u0649 \u0641\u064A\u0647\u0627 \u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0648\u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
           "\u0628\u0645\u0627 \u0623\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "d = r = 5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "d = r = 5" }),
           " \u0641\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0645\u0645\u0627\u0633 \u0644\u0644\u062F\u0627\u0626\u0631\u0629. \u0639\u062F\u062F \u0627\u0644\u0646\u0642\u0627\u0637 \u0627\u0644\u0645\u0634\u062A\u0631\u0643\u0629 \u0646\u0642\u0637\u0629 \u0648\u0627\u062D\u062F\u0629."
         ] }),
         accept: ["1", "\u0648\u0627\u062D\u062F\u0629", "\u0646\u0642\u0637\u0629 \u0648\u0627\u062D\u062F\u0629", "\u0661"],
@@ -13604,23 +13932,23 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
           "\u0648\u062A\u0631 \u0641\u064A \u062F\u0627\u0626\u0631\u0629 \u0646\u0635\u0641 \u0642\u0637\u0631\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "10" }),
           " \u064A\u0628\u0639\u062F \u0639\u0646 \u0627\u0644\u0645\u0631\u0643\u0632 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "6" }),
             "."
           ] }),
           " \u0645\u0627 \u0637\u0648\u0644 \u0627\u0644\u0648\u062A\u0631\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(import_jsx_runtime30.Fragment, { children: "\u0627\u0633\u062A\u0639\u0645\u0644 \u0627\u0644\u0645\u062B\u0644\u062B \u0627\u0644\u0642\u0627\u0626\u0645: \u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631 \u0648\u062A\u0631\u064E\u0647\u060C \u0648\u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0645\u0646 \u0627\u0644\u0645\u0631\u0643\u0632 \u0623\u062D\u062F \u0636\u0644\u0639\u064A \u0627\u0644\u0642\u0627\u0626\u0645\u0629. \u062B\u0645 \u0636\u0627\u0639\u0641 \u0627\u0644\u0646\u0627\u062A\u062C." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_jsx_runtime31.Fragment, { children: "\u0627\u0633\u062A\u0639\u0645\u0644 \u0627\u0644\u0645\u062B\u0644\u062B \u0627\u0644\u0642\u0627\u0626\u0645: \u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631 \u0648\u062A\u0631\u064E\u0647\u060C \u0648\u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0645\u0646 \u0627\u0644\u0645\u0631\u0643\u0632 \u0623\u062D\u062F \u0636\u0644\u0639\u064A \u0627\u0644\u0642\u0627\u0626\u0645\u0629. \u062B\u0645 \u0636\u0627\u0639\u0641 \u0627\u0644\u0646\u0627\u062A\u062C." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
           "\u0646\u0635\u0641 \u0627\u0644\u0648\u062A\u0631 \u064A\u0633\u0627\u0648\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "\u221A(100 \u2212 36) = \u221A64 = 8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "\u221A(100 \u2212 36) = \u221A64 = 8" }),
           "\u060C \u0641\u0627\u0644\u0648\u062A\u0631 \u064A\u0633\u0627\u0648\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "16" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "16" }),
             "."
           ] })
         ] }),
@@ -13629,213 +13957,213 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
           "\u0645\u0646 \u0646\u0642\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "M" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "M" }),
           " \u062E\u0627\u0631\u062C \u062F\u0627\u0626\u0631\u0629 \u0646\u0635\u0641 \u0642\u0637\u0631\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "5" }),
           "\u060C ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "OM = 13" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "OM = 13" }),
             "."
           ] }),
           " \u0645\u0627 \u0637\u0648\u0644 \u0627\u0644\u0645\u0645\u0627\u0633 \u0627\u0644\u0645\u0631\u0633\u0648\u0645 \u0645\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "M" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "M" }),
           " \u0625\u0644\u0649 \u0627\u0644\u062F\u0627\u0626\u0631\u0629\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
           "\u0627\u0644\u0645\u062B\u0644\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "OMA" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "OMA" }),
           " \u0642\u0627\u0626\u0645 \u0641\u064A \u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u0645\u0627\u0633\u060C \u0641\u0627\u0633\u062A\u0639\u0645\u0644 \u0641\u064A\u062B\u0627\u063A\u0648\u0631\u0633."
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "MA\xB2 = OM\xB2 \u2212 OA\xB2 = 169 \u2212 25 = 144" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "MA\xB2 = OM\xB2 \u2212 OA\xB2 = 169 \u2212 25 = 144" }),
           "\u060C \u0625\u0630\u0646 \u0637\u0648\u0644 \u0627\u0644\u0645\u0645\u0627\u0633 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "MA = 12" })
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "MA = 12" })
         ] }),
         accept: ["12"],
         target: "12"
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
           "\u062F\u0627\u0626\u0631\u0629 \u0645\u0631\u0643\u0632\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "O" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "O" }),
           "\u060C \u0648\u0645\u0633\u062A\u0642\u064A\u0645 \u0645\u0645\u0627\u0633 \u0644\u0647\u0627 \u0641\u064A \u0627\u0644\u0646\u0642\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "A" }),
             "."
           ] }),
           " \u0645\u0627 \u0642\u064A\u0627\u0633 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u0628\u064A\u0646 \u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(F2, { children: "[OA]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "[OA]" }),
           " \u0648\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u061F \u0627\u0643\u062A\u0628 \u0627\u0644\u0642\u064A\u0627\u0633 \u0628\u0627\u0644\u062F\u0631\u062C\u0627\u062A."
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(import_jsx_runtime30.Fragment, { children: "\u062E\u0627\u0635\u064A\u0629 \u0627\u0644\u0645\u0645\u0627\u0633 \u0639\u0646\u062F \u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u0645\u0627\u0633." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(import_jsx_runtime30.Fragment, { children: "\u0627\u0644\u0645\u0645\u0627\u0633 \u0639\u0645\u0648\u062F\u064A \u0639\u0644\u0649 \u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631 \u0639\u0646\u062F \u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u0645\u0627\u0633\u060C \u0641\u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u0642\u0627\u0626\u0645\u0629\u060C \u0648\u0642\u064A\u0627\u0633\u0647\u0627 90 \u062F\u0631\u062C\u0629." }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_jsx_runtime31.Fragment, { children: "\u062E\u0627\u0635\u064A\u0629 \u0627\u0644\u0645\u0645\u0627\u0633 \u0639\u0646\u062F \u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u0645\u0627\u0633." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_jsx_runtime31.Fragment, { children: "\u0627\u0644\u0645\u0645\u0627\u0633 \u0639\u0645\u0648\u062F\u064A \u0639\u0644\u0649 \u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631 \u0639\u0646\u062F \u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u0645\u0627\u0633\u060C \u0641\u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u0642\u0627\u0626\u0645\u0629\u060C \u0648\u0642\u064A\u0627\u0633\u0647\u0627 90 \u062F\u0631\u062C\u0629." }),
         accept: ["90", "90\xB0", "\u0669\u0660", "\u0642\u0627\u0626\u0645\u0629", "\u0632\u0627\u0648\u064A\u0629 \u0642\u0627\u0626\u0645\u0629"],
         target: "90"
       }
     ],
     examIncluded: true,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(import_jsx_runtime30.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062B\u0627\u0644\u062B\u0629 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_jsx_runtime31.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062B\u0627\u0644\u062B\u0629 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
   };
 
   // src/units/m4.tsx
-  var import_jsx_runtime31 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime32 = __toESM(require_jsx_runtime());
   var m4 = {
     title: "\u0627\u0644\u062A\u0646\u0627\u0633\u0628 \u0648\u0627\u0644\u0645\u0639\u0644\u0645",
     fact: "\u0631\u064A\u0627\u0636\u064A\u0627\u062A \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 4 \xB7 Proportionnalit\xE9 et rep\xE8re",
     intro: "\u062A\u062A\u0639\u0631\u0641 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0639\u0644\u0649 \u0627\u0644\u062A\u0646\u0627\u0633\u0628 \u0641\u064A \u0627\u0644\u062C\u062F\u0648\u0644\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u0639\u0644\u0627\u0642\u0629 \u0627\u0644\u062C\u0628\u0631\u064A\u0629 \u0627\u0644\u062A\u064A \u062A\u0643\u062A\u0628\u0647\u060C \u0648\u0639\u0644\u0649 \u062A\u0645\u062B\u064A\u0644\u0647 \u0627\u0644\u0628\u064A\u0627\u0646\u064A \u0641\u064A \u0645\u0639\u0644\u0645. \u0648\u062A\u0646\u062A\u0647\u064A \u0628\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
     terms: [
       { name: "\u0627\u0644\u062A\u0646\u0627\u0633\u0628", def: "\u0639\u0644\u0627\u0642\u0629 \u0628\u064A\u0646 \u0645\u0642\u062F\u0627\u0631\u064A\u0646\u060C \u0625\u0630\u0627 \u062A\u0636\u0627\u0639\u0641 \u0623\u062D\u062F\u0647\u0645\u0627 \u062A\u0636\u0627\u0639\u0641 \u0627\u0644\u0622\u062E\u0631 \u0628\u0627\u0644\u0646\u0633\u0628\u0629 \u0646\u0641\u0633\u0647\u0627." },
-      { name: "\u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u062A\u0646\u0627\u0633\u0628", sym: "k", def: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+      { name: "\u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u062A\u0646\u0627\u0633\u0628", sym: "k", def: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
         "\u062E\u0627\u0631\u062C \u0642\u0633\u0645\u0629 \u0642\u064A\u0645\u0629 \u0639\u0644\u0649 \u0645\u0627 \u064A\u0642\u0627\u0628\u0644\u0647\u0627: ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "k = y/x" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "k = y/x" }),
         "\u060C \u0628\u0634\u0631\u0637 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "x \u2260 0" })
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "x \u2260 0" })
       ] }) },
       { name: "\u062C\u062F\u0648\u0644 \u062A\u0646\u0627\u0633\u0628", def: "\u062C\u062F\u0648\u0644 \u0635\u0641\u0651\u0627\u0646\u060C \u062E\u0627\u0631\u062C \u0643\u0644 \u0639\u062F\u062F \u0641\u064A \u0627\u0644\u0635\u0641 \u0627\u0644\u062B\u0627\u0646\u064A \u0639\u0644\u0649 \u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0630\u064A \u0641\u0648\u0642\u0647 \u062B\u0627\u0628\u062A." },
-      { name: "\u0627\u0644\u0645\u0639\u0644\u0645", def: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+      { name: "\u0627\u0644\u0645\u0639\u0644\u0645", def: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
         "\u0645\u062D\u0648\u0631\u0627\u0646 \u0645\u062A\u0639\u0627\u0645\u062F\u0627\u0646 \u064A\u062A\u0642\u0627\u0637\u0639\u0627\u0646 \u0641\u064A \u0627\u0644\u0645\u0628\u062F\u0623 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "O" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "O" }),
         ": \u0645\u062D\u0648\u0631 \u0627\u0644\u0641\u0648\u0627\u0635\u0644 (\u0627\u0644\u0623\u0641\u0642\u064A) \u0648\u0645\u062D\u0648\u0631 \u0627\u0644\u062A\u0631\u0627\u062A\u064A\u0628 (\u0627\u0644\u0639\u0645\u0648\u062F\u064A)."
       ] }) },
-      { name: "\u0625\u062D\u062F\u0627\u062B\u064A\u0627 \u0646\u0642\u0637\u0629", def: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+      { name: "\u0625\u062D\u062F\u0627\u062B\u064A\u0627 \u0646\u0642\u0637\u0629", def: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
         "\u0627\u0644\u0632\u0648\u062C ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "(x ; y)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "(x ; y)" }),
         " \u0627\u0644\u0630\u064A \u064A\u062D\u062F\u062F \u0645\u0648\u0642\u0639 \u0627\u0644\u0646\u0642\u0637\u0629: ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "x" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "x" }),
         " \u0639\u0644\u0649 \u0645\u062D\u0648\u0631 \u0627\u0644\u0641\u0648\u0627\u0635\u0644 \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "y" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y" }),
         " \u0639\u0644\u0649 \u0645\u062D\u0648\u0631 \u0627\u0644\u062A\u0631\u0627\u062A\u064A\u0628."
       ] }) },
       { name: "\u0627\u0644\u0639\u0644\u0627\u0642\u0629 y = kx", def: "\u0627\u0644\u0635\u064A\u063A\u0629 \u0627\u0644\u062C\u0628\u0631\u064A\u0629 \u0644\u0644\u062A\u0646\u0627\u0633\u0628\u060C \u062D\u064A\u062B k \u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u062A\u0646\u0627\u0633\u0628 \u0648\u0647\u0648 \u0639\u062F\u062F \u062B\u0627\u0628\u062A \u063A\u064A\u0631 \u0645\u0639\u062F\u0648\u0645." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
         "\u064A\u0643\u0648\u0646 \u0627\u0644\u062C\u062F\u0648\u0644 \u062C\u062F\u0648\u0644 \u062A\u0646\u0627\u0633\u0628 \u0625\u0630\u0627 \u0643\u0627\u0646\u062A \u0627\u0644\u062E\u0648\u0627\u0631\u062C ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "y/x" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y/x" }),
         " \u0643\u0644\u0647\u0627 \u0645\u062A\u0633\u0627\u0648\u064A\u0629 \u0648\u062A\u0633\u0627\u0648\u064A \u0627\u0644\u0639\u062F\u062F ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "k" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "k" }),
         " \u0646\u0641\u0633\u0647."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
         "\u0627\u0644\u0639\u0644\u0627\u0642\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "y = kx" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = kx" }),
         " \u0645\u0639 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "k \u2260 0" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "k \u2260 0" }),
         " \u062A\u0643\u062A\u0628 \u0627\u0644\u062A\u0646\u0627\u0633\u0628. \u0648\u0646\u0633\u062A\u062E\u0631\u062C \u0645\u0646\u0647\u0627 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "y" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y" }),
         " \u0625\u0630\u0627 \u0639\u0631\u0641\u0646\u0627 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "x" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "x" }),
         "\u060C \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "x = y/k" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "x = y/k" }),
         " \u0625\u0630\u0627 \u0639\u0631\u0641\u0646\u0627 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "y" })
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
         "\u0627\u0644\u062A\u0645\u062B\u064A\u0644 \u0627\u0644\u0628\u064A\u0627\u0646\u064A \u0644\u0644\u0639\u0644\u0627\u0642\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "y = kx" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = kx" }),
         " \u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0645\u0631 \u0628\u0645\u0628\u062F\u0623 \u0627\u0644\u0645\u0639\u0644\u0645."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
         "\u0625\u0630\u0627 \u0643\u0627\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "k > 0" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "k > 0" }),
         " \u0641\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0635\u0627\u0639\u062F \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "y" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y" }),
         " \u064A\u0632\u064A\u062F \u0645\u0639 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "x" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "x" }),
           "."
         ] }),
         " \u0648\u0625\u0630\u0627 \u0643\u0627\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "k < 0" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "k < 0" }),
         " \u0641\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0647\u0627\u0628\u0637 \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "y" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y" }),
         " \u064A\u0646\u0642\u0635 \u0645\u0639 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "x" })
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "x" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
         "\u0627\u0644\u0646\u0642\u0637\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "(x ; y)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "(x ; y)" }),
         " \u062A\u0646\u062A\u0645\u064A \u0625\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0625\u0630\u0627 \u062A\u062D\u0642\u0642\u062A \u0627\u0644\u0645\u0633\u0627\u0648\u0627\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "y = kx" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = kx" }),
         "\u060C \u0648\u0644\u0627 \u062A\u0646\u062A\u0645\u064A \u0625\u0644\u064A\u0647 \u0625\u0630\u0627 \u0644\u0645 \u062A\u062A\u062D\u0642\u0642."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
         "\u0644\u0631\u0633\u0645 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0643\u0641\u064A \u0627\u0644\u0645\u0628\u062F\u0623 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "O" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "O" }),
         " \u0648\u0646\u0642\u0637\u0629 \u062B\u0627\u0646\u064A\u0629 \u062A\u062D\u0642\u0642 \u0627\u0644\u0639\u0644\u0627\u0642\u0629."
       ] })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
         "\u0633\u0639\u0631 \u0627\u0644\u0628\u0646\u0632\u064A\u0646 \u0645\u062A\u0646\u0627\u0633\u0628 \u0645\u0639 \u0639\u062F\u062F \u0627\u0644\u0644\u062A\u0631\u0627\u062A: ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "4" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "4" }),
         " \u0644\u062A\u0631\u0627\u062A \u0628\u0640 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "8" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "8" }),
         " \u062F\u0648\u0644\u0627\u0631\u0627\u062A. \u0645\u0627 \u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u062A\u0646\u0627\u0633\u0628\u061F \u0623\u0643\u0645\u0644 \u0627\u0644\u062C\u062F\u0648\u0644 \u0644\u0640 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "6" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "6" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "10" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "10" }),
         " \u0644\u062A\u0631\u0627\u062A\u060C \u0648\u0627\u0643\u062A\u0628 \u0627\u0644\u0639\u0644\u0627\u0642\u0629\u060C \u062B\u0645 \u062A\u062D\u0642\u0642 \u0647\u0644 \u0627\u0644\u0646\u0642\u0637\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "(7 ; 15)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "(7 ; 15)" }),
         " \u062A\u0646\u062A\u0645\u064A \u0625\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u061F"
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
           "\u0646\u062D\u0633\u0628 \u0627\u0644\u062E\u0627\u0631\u062C: ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "8/4 = 2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "8/4 = 2" }),
           "\u060C \u0625\u0630\u0646 \u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u062A\u0646\u0627\u0633\u0628 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "k = 2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "k = 2" }),
           "\u060C \u0648\u0647\u0648 \u0633\u0639\u0631 \u0627\u0644\u0644\u062A\u0631 \u0627\u0644\u0648\u0627\u062D\u062F \u0628\u0627\u0644\u062F\u0648\u0644\u0627\u0631."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
           "\u0646\u0643\u0645\u0644 \u0627\u0644\u062C\u062F\u0648\u0644 \u0628\u0627\u0644\u0636\u0631\u0628 \u0641\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "2" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "6" }),
           " \u0644\u062A\u0631\u0627\u062A \u0628\u0640 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "12" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "12" }),
           " \u062F\u0648\u0644\u0627\u0631\u0627\u064B\u060C \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "10" }),
           " \u0644\u062A\u0631\u0627\u062A \u0628\u0640 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "20" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "20" }),
           " \u062F\u0648\u0644\u0627\u0631\u0627\u064B."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
           "\u0627\u0644\u0639\u0644\u0627\u0642\u0629 \u0627\u0644\u062C\u0628\u0631\u064A\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "y = 2x" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = 2x" }),
           "\u060C \u062D\u064A\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "x" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "x" }),
           " \u0639\u062F\u062F \u0627\u0644\u0644\u062A\u0631\u0627\u062A \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "y" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y" }),
           " \u0627\u0644\u062B\u0645\u0646 \u0628\u0627\u0644\u062F\u0648\u0644\u0627\u0631."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
           "\u0627\u0644\u062A\u0645\u062B\u064A\u0644 \u0627\u0644\u0628\u064A\u0627\u0646\u064A \u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0645\u0631 \u0628\u0627\u0644\u0645\u0628\u062F\u0623 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "O(0 ; 0)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "O(0 ; 0)" }),
           " \u0648\u0628\u0627\u0644\u0646\u0642\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "(5 ; 10)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "(5 ; 10)" }),
           "\u060C \u0648\u0647\u0648 \u0635\u0627\u0639\u062F \u0644\u0623\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "k = 2 > 0" })
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "k = 2 > 0" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
           "\u0646\u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u0646\u0642\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "(7 ; 15)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "(7 ; 15)" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "2 \xD7 7 = 14" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "2 \xD7 7 = 14" }),
           "\u060C \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "14 \u2260 15" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "14 \u2260 15" }),
           "\u060C \u0641\u0627\u0644\u0646\u0642\u0637\u0629 \u0644\u0627 \u062A\u0646\u062A\u0645\u064A \u0625\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645. \u0623\u0645\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "(7 ; 14)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "(7 ; 14)" }),
           " \u0641\u062A\u0646\u062A\u0645\u064A \u0625\u0644\u064A\u0647"
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
           "\u0648\u0628\u0627\u0644\u0639\u0643\u0633: \u0645\u0646 \u062F\u0641\u0639 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "30" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "30" }),
           " \u062F\u0648\u0644\u0627\u0631\u0627\u064B\u060C \u0641\u0639\u062F\u062F \u0627\u0644\u0644\u062A\u0631\u0627\u062A ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "x = 30/2 = 15" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "x = 30/2 = 15" }),
           " \u0644\u062A\u0631\u0627\u064B."
         ] })
       ]
@@ -13843,21 +14171,21 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
           "\u062B\u0645\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "5" }),
           " \u0643\u062A\u0628 \u0645\u062A\u0646\u0627\u0633\u0628 \u0645\u0639 \u0639\u062F\u062F\u0647\u0627\u060C \u0648\u0627\u0644\u062B\u0645\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "15" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "15" }),
           " \u062F\u0648\u0644\u0627\u0631\u0627\u064B. \u0645\u0627 \u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u062A\u0646\u0627\u0633\u0628\u060C \u0623\u064A \u062B\u0645\u0646 \u0627\u0644\u0643\u062A\u0627\u0628 \u0627\u0644\u0648\u0627\u062D\u062F\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
           "\u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u062A\u0646\u0627\u0633\u0628 \u0647\u0648 \u062E\u0627\u0631\u062C \u0627\u0644\u062B\u0645\u0646 \u0639\u0644\u0649 \u0627\u0644\u0639\u062F\u062F: ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "15/5" })
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "15/5" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "k = 15/5 = 3" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "k = 15/5 = 3" }),
           "\u060C \u0641\u062B\u0645\u0646 \u0627\u0644\u0643\u062A\u0627\u0628 \u0627\u0644\u0648\u0627\u062D\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "3" }),
           " \u062F\u0648\u0644\u0627\u0631\u0627\u062A."
         ] }),
         accept: ["3", "\u062B\u0644\u0627\u062B\u0629", "\u0663"],
@@ -13865,78 +14193,78 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
           "\u0641\u064A \u062C\u062F\u0648\u0644 \u062A\u0646\u0627\u0633\u0628: ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "x = 2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "x = 2" }),
           " \u064A\u0642\u0627\u0628\u0644\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "y = 7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = 7" }),
             "."
           ] }),
           " \u0645\u0627 \u0642\u064A\u0645\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "y" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y" }),
           " \u0639\u0646\u062F\u0645\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "x = 8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "x = 8" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
           "\u0623\u0648\u062C\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "k = 7/2 = 3,5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "k = 7/2 = 3,5" }),
           "\u060C \u062B\u0645 \u0627\u0636\u0631\u0628 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "8" }),
           " \u0641\u064A\u0647."
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "k = 7/2 = 3,5" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "k = 7/2 = 3,5" }),
           "\u060C \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "y = 3,5 \xD7 8 = 28" })
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = 3,5 \xD7 8 = 28" })
         ] }),
         accept: ["28"],
         target: "28"
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
           "\u0645\u0633\u062A\u0642\u064A\u0645 \u0627\u0644\u062A\u0646\u0627\u0633\u0628 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "y = kx" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = kx" }),
           " \u064A\u0645\u0631 \u0628\u0627\u0644\u0646\u0642\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "(6 ; 15)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "(6 ; 15)" }),
             "."
           ] }),
           " \u0645\u0627 \u0642\u064A\u0645\u0629 \u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u062A\u0646\u0627\u0633\u0628\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
           "\u0639\u0648\u0651\u0636 \u0625\u062D\u062F\u0627\u062B\u064A\u064A \u0627\u0644\u0646\u0642\u0637\u0629 \u0641\u064A \u0627\u0644\u0639\u0644\u0627\u0642\u0629\u060C \u062B\u0645 \u0627\u0642\u0633\u0645 \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "6" })
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "6" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "15 = k \xD7 6" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "15 = k \xD7 6" }),
           "\u060C \u0625\u0630\u0646 \u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u062A\u0646\u0627\u0633\u0628 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "k = 15/6 = 2,5" })
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "k = 15/6 = 2,5" })
         ] }),
         accept: ["2.5", "2,5", "5/2"],
         target: "2.5"
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
           "\u0633\u064A\u0627\u0631\u0629 \u062A\u0633\u064A\u0631 \u0628\u0633\u0631\u0639\u0629 \u062B\u0627\u0628\u062A\u0629 \u0641\u0642\u0637\u0639\u062A ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "240" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "240" }),
           " \u0643\u064A\u0644\u0648\u0645\u062A\u0631\u0627\u064B \u0641\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "3" }),
           " \u0633\u0627\u0639\u0627\u062A. \u0643\u0645 \u0643\u064A\u0644\u0648\u0645\u062A\u0631\u0627\u064B \u062A\u0642\u0637\u0639 \u0641\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "5" }),
           " \u0633\u0627\u0639\u0627\u062A \u0628\u0627\u0644\u0633\u0631\u0639\u0629 \u0646\u0641\u0633\u0647\u0627\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_jsx_runtime31.Fragment, { children: "\u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0645\u062A\u0646\u0627\u0633\u0628\u0629 \u0645\u0639 \u0627\u0644\u0632\u0645\u0646. \u0623\u0648\u062C\u062F \u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0641\u064A \u0627\u0644\u0633\u0627\u0639\u0629 \u0627\u0644\u0648\u0627\u062D\u062F\u0629 \u0623\u0648\u0644\u0627\u064B." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_jsx_runtime32.Fragment, { children: "\u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0645\u062A\u0646\u0627\u0633\u0628\u0629 \u0645\u0639 \u0627\u0644\u0632\u0645\u0646. \u0623\u0648\u062C\u062F \u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0641\u064A \u0627\u0644\u0633\u0627\u0639\u0629 \u0627\u0644\u0648\u0627\u062D\u062F\u0629 \u0623\u0648\u0644\u0627\u064B." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
           "\u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0641\u064A \u0627\u0644\u0633\u0627\u0639\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "240/3 = 80" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "240/3 = 80" }),
           " \u0643\u064A\u0644\u0648\u0645\u062A\u0631\u0627\u064B. \u0648\u0641\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "5" }),
           " \u0633\u0627\u0639\u0627\u062A: ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "80 \xD7 5 = 400" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "80 \xD7 5 = 400" }),
           " \u0643\u064A\u0644\u0648\u0645\u062A\u0631."
         ] }),
         accept: ["400"],
@@ -13944,314 +14272,314 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
           "\u0645\u0646 \u0627\u0644\u0639\u0644\u0627\u0642\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "y = \u22123x" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = \u22123x" }),
           "\u060C \u0645\u0627 \u0642\u064A\u0645\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "y" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y" }),
           " \u0639\u0646\u062F\u0645\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "x = 4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "x = 4" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
           "\u0639\u0648\u0651\u0636 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "x = 4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "x = 4" }),
           " \u0648\u0627\u0646\u062A\u0628\u0647 \u0625\u0644\u0649 \u0627\u0644\u0625\u0634\u0627\u0631\u0629 \u0627\u0644\u0633\u0627\u0644\u0628\u0629."
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "y = \u22123 \xD7 4 = \u221212" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = \u22123 \xD7 4 = \u221212" }),
             "."
           ] }),
           " \u0648\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0647\u0627\u0628\u0637 \u0644\u0623\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(F2, { children: "k = \u22123 < 0" })
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "k = \u22123 < 0" })
         ] }),
         accept: ["-12", "\u221212"],
         target: "-12"
       }
     ],
     examIncluded: true,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_jsx_runtime31.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u0631\u0627\u0628\u0639\u0629 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_jsx_runtime32.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u0631\u0627\u0628\u0639\u0629 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
   };
 
   // src/units/m5.tsx
-  var import_jsx_runtime32 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime33 = __toESM(require_jsx_runtime());
   var m5 = {
     title: "\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u0627\u062A \u0641\u064A \u0645\u0639\u0644\u0645",
     fact: "\u0631\u064A\u0627\u0636\u064A\u0627\u062A \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 5 \xB7 Droites dans un rep\xE8re",
     intro: "\u062A\u062A\u0639\u0631\u0641 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0639\u0644\u0649 \u0645\u0639\u0627\u062F\u0644\u0629 \u0645\u0633\u062A\u0642\u064A\u0645 \u0641\u064A \u0645\u0639\u0644\u0645\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u0645\u064A\u0644 \u0648\u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u0645\u0642\u0637\u0648\u0639 \u0645\u0646 \u0645\u062D\u0648\u0631 \u0627\u0644\u062A\u0631\u0627\u062A\u064A\u0628\u060C \u0648\u0639\u0644\u0649 \u0634\u0631\u0637\u064A \u0627\u0644\u062A\u0648\u0627\u0632\u064A \u0648\u0627\u0644\u062A\u0639\u0627\u0645\u062F \u0628\u064A\u0646 \u0645\u0633\u062A\u0642\u064A\u0645\u064A\u0646. \u0648\u062A\u0646\u062A\u0647\u064A \u0628\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
     terms: [
-      { name: "\u0627\u0644\u0645\u0639\u0644\u0645 \u0627\u0644\u0645\u062A\u0639\u0627\u0645\u062F \u0648\u0627\u0644\u0645\u062A\u062C\u0627\u0646\u0633", def: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+      { name: "\u0627\u0644\u0645\u0639\u0644\u0645 \u0627\u0644\u0645\u062A\u0639\u0627\u0645\u062F \u0648\u0627\u0644\u0645\u062A\u062C\u0627\u0646\u0633", def: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
         "\u0645\u062D\u0648\u0631\u0627\u0646 \u0645\u062A\u0639\u0627\u0645\u062F\u0627\u0646 \u064A\u062A\u0642\u0627\u0637\u0639\u0627\u0646 \u0641\u064A \u0627\u0644\u0645\u0628\u062F\u0623 ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "O" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "O" }),
         "\u060C \u0648\u0627\u0644\u0648\u062D\u062F\u0629 \u0646\u0641\u0633\u0647\u0627 \u0639\u0644\u0649 \u0627\u0644\u0645\u062D\u0648\u0631\u064A\u0646."
       ] }) },
       { name: "\u0645\u062D\u0648\u0631 \u0627\u0644\u0641\u0648\u0627\u0635\u0644", def: "\u0627\u0644\u0645\u062D\u0648\u0631 \u0627\u0644\u0623\u0641\u0642\u064A\u060C \u0648\u062A\u064F\u0642\u0631\u0623 \u0639\u0644\u064A\u0647 \u0627\u0644\u0641\u0627\u0635\u0644\u0629." },
       { name: "\u0645\u062D\u0648\u0631 \u0627\u0644\u062A\u0631\u0627\u062A\u064A\u0628", def: "\u0627\u0644\u0645\u062D\u0648\u0631 \u0627\u0644\u0639\u0645\u0648\u062F\u064A\u060C \u0648\u064A\u064F\u0642\u0631\u0623 \u0639\u0644\u064A\u0647 \u0627\u0644\u062A\u0631\u062A\u064A\u0628." },
-      { name: "\u0625\u062D\u062F\u0627\u062B\u064A\u0627 \u0646\u0642\u0637\u0629", def: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+      { name: "\u0625\u062D\u062F\u0627\u062B\u064A\u0627 \u0646\u0642\u0637\u0629", def: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
         "\u0627\u0644\u0632\u0648\u062C ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "(x ; y)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "(x ; y)" }),
         ": \u0627\u0644\u0641\u0627\u0635\u0644\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "x" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "x" }),
         " \u062B\u0645 \u0627\u0644\u062A\u0631\u062A\u064A\u0628 ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "y" }),
           "."
         ] })
       ] }) },
-      { name: "\u0645\u0639\u0627\u062F\u0644\u0629 \u0645\u0633\u062A\u0642\u064A\u0645", def: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+      { name: "\u0645\u0639\u0627\u062F\u0644\u0629 \u0645\u0633\u062A\u0642\u064A\u0645", def: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
         "\u0639\u0644\u0627\u0642\u0629 \u0628\u064A\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "x" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "x" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "y" }),
         " \u064A\u062D\u0642\u0642\u0647\u0627 \u0643\u0644 \u0646\u0642\u0637 \u0645\u0646 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0648\u0644\u0627 \u064A\u062D\u0642\u0642\u0647\u0627 \u063A\u064A\u0631\u0647\u0627."
       ] }) },
       { name: "\u0627\u0644\u0645\u064A\u0644", sym: "m", def: "\u0639\u062F\u062F \u064A\u0642\u064A\u0633 \u0627\u0646\u062D\u062F\u0627\u0631 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0628\u0627\u0644\u0646\u0633\u0628\u0629 \u0625\u0644\u0649 \u0645\u062D\u0648\u0631 \u0627\u0644\u0641\u0648\u0627\u0635\u0644. \u0648\u064A\u064F\u0633\u0645\u0651\u0649 \u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u062A\u0648\u062C\u064A\u0647 \u0623\u064A\u0636\u0627\u064B." },
       { name: "\u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u0645\u0642\u0637\u0648\u0639 \u0645\u0646 \u0645\u062D\u0648\u0631 \u0627\u0644\u062A\u0631\u0627\u062A\u064A\u0628", sym: "p", def: "\u062A\u0631\u062A\u064A\u0628 \u0646\u0642\u0637\u0629 \u062A\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0645\u0639 \u0645\u062D\u0648\u0631 \u0627\u0644\u062A\u0631\u0627\u062A\u064A\u0628." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
         "\u0643\u0644 \u0645\u0633\u062A\u0642\u064A\u0645 \u063A\u064A\u0631 \u0645\u0648\u0627\u0632\u064D \u0644\u0645\u062D\u0648\u0631 \u0627\u0644\u062A\u0631\u0627\u062A\u064A\u0628 \u062A\u064F\u0643\u062A\u0628 \u0645\u0639\u0627\u062F\u0644\u062A\u0647 \u0639\u0644\u0649 \u0627\u0644\u0634\u0643\u0644 ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = mx + p" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "y = mx + p" }),
         "\u060C \u062D\u064A\u062B ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "m" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "m" }),
         " \u0627\u0644\u0645\u064A\u0644 \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "p" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "p" }),
         " \u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u0645\u0642\u0637\u0648\u0639 \u0645\u0646 \u0645\u062D\u0648\u0631 \u0627\u0644\u062A\u0631\u0627\u062A\u064A\u0628."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
         "\u0645\u064A\u0644 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0627\u0644\u0645\u0627\u0631 \u0628\u0627\u0644\u0646\u0642\u0637\u062A\u064A\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "A(xA ; yA)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "A(xA ; yA)" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "B(xB ; yB)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "B(xB ; yB)" }),
         "\u060C \u062D\u064A\u062B ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "xA \u2260 xB" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "xA \u2260 xB" }),
         "\u060C \u0647\u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "m = (yB \u2212 yA)/(xB \u2212 xA)" })
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "m = (yB \u2212 yA)/(xB \u2212 xA)" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
         "\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0627\u0644\u0645\u0648\u0627\u0632\u064A \u0644\u0645\u062D\u0648\u0631 \u0627\u0644\u062A\u0631\u0627\u062A\u064A\u0628 \u0645\u0639\u0627\u062F\u0644\u062A\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "x = c" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "x = c" }),
         "\u060C \u0648\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0627\u0644\u0645\u0648\u0627\u0632\u064A \u0644\u0645\u062D\u0648\u0631 \u0627\u0644\u0641\u0648\u0627\u0635\u0644 \u0645\u0639\u0627\u062F\u0644\u062A\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = c" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "y = c" }),
         "\u060C \u0648\u0645\u064A\u0644 \u0647\u0630\u0627 \u0627\u0644\u0623\u062E\u064A\u0631 \u0645\u0639\u062F\u0648\u0645."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
         "\u0645\u0633\u062A\u0642\u064A\u0645\u0627\u0646 \u063A\u064A\u0631 \u0645\u0648\u0627\u0632\u064A\u064A\u0646 \u0644\u0645\u062D\u0648\u0631 \u0627\u0644\u062A\u0631\u0627\u062A\u064A\u0628 \u0645\u062A\u0648\u0627\u0632\u064A\u0627\u0646 \u0625\u0630\u0627 \u0648\u0641\u0642\u0637 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0644\u0647\u0645\u0627 \u0627\u0644\u0645\u064A\u0644 \u0646\u0641\u0633\u0647\u060C \u0623\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "m = m\u2032" })
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "m = m\u2032" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
         "\u0645\u0633\u062A\u0642\u064A\u0645\u0627\u0646 \u0645\u062A\u0639\u0627\u0645\u062F\u0627\u0646 \u0625\u0630\u0627 \u0648\u0641\u0642\u0637 \u0625\u0630\u0627 \u0643\u0627\u0646 \u062D\u0627\u0635\u0644 \u0636\u0631\u0628 \u0645\u064A\u0644\u064A\u0647\u0645\u0627 \u064A\u0633\u0627\u0648\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "\u22121" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "\u22121" }),
         "\u060C \u0623\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "m \xD7 m\u2032 = \u22121" })
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "m \xD7 m\u2032 = \u22121" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
         "\u0644\u062A\u0639\u064A\u064A\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "p" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "p" }),
         " \u0646\u0639\u0648\u0651\u0636 \u0625\u062D\u062F\u0627\u062B\u064A\u064A \u0646\u0642\u0637\u0629 \u0645\u0646 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0641\u064A \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = mx + p" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "y = mx + p" }),
         "\u060C \u062B\u0645 \u0646\u062D\u0644\u0651 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629 \u0641\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "p" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "p" }),
           "."
         ] })
       ] })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
         "\u0641\u064A \u0645\u0639\u0644\u0645 \u0645\u062A\u0639\u0627\u0645\u062F \u0648\u0645\u062A\u062C\u0627\u0646\u0633\u060C ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "A(2 ; 1)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "A(2 ; 1)" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "B(6 ; 5)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "B(6 ; 5)" }),
           "."
         ] }),
         " \u0645\u0627 \u0645\u0639\u0627\u062F\u0644\u0629 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "(AB)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "(AB)" }),
         "\u061F \u0648\u0647\u0644 \u062A\u0646\u062A\u0645\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "C(9 ; 8)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "C(9 ; 8)" }),
         " \u0625\u0644\u064A\u0647\u061F \u0648\u0645\u0627 \u0645\u0639\u0627\u062F\u0644\u0629 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0627\u0644\u0645\u0627\u0631 \u0628\u0640 ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "A" }),
         " \u0648\u0627\u0644\u0639\u0645\u0648\u062F\u064A \u0639\u0644\u0649 ",
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "(AB)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "(AB)" }),
         "\u061F"
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
           "\u0646\u062D\u0633\u0628 \u0627\u0644\u0645\u064A\u0644: ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "m = (5 \u2212 1)/(6 \u2212 2) = 4/4 = 1" })
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "m = (5 \u2212 1)/(6 \u2212 2) = 4/4 = 1" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
           "\u0625\u0630\u0646 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629 \u0645\u0646 \u0627\u0644\u0634\u0643\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = x + p" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "y = x + p" }),
           "\u060C \u0648\u0646\u0639\u0648\u0651\u0636 \u0625\u062D\u062F\u0627\u062B\u064A\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "A" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "1 = 2 + p" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "1 = 2 + p" }),
           "\u060C \u0648\u0645\u0646\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "p = \u22121" })
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "p = \u22121" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
           "\u0645\u0639\u0627\u062F\u0644\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "(AB)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "(AB)" }),
           " \u0647\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = x \u2212 1" })
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "y = x \u2212 1" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
           "\u0646\u062A\u062D\u0642\u0642 \u0645\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "B" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "6 \u2212 1 = 5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "6 \u2212 1 = 5" }),
           "\u060C \u0648\u0647\u064A \u062A\u0631\u062A\u064A\u0628 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "B" }),
           "\u060C \u0641\u0627\u0644\u062D\u0633\u0627\u0628 \u0635\u062D\u064A\u062D."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
           "\u0646\u062A\u062D\u0642\u0642 \u0645\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "C(9 ; 8)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "C(9 ; 8)" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "9 \u2212 1 = 8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "9 \u2212 1 = 8" }),
           "\u060C \u0641\u0627\u0644\u0646\u0642\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "C" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "C" }),
           " \u062A\u0646\u062A\u0645\u064A \u0625\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
           "\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0627\u0644\u0639\u0645\u0648\u062F\u064A \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "(AB)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "(AB)" }),
           " \u0645\u064A\u0644\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "m\u2032" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "m\u2032" }),
           " \u062D\u064A\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "1 \xD7 m\u2032 = \u22121" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "1 \xD7 m\u2032 = \u22121" }),
           "\u060C \u0625\u0630\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "m\u2032 = \u22121" })
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "m\u2032 = \u22121" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
           "\u0645\u0639\u0627\u062F\u0644\u062A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = \u2212x + p" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "y = \u2212x + p" }),
           "\u060C \u0648\u0628\u0627\u0644\u062A\u0639\u0648\u064A\u0636 \u0628\u0640 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "A" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "1 = \u22122 + p" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "1 = \u22122 + p" }),
           "\u060C \u0648\u0645\u0646\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "p = 3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "p = 3" }),
           "\u060C \u0641\u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = \u2212x + 3" })
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "y = \u2212x + 3" })
         ] })
       ]
     },
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
           "\u0645\u0627 \u0645\u064A\u0644 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0627\u0644\u0630\u064A \u0645\u0639\u0627\u062F\u0644\u062A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = 3x \u2212 5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "y = 3x \u2212 5" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
           "\u0641\u064A \u0627\u0644\u0635\u064A\u063A\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = mx + p" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "y = mx + p" }),
           "\u060C \u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0645\u0636\u0631\u0648\u0628 \u0628\u0640 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "x" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "x" }),
           " \u0647\u0648 \u0627\u0644\u0645\u064A\u0644."
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        answer: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
           "\u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629 \u0639\u0644\u0649 \u0634\u0643\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = mx + p" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "y = mx + p" }),
           "\u060C \u0641\u0627\u0644\u0645\u064A\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "m = 3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "m = 3" }),
           " \u0648\u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u0645\u0642\u0637\u0648\u0639 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "p = \u22125" })
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "p = \u22125" })
         ] }),
         accept: ["3"],
         target: "3"
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
           "\u0645\u0627 \u0645\u064A\u0644 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "(AB)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "(AB)" }),
           " \u062D\u064A\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "A(1 ; 4)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "A(1 ; 4)" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "B(3 ; 10)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "B(3 ; 10)" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
           "\u0627\u0633\u062A\u0639\u0645\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "m = (yB \u2212 yA)/(xB \u2212 xA)" })
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "m = (yB \u2212 yA)/(xB \u2212 xA)" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_jsx_runtime32.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "m = (10 \u2212 4)/(3 \u2212 1) = 6/2 = 3" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(import_jsx_runtime33.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "m = (10 \u2212 4)/(3 \u2212 1) = 6/2 = 3" }) }),
         accept: ["3"],
         target: "3"
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
           "\u0647\u0644 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = 2x + 1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "y = 2x + 1" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = 2x \u2212 7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "y = 2x \u2212 7" }),
           " \u0645\u062A\u0648\u0627\u0632\u064A\u0627\u0646\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_jsx_runtime32.Fragment, { children: "\u0642\u0627\u0631\u0646 \u0627\u0644\u0645\u064A\u0644\u064A\u0646." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(import_jsx_runtime33.Fragment, { children: "\u0642\u0627\u0631\u0646 \u0627\u0644\u0645\u064A\u0644\u064A\u0646." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
           "\u0627\u0644\u0645\u064A\u0644\u0627\u0646 \u0645\u062A\u0633\u0627\u0648\u064A\u0627\u0646\u060C ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "2 = 2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "2 = 2" }),
           "\u060C \u0641\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u0627\u0646 \u0645\u062A\u0648\u0627\u0632\u064A\u0627\u0646. \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "p" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "p" }),
           " \u0627\u0644\u0645\u062E\u062A\u0644\u0641 \u064A\u0639\u0646\u064A \u0623\u0646\u0647\u0645\u0627 \u0645\u0633\u062A\u0642\u064A\u0645\u0627\u0646 \u0645\u062E\u062A\u0644\u0641\u0627\u0646 \u0644\u0627 \u0645\u0646\u0637\u0628\u0642\u0627\u0646."
         ] }),
         accept: ["\u0646\u0639\u0645", "\u0645\u062A\u0648\u0627\u0632\u064A\u0627\u0646", "\u0645\u062A\u0648\u0627\u0632\u064A", "yes"]
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
           "\u0647\u0644 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = 3x + 2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "y = 3x + 2" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = \u2212(1/3)x + 1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "y = \u2212(1/3)x + 1" }),
           " \u0645\u062A\u0639\u0627\u0645\u062F\u0627\u0646\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_jsx_runtime32.Fragment, { children: "\u0627\u062D\u0633\u0628 \u062D\u0627\u0635\u0644 \u0636\u0631\u0628 \u0627\u0644\u0645\u064A\u0644\u064A\u0646." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(import_jsx_runtime33.Fragment, { children: "\u0627\u062D\u0633\u0628 \u062D\u0627\u0635\u0644 \u0636\u0631\u0628 \u0627\u0644\u0645\u064A\u0644\u064A\u0646." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
           "\u062D\u0627\u0635\u0644 \u0636\u0631\u0628 \u0627\u0644\u0645\u064A\u0644\u064A\u0646: ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "3 \xD7 (\u22121/3) = \u22121" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "3 \xD7 (\u22121/3) = \u22121" }),
           "\u060C \u0641\u0627\u0644\u0634\u0631\u0637 \u0645\u062D\u0642\u0642 \u0648\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u0627\u0646 \u0645\u062A\u0639\u0627\u0645\u062F\u0627\u0646."
         ] }),
         accept: ["\u0646\u0639\u0645", "\u0645\u062A\u0639\u0627\u0645\u062F\u0627\u0646", "\u0645\u062A\u0639\u0627\u0645\u062F", "yes"]
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
           "\u0645\u0633\u062A\u0642\u064A\u0645 \u0645\u064A\u0644\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "2" }),
           " \u0648\u064A\u0645\u0631 \u0628\u0627\u0644\u0646\u0642\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "A(3 ; 5)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "A(3 ; 5)" }),
             "."
           ] }),
           " \u0645\u0627 \u0642\u064A\u0645\u0629 \u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u0645\u0642\u0637\u0648\u0639 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "p" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "p" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
           "\u0639\u0648\u0651\u0636 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "x = 3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "x = 3" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = 5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "y = 5" }),
           " \u0641\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = 2x + p" })
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "y = 2x + p" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "5 = 2 \xD7 3 + p" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "5 = 2 \xD7 3 + p" }),
           "\u060C \u0623\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "5 = 6 + p" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "5 = 6 + p" }),
           "\u060C \u0648\u0645\u0646\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "p = \u22121" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "p = \u22121" }),
           "\u060C \u0641\u0645\u0639\u0627\u062F\u0644\u0629 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 ",
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "y = 2x \u2212 1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "y = 2x \u2212 1" }),
             "."
           ] })
         ] }),
@@ -14260,172 +14588,172 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
     ],
     examIncluded: true,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_jsx_runtime32.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062E\u0627\u0645\u0633\u0629 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(import_jsx_runtime33.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062E\u0627\u0645\u0633\u0629 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
   };
 
   // src/units/m6.tsx
-  var import_jsx_runtime33 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime34 = __toESM(require_jsx_runtime());
   var m6 = {
     title: "\u062E\u0627\u0635\u064A\u0629 \u0637\u0627\u0644\u064A\u0633",
     fact: "\u0631\u064A\u0627\u0636\u064A\u0627\u062A \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 6 \xB7 Propri\xE9t\xE9 de Thal\xE8s",
     intro: "\u062A\u062A\u0639\u0631\u0641 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0639\u0644\u0649 \u062E\u0627\u0635\u064A\u0629 \u0637\u0627\u0644\u064A\u0633 \u0641\u064A \u0627\u0644\u0645\u062B\u0644\u062B\u060C \u0648\u0639\u0644\u0649 \u0639\u0643\u0633\u0647\u0627 \u0627\u0644\u0630\u064A \u064A\u0633\u062A\u0646\u062A\u062C \u0627\u0644\u062A\u0648\u0627\u0632\u064A \u0645\u0646 \u062A\u0633\u0627\u0648\u064A \u0627\u0644\u0646\u0633\u0628\u060C \u0648\u0639\u0644\u0649 \u062D\u0633\u0627\u0628 \u0627\u0644\u0623\u0637\u0648\u0627\u0644 \u0627\u0644\u0645\u062C\u0647\u0648\u0644\u0629 \u0628\u0627\u0644\u062A\u0646\u0627\u0633\u0628. \u0648\u062A\u0646\u062A\u0647\u064A \u0628\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
     terms: [
-      { name: "\u0627\u0644\u0646\u0633\u0628\u0629 \u0628\u064A\u0646 \u0642\u0637\u0639\u062A\u064A\u0646", def: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+      { name: "\u0627\u0644\u0646\u0633\u0628\u0629 \u0628\u064A\u0646 \u0642\u0637\u0639\u062A\u064A\u0646", def: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
         "\u062E\u0627\u0631\u062C \u0637\u0648\u0644 \u0627\u0644\u0642\u0637\u0639\u0629 \u0627\u0644\u0623\u0648\u0644\u0649 \u0639\u0644\u0649 \u0637\u0648\u0644 \u0627\u0644\u062B\u0627\u0646\u064A\u0629: ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AM/AB" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AM/AB" }),
         " \u0645\u062B\u0644\u0627\u064B."
       ] }) },
       { name: "\u0642\u0637\u0639 \u0645\u062A\u0646\u0627\u0633\u0628\u0629", def: "\u0642\u0637\u0639 \u062A\u062D\u0642\u0642 \u0623\u0637\u0648\u0627\u0644\u0647\u0627 \u0646\u0633\u0628\u0627\u064B \u0645\u062A\u0633\u0627\u0648\u064A\u0629." },
-      { name: "\u0645\u0633\u062A\u0642\u064A\u0645\u0627\u0646 \u0645\u062A\u0648\u0627\u0632\u064A\u0627\u0646", def: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+      { name: "\u0645\u0633\u062A\u0642\u064A\u0645\u0627\u0646 \u0645\u062A\u0648\u0627\u0632\u064A\u0627\u0646", def: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
         "\u0645\u0633\u062A\u0642\u064A\u0645\u0627\u0646 \u0644\u0627 \u064A\u062A\u0642\u0627\u0637\u0639\u0627\u0646 \u0645\u0647\u0645\u0627 \u0627\u0645\u062A\u062F\u0627\u060C \u0648\u064A\u064F\u0631\u0645\u0632 \u0644\u0647\u0645\u0627 \u0628\u0640 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "(MN) \u2225 (BC)" })
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "(MN) \u2225 (BC)" })
       ] }) },
       { name: "\u062E\u0627\u0635\u064A\u0629 \u0637\u0627\u0644\u064A\u0633", def: "\u0625\u0630\u0627 \u0648\u0627\u0632\u0649 \u0645\u0633\u062A\u0642\u064A\u0645 \u0636\u0644\u0639\u064A \u0645\u062B\u0644\u062B \u0641\u0625\u0646\u0647 \u064A\u0642\u0637\u0639 \u0645\u0646\u0647\u0645\u0627 \u0642\u0637\u0639\u0627\u064B \u0645\u062A\u0646\u0627\u0633\u0628\u0629 \u0645\u0639 \u0627\u0644\u0636\u0644\u0639\u064A\u0646 \u0643\u0627\u0645\u0644\u064A\u0646." },
       { name: "\u0639\u0643\u0633 \u062E\u0627\u0635\u064A\u0629 \u0637\u0627\u0644\u064A\u0633", def: "\u0625\u0630\u0627 \u062A\u0633\u0627\u0648\u062A \u0646\u0633\u0628\u062A\u0627\u0646 \u0639\u0644\u0649 \u0636\u0644\u0639\u064A \u0645\u062B\u0644\u062B\u060C \u0628\u0646\u0641\u0633 \u0627\u0644\u062A\u0631\u062A\u064A\u0628 \u0645\u0646 \u0627\u0644\u0631\u0623\u0633\u060C \u0641\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0627\u0644\u0648\u0627\u0635\u0644 \u0628\u064A\u0646 \u0627\u0644\u0646\u0642\u0637\u062A\u064A\u0646 \u064A\u0648\u0627\u0632\u064A \u0627\u0644\u0636\u0644\u0639 \u0627\u0644\u062B\u0627\u0644\u062B." },
-      { name: "\u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u062A\u0635\u063A\u064A\u0631", sym: "k", def: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+      { name: "\u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u062A\u0635\u063A\u064A\u0631", sym: "k", def: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
         "\u0627\u0644\u0646\u0633\u0628\u0629 \u0628\u064A\u0646 \u0637\u0648\u0644 \u0641\u064A \u0627\u0644\u0645\u062B\u0644\u062B \u0627\u0644\u0635\u063A\u064A\u0631 \u0648\u0646\u0638\u064A\u0631\u0647 \u0641\u064A \u0627\u0644\u0645\u062B\u0644\u062B \u0627\u0644\u0643\u0628\u064A\u0631\u060C ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "k = AM/AB" })
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "k = AM/AB" })
       ] }) },
-      { name: "\u062A\u0631\u062A\u064A\u0628 \u0627\u0644\u0646\u0642\u0627\u0637", def: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+      { name: "\u062A\u0631\u062A\u064A\u0628 \u0627\u0644\u0646\u0642\u0627\u0637", def: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
         "\u0648\u0642\u0648\u0639 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "M" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "M" }),
         " \u0639\u0644\u0649 \u0627\u0644\u0642\u0637\u0639\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "[AB]" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AB]" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "N" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "N" }),
         " \u0639\u0644\u0649 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "[AC]" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AC]" }),
         "\u060C \u0645\u0646 \u0627\u0644\u062C\u0647\u0629 \u0646\u0641\u0633\u0647\u0627 \u0644\u0644\u0631\u0623\u0633 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "A" })
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "A" })
       ] }) }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
         "\u062E\u0627\u0635\u064A\u0629 \u0637\u0627\u0644\u064A\u0633: \u0641\u064A \u0627\u0644\u0645\u062B\u0644\u062B ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "ABC" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "ABC" }),
         "\u060C \u0625\u0630\u0627 \u0643\u0627\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "M" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "M" }),
         " \u0639\u0644\u0649 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "[AB]" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AB]" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "N" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "N" }),
         " \u0639\u0644\u0649 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "[AC]" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AC]" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "(MN) \u2225 (BC)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "(MN) \u2225 (BC)" }),
         "\u060C \u0641\u0625\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AM/AB = AN/AC = MN/BC" })
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AM/AB = AN/AC = MN/BC" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
         "\u0639\u0643\u0633 \u0627\u0644\u062E\u0627\u0635\u064A\u0629: \u0625\u0630\u0627 \u0643\u0627\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "M" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "M" }),
         " \u0639\u0644\u0649 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "[AB]" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AB]" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "N" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "N" }),
         " \u0639\u0644\u0649 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "[AC]" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AC]" }),
         " \u0628\u0646\u0641\u0633 \u0627\u0644\u062A\u0631\u062A\u064A\u0628 \u0645\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "A" }),
         "\u060C \u0648\u0643\u0627\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AM/AB = AN/AC" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AM/AB = AN/AC" }),
         "\u060C \u0641\u0625\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "(MN) \u2225 (BC)" })
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "(MN) \u2225 (BC)" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
         "\u0644\u062D\u0633\u0627\u0628 \u0637\u0648\u0644 \u0645\u062C\u0647\u0648\u0644 \u0646\u0643\u062A\u0628 \u0627\u0644\u062A\u0646\u0627\u0633\u0628 \u062B\u0645 \u0646\u0633\u062A\u0639\u0645\u0644 \u0627\u0644\u0636\u0631\u0628 \u0627\u0644\u062A\u0628\u0627\u062F\u0644\u064A\u060C \u0645\u062B\u0644 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AN = AC \xD7 AM/AB" })
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AN = AC \xD7 AM/AB" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
         "\u0627\u0644\u0645\u062B\u0644\u062B ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AMN" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AMN" }),
         " \u062A\u0635\u063A\u064A\u0631 \u0644\u0644\u0645\u062B\u0644\u062B ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "ABC" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "ABC" }),
         " \u0628\u0627\u0644\u0645\u0639\u0627\u0645\u0644 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "k = AM/AB" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "k = AM/AB" }),
         "\u060C \u0641\u0643\u0644 \u0637\u0648\u0644 \u0641\u064A\u0647 \u064A\u0633\u0627\u0648\u064A \u0646\u0638\u064A\u0631\u0647 \u0641\u064A \u0627\u0644\u0645\u062B\u0644\u062B \u0627\u0644\u0643\u0628\u064A\u0631 \u0645\u0636\u0631\u0648\u0628\u0627\u064B \u0628\u0640 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "k" })
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "k" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(import_jsx_runtime33.Fragment, { children: "\u062A\u0631\u062A\u064A\u0628 \u0627\u0644\u0646\u0642\u0627\u0637 \u0634\u0631\u0637 \u0641\u064A \u0627\u0644\u0639\u0643\u0633: \u0644\u0627 \u064A\u0643\u0641\u064A \u062A\u0633\u0627\u0648\u064A \u0646\u0633\u0628\u062A\u064A\u0646 \u0625\u0630\u0627 \u0643\u0627\u0646\u062A \u0625\u062D\u062F\u0649 \u0627\u0644\u0646\u0642\u0637\u062A\u064A\u0646 \u062E\u0627\u0631\u062C \u0627\u0644\u0642\u0637\u0639\u0629\u060C \u0644\u0623\u0646 \u0627\u0644\u0648\u0636\u0639 \u064A\u062E\u062A\u0644\u0641." }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(import_jsx_runtime33.Fragment, { children: "\u0625\u0630\u0627 \u0642\u0637\u0639\u062A \u0645\u0633\u062A\u0642\u064A\u0645\u0627\u062A \u0645\u062A\u0648\u0627\u0632\u064A\u0629 \u0645\u0633\u062A\u0642\u064A\u0645\u064A\u0646 \u0642\u0627\u0637\u0639\u064A\u0646\u060C \u0641\u0625\u0646 \u0623\u0637\u0648\u0627\u0644 \u0627\u0644\u0642\u0637\u0639 \u0627\u0644\u0645\u062A\u0646\u0627\u0638\u0631\u0629 \u0639\u0644\u0649 \u0627\u0644\u0642\u0627\u0637\u0639\u064A\u0646 \u0645\u062A\u0646\u0627\u0633\u0628\u0629." })
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_jsx_runtime34.Fragment, { children: "\u062A\u0631\u062A\u064A\u0628 \u0627\u0644\u0646\u0642\u0627\u0637 \u0634\u0631\u0637 \u0641\u064A \u0627\u0644\u0639\u0643\u0633: \u0644\u0627 \u064A\u0643\u0641\u064A \u062A\u0633\u0627\u0648\u064A \u0646\u0633\u0628\u062A\u064A\u0646 \u0625\u0630\u0627 \u0643\u0627\u0646\u062A \u0625\u062D\u062F\u0649 \u0627\u0644\u0646\u0642\u0637\u062A\u064A\u0646 \u062E\u0627\u0631\u062C \u0627\u0644\u0642\u0637\u0639\u0629\u060C \u0644\u0623\u0646 \u0627\u0644\u0648\u0636\u0639 \u064A\u062E\u062A\u0644\u0641." }),
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_jsx_runtime34.Fragment, { children: "\u0625\u0630\u0627 \u0642\u0637\u0639\u062A \u0645\u0633\u062A\u0642\u064A\u0645\u0627\u062A \u0645\u062A\u0648\u0627\u0632\u064A\u0629 \u0645\u0633\u062A\u0642\u064A\u0645\u064A\u0646 \u0642\u0627\u0637\u0639\u064A\u0646\u060C \u0641\u0625\u0646 \u0623\u0637\u0648\u0627\u0644 \u0627\u0644\u0642\u0637\u0639 \u0627\u0644\u0645\u062A\u0646\u0627\u0638\u0631\u0629 \u0639\u0644\u0649 \u0627\u0644\u0642\u0627\u0637\u0639\u064A\u0646 \u0645\u062A\u0646\u0627\u0633\u0628\u0629." })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
         "\u0641\u064A \u0627\u0644\u0645\u062B\u0644\u062B ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "ABC" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "ABC" }),
         ": ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AB = 6" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AB = 6" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AC = 9" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AC = 9" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "BC = 12" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "BC = 12" }),
           "."
         ] }),
         " \u0627\u0644\u0646\u0642\u0637\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "M" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "M" }),
         " \u0639\u0644\u0649 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "[AB]" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AB]" }),
         " \u0628\u062D\u064A\u062B ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AM = 4" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AM = 4" }),
         "\u060C \u0648\u0627\u0644\u0646\u0642\u0637\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "N" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "N" }),
         " \u0639\u0644\u0649 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "[AC]" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AC]" }),
         " \u0628\u062D\u064A\u062B ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "(MN) \u2225 (BC)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "(MN) \u2225 (BC)" }),
           "."
         ] }),
         " \u0645\u0627 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AN" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AN" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "MN" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "MN" }),
         "\u061F \u0648\u0645\u0627 \u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u062A\u0635\u063A\u064A\u0631\u061F"
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
           "\u0646\u0628\u062F\u0623 \u0628\u0627\u0644\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u0639\u0631\u0648\u0641\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AM/AB = 4/6 = 2/3" })
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AM/AB = 4/6 = 2/3" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
           "\u062D\u0633\u0628 \u062E\u0627\u0635\u064A\u0629 \u0637\u0627\u0644\u064A\u0633: ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AM/AB = AN/AC" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AM/AB = AN/AC" }),
           "\u060C \u0623\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "2/3 = AN/9" })
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "2/3 = AN/9" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
           "\u0628\u0627\u0644\u0636\u0631\u0628 \u0627\u0644\u062A\u0628\u0627\u062F\u0644\u064A: ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AN = 9 \xD7 2/3 = 6" })
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AN = 9 \xD7 2/3 = 6" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
           "\u0648\u0628\u0627\u0644\u0646\u0633\u0628\u0629 \u0627\u0644\u062B\u0627\u0644\u062B\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "MN/BC = 2/3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "MN/BC = 2/3" }),
           "\u060C \u0623\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "MN/12 = 2/3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "MN/12 = 2/3" }),
           "\u060C \u0648\u0645\u0646\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "MN = 12 \xD7 2/3 = 8" })
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "MN = 12 \xD7 2/3 = 8" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
           "\u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u062A\u0635\u063A\u064A\u0631 \u0647\u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "k = 2/3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "k = 2/3" }),
           "\u060C \u0648\u0641\u0639\u0644\u0627\u064B ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "6 \xD7 2/3 = 4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "6 \xD7 2/3 = 4" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "9 \xD7 2/3 = 6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "9 \xD7 2/3 = 6" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "12 \xD7 2/3 = 8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "12 \xD7 2/3 = 8" }),
           "\u060C \u0648\u0643\u0644\u0647\u0627 \u062A\u0648\u0627\u0641\u0642 \u0627\u0644\u0623\u0637\u0648\u0627\u0644 \u0627\u0644\u0645\u062D\u0633\u0648\u0628\u0629."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
           "\u0648\u0644\u0648 \u0639\u0643\u0633\u0646\u0627 \u0627\u0644\u0633\u0624\u0627\u0644: \u0644\u0648 \u0643\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AM = 4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AM = 4" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AN = 5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AN = 5" }),
           " \u0644\u0643\u0627\u0646\u062A ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "4/6 = 2/3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "4/6 = 2/3" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "5/9" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "5/9" }),
           "\u060C \u0648\u0647\u0645\u0627 \u063A\u064A\u0631 \u0645\u062A\u0633\u0627\u0648\u064A\u062A\u064A\u0646\u060C \u0641\u0644\u0627 \u064A\u0645\u0643\u0646 \u0627\u0644\u062D\u0643\u0645 \u0628\u0627\u0644\u062A\u0648\u0627\u0632\u064A."
         ] })
       ]
@@ -14433,129 +14761,129 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
           "\u0641\u064A \u0627\u0644\u0645\u062B\u0644\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "ABC" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "ABC" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AB = 6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AB = 6" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AC = 9" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AC = 9" }),
             "."
           ] }),
           " ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "M" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "M" }),
           " \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "[AB]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AB]" }),
           " \u062D\u064A\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AM = 2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AM = 2" }),
           "\u060C \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "(MN) \u2225 (BC)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "(MN) \u2225 (BC)" }),
             "."
           ] }),
           " \u0645\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AN" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AN" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
           "\u0627\u0643\u062A\u0628 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AM/AB = AN/AC" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AM/AB = AN/AC" }),
           " \u062B\u0645 \u0627\u0636\u0631\u0628 \u062A\u0628\u0627\u062F\u0644\u064A\u0627\u064B."
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AM/AB = 2/6 = 1/3" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AM/AB = 2/6 = 1/3" }),
           "\u060C \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AN = 9 \xD7 1/3 = 3" })
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AN = 9 \xD7 1/3 = 3" })
         ] }),
         accept: ["3"],
         target: "3"
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
           "\u0641\u064A \u0627\u0644\u0645\u062B\u0644\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "ABC" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "ABC" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AB = 8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AB = 8" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "BC = 12" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "BC = 12" }),
             "."
           ] }),
           " ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "M" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "M" }),
           " \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "[AB]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AB]" }),
           " \u062D\u064A\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AM = 6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AM = 6" }),
           "\u060C \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "(MN) \u2225 (BC)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "(MN) \u2225 (BC)" }),
             "."
           ] }),
           " \u0645\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "MN" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "MN" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
           "\u0627\u0644\u0646\u0633\u0628\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AM/AB" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AM/AB" }),
           " \u062A\u0633\u0627\u0648\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "6/8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "6/8" }),
           "\u060C \u0648\u0647\u064A \u0646\u0641\u0633\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "MN/BC" })
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "MN/BC" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AM/AB = 6/8 = 3/4" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AM/AB = 6/8 = 3/4" }),
           "\u060C \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "MN = 12 \xD7 3/4 = 9" })
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "MN = 12 \xD7 3/4 = 9" })
         ] }),
         accept: ["9"],
         target: "9"
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
           "\u0641\u064A \u0627\u0644\u0645\u062B\u0644\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "ABC" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "ABC" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AB = 5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AB = 5" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AC = 7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AC = 7" }),
             "."
           ] }),
           " ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "M" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "M" }),
           " \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "[AB]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AB]" }),
           " \u062D\u064A\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AM = 2.5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AM = 2.5" }),
           "\u060C \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "N" }),
           " \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "[AC]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AC]" }),
           " \u062D\u064A\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AN = 3.5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AN = 3.5" }),
             "."
           ] }),
           " \u0647\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "(MN) \u2225 (BC)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "(MN) \u2225 (BC)" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(import_jsx_runtime33.Fragment, { children: "\u0627\u062D\u0633\u0628 \u0627\u0644\u0646\u0633\u0628\u062A\u064A\u0646 \u0648\u0642\u0627\u0631\u0646\u0647\u0645\u0627." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AM/AB = 2.5/5 = 0.5" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_jsx_runtime34.Fragment, { children: "\u0627\u062D\u0633\u0628 \u0627\u0644\u0646\u0633\u0628\u062A\u064A\u0646 \u0648\u0642\u0627\u0631\u0646\u0647\u0645\u0627." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AM/AB = 2.5/5 = 0.5" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AN/AC = 3.5/7 = 0.5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AN/AC = 3.5/7 = 0.5" }),
             "."
           ] }),
           " \u0627\u0644\u0646\u0633\u0628\u062A\u0627\u0646 \u0645\u062A\u0633\u0627\u0648\u064A\u062A\u0627\u0646 \u0648\u0627\u0644\u0646\u0642\u0627\u0637 \u0645\u0631\u062A\u0628\u0629\u060C \u0641\u0639\u0643\u0633 \u0627\u0644\u062E\u0627\u0635\u064A\u0629 \u064A\u0639\u0637\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "(MN) \u2225 (BC)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "(MN) \u2225 (BC)" }),
             "."
           ] })
         ] }),
@@ -14563,46 +14891,46 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
           "\u0641\u064A \u0627\u0644\u0645\u062B\u0644\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "ABC" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "ABC" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AB = 4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AB = 4" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AC = 6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AC = 6" }),
             "."
           ] }),
           " ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "M" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "M" }),
           " \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "[AB]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AB]" }),
           " \u062D\u064A\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AM = 3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AM = 3" }),
           "\u060C \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "N" }),
           " \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "[AC]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AC]" }),
           " \u062D\u064A\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AN = 4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AN = 4" }),
             "."
           ] }),
           " \u0647\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "(MN) \u2225 (BC)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "(MN) \u2225 (BC)" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
           "\u0642\u0627\u0631\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "3/4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "3/4" }),
           " \u0628\u0640 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "4/6" })
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "4/6" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AM/AB = 3/4 = 0.75" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AM/AB = 3/4 = 0.75" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AN/AC = 4/6 \u2248 0.67" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AN/AC = 4/6 \u2248 0.67" }),
             "."
           ] }),
           " \u0627\u0644\u0646\u0633\u0628\u062A\u0627\u0646 \u0645\u062E\u062A\u0644\u0641\u062A\u0627\u0646\u060C \u0641\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u0627\u0646 \u063A\u064A\u0631 \u0645\u062A\u0648\u0627\u0632\u064A\u064A\u0646."
@@ -14611,204 +14939,204 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
           "\u0641\u064A \u0627\u0644\u0645\u062B\u0644\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "ABC" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "ABC" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AB = 5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AB = 5" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "BC = 10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "BC = 10" }),
             "."
           ] }),
           " ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "M" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "M" }),
           " \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "[AB]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AB]" }),
           " \u062D\u064A\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AM = 3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AM = 3" }),
           "\u060C \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "(MN) \u2225 (BC)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "(MN) \u2225 (BC)" }),
             "."
           ] }),
           " \u0645\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "MN" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "MN" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
           "\u0627\u0644\u0646\u0633\u0628\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "3/5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "3/5" }),
           " \u0647\u064A \u0646\u0641\u0633\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "MN/10" })
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "MN/10" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "AM/AB = 3/5" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AM/AB = 3/5" }),
           "\u060C \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "MN = 10 \xD7 3/5 = 6" })
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "MN = 10 \xD7 3/5 = 6" })
         ] }),
         accept: ["6"],
         target: "6"
       }
     ],
     examIncluded: true,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(import_jsx_runtime33.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u0633\u0627\u062F\u0633\u0629 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_jsx_runtime34.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u0633\u0627\u062F\u0633\u0629 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
   };
 
   // src/units/m7.tsx
-  var import_jsx_runtime34 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime35 = __toESM(require_jsx_runtime());
   var m7 = {
     title: "\u0627\u0644\u0647\u0646\u062F\u0633\u0629 \u0627\u0644\u062A\u062D\u0644\u064A\u0644\u064A\u0629",
     fact: "\u0631\u064A\u0627\u0636\u064A\u0627\u062A \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 7 \xB7 G\xE9om\xE9trie analytique",
     intro: "\u062A\u062A\u0639\u0631\u0641 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0639\u0644\u0649 \u0645\u0639\u0627\u062F\u0644\u0629 \u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0645\u0631 \u0628\u0646\u0642\u0637\u0629 \u0628\u0645\u0639\u0644\u0648\u0645\u064A\u0629 \u0627\u0644\u0645\u064A\u0644\u060C \u0648\u0639\u0644\u0649 \u0637\u0648\u0644 \u0642\u0637\u0639\u0629 \u0645\u0633\u062A\u0642\u064A\u0645 \u0641\u064A \u0645\u0639\u0644\u0645 \u0645\u062A\u0639\u0627\u0645\u062F \u0648\u0645\u062A\u062C\u0627\u0646\u0633\u060C \u0648\u0639\u0644\u0649 \u0645\u0646\u062A\u0635\u0641 \u0642\u0637\u0639\u0629. \u0648\u062A\u0646\u062A\u0647\u064A \u0628\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
     terms: [
-      { name: "\u0627\u0644\u0645\u0639\u0644\u0645 \u0627\u0644\u0645\u062A\u0639\u0627\u0645\u062F \u0648\u0627\u0644\u0645\u062A\u062C\u0627\u0646\u0633", def: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+      { name: "\u0627\u0644\u0645\u0639\u0644\u0645 \u0627\u0644\u0645\u062A\u0639\u0627\u0645\u062F \u0648\u0627\u0644\u0645\u062A\u062C\u0627\u0646\u0633", def: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
         "\u0645\u062D\u0648\u0631\u0627\u0646 \u0645\u062A\u0639\u0627\u0645\u062F\u0627\u0646 \u0644\u0647\u0645\u0627 \u0627\u0644\u0645\u0628\u062F\u0623 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "O" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "O" }),
         " \u0648\u0627\u0644\u0648\u062D\u062F\u0629 \u0646\u0641\u0633\u0647\u0627 \u0639\u0644\u0649 \u0627\u0644\u0645\u062D\u0648\u0631\u064A\u0646."
       ] }) },
-      { name: "\u0625\u062D\u062F\u0627\u062B\u064A\u0627 \u0646\u0642\u0637\u0629", def: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+      { name: "\u0625\u062D\u062F\u0627\u062B\u064A\u0627 \u0646\u0642\u0637\u0629", def: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
         "\u0627\u0644\u0632\u0648\u062C ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "(x ; y)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "(x ; y)" }),
         " \u0627\u0644\u0630\u064A \u064A\u062D\u062F\u062F \u0645\u0648\u0642\u0639 \u0627\u0644\u0646\u0642\u0637\u0629 \u0641\u064A \u0627\u0644\u0645\u0639\u0644\u0645."
       ] }) },
       { name: "\u0627\u0644\u0645\u064A\u0644", sym: "m", def: "\u0639\u062F\u062F \u064A\u0642\u064A\u0633 \u0627\u0646\u062D\u062F\u0627\u0631 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0628\u0627\u0644\u0646\u0633\u0628\u0629 \u0625\u0644\u0649 \u0645\u062D\u0648\u0631 \u0627\u0644\u0641\u0648\u0627\u0635\u0644." },
-      { name: "\u0645\u0639\u0627\u062F\u0644\u0629 \u0645\u0633\u062A\u0642\u064A\u0645", def: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+      { name: "\u0645\u0639\u0627\u062F\u0644\u0629 \u0645\u0633\u062A\u0642\u064A\u0645", def: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
         "\u0627\u0644\u0635\u064A\u063A\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "y = mx + p" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "y = mx + p" }),
         " \u0627\u0644\u062A\u064A \u064A\u062D\u0642\u0642\u0647\u0627 \u0643\u0644 \u0646\u0642\u0637 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645."
       ] }) },
-      { name: "\u0637\u0648\u0644 \u0642\u0637\u0639\u0629 \u0645\u0633\u062A\u0642\u064A\u0645", def: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_jsx_runtime34.Fragment, { children: "\u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0628\u064A\u0646 \u0637\u0631\u0641\u064A \u0627\u0644\u0642\u0637\u0639\u0629\u060C \u0648\u062A\u064F\u062D\u0633\u0628 \u0641\u064A \u0645\u0639\u0644\u0645 \u0645\u062A\u0639\u0627\u0645\u062F \u0648\u0645\u062A\u062C\u0627\u0646\u0633 \u0628\u062C\u0630\u0631 \u0645\u0631\u0628\u0639\u064A \u0641\u0631\u0642 \u0627\u0644\u0641\u0648\u0627\u0635\u0644 \u0648\u0641\u0631\u0642 \u0627\u0644\u062A\u0631\u062A\u064A\u0628\u0627\u062A." }) },
-      { name: "\u0645\u0646\u062A\u0635\u0641 \u0642\u0637\u0639\u0629 \u0645\u0633\u062A\u0642\u064A\u0645", def: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+      { name: "\u0637\u0648\u0644 \u0642\u0637\u0639\u0629 \u0645\u0633\u062A\u0642\u064A\u0645", def: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_jsx_runtime35.Fragment, { children: "\u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0628\u064A\u0646 \u0637\u0631\u0641\u064A \u0627\u0644\u0642\u0637\u0639\u0629\u060C \u0648\u062A\u064F\u062D\u0633\u0628 \u0641\u064A \u0645\u0639\u0644\u0645 \u0645\u062A\u0639\u0627\u0645\u062F \u0648\u0645\u062A\u062C\u0627\u0646\u0633 \u0628\u062C\u0630\u0631 \u0645\u0631\u0628\u0639\u064A \u0641\u0631\u0642 \u0627\u0644\u0641\u0648\u0627\u0635\u0644 \u0648\u0641\u0631\u0642 \u0627\u0644\u062A\u0631\u062A\u064A\u0628\u0627\u062A." }) },
+      { name: "\u0645\u0646\u062A\u0635\u0641 \u0642\u0637\u0639\u0629 \u0645\u0633\u062A\u0642\u064A\u0645", def: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
         "\u0627\u0644\u0646\u0642\u0637\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "I" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "I" }),
         " \u0627\u0644\u062A\u064A \u062A\u0642\u0633\u0645 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AB]" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "[AB]" }),
         " \u0625\u0644\u0649 \u0642\u0637\u0639\u062A\u064A\u0646 \u0645\u062A\u0633\u0627\u0648\u064A\u062A\u064A\u0646."
       ] }) },
-      { name: "\u0627\u0644\u0627\u0646\u062A\u0645\u0627\u0621 \u0625\u0644\u0649 \u0645\u0633\u062A\u0642\u064A\u0645", def: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_jsx_runtime34.Fragment, { children: "\u0642\u0648\u0644\u0646\u0627 \u0625\u0646 \u0646\u0642\u0637\u0629 \u062A\u0646\u062A\u0645\u064A \u0625\u0644\u0649 \u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0639\u0646\u064A \u0623\u0646 \u0625\u062D\u062F\u0627\u062B\u064A\u064A\u0647\u0627 \u064A\u062D\u0642\u0642\u0627\u0646 \u0645\u0639\u0627\u062F\u0644\u062A\u0647." }) }
+      { name: "\u0627\u0644\u0627\u0646\u062A\u0645\u0627\u0621 \u0625\u0644\u0649 \u0645\u0633\u062A\u0642\u064A\u0645", def: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_jsx_runtime35.Fragment, { children: "\u0642\u0648\u0644\u0646\u0627 \u0625\u0646 \u0646\u0642\u0637\u0629 \u062A\u0646\u062A\u0645\u064A \u0625\u0644\u0649 \u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0639\u0646\u064A \u0623\u0646 \u0625\u062D\u062F\u0627\u062B\u064A\u064A\u0647\u0627 \u064A\u062D\u0642\u0642\u0627\u0646 \u0645\u0639\u0627\u062F\u0644\u062A\u0647." }) }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
         "\u0645\u0639\u0627\u062F\u0644\u0629 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0627\u0644\u0630\u064A \u0645\u064A\u0644\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "m" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "m" }),
         " \u0648\u064A\u0645\u0631 \u0628\u0627\u0644\u0646\u0642\u0637\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "A(xA ; yA)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "A(xA ; yA)" }),
         " \u0647\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "y = m(x \u2212 xA) + yA" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "y = m(x \u2212 xA) + yA" }),
         "\u060C \u0648\u062A\u064F\u0643\u062A\u0628 \u0628\u0639\u062F \u0627\u0644\u0646\u0634\u0631 \u0639\u0644\u0649 \u0627\u0644\u0634\u0643\u0644 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "y = mx + p" })
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "y = mx + p" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
         "\u0641\u064A \u0645\u0639\u0644\u0645 \u0645\u062A\u0639\u0627\u0645\u062F \u0648\u0645\u062A\u062C\u0627\u0646\u0633\u060C \u0637\u0648\u0644 \u0627\u0644\u0642\u0637\u0639\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AB]" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "[AB]" }),
         " \u0647\u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AB = \u221A((xB \u2212 xA)\xB2 + (yB \u2212 yA)\xB2)" })
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "AB = \u221A((xB \u2212 xA)\xB2 + (yB \u2212 yA)\xB2)" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
         "\u0645\u0646\u062A\u0635\u0641 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AB]" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "[AB]" }),
         " \u0647\u0648 \u0627\u0644\u0646\u0642\u0637\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "I" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "I" }),
         " \u0630\u0627\u062A \u0627\u0644\u0625\u062D\u062F\u0627\u062B\u064A\u064A\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "((xA + xB)/2 ; (yA + yB)/2)" })
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "((xA + xB)/2 ; (yA + yB)/2)" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_jsx_runtime34.Fragment, { children: "\u0627\u0644\u0646\u0642\u0637\u0629 \u062A\u0646\u062A\u0645\u064A \u0625\u0644\u0649 \u0645\u0633\u062A\u0642\u064A\u0645 \u0625\u0630\u0627 \u062D\u0642\u0642 \u0625\u062D\u062F\u0627\u062B\u064A\u0627\u0647\u0627 \u0645\u0639\u0627\u062F\u0644\u062A\u0647\u060C \u0648\u0644\u0627 \u062A\u0646\u062A\u0645\u064A \u0625\u0644\u064A\u0647 \u0625\u0630\u0627 \u0644\u0645 \u064A\u062D\u0642\u0642\u0627\u0647\u0627." }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_jsx_runtime35.Fragment, { children: "\u0627\u0644\u0646\u0642\u0637\u0629 \u062A\u0646\u062A\u0645\u064A \u0625\u0644\u0649 \u0645\u0633\u062A\u0642\u064A\u0645 \u0625\u0630\u0627 \u062D\u0642\u0642 \u0625\u062D\u062F\u0627\u062B\u064A\u0627\u0647\u0627 \u0645\u0639\u0627\u062F\u0644\u062A\u0647\u060C \u0648\u0644\u0627 \u062A\u0646\u062A\u0645\u064A \u0625\u0644\u064A\u0647 \u0625\u0630\u0627 \u0644\u0645 \u064A\u062D\u0642\u0642\u0627\u0647\u0627." }),
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
         "\u0645\u064A\u0644 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0627\u0644\u0645\u0627\u0631 \u0628\u0646\u0642\u0637\u062A\u064A\u0646 \u0645\u0639\u0631\u0648\u0641\u062A\u064A\u0646 \u0647\u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "m = (yB \u2212 yA)/(xB \u2212 xA)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "m = (yB \u2212 yA)/(xB \u2212 xA)" }),
         "\u060C \u0634\u0631\u0637 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "xA \u2260 xB" })
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "xA \u2260 xB" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
         "\u0645\u0646 \u0627\u0644\u0623\u0637\u0648\u0627\u0644 \u0646\u0633\u062A\u0646\u062A\u062C \u0637\u0628\u064A\u0639\u0629 \u0627\u0644\u0645\u062B\u0644\u062B: \u0625\u0630\u0627 \u062A\u062D\u0642\u0642 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AB\xB2 = AC\xB2 + BC\xB2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "AB\xB2 = AC\xB2 + BC\xB2" }),
         " \u0641\u0647\u0648 \u0642\u0627\u0626\u0645 \u0641\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "C" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "C" }),
         "\u060C \u0648\u0625\u0630\u0627 \u062A\u0633\u0627\u0648\u0649 \u0637\u0648\u0644\u0627\u0646 \u0641\u064A\u0647 \u0641\u0647\u0648 \u0645\u062A\u0633\u0627\u0648\u064A \u0627\u0644\u0633\u0627\u0642\u064A\u0646."
       ] })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
         "\u0641\u064A \u0645\u0639\u0644\u0645 \u0645\u062A\u0639\u0627\u0645\u062F \u0648\u0645\u062A\u062C\u0627\u0646\u0633\u060C ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "A(1 ; 2)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "A(1 ; 2)" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "B(4 ; 6)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "B(4 ; 6)" }),
           "."
         ] }),
         " \u0645\u0627 \u0637\u0648\u0644 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AB]" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "[AB]" }),
         "\u061F \u0648\u0645\u0627 \u0645\u0646\u062A\u0635\u0641\u0647\u0627\u061F \u0648\u0645\u0627 \u0645\u0639\u0627\u062F\u0644\u0629 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "(AB)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "(AB)" }),
         "\u061F \u062B\u0645 \u0647\u0644 \u062A\u0646\u062A\u0645\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "B" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "B" }),
         " \u0625\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0627\u0644\u0645\u0627\u0631 \u0628\u0640 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "A" }),
         " \u0648\u0645\u064A\u0644\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "2" }),
         "\u061F"
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
           "\u0637\u0648\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AB]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "[AB]" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AB = \u221A((4 \u2212 1)\xB2 + (6 \u2212 2)\xB2) = \u221A(9 + 16) = \u221A25 = 5" })
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "AB = \u221A((4 \u2212 1)\xB2 + (6 \u2212 2)\xB2) = \u221A(9 + 16) = \u221A25 = 5" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
           "\u0645\u0646\u062A\u0635\u0641 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AB]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "[AB]" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "I((1 + 4)/2 ; (2 + 6)/2)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "I((1 + 4)/2 ; (2 + 6)/2)" }),
           "\u060C \u0623\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "I(2.5 ; 4)" })
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "I(2.5 ; 4)" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
           "\u0645\u064A\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "(AB)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "(AB)" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "m = (6 \u2212 2)/(4 \u2212 1) = 4/3" })
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "m = (6 \u2212 2)/(4 \u2212 1) = 4/3" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
           "\u0645\u0639\u0627\u062F\u0644\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "(AB)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "(AB)" }),
           " \u0628\u0627\u0644\u0645\u064A\u0644 \u0648\u0627\u0644\u0646\u0642\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "A" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "y = (4/3)(x \u2212 1) + 2" })
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "y = (4/3)(x \u2212 1) + 2" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
           "\u0628\u0639\u062F \u0627\u0644\u0646\u0634\u0631: ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "y = (4/3)x \u2212 4/3 + 2 = (4/3)x + 2/3" })
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "y = (4/3)x \u2212 4/3 + 2 = (4/3)x + 2/3" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
           "\u0646\u062A\u062D\u0642\u0642 \u0645\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "B" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "(4/3) \xD7 4 + 2/3 = 16/3 + 2/3 = 18/3 = 6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "(4/3) \xD7 4 + 2/3 = 16/3 + 2/3 = 18/3 = 6" }),
           "\u060C \u0648\u0647\u064A \u062A\u0631\u062A\u064A\u0628 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "B" }),
           "\u060C \u0641\u0627\u0644\u062D\u0633\u0627\u0628 \u0635\u062D\u064A\u062D."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
           "\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0627\u0644\u0645\u0627\u0631 \u0628\u0640 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "A" }),
           " \u0648\u0645\u064A\u0644\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "2" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "y = 2(x \u2212 1) + 2 = 2x" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "y = 2(x \u2212 1) + 2 = 2x" }),
             "."
           ] }),
           " \u0648\u0639\u0646\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "x = 4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "x = 4" }),
           " \u0646\u062C\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "y = 8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "y = 8" }),
           "\u060C \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "8 \u2260 6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "8 \u2260 6" }),
           "\u060C \u0641\u0627\u0644\u0646\u0642\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "B" }),
           " \u0644\u0627 \u062A\u0646\u062A\u0645\u064A \u0625\u0644\u064A\u0647."
         ] })
       ]
@@ -14816,143 +15144,143 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
           "\u0645\u0627 \u0637\u0648\u0644 \u0627\u0644\u0642\u0637\u0639\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AB]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "[AB]" }),
           " \u062D\u064A\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "A(0 ; 0)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "A(0 ; 0)" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "B(3 ; 4)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "B(3 ; 4)" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_jsx_runtime34.Fragment, { children: "\u0639\u0648\u0651\u0636 \u0641\u064A \u0635\u064A\u063A\u0629 \u0627\u0644\u0637\u0648\u0644: \u0645\u0631\u0628\u0639 \u0627\u0644\u0641\u0631\u0642 \u0641\u064A \u0627\u0644\u0641\u0648\u0627\u0635\u0644 \u0632\u0627\u0626\u062F \u0645\u0631\u0628\u0639 \u0627\u0644\u0641\u0631\u0642 \u0641\u064A \u0627\u0644\u062A\u0631\u062A\u064A\u0628\u0627\u062A\u060C \u062B\u0645 \u0627\u0644\u062C\u0630\u0631." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_jsx_runtime34.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AB = \u221A(3\xB2 + 4\xB2) = \u221A(9 + 16) = \u221A25 = 5" }) }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_jsx_runtime35.Fragment, { children: "\u0639\u0648\u0651\u0636 \u0641\u064A \u0635\u064A\u063A\u0629 \u0627\u0644\u0637\u0648\u0644: \u0645\u0631\u0628\u0639 \u0627\u0644\u0641\u0631\u0642 \u0641\u064A \u0627\u0644\u0641\u0648\u0627\u0635\u0644 \u0632\u0627\u0626\u062F \u0645\u0631\u0628\u0639 \u0627\u0644\u0641\u0631\u0642 \u0641\u064A \u0627\u0644\u062A\u0631\u062A\u064A\u0628\u0627\u062A\u060C \u062B\u0645 \u0627\u0644\u062C\u0630\u0631." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_jsx_runtime35.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "AB = \u221A(3\xB2 + 4\xB2) = \u221A(9 + 16) = \u221A25 = 5" }) }),
         accept: ["5"],
         target: "5"
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
           "\u0645\u0627 \u0637\u0648\u0644 \u0627\u0644\u0642\u0637\u0639\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AB]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "[AB]" }),
           " \u062D\u064A\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "A(1 ; 1)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "A(1 ; 1)" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "B(4 ; 5)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "B(4 ; 5)" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
           "\u0627\u0644\u0641\u0631\u0642 \u0641\u064A \u0627\u0644\u0641\u0648\u0627\u0635\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "3" }),
           "\u060C \u0648\u0627\u0644\u0641\u0631\u0642 \u0641\u064A \u0627\u0644\u062A\u0631\u062A\u064A\u0628\u0627\u062A ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "4" })
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "4" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_jsx_runtime34.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "AB = \u221A((4 \u2212 1)\xB2 + (5 \u2212 1)\xB2) = \u221A(9 + 16) = \u221A25 = 5" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_jsx_runtime35.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "AB = \u221A((4 \u2212 1)\xB2 + (5 \u2212 1)\xB2) = \u221A(9 + 16) = \u221A25 = 5" }) }),
         accept: ["5"],
         target: "5"
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
           "\u0645\u0627 \u0641\u0627\u0635\u0644\u0629 \u0645\u0646\u062A\u0635\u0641 \u0627\u0644\u0642\u0637\u0639\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "[AB]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "[AB]" }),
           " \u062D\u064A\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "A(2 ; 3)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "A(2 ; 3)" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "B(6 ; 7)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "B(6 ; 7)" }),
           "\u061F \u0627\u0643\u062A\u0628 \u0627\u0644\u0639\u062F\u062F \u0641\u0642\u0637."
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_jsx_runtime34.Fragment, { children: "\u0641\u0627\u0635\u0644\u0629 \u0627\u0644\u0645\u0646\u062A\u0635\u0641 \u0647\u064A \u0646\u0635\u0641 \u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u0641\u0627\u0635\u0644\u062A\u064A\u0646." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_jsx_runtime35.Fragment, { children: "\u0641\u0627\u0635\u0644\u0629 \u0627\u0644\u0645\u0646\u062A\u0635\u0641 \u0647\u064A \u0646\u0635\u0641 \u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u0641\u0627\u0635\u0644\u062A\u064A\u0646." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
           "\u0641\u0627\u0635\u0644\u0629 \u0627\u0644\u0645\u0646\u062A\u0635\u0641 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "(2 + 6)/2 = 4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "(2 + 6)/2 = 4" }),
           "\u060C \u0648\u062A\u0631\u062A\u064A\u0628\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "(3 + 7)/2 = 5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "(3 + 7)/2 = 5" }),
           "\u060C \u0641\u0627\u0644\u0645\u0646\u062A\u0635\u0641 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "(4 ; 5)" })
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "(4 ; 5)" })
         ] }),
         accept: ["4"],
         target: "4"
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
           "\u0645\u0633\u062A\u0642\u064A\u0645 \u0645\u064A\u0644\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "3" }),
           " \u064A\u0645\u0631 \u0628\u0627\u0644\u0646\u0642\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "A(2 ; 1)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "A(2 ; 1)" }),
             "."
           ] }),
           " \u0645\u0627 \u0642\u064A\u0645\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "p" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "p" }),
           " \u0641\u064A \u0645\u0639\u0627\u062F\u0644\u062A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "y = 3x + p" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "y = 3x + p" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
           "\u0627\u0633\u062A\u0639\u0645\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "y = m(x \u2212 xA) + yA" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "y = m(x \u2212 xA) + yA" }),
           " \u062B\u0645 \u0627\u0646\u0634\u0631."
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "y = 3(x \u2212 2) + 1 = 3x \u2212 6 + 1 = 3x \u2212 5" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "y = 3(x \u2212 2) + 1 = 3x \u2212 6 + 1 = 3x \u2212 5" }),
           "\u060C \u0625\u0630\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "p = \u22125" })
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "p = \u22125" })
         ] }),
         accept: ["-5"],
         target: "-5"
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
           "\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0627\u0644\u0645\u0627\u0631 \u0628\u0627\u0644\u0646\u0642\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "A(2 ; 5)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "A(2 ; 5)" }),
           " \u0648\u0645\u064A\u0644\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "\u22121" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "\u22121" }),
             "."
           ] }),
           " \u0647\u0644 \u062A\u0646\u062A\u0645\u064A \u0627\u0644\u0646\u0642\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "B(4 ; 3)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "B(4 ; 3)" }),
           " \u0625\u0644\u064A\u0647\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
           "\u0627\u0643\u062A\u0628 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629 \u0623\u0648\u0644\u0627\u064B\u060C \u062B\u0645 \u0639\u0648\u0651\u0636 \u0641\u0627\u0635\u0644\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "B" }),
           " \u0648\u0642\u0627\u0631\u0646 \u0627\u0644\u0646\u0627\u062A\u062C \u0628\u062A\u0631\u062A\u064A\u0628\u0647\u0627."
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+        answer: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
           "\u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "y = \u2212(x \u2212 2) + 5 = \u2212x + 7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "y = \u2212(x \u2212 2) + 5 = \u2212x + 7" }),
             "."
           ] }),
           " \u0648\u0639\u0646\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "x = 4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "x = 4" }),
           " \u0646\u062C\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "y = 3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "y = 3" }),
           "\u060C \u0648\u0647\u0648 \u062A\u0631\u062A\u064A\u0628 ",
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "B" }),
           "\u060C \u0641\u0627\u0644\u0646\u0642\u0637\u0629 \u062A\u0646\u062A\u0645\u064A \u0625\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645."
         ] }),
         accept: ["\u0646\u0639\u0645", "\u062A\u0646\u062A\u0645\u064A", "\u0646\u0639\u0645 \u062A\u0646\u062A\u0645\u064A", "yes"]
       }
     ],
     examIncluded: true,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_jsx_runtime34.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u0633\u0627\u0628\u0639\u0629 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_jsx_runtime35.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u0633\u0627\u0628\u0639\u0629 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
   };
 
   // src/units/m8.tsx
-  var import_jsx_runtime35 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime36 = __toESM(require_jsx_runtime());
   var m8 = {
     title: "\u0627\u0644\u0646\u0633\u0628 \u0627\u0644\u0645\u062B\u0644\u062B\u064A\u0629",
     fact: "\u0631\u064A\u0627\u0636\u064A\u0627\u062A \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 8 \xB7 Relations trigonom\xE9triques",
     intro: "\u062A\u062A\u0639\u0631\u0641 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0639\u0644\u0649 \u062C\u064A\u0628 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u0627\u0644\u062D\u0627\u062F\u0629 \u0648\u062C\u064A\u0628 \u062A\u0645\u0627\u0645\u0647\u0627 \u0648\u0638\u0644\u0647\u0627\u060C \u0648\u0639\u0644\u0649 \u062E\u0635\u0627\u0626\u0635 \u0647\u0630\u0647 \u0627\u0644\u0646\u0633\u0628\u060C \u0648\u0639\u0644\u0649 \u0639\u0644\u0627\u0642\u0629 \u0627\u0644\u0638\u0644 \u0628\u0645\u064A\u0644 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0641\u064A \u0645\u0639\u0644\u0645. \u0648\u062A\u0646\u062A\u0647\u064A \u0628\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
     terms: [
-      { name: "\u0627\u0644\u0645\u062B\u0644\u062B \u0627\u0644\u0642\u0627\u0626\u0645", def: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+      { name: "\u0627\u0644\u0645\u062B\u0644\u062B \u0627\u0644\u0642\u0627\u0626\u0645", def: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
         "\u0645\u062B\u0644\u062B \u0641\u064A\u0647 \u0632\u0627\u0648\u064A\u0629 \u0642\u0627\u0626\u0645\u0629\u060C \u0623\u064A \u0642\u064A\u0627\u0633\u0647\u0627 ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "90\xB0" })
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "90\xB0" })
       ] }) },
       { name: "\u0627\u0644\u0648\u062A\u0631", def: "\u0627\u0644\u0636\u0644\u0639 \u0627\u0644\u0645\u0642\u0627\u0628\u0644 \u0644\u0644\u0632\u0627\u0648\u064A\u0629 \u0627\u0644\u0642\u0627\u0626\u0645\u0629\u060C \u0648\u0647\u0648 \u0623\u0637\u0648\u0644 \u0623\u0636\u0644\u0627\u0639 \u0627\u0644\u0645\u062B\u0644\u062B \u0627\u0644\u0642\u0627\u0626\u0645." },
       { name: "\u0627\u0644\u0636\u0644\u0639 \u0627\u0644\u0645\u0642\u0627\u0628\u0644 \u0644\u0632\u0627\u0648\u064A\u0629", def: "\u0627\u0644\u0636\u0644\u0639 \u0627\u0644\u0630\u064A \u0644\u0627 \u064A\u0645\u0631 \u0628\u0631\u0623\u0633 \u062A\u0644\u0643 \u0627\u0644\u0632\u0627\u0648\u064A\u0629." },
@@ -14962,138 +15290,138 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0638\u0644 \u0627\u0644\u0632\u0627\u0648\u064A\u0629", sym: "tan", def: "\u062E\u0627\u0631\u062C \u0642\u0633\u0645\u0629 \u0627\u0644\u0636\u0644\u0639 \u0627\u0644\u0645\u0642\u0627\u0628\u0644 \u0644\u0644\u0632\u0627\u0648\u064A\u0629 \u0639\u0644\u0649 \u0627\u0644\u0636\u0644\u0639 \u0627\u0644\u0645\u062C\u0627\u0648\u0631 \u0644\u0647\u0627." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
         "\u0641\u064A \u0645\u062B\u0644\u062B \u0642\u0627\u0626\u0645\u060C \u0648\u0644\u0632\u0627\u0648\u064A\u0629 \u062D\u0627\u062F\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "\u03B1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "\u03B1" }),
         ": ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "sin \u03B1 = \u0627\u0644\u0645\u0642\u0627\u0628\u0644/\u0627\u0644\u0648\u062A\u0631" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "sin \u03B1 = \u0627\u0644\u0645\u0642\u0627\u0628\u0644/\u0627\u0644\u0648\u062A\u0631" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "cos \u03B1 = \u0627\u0644\u0645\u062C\u0627\u0648\u0631/\u0627\u0644\u0648\u062A\u0631" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "cos \u03B1 = \u0627\u0644\u0645\u062C\u0627\u0648\u0631/\u0627\u0644\u0648\u062A\u0631" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "tan \u03B1 = \u0627\u0644\u0645\u0642\u0627\u0628\u0644/\u0627\u0644\u0645\u062C\u0627\u0648\u0631" })
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "tan \u03B1 = \u0627\u0644\u0645\u0642\u0627\u0628\u0644/\u0627\u0644\u0645\u062C\u0627\u0648\u0631" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
         "\u0638\u0644 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u0647\u0648 \u062E\u0627\u0631\u062C \u0642\u0633\u0645\u0629 \u062C\u064A\u0628\u0647\u0627 \u0639\u0644\u0649 \u062C\u064A\u0628 \u062A\u0645\u0627\u0645\u0647\u0627: ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "tan \u03B1 = sin \u03B1 / cos \u03B1" })
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "tan \u03B1 = sin \u03B1 / cos \u03B1" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
         "\u0644\u0643\u0644 \u0632\u0627\u0648\u064A\u0629 \u062D\u0627\u062F\u0629: ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "sin\xB2\u03B1 + cos\xB2\u03B1 = 1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "sin\xB2\u03B1 + cos\xB2\u03B1 = 1" }),
         "\u060C \u0648\u0645\u0646\u0647\u0627 \u0646\u062C\u062F \u0625\u062D\u062F\u0649 \u0627\u0644\u0646\u0633\u0628\u062A\u064A\u0646 \u0625\u0630\u0627 \u0639\u0631\u0641\u0646\u0627 \u0627\u0644\u0623\u062E\u0631\u0649."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_jsx_runtime35.Fragment, { children: "\u0627\u0644\u0646\u0633\u0628 \u0627\u0644\u0645\u062B\u0644\u062B\u064A\u0629 \u062A\u0639\u062A\u0645\u062F \u0639\u0644\u0649 \u0642\u064A\u0627\u0633 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u0641\u0642\u0637\u060C \u0644\u0627 \u0639\u0644\u0649 \u062D\u062C\u0645 \u0627\u0644\u0645\u062B\u0644\u062B\u060C \u0641\u0645\u062B\u0644\u062B\u0627\u0646 \u0645\u062A\u0634\u0627\u0628\u0647\u0627\u0646 \u0644\u0647\u0645\u0627 \u0627\u0644\u0646\u0633\u0628 \u0646\u0641\u0633\u0647\u0627 \u0644\u0632\u0648\u0627\u064A\u0627\u0647\u0645\u0627 \u0627\u0644\u0645\u062A\u0633\u0627\u0648\u064A\u0629." }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_jsx_runtime36.Fragment, { children: "\u0627\u0644\u0646\u0633\u0628 \u0627\u0644\u0645\u062B\u0644\u062B\u064A\u0629 \u062A\u0639\u062A\u0645\u062F \u0639\u0644\u0649 \u0642\u064A\u0627\u0633 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u0641\u0642\u0637\u060C \u0644\u0627 \u0639\u0644\u0649 \u062D\u062C\u0645 \u0627\u0644\u0645\u062B\u0644\u062B\u060C \u0641\u0645\u062B\u0644\u062B\u0627\u0646 \u0645\u062A\u0634\u0627\u0628\u0647\u0627\u0646 \u0644\u0647\u0645\u0627 \u0627\u0644\u0646\u0633\u0628 \u0646\u0641\u0633\u0647\u0627 \u0644\u0632\u0648\u0627\u064A\u0627\u0647\u0645\u0627 \u0627\u0644\u0645\u062A\u0633\u0627\u0648\u064A\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
         "\u0644\u0632\u0627\u0648\u064A\u0629 \u062D\u0627\u062F\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "\u03B1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "\u03B1" }),
         ": ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "0 < sin \u03B1 < 1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "0 < sin \u03B1 < 1" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "0 < cos \u03B1 < 1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "0 < cos \u03B1 < 1" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "tan \u03B1 > 0" })
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "tan \u03B1 > 0" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
         "\u0641\u064A \u0645\u0639\u0644\u0645 \u0645\u062A\u0639\u0627\u0645\u062F \u0648\u0645\u062A\u062C\u0627\u0646\u0633\u060C \u0625\u0630\u0627 \u0643\u0627\u0646\u062A ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "A(x ; y)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "A(x ; y)" }),
         " \u0646\u0642\u0637\u0629 \u0645\u0646 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "(OA)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "(OA)" }),
         " \u063A\u064A\u0631 ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "O" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "O" }),
         "\u060C \u0641\u0625\u0646 \u0638\u0644 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u0627\u0644\u062A\u064A \u064A\u0635\u0646\u0639\u0647\u0627 ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "(OA)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "(OA)" }),
         " \u0645\u0639 \u0645\u062D\u0648\u0631 \u0627\u0644\u0641\u0648\u0627\u0635\u0644 \u064A\u0633\u0627\u0648\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "y/x" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "y/x" }),
         "\u060C \u0648\u0647\u0648 \u0645\u064A\u0644 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0646\u0641\u0633\u0647."
       ] })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
         "\u0627\u0644\u0645\u062B\u0644\u062B ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "ABC" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "ABC" }),
         " \u0642\u0627\u0626\u0645 \u0641\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "B" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "B" }),
         "\u060C \u062D\u064A\u062B ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "AB = 3" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "AB = 3" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "BC = 4" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "BC = 4" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "AC = 5" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "AC = 5" }),
           "."
         ] }),
         " \u0627\u062D\u0633\u0628 ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "sin A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "sin A" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "cos A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "cos A" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "tan A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "tan A" }),
         "\u060C \u062B\u0645 ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "tan C" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "tan C" }),
         "\u060C \u0648\u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u0639\u0644\u0627\u0642\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "sin\xB2A + cos\xB2A = 1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "sin\xB2A + cos\xB2A = 1" }),
           "."
         ] })
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
           "\u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0641\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "B" }),
           "\u060C \u0641\u0627\u0644\u0648\u062A\u0631 \u0647\u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "[AC]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "[AC]" }),
           " \u0648\u0637\u0648\u0644\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "5" })
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "5" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
           "\u0628\u0627\u0644\u0646\u0633\u0628\u0629 \u0625\u0644\u0649 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "A" }),
           ": \u0627\u0644\u0636\u0644\u0639 \u0627\u0644\u0645\u0642\u0627\u0628\u0644 \u0647\u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "[BC]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "[BC]" }),
           " \u0648\u0637\u0648\u0644\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "4" }),
           "\u060C \u0648\u0627\u0644\u0645\u062C\u0627\u0648\u0631 \u0647\u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "[AB]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "[AB]" }),
           " \u0648\u0637\u0648\u0644\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "3" })
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "3" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
           "\u0625\u0630\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "sin A = 4/5 = 0.8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "sin A = 4/5 = 0.8" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "cos A = 3/5 = 0.6" })
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "cos A = 3/5 = 0.6" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
           "\u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "tan A = 4/3 \u2248 1.33" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "tan A = 4/3 \u2248 1.33" }),
           "\u060C \u0648\u0647\u0648 \u0623\u064A\u0636\u0627\u064B ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "0.8/0.6" })
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "0.8/0.6" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
           "\u0646\u062A\u062D\u0642\u0642: ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "0.8\xB2 + 0.6\xB2 = 0.64 + 0.36 = 1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "0.8\xB2 + 0.6\xB2 = 0.64 + 0.36 = 1" }),
           "\u060C \u0641\u0627\u0644\u0639\u0644\u0627\u0642\u0629 \u0645\u062D\u0642\u0642\u0629."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
           "\u0628\u0627\u0644\u0646\u0633\u0628\u0629 \u0625\u0644\u0649 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "C" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "C" }),
           ": \u0627\u0644\u0645\u0642\u0627\u0628\u0644 \u0647\u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "[AB]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "[AB]" }),
           " \u0648\u0637\u0648\u0644\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "3" }),
           "\u060C \u0648\u0627\u0644\u0645\u062C\u0627\u0648\u0631 \u0647\u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "[BC]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "[BC]" }),
           " \u0648\u0637\u0648\u0644\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "4" }),
           "\u060C \u0625\u0630\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "tan C = 3/4 = 0.75" })
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "tan C = 3/4 = 0.75" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
           "\u0648\u0644\u0648 \u0631\u0633\u0645\u0646\u0627 \u0641\u064A \u0645\u0639\u0644\u0645 \u0645\u062A\u0639\u0627\u0645\u062F \u0648\u0645\u062A\u062C\u0627\u0646\u0633 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0627\u0644\u0645\u0627\u0631 \u0628\u0640 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "O" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "O" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "A(2 ; 6)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "A(2 ; 6)" }),
           "\u060C \u0644\u0643\u0627\u0646 \u0638\u0644 \u0632\u0627\u0648\u064A\u062A\u0647 \u0645\u0639 \u0645\u062D\u0648\u0631 \u0627\u0644\u0641\u0648\u0627\u0635\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "6/2 = 3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "6/2 = 3" }),
           "\u060C \u0648\u0647\u0648 \u0645\u064A\u0644\u0647."
         ] })
       ]
@@ -15101,123 +15429,123 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
           "\u0627\u0644\u0645\u062B\u0644\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "ABC" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "ABC" }),
           " \u0642\u0627\u0626\u0645 \u0641\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "B" }),
           "\u060C \u062D\u064A\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "AB = 3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "AB = 3" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "BC = 4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "BC = 4" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "AC = 5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "AC = 5" }),
             "."
           ] }),
           " \u0645\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "sin A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "sin A" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
           "\u0627\u0644\u0645\u0642\u0627\u0628\u0644 \u0644\u0644\u0632\u0627\u0648\u064A\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "A" }),
           " \u0647\u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "[BC]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "[BC]" }),
           "\u060C \u0648\u0627\u0644\u0648\u062A\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "[AC]" })
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "[AC]" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_jsx_runtime35.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "sin A = BC/AC = 4/5 = 0.8" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_jsx_runtime36.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "sin A = BC/AC = 4/5 = 0.8" }) }),
         accept: ["0.8", "4/5", "8/10"],
         target: "0.8"
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
           "\u0641\u064A \u0627\u0644\u0645\u062B\u0644\u062B \u0646\u0641\u0633\u0647\u060C \u0645\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "cos A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "cos A" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
           "\u0627\u0644\u0645\u062C\u0627\u0648\u0631 \u0644\u0644\u0632\u0627\u0648\u064A\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "A" }),
           " \u0647\u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "[AB]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "[AB]" }),
           "\u060C \u0648\u0627\u0644\u0648\u062A\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "[AC]" })
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "[AC]" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_jsx_runtime35.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "cos A = AB/AC = 3/5 = 0.6" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_jsx_runtime36.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "cos A = AB/AC = 3/5 = 0.6" }) }),
         accept: ["0.6", "3/5", "6/10"],
         target: "0.6"
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
           "\u0641\u064A \u0627\u0644\u0645\u062B\u0644\u062B \u0646\u0641\u0633\u0647\u060C \u0645\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "tan C" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "tan C" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
           "\u0628\u0627\u0644\u0646\u0633\u0628\u0629 \u0625\u0644\u0649 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "C" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "C" }),
           ": \u0627\u0644\u0645\u0642\u0627\u0628\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "[AB]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "[AB]" }),
           " \u0648\u0627\u0644\u0645\u062C\u0627\u0648\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "[BC]" })
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "[BC]" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_jsx_runtime35.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "tan C = AB/BC = 3/4 = 0.75" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_jsx_runtime36.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "tan C = AB/BC = 3/4 = 0.75" }) }),
         accept: ["0.75", "3/4"],
         target: "0.75"
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
           "\u0625\u0630\u0627 \u0643\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "sin \u03B1 = 0.6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "sin \u03B1 = 0.6" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "\u03B1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "\u03B1" }),
           " \u0632\u0627\u0648\u064A\u0629 \u062D\u0627\u062F\u0629\u060C \u0641\u0645\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "cos \u03B1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "cos \u03B1" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
           "\u0627\u0633\u062A\u0639\u0645\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "sin\xB2\u03B1 + cos\xB2\u03B1 = 1" })
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "sin\xB2\u03B1 + cos\xB2\u03B1 = 1" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "cos\xB2\u03B1 = 1 \u2212 0.36 = 0.64" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "cos\xB2\u03B1 = 1 \u2212 0.36 = 0.64" }),
           "\u060C \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "\u03B1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "\u03B1" }),
           " \u062D\u0627\u062F\u0629 \u0641\u062C\u064A\u0628 \u062A\u0645\u0627\u0645\u0647\u0627 \u0645\u0648\u062C\u0628\u060C \u0625\u0630\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "cos \u03B1 = 0.8" })
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "cos \u03B1 = 0.8" })
         ] }),
         accept: ["0.8", "4/5", "8/10"],
         target: "0.8"
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
           "\u0641\u064A \u0645\u0639\u0644\u0645 \u0645\u062A\u0639\u0627\u0645\u062F \u0648\u0645\u062A\u062C\u0627\u0646\u0633\u060C \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "(OA)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "(OA)" }),
           " \u064A\u0645\u0631 \u0628\u0627\u0644\u0645\u0628\u062F\u0623 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "O" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "O" }),
           " \u0648\u0628\u0627\u0644\u0646\u0642\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "A(1 ; 2)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "A(1 ; 2)" }),
             "."
           ] }),
           " \u0645\u0627 \u0638\u0644 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u0627\u0644\u062A\u064A \u064A\u0635\u0646\u0639\u0647\u0627 \u0645\u0639 \u0645\u062D\u0648\u0631 \u0627\u0644\u0641\u0648\u0627\u0635\u0644\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
           "\u0638\u0644 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u064A\u0633\u0627\u0648\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "y/x" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "y/x" }),
           "\u060C \u0648\u0647\u0648 \u0627\u0644\u0645\u064A\u0644."
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "tan \u03B1 = y/x = 2/1 = 2" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "tan \u03B1 = y/x = 2/1 = 2" }),
           "\u060C \u0648\u0647\u0648 \u0645\u064A\u0644 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(F2, { children: "(OA)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "(OA)" }),
             "."
           ] })
         ] }),
@@ -15226,11 +15554,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
     ],
     examIncluded: true,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_jsx_runtime35.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062B\u0627\u0645\u0646\u0629 \u0648\u0627\u0631\u062F\u0629 \u0641\u064A \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0645\u0646\u0634\u0648\u0631\u0629\u060C \u0644\u0643\u0646 \u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u0623\u0648\u0644 \u0645\u0646\u0647\u0627 \u0641\u0642\u0637\u060C \u0623\u064A \u0627\u0644\u0632\u0648\u0627\u064A\u0627 \u0627\u0644\u062D\u0627\u062F\u0629\u060C \u062F\u0648\u0646 \u0628\u0642\u064A\u0629 \u0623\u062C\u0632\u0627\u0626\u0647\u0627." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_jsx_runtime36.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062B\u0627\u0645\u0646\u0629 \u0648\u0627\u0631\u062F\u0629 \u0641\u064A \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0645\u0646\u0634\u0648\u0631\u0629\u060C \u0644\u0643\u0646 \u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u0623\u0648\u0644 \u0645\u0646\u0647\u0627 \u0641\u0642\u0637\u060C \u0623\u064A \u0627\u0644\u0632\u0648\u0627\u064A\u0627 \u0627\u0644\u062D\u0627\u062F\u0629\u060C \u062F\u0648\u0646 \u0628\u0642\u064A\u0629 \u0623\u062C\u0632\u0627\u0626\u0647\u0627." })
   };
 
   // src/units/m9.tsx
-  var import_jsx_runtime36 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime37 = __toESM(require_jsx_runtime());
   var m9 = {
     title: "\u062C\u0645\u0644\u0629 \u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646",
     fact: "\u0631\u064A\u0627\u0636\u064A\u0627\u062A \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 9 \xB7 Syst\xE8me d'\xE9quations",
@@ -15238,16 +15566,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     examDuration: "\u0633\u0627\u0639\u062A\u0627\u0646",
     intro: "\u062A\u062A\u0639\u0631\u0641 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0639\u0644\u0649 \u062C\u0645\u0644\u0629 \u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646 \u0645\u0646 \u0627\u0644\u062F\u0631\u062C\u0629 \u0627\u0644\u0623\u0648\u0644\u0649 \u0628\u0645\u062C\u0647\u0648\u0644\u064A\u0646\u060C \u0648\u0639\u0644\u0649 \u062D\u0644\u0647\u0627 \u0628\u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u062A\u0639\u0648\u064A\u0636 \u0648\u0628\u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u062C\u0645\u0639\u060C \u0648\u0639\u0644\u0649 \u062A\u0641\u0633\u064A\u0631 \u0627\u0644\u062D\u0644 \u0628\u064A\u0627\u0646\u064A\u0627\u064B. \u0648\u062A\u0646\u062A\u0647\u064A \u0628\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
     terms: [
-      { name: "\u062C\u0645\u0644\u0629 \u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646", def: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+      { name: "\u062C\u0645\u0644\u0629 \u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646", def: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
         "\u0645\u0639\u0627\u062F\u0644\u062A\u0627\u0646 \u0645\u0646 \u0627\u0644\u062F\u0631\u062C\u0629 \u0627\u0644\u0623\u0648\u0644\u0649 \u0628\u0627\u0644\u0645\u062C\u0647\u0648\u0644\u064A\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "x" }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "x" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "y" }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "y" }),
         "\u060C \u064A\u064F\u0637\u0644\u0628 \u062D\u0644\u0647\u0645\u0627 \u0645\u0639\u0627\u064B."
       ] }) },
-      { name: "\u062D\u0644 \u0627\u0644\u062C\u0645\u0644\u0629", def: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+      { name: "\u062D\u0644 \u0627\u0644\u062C\u0645\u0644\u0629", def: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
         "\u0643\u0644 \u0632\u0648\u062C ",
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "(x ; y)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "(x ; y)" }),
         " \u064A\u062D\u0642\u0642 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646 \u0641\u064A \u0627\u0644\u0648\u0642\u062A \u0646\u0641\u0633\u0647."
       ] }) },
       { name: "\u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u062A\u0639\u0648\u064A\u0636", def: "\u0646\u0633\u062A\u062E\u0631\u062C \u0623\u062D\u062F \u0627\u0644\u0645\u062C\u0647\u0648\u0644\u064A\u0646 \u0628\u062F\u0644\u0627\u0644\u0629 \u0627\u0644\u0622\u062E\u0631 \u0645\u0646 \u0625\u062D\u062F\u0649 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646\u060C \u0648\u0646\u0639\u0648\u0651\u0636\u0647 \u0641\u064A \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629 \u0627\u0644\u062B\u0627\u0646\u064A\u0629." },
@@ -15257,71 +15585,71 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u062C\u0645\u0644\u0629 \u0628\u0639\u062F\u062F \u063A\u064A\u0631 \u0645\u0646\u062A\u0647\u064D \u0645\u0646 \u0627\u0644\u062D\u0644\u0648\u0644", def: "\u0627\u0644\u062C\u0645\u0644\u0629 \u0627\u0644\u062A\u064A \u062A\u0646\u0637\u0628\u0642 \u0645\u0639\u0627\u062F\u0644\u062A\u0627\u0647\u0627\u060C \u0641\u064A\u062D\u0642\u0642\u0647\u0627 \u0643\u0644 \u0632\u0648\u062C \u064A\u0642\u0639 \u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0646\u0641\u0633\u0647." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
         "\u062D\u0644 \u0627\u0644\u062C\u0645\u0644\u0629 \u0632\u0648\u062C \u0645\u0631\u062A\u0628 ",
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "(x ; y)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "(x ; y)" }),
         " \u064A\u062D\u0642\u0642 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646 \u0645\u0639\u0627\u064B\u060C \u0648\u0644\u064A\u0633 \u0648\u0627\u062D\u062F\u0629 \u0645\u0646\u0647\u0645\u0627 \u0641\u0642\u0637."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
         "\u0641\u064A \u0627\u0644\u062A\u0639\u0648\u064A\u0636: \u0646\u0633\u062A\u062E\u0631\u062C ",
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "x" }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "x" }),
         " \u0628\u062F\u0644\u0627\u0644\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "y" }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "y" }),
         " \u0645\u0646 \u0625\u062D\u062F\u0649 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646\u060C \u062B\u0645 \u0646\u0639\u0648\u0651\u0636 \u0641\u064A \u0627\u0644\u0623\u062E\u0631\u0649 \u0641\u0646\u062D\u0635\u0644 \u0639\u0644\u0649 \u0645\u0639\u0627\u062F\u0644\u0629 \u0628\u0645\u062C\u0647\u0648\u0644 \u0648\u0627\u062D\u062F."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_jsx_runtime36.Fragment, { children: "\u0641\u064A \u0627\u0644\u062C\u0645\u0639: \u0646\u0636\u0631\u0628 \u0643\u0644 \u0645\u0639\u0627\u062F\u0644\u0629 \u0628\u0639\u062F\u062F \u062D\u062A\u0649 \u064A\u0635\u064A\u0631 \u0645\u0639\u0627\u0645\u0644\u0627 \u0623\u062D\u062F \u0627\u0644\u0645\u062C\u0647\u0648\u0644\u064A\u0646 \u0645\u062A\u0639\u0627\u0643\u0633\u064A\u0646\u060C \u062B\u0645 \u0646\u062C\u0645\u0639 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646 \u0641\u064A\u064F\u062D\u0630\u0641 \u0630\u0644\u0643 \u0627\u0644\u0645\u062C\u0647\u0648\u0644." }),
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_jsx_runtime36.Fragment, { children: "\u0625\u0630\u0627 \u062A\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u0627\u0646 \u0627\u0644\u0645\u0645\u062B\u0644\u0627\u0646 \u0644\u0644\u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646 \u0641\u064A \u0646\u0642\u0637\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0641\u0627\u0644\u062C\u0645\u0644\u0629 \u062A\u0642\u0628\u0644 \u062D\u0644\u0627\u064B \u0648\u062D\u064A\u062F\u0627\u064B \u0647\u0648 \u0625\u062D\u062F\u0627\u062B\u064A\u0627 \u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u0642\u0627\u0637\u0639." }),
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_jsx_runtime36.Fragment, { children: "\u0625\u0630\u0627 \u0643\u0627\u0646 \u0644\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u064A\u0646 \u0627\u0644\u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u0645\u0648\u062C\u0651\u0647 \u0646\u0641\u0633\u0647 \u0641\u062A\u0648\u0627\u0632\u064A\u0627\u060C \u0641\u0644\u0627 \u062D\u0644 \u0644\u0644\u062C\u0645\u0644\u0629." }),
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_jsx_runtime36.Fragment, { children: "\u0625\u0630\u0627 \u0627\u0646\u0637\u0628\u0642 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u0627\u0646 \u0641\u0627\u0644\u062C\u0645\u0644\u0629 \u062A\u0642\u0628\u0644 \u0639\u062F\u062F\u0627\u064B \u063A\u064A\u0631 \u0645\u0646\u062A\u0647\u064D \u0645\u0646 \u0627\u0644\u062D\u0644\u0648\u0644." }),
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_jsx_runtime36.Fragment, { children: "\u0646\u062A\u062D\u0642\u0642 \u062F\u0627\u0626\u0645\u0627\u064B \u0628\u062A\u0639\u0648\u064A\u0636 \u0627\u0644\u0632\u0648\u062C \u0627\u0644\u0630\u064A \u0648\u062C\u062F\u0646\u0627\u0647 \u0641\u064A \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646 \u0645\u0639\u0627\u064B." })
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_jsx_runtime37.Fragment, { children: "\u0641\u064A \u0627\u0644\u062C\u0645\u0639: \u0646\u0636\u0631\u0628 \u0643\u0644 \u0645\u0639\u0627\u062F\u0644\u0629 \u0628\u0639\u062F\u062F \u062D\u062A\u0649 \u064A\u0635\u064A\u0631 \u0645\u0639\u0627\u0645\u0644\u0627 \u0623\u062D\u062F \u0627\u0644\u0645\u062C\u0647\u0648\u0644\u064A\u0646 \u0645\u062A\u0639\u0627\u0643\u0633\u064A\u0646\u060C \u062B\u0645 \u0646\u062C\u0645\u0639 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646 \u0641\u064A\u064F\u062D\u0630\u0641 \u0630\u0644\u0643 \u0627\u0644\u0645\u062C\u0647\u0648\u0644." }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_jsx_runtime37.Fragment, { children: "\u0625\u0630\u0627 \u062A\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u0627\u0646 \u0627\u0644\u0645\u0645\u062B\u0644\u0627\u0646 \u0644\u0644\u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646 \u0641\u064A \u0646\u0642\u0637\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0641\u0627\u0644\u062C\u0645\u0644\u0629 \u062A\u0642\u0628\u0644 \u062D\u0644\u0627\u064B \u0648\u062D\u064A\u062F\u0627\u064B \u0647\u0648 \u0625\u062D\u062F\u0627\u062B\u064A\u0627 \u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u0642\u0627\u0637\u0639." }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_jsx_runtime37.Fragment, { children: "\u0625\u0630\u0627 \u0643\u0627\u0646 \u0644\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u064A\u0646 \u0627\u0644\u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u0645\u0648\u062C\u0651\u0647 \u0646\u0641\u0633\u0647 \u0641\u062A\u0648\u0627\u0632\u064A\u0627\u060C \u0641\u0644\u0627 \u062D\u0644 \u0644\u0644\u062C\u0645\u0644\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_jsx_runtime37.Fragment, { children: "\u0625\u0630\u0627 \u0627\u0646\u0637\u0628\u0642 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u0627\u0646 \u0641\u0627\u0644\u062C\u0645\u0644\u0629 \u062A\u0642\u0628\u0644 \u0639\u062F\u062F\u0627\u064B \u063A\u064A\u0631 \u0645\u0646\u062A\u0647\u064D \u0645\u0646 \u0627\u0644\u062D\u0644\u0648\u0644." }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_jsx_runtime37.Fragment, { children: "\u0646\u062A\u062D\u0642\u0642 \u062F\u0627\u0626\u0645\u0627\u064B \u0628\u062A\u0639\u0648\u064A\u0636 \u0627\u0644\u0632\u0648\u062C \u0627\u0644\u0630\u064A \u0648\u062C\u062F\u0646\u0627\u0647 \u0641\u064A \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646 \u0645\u0639\u0627\u064B." })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
         "\u062D\u0644 \u0627\u0644\u062C\u0645\u0644\u0629: ",
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "2x + 3y = 12" }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "2x + 3y = 12" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "x \u2212 y = 1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "x \u2212 y = 1" }),
         "\u060C \u062B\u0645 \u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u062D\u0644."
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
           "\u0646\u0633\u062A\u062E\u0631\u062C ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "x" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "x" }),
           " \u0645\u0646 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629 \u0627\u0644\u062B\u0627\u0646\u064A\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "x = y + 1" })
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "x = y + 1" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
           "\u0646\u0639\u0648\u0651\u0636 \u0641\u064A \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629 \u0627\u0644\u0623\u0648\u0644\u0649: ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "2(y + 1) + 3y = 12" })
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "2(y + 1) + 3y = 12" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
           "\u0646\u0646\u0634\u0631: ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "2y + 2 + 3y = 12" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "2y + 2 + 3y = 12" }),
           "\u060C \u0623\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "5y + 2 = 12" })
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "5y + 2 = 12" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
           "\u0646\u062D\u0644: ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "5y = 10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "5y = 10" }),
           "\u060C \u0625\u0630\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "y = 2" })
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "y = 2" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
           "\u0646\u0639\u0648\u062F \u0625\u0644\u0649 \u0627\u0644\u062A\u0639\u0648\u064A\u0636: ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "x = 2 + 1 = 3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "x = 2 + 1 = 3" }),
           "\u060C \u0641\u0627\u0644\u062D\u0644 \u0647\u0648 \u0627\u0644\u0632\u0648\u062C ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "(3 ; 2)" })
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "(3 ; 2)" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
           "\u0646\u062A\u062D\u0642\u0642 \u0641\u064A \u0627\u0644\u0623\u0648\u0644\u0649: ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "2 \xD7 3 + 3 \xD7 2 = 6 + 6 = 12" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "2 \xD7 3 + 3 \xD7 2 = 6 + 6 = 12" }),
           "\u060C \u0648\u0641\u064A \u0627\u0644\u062B\u0627\u0646\u064A\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "3 \u2212 2 = 1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "3 \u2212 2 = 1" }),
           "\u060C \u0641\u0627\u0644\u062D\u0644 \u0645\u0636\u0628\u0648\u0637."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
           "\u0628\u064A\u0627\u0646\u064A\u0627\u064B: \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u062A\u0627\u0646 \u0645\u0633\u062A\u0642\u064A\u0645\u0627\u0646 \u064A\u062A\u0642\u0627\u0637\u0639\u0627\u0646 \u0641\u064A \u0627\u0644\u0646\u0642\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "(3 ; 2)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "(3 ; 2)" }),
           "\u060C \u0648\u0647\u064A \u0627\u0644\u062D\u0644 \u0627\u0644\u0648\u062D\u064A\u062F \u0644\u0644\u062C\u0645\u0644\u0629."
         ] })
       ]
@@ -15329,114 +15657,114 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
           "\u062D\u0644 \u0628\u0627\u0644\u062A\u0639\u0648\u064A\u0636 \u0627\u0644\u062C\u0645\u0644\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "x + y = 7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "x + y = 7" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "x \u2212 y = 1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "x \u2212 y = 1" }),
             "."
           ] }),
           " \u0645\u0627 \u0642\u064A\u0645\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "x" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "x" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
           "\u0627\u0633\u062A\u062E\u0631\u062C ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "x = 7 \u2212 y" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "x = 7 \u2212 y" }),
           " \u0648\u0639\u0648\u0651\u0636 \u0641\u064A \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629 \u0627\u0644\u062B\u0627\u0646\u064A\u0629."
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "x = 7 \u2212 y" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "x = 7 \u2212 y" }),
           "\u060C \u0648\u0628\u0627\u0644\u062A\u0639\u0648\u064A\u0636: ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "7 \u2212 y \u2212 y = 1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "7 \u2212 y \u2212 y = 1" }),
           " \u0623\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "2y = 6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "2y = 6" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "y = 3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "y = 3" }),
           "\u060C \u062B\u0645 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "x = 4" })
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "x = 4" })
         ] }),
         accept: ["4", "\u0627\u0631\u0628\u0639\u0629"],
         target: "4"
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
           "\u062D\u0644 \u0628\u0627\u0644\u062C\u0645\u0639 \u0627\u0644\u062C\u0645\u0644\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "2x + y = 11" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "2x + y = 11" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "3x \u2212 y = 9" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "3x \u2212 y = 9" }),
             "."
           ] }),
           " \u0645\u0627 \u0642\u064A\u0645\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "y" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "y" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_jsx_runtime36.Fragment, { children: "\u0627\u0644\u0645\u0639\u0627\u0645\u0644\u0627\u0646 \u0645\u062A\u0639\u0627\u0643\u0633\u0627\u0646\u060C \u0641\u0627\u062C\u0645\u0639 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646 \u0645\u0628\u0627\u0634\u0631\u0629." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_jsx_runtime37.Fragment, { children: "\u0627\u0644\u0645\u0639\u0627\u0645\u0644\u0627\u0646 \u0645\u062A\u0639\u0627\u0643\u0633\u0627\u0646\u060C \u0641\u0627\u062C\u0645\u0639 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646 \u0645\u0628\u0627\u0634\u0631\u0629." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
           "\u0628\u0627\u0644\u062C\u0645\u0639: ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "5x = 20" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "5x = 20" }),
           " \u0623\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "x = 4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "x = 4" }),
           "\u060C \u0648\u0645\u0646 \u0627\u0644\u0623\u0648\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "y = 11 \u2212 8 = 3" })
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "y = 11 \u2212 8 = 3" })
         ] }),
         accept: ["3", "\u062B\u0644\u0627\u062B\u0629"],
         target: "3"
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
           "\u062D\u0644 \u0627\u0644\u062C\u0645\u0644\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "y = 2x" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "y = 2x" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "x + y = 9" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "x + y = 9" }),
             "."
           ] }),
           " \u0645\u0627 \u0642\u064A\u0645\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "y" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "y" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
           "\u0639\u0648\u0651\u0636 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "y" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "y" }),
           " \u0628\u0642\u064A\u0645\u062A\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "2x" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "2x" }),
           " \u0641\u064A \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629 \u0627\u0644\u062B\u0627\u0646\u064A\u0629."
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "x + 2x = 9" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "x + 2x = 9" }),
           " \u0623\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "3x = 9" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "3x = 9" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "x = 3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "x = 3" }),
           "\u060C \u062B\u0645 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "y = 6" })
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "y = 6" })
         ] }),
         accept: ["6", "\u0633\u062A\u0629"],
         target: "6"
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
           "\u062C\u0645\u0644\u0629 \u0645\u0639\u0627\u062F\u0644\u062A\u0627\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "y = 2x + 1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "y = 2x + 1" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "y = 2x \u2212 3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "y = 2x \u2212 3" }),
             "."
           ] }),
           " \u0645\u0627 \u0639\u062F\u062F \u062D\u0644\u0648\u0644\u0647\u0627\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_jsx_runtime36.Fragment, { children: "\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u0627\u0646 \u0644\u0647\u0645\u0627 \u0627\u0644\u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u0645\u0648\u062C\u0651\u0647 \u0646\u0641\u0633\u0647\u060C \u0641\u0645\u0627 \u0639\u0644\u0627\u0642\u062A\u0647\u0645\u0627\u061F" }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_jsx_runtime37.Fragment, { children: "\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u0627\u0646 \u0644\u0647\u0645\u0627 \u0627\u0644\u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u0645\u0648\u062C\u0651\u0647 \u0646\u0641\u0633\u0647\u060C \u0641\u0645\u0627 \u0639\u0644\u0627\u0642\u062A\u0647\u0645\u0627\u061F" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
           "\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u0627\u0646 \u0645\u062A\u0648\u0627\u0632\u064A\u0627\u0646 \u0644\u0623\u0646 \u0627\u0644\u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u0645\u0648\u062C\u0651\u0647 \u0648\u0627\u062D\u062F \u0648\u0647\u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "2" }),
           "\u060C \u0641\u0644\u0627 \u064A\u062A\u0642\u0627\u0637\u0639\u0627\u0646\u060C \u0641\u0644\u0644\u062C\u0645\u0644\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "0" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "0" }),
           " \u062D\u0644."
         ] }),
         accept: ["0", "\u0635\u0641\u0631", "\u0644\u0627 \u062D\u0644", "\u0644\u0627 \u064A\u0648\u062C\u062F \u062D\u0644"],
@@ -15444,34 +15772,34 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
           "\u062B\u0645\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "4" }),
           " \u0623\u0642\u0644\u0627\u0645 \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "3" }),
           " \u062F\u0641\u0627\u062A\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "26" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "26" }),
           " \u062F\u0648\u0644\u0627\u0631\u0627\u064B\u060C \u0648\u062B\u0645\u0646 \u0642\u0644\u0645 \u0648\u062F\u0641\u062A\u0631 \u0645\u0639\u0627\u064B ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "7" }),
           " \u062F\u0648\u0644\u0627\u0631\u0627\u062A. \u0645\u0627 \u062B\u0645\u0646 \u0627\u0644\u0642\u0644\u0645 \u0627\u0644\u0648\u0627\u062D\u062F \u0628\u0627\u0644\u062F\u0648\u0644\u0627\u0631\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
           "\u0627\u0643\u062A\u0628 \u0627\u0644\u062C\u0645\u0644\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "4p + 3c = 26" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "4p + 3c = 26" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "p + c = 7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "p + c = 7" }),
           "\u060C \u062B\u0645 \u0627\u0633\u062A\u062E\u0631\u062C ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "c" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "c" }),
           " \u0648\u0639\u0648\u0651\u0636."
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "c = 7 \u2212 p" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "c = 7 \u2212 p" }),
           "\u060C \u0648\u0628\u0627\u0644\u062A\u0639\u0648\u064A\u0636: ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "4p + 21 \u2212 3p = 26" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "4p + 21 \u2212 3p = 26" }),
           "\u060C \u0625\u0630\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "p = 5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "p = 5" }),
           " \u062F\u0648\u0644\u0627\u0631\u0627\u062A\u060C \u0648\u0627\u0644\u062F\u0641\u062A\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(F2, { children: "2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "2" }),
           " \u062F\u0648\u0644\u0627\u0631\u0627\u0646."
         ] }),
         accept: ["5", "\u062E\u0645\u0633\u0629"],
@@ -15479,11 +15807,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
     ],
     examIncluded: false,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_jsx_runtime36.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062A\u0627\u0633\u0639\u0629 \u0644\u064A\u0633\u062A \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_jsx_runtime37.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062A\u0627\u0633\u0639\u0629 \u0644\u064A\u0633\u062A \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
   };
 
   // src/units/m10.tsx
-  var import_jsx_runtime37 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime38 = __toESM(require_jsx_runtime());
   var m10 = {
     title: "\u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628 \u0648\u0627\u0644\u0623\u0634\u0639\u0629",
     fact: "\u0631\u064A\u0627\u0636\u064A\u0627\u062A \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 10 \xB7 Translations et vecteurs",
@@ -15491,292 +15819,292 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     examDuration: "\u0633\u0627\u0639\u062A\u0627\u0646",
     intro: "\u062A\u062A\u0639\u0631\u0641 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0639\u0644\u0649 \u0627\u0644\u0634\u0639\u0627\u0639 \u0648\u0639\u0644\u0649 \u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628\u060C \u0648\u0639\u0644\u0649 \u062A\u0633\u0627\u0648\u064A \u0634\u0639\u0627\u0639\u064A\u0646 \u0648\u0645\u062C\u0645\u0648\u0639\u0647\u0645\u0627\u060C \u0648\u0639\u0644\u0649 \u0625\u062D\u062F\u0627\u062B\u064A\u064A \u0634\u0639\u0627\u0639 \u0641\u064A \u0645\u0639\u0644\u0645. \u0648\u062A\u0646\u062A\u0647\u064A \u0628\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
     terms: [
-      { name: "\u0627\u0644\u0634\u0639\u0627\u0639", sym: "AB", def: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+      { name: "\u0627\u0644\u0634\u0639\u0627\u0639", sym: "AB", def: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
         "\u0627\u0644\u0645\u064F\u062A\u062C\u0647 \u0627\u0644\u0630\u064A \u0645\u0628\u062F\u0624\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "A" }),
         " \u0648\u0646\u0647\u0627\u064A\u062A\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "B" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "B" }),
         "\u060C \u0648\u0644\u0647 \u0627\u062A\u062C\u0627\u0647 \u0648\u062C\u0647\u0629 \u0648\u0637\u0648\u0644."
       ] }) },
-      { name: "\u0637\u0648\u0644 \u0634\u0639\u0627\u0639", sym: "AB", def: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+      { name: "\u0637\u0648\u0644 \u0634\u0639\u0627\u0639", sym: "AB", def: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
         "\u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0628\u064A\u0646 \u0645\u0628\u062F\u0626\u0647 \u0648\u0646\u0647\u0627\u064A\u062A\u0647\u060C \u0623\u064A \u0637\u0648\u0644 \u0627\u0644\u0642\u0637\u0639\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "[AB]" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "[AB]" }),
           "."
         ] })
       ] }) },
-      { name: "\u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628", def: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+      { name: "\u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628", def: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
         "\u062A\u062D\u0648\u064A\u0644 \u064A\u0646\u0642\u0644 \u0643\u0644 \u0646\u0642\u0637\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "M" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "M" }),
         " \u0625\u0644\u0649 \u0646\u0642\u0637\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "M\u2032" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "M\u2032" }),
         " \u0628\u062D\u064A\u062B ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "MM\u2032 = u" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "MM\u2032 = u" }),
         "\u060C \u062D\u064A\u062B ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "u" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "u" }),
         " \u0634\u0639\u0627\u0639 \u062B\u0627\u0628\u062A."
       ] }) },
       { name: "\u0634\u0639\u0627\u0639 \u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628", sym: "u", def: "\u0627\u0644\u0634\u0639\u0627\u0639 \u0627\u0644\u0630\u064A \u064A\u062D\u062F\u062F \u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628: \u0627\u062A\u062C\u0627\u0647\u0647 \u0648\u062C\u0647\u062A\u0647 \u0648\u0637\u0648\u0644\u0647." },
-      { name: "\u062A\u0633\u0627\u0648\u064A \u0634\u0639\u0627\u0639\u064A\u0646", def: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+      { name: "\u062A\u0633\u0627\u0648\u064A \u0634\u0639\u0627\u0639\u064A\u0646", def: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
         "\u064A\u0643\u0648\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "AB = CD" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "AB = CD" }),
         " \u0625\u0630\u0627 \u0643\u0627\u0646 \u0644\u0647\u0645\u0627 \u0627\u0644\u0637\u0648\u0644 \u0646\u0641\u0633\u0647 \u0648\u0627\u0644\u0627\u062A\u062C\u0627\u0647 \u0646\u0641\u0633\u0647 \u0648\u0627\u0644\u062C\u0647\u0629 \u0646\u0641\u0633\u0647\u0627."
       ] }) },
-      { name: "\u0639\u0644\u0627\u0642\u0629 \u0634\u0627\u0644", def: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+      { name: "\u0639\u0644\u0627\u0642\u0629 \u0634\u0627\u0644", def: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
         "\u0644\u0643\u0644 \u062B\u0644\u0627\u062B \u0646\u0642\u0627\u0637 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "A" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "B" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "B" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "C" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "C" }),
         ": ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "AB + BC = AC" })
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "AB + BC = AC" })
       ] }) },
-      { name: "\u0627\u0644\u0634\u0639\u0627\u0639 \u0627\u0644\u0645\u0639\u0627\u0643\u0633", def: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "\u2212AB = BA" }),
+      { name: "\u0627\u0644\u0634\u0639\u0627\u0639 \u0627\u0644\u0645\u0639\u0627\u0643\u0633", def: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "\u2212AB = BA" }),
         ": \u0627\u0644\u0634\u0639\u0627\u0639 \u0646\u0641\u0633\u0647 \u0641\u064A \u0627\u0644\u0627\u062A\u062C\u0627\u0647 \u0648\u0627\u0644\u0637\u0648\u0644\u060C \u0645\u0639 \u062C\u0647\u0629 \u0645\u0639\u0627\u0643\u0633\u0629."
       ] }) },
-      { name: "\u0625\u062D\u062F\u0627\u062B\u064A\u0627 \u0634\u0639\u0627\u0639", def: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+      { name: "\u0625\u062D\u062F\u0627\u062B\u064A\u0627 \u0634\u0639\u0627\u0639", def: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
         "\u0625\u0630\u0627 \u0643\u0627\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "A(x_A ; y_A)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "A(x_A ; y_A)" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "B(x_B ; y_B)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "B(x_B ; y_B)" }),
         " \u0641\u0625\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "AB(x_B \u2212 x_A ; y_B \u2212 y_A)" })
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "AB(x_B \u2212 x_A ; y_B \u2212 y_A)" })
       ] }) }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_jsx_runtime37.Fragment, { children: "\u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628 \u064A\u062D\u0641\u0638 \u0627\u0644\u0623\u0637\u0648\u0627\u0644 \u0648\u0627\u0644\u062A\u0648\u0627\u0632\u064A \u0648\u0627\u0644\u0632\u0648\u0627\u064A\u0627\u060C \u0648\u064A\u062D\u0648\u0651\u0644 \u0645\u0633\u062A\u0642\u064A\u0645\u0627\u064B \u0625\u0644\u0649 \u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0648\u0627\u0632\u064A\u0647." }),
-      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(import_jsx_runtime38.Fragment, { children: "\u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628 \u064A\u062D\u0641\u0638 \u0627\u0644\u0623\u0637\u0648\u0627\u0644 \u0648\u0627\u0644\u062A\u0648\u0627\u0632\u064A \u0648\u0627\u0644\u0632\u0648\u0627\u064A\u0627\u060C \u0648\u064A\u062D\u0648\u0651\u0644 \u0645\u0633\u062A\u0642\u064A\u0645\u0627\u064B \u0625\u0644\u0649 \u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0648\u0627\u0632\u064A\u0647." }),
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
         "\u0625\u0630\u0627 \u0643\u0627\u0646\u062A ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "M\u2032" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "M\u2032" }),
         " \u0635\u0648\u0631\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "M" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "M" }),
         " \u0628\u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628 \u0627\u0644\u0630\u064A \u0634\u0639\u0627\u0639\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "u" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "u" }),
         " \u0641\u0625\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "MM\u2032 = u" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "MM\u2032 = u" }),
         "\u060C \u0648\u0644\u0643\u0644 \u0646\u0642\u0637\u0629 \u0627\u0644\u0635\u0648\u0631\u0629 \u0646\u0641\u0633\u0647\u0627 \u0628\u0627\u0644\u0634\u0639\u0627\u0639 \u0646\u0641\u0633\u0647."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "AB = CD" }),
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "AB = CD" }),
         " \u064A\u0643\u0627\u0641\u0626 \u0623\u0646 \u0627\u0644\u0631\u0628\u0627\u0639\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "ABDC" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "ABDC" }),
         " \u0645\u062A\u0648\u0627\u0632\u064A \u0623\u0636\u0644\u0627\u0639\u060C \u0623\u064A \u0623\u0646 \u0627\u0644\u0642\u0637\u0639\u062A\u064A\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "[AB]" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "[AB]" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "[CD]" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "[CD]" }),
         " \u0645\u062A\u0648\u0627\u0632\u064A\u062A\u0627\u0646 \u0648\u0645\u062A\u0633\u0627\u0648\u064A\u062A\u0627\u0646 \u0641\u064A \u0627\u0644\u0637\u0648\u0644."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
         "\u0639\u0644\u0627\u0642\u0629 \u0634\u0627\u0644: ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "AB + BC = AC" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "AB + BC = AC" }),
         "\u060C \u0648\u0646\u0633\u062A\u0639\u0645\u0644\u0647\u0627 \u0644\u062C\u0645\u0639 \u0634\u0639\u0627\u0639\u064A\u0646 \u0645\u062A\u062A\u0627\u0644\u064A\u064A\u0646."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
         "\u0625\u062D\u062F\u0627\u062B\u064A\u0627 \u0627\u0644\u0634\u0639\u0627\u0639 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "AB" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "AB" }),
         " \u0647\u0645\u0627 \u0627\u0644\u0641\u0631\u0642 \u0628\u064A\u0646 \u0625\u062D\u062F\u0627\u062B\u064A\u064A \u0646\u0647\u0627\u064A\u062A\u0647 \u0648\u0645\u0628\u062F\u0626\u0647: ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "(x_B \u2212 x_A ; y_B \u2212 y_A)" })
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "(x_B \u2212 x_A ; y_B \u2212 y_A)" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
         "\u0635\u0648\u0631\u0629 \u0627\u0644\u0646\u0642\u0637\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "M(x ; y)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "M(x ; y)" }),
         " \u0628\u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628 \u0627\u0644\u0630\u064A \u0634\u0639\u0627\u0639\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "u(a ; b)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "u(a ; b)" }),
         " \u0647\u064A \u0627\u0644\u0646\u0642\u0637\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "M\u2032(x + a ; y + b)" })
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "M\u2032(x + a ; y + b)" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_jsx_runtime37.Fragment, { children: "\u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628 \u0644\u0627 \u064A\u063A\u064A\u0651\u0631 \u0627\u0644\u0627\u062A\u062C\u0627\u0647: \u0635\u0648\u0631\u0629 \u0645\u0633\u062A\u0642\u064A\u0645 \u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0648\u0627\u0632\u064A\u0647\u060C \u0648\u0635\u0648\u0631\u0629 \u0642\u0637\u0639\u0629 \u0642\u0637\u0639\u0629 \u0645\u0633\u0627\u0648\u064A\u0629 \u0644\u0647\u0627 \u0641\u064A \u0627\u0644\u0637\u0648\u0644." })
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(import_jsx_runtime38.Fragment, { children: "\u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628 \u0644\u0627 \u064A\u063A\u064A\u0651\u0631 \u0627\u0644\u0627\u062A\u062C\u0627\u0647: \u0635\u0648\u0631\u0629 \u0645\u0633\u062A\u0642\u064A\u0645 \u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0648\u0627\u0632\u064A\u0647\u060C \u0648\u0635\u0648\u0631\u0629 \u0642\u0637\u0639\u0629 \u0642\u0637\u0639\u0629 \u0645\u0633\u0627\u0648\u064A\u0629 \u0644\u0647\u0627 \u0641\u064A \u0627\u0644\u0637\u0648\u0644." })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
         "\u0641\u064A \u0645\u0639\u0644\u0645\u060C ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "A(1 ; 2)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "A(1 ; 2)" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "B(4 ; 3)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "B(4 ; 3)" }),
           "."
         ] }),
         " \u0644\u064A\u0643\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "u = AB" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "u = AB" }),
         "\u060C \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "M(2 ; 0)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "M(2 ; 0)" }),
           "."
         ] }),
         " \u0645\u0627 \u0625\u062D\u062F\u0627\u062B\u064A\u0627 \u0627\u0644\u0634\u0639\u0627\u0639 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "u" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "u" }),
         "\u061F \u0648\u0645\u0627 \u0635\u0648\u0631\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "M" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "M" }),
         " \u0628\u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628 \u0627\u0644\u0630\u064A \u0634\u0639\u0627\u0639\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "u" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "u" }),
         "\u061F \u0648\u0645\u0627 \u0635\u0648\u0631\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "A" }),
         "\u061F"
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
           "\u0646\u062D\u0633\u0628 \u0625\u062D\u062F\u0627\u062B\u064A\u064A \u0627\u0644\u0634\u0639\u0627\u0639: ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "AB(4 \u2212 1 ; 3 \u2212 2) = AB(3 ; 1)" })
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "AB(4 \u2212 1 ; 3 \u2212 2) = AB(3 ; 1)" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
           "\u0625\u0630\u0646 \u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628 \u064A\u0632\u064A\u062D \u0643\u0644 \u0646\u0642\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "3" }),
           " \u0639\u0644\u0649 \u0645\u062D\u0648\u0631 \u0627\u0644\u0641\u0648\u0627\u0635\u0644 \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "1" }),
           " \u0639\u0644\u0649 \u0645\u062D\u0648\u0631 \u0627\u0644\u062A\u0631\u0627\u062A\u064A\u0628."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
           "\u0635\u0648\u0631\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "M(2 ; 0)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "M(2 ; 0)" }),
           " \u0647\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "M\u2032(2 + 3 ; 0 + 1) = M\u2032(5 ; 1)" })
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "M\u2032(2 + 3 ; 0 + 1) = M\u2032(5 ; 1)" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
           "\u0646\u062A\u062D\u0642\u0642: ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "MM\u2032(5 \u2212 2 ; 1 \u2212 0) = MM\u2032(3 ; 1)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "MM\u2032(5 \u2212 2 ; 1 \u2212 0) = MM\u2032(3 ; 1)" }),
           "\u060C \u0648\u0647\u0648 \u064A\u0633\u0627\u0648\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "u" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "u" }),
           "\u060C \u0641\u0627\u0644\u0635\u0648\u0631\u0629 \u0645\u0636\u0628\u0648\u0637\u0629."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
           "\u0635\u0648\u0631\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "A" }),
           " \u0628\u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628 \u0646\u0641\u0633\u0647 \u0647\u064A \u0627\u0644\u0646\u0642\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "A\u2032" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "A\u2032" }),
           " \u0627\u0644\u062A\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "AA\u2032 = AB" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "AA\u2032 = AB" }),
           "\u060C \u0641\u0647\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "B" }),
           " \u0646\u0641\u0633\u0647\u0627."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
           "\u0648\u0628\u0639\u0644\u0627\u0642\u0629 \u0634\u0627\u0644: ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "AB + BM\u2032 = AM\u2032" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "AB + BM\u2032 = AM\u2032" }),
           "\u060C \u0641\u0627\u0644\u0646\u0642\u0627\u0637 \u062A\u062D\u0642\u0642 \u0627\u0644\u062C\u0645\u0639 \u0646\u0641\u0633\u0647."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
           "\u0648\u0644\u0648 \u0643\u0627\u0646\u062A ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "C(1 ; 5)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "C(1 ; 5)" }),
           " \u0641\u0635\u0648\u0631\u062A\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "C\u2032(1 + 3 ; 5 + 1) = C\u2032(4 ; 6)" })
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "C\u2032(1 + 3 ; 5 + 1) = C\u2032(4 ; 6)" })
         ] })
       ]
     },
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
           "\u0625\u0630\u0627 \u0643\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "A(2 ; 1)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "A(2 ; 1)" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "B(5 ; 5)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "B(5 ; 5)" }),
           "\u060C \u0641\u0645\u0627 \u0641\u0627\u0635\u0644\u0629 \u0627\u0644\u0634\u0639\u0627\u0639 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "AB" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "AB" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
           "\u0641\u0627\u0635\u0644\u0629 \u0627\u0644\u0634\u0639\u0627\u0639 \u0647\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "x_B \u2212 x_A" })
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "x_B \u2212 x_A" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "AB(5 \u2212 2 ; 5 \u2212 1) = AB(3 ; 4)" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "AB(5 \u2212 2 ; 5 \u2212 1) = AB(3 ; 4)" }),
           "\u060C \u0641\u0627\u0644\u0641\u0627\u0635\u0644\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "3" }),
           " \u0648\u0627\u0644\u062A\u0631\u062A\u064A\u0628\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "4" })
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "4" })
         ] }),
         accept: ["3"],
         target: "3"
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
           "\u0627\u0644\u0646\u0642\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "M(1 ; 2)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "M(1 ; 2)" }),
           " \u0648\u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628 \u0627\u0644\u0630\u064A \u0634\u0639\u0627\u0639\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "u(2 ; 3)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "u(2 ; 3)" }),
             "."
           ] }),
           " \u0645\u0627 \u062A\u0631\u062A\u064A\u0628\u0629 \u0635\u0648\u0631\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "M" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "M" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
           "\u0627\u062C\u0645\u0639 \u0627\u0644\u062A\u0631\u062A\u064A\u0628\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "2" }),
           " \u0648\u0627\u0644\u062A\u0631\u062A\u064A\u0628\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "3" }),
             "."
           ] })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "M\u2032(1 + 2 ; 2 + 3) = M\u2032(3 ; 5)" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "M\u2032(1 + 2 ; 2 + 3) = M\u2032(3 ; 5)" }),
           "\u060C \u0641\u0627\u0644\u062A\u0631\u062A\u064A\u0628\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "5" })
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "5" })
         ] }),
         accept: ["5"],
         target: "5"
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
           "\u0628\u062D\u0633\u0628 \u0639\u0644\u0627\u0642\u0629 \u0634\u0627\u0644\u060C \u0645\u0627 \u0627\u0644\u0634\u0639\u0627\u0639 \u0627\u0644\u0630\u064A \u064A\u0633\u0627\u0648\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "AB + BC" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "AB + BC" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_jsx_runtime37.Fragment, { children: "\u0646\u0647\u0627\u064A\u0629 \u0627\u0644\u0634\u0639\u0627\u0639 \u0627\u0644\u0623\u0648\u0644 \u0647\u064A \u0645\u0628\u062F\u0623 \u0627\u0644\u062B\u0627\u0646\u064A." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "AB + BC = AC" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(import_jsx_runtime38.Fragment, { children: "\u0646\u0647\u0627\u064A\u0629 \u0627\u0644\u0634\u0639\u0627\u0639 \u0627\u0644\u0623\u0648\u0644 \u0647\u064A \u0645\u0628\u062F\u0623 \u0627\u0644\u062B\u0627\u0646\u064A." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "AB + BC = AC" }),
           "\u060C \u0644\u0623\u0646 \u0627\u0644\u0646\u0642\u0637\u062A\u064A\u0646 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u062A\u064A\u0646 \u062A\u064F\u062D\u0630\u0641\u0627\u0646."
         ] }),
         accept: ["AC", "ac"]
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
           "\u0625\u0630\u0627 \u0643\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "AB = CD" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "AB = CD" }),
           "\u060C \u0641\u0645\u0627 \u0646\u0648\u0639 \u0627\u0644\u0631\u0628\u0627\u0639\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "ABDC" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "ABDC" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_jsx_runtime37.Fragment, { children: "\u0642\u0637\u0639\u062A\u0627\u0646 \u0645\u062A\u0648\u0627\u0632\u064A\u062A\u0627\u0646 \u0648\u0645\u062A\u0633\u0627\u0648\u064A\u062A\u0627\u0646 \u0641\u064A \u0627\u0644\u0637\u0648\u0644." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(import_jsx_runtime38.Fragment, { children: "\u0642\u0637\u0639\u062A\u0627\u0646 \u0645\u062A\u0648\u0627\u0632\u064A\u062A\u0627\u0646 \u0648\u0645\u062A\u0633\u0627\u0648\u064A\u062A\u0627\u0646 \u0641\u064A \u0627\u0644\u0637\u0648\u0644." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
           "\u0627\u0644\u0631\u0628\u0627\u0639\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "ABDC" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "ABDC" }),
           " \u0645\u062A\u0648\u0627\u0632\u064A \u0623\u0636\u0644\u0627\u0639\u060C \u0644\u0623\u0646 \u0636\u0644\u0639\u064A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "[AB]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "[AB]" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "[CD]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "[CD]" }),
           " \u0645\u062A\u0648\u0627\u0632\u064A\u0627\u0646 \u0648\u0645\u062A\u0633\u0627\u0648\u064A\u0627\u0646."
         ] }),
         accept: ["\u0645\u062A\u0648\u0627\u0632\u064A \u0623\u0636\u0644\u0627\u0639", "\u0645\u062A\u0648\u0627\u0632\u064A \u0627\u0636\u0644\u0627\u0639", "\u0645\u062A\u0648\u0627\u0632\u064A \u0627\u0644\u0627\u0636\u0644\u0627\u0639", "parallelogramme"]
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
           "\u0645\u0627 \u0627\u0644\u0634\u0639\u0627\u0639 \u0627\u0644\u0645\u0639\u0627\u0643\u0633 \u0644\u0644\u0634\u0639\u0627\u0639 ",
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "AB" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "AB" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_jsx_runtime37.Fragment, { children: "\u0627\u0644\u062C\u0647\u0629 \u062A\u0646\u0642\u0644\u0628\u060C \u0648\u0627\u0644\u0645\u0628\u062F\u0623 \u064A\u0635\u064A\u0631 \u0627\u0644\u0646\u0647\u0627\u064A\u0629." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(F2, { children: "\u2212AB = BA" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(import_jsx_runtime38.Fragment, { children: "\u0627\u0644\u062C\u0647\u0629 \u062A\u0646\u0642\u0644\u0628\u060C \u0648\u0627\u0644\u0645\u0628\u062F\u0623 \u064A\u0635\u064A\u0631 \u0627\u0644\u0646\u0647\u0627\u064A\u0629." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "\u2212AB = BA" }),
           ": \u0627\u0644\u0634\u0639\u0627\u0639 \u0646\u0641\u0633\u0647 \u0641\u064A \u0627\u0644\u0627\u062A\u062C\u0627\u0647 \u0648\u0627\u0644\u0637\u0648\u0644\u060C \u0648\u062C\u0647\u062A\u0647 \u0645\u0639\u0627\u0643\u0633\u0629."
         ] }),
         accept: ["BA", "ba"]
       }
     ],
     examIncluded: false,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_jsx_runtime37.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u0639\u0627\u0634\u0631\u0629 \u0644\u064A\u0633\u062A \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(import_jsx_runtime38.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u0639\u0627\u0634\u0631\u0629 \u0644\u064A\u0633\u062A \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
   };
 
   // src/units/m11.tsx
-  var import_jsx_runtime38 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime39 = __toESM(require_jsx_runtime());
   var m11 = {
     title: "\u0627\u0644\u0633\u0644\u0627\u0633\u0644 \u0627\u0644\u0625\u062D\u0635\u0627\u0626\u064A\u0629",
     fact: "\u0631\u064A\u0627\u0636\u064A\u0627\u062A \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 11 \xB7 Relev\xE9s statistiques",
@@ -15790,10 +16118,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0627\u0644\u062A\u0643\u0631\u0627\u0631", def: "\u0639\u062F\u062F \u0627\u0644\u0623\u0641\u0631\u0627\u062F \u0627\u0644\u0630\u064A\u0646 \u064A\u062D\u0645\u0644\u0648\u0646 \u0642\u064A\u0645\u0629 \u0645\u0639\u064A\u0651\u0646\u0629 \u0645\u0646 \u0627\u0644\u0645\u064A\u0632\u0629." },
       { name: "\u0627\u0644\u062A\u0643\u0631\u0627\u0631 \u0627\u0644\u0646\u0633\u0628\u064A", def: "\u062E\u0627\u0631\u062C \u0642\u0633\u0645\u0629 \u062A\u0643\u0631\u0627\u0631 \u0627\u0644\u0642\u064A\u0645\u0629 \u0639\u0644\u0649 \u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u062A\u0643\u0631\u0627\u0631\u0627\u062A\u060C \u0648\u064A\u064F\u0643\u062A\u0628 \u0646\u0633\u0628\u0629 \u0645\u0626\u0648\u064A\u0629 \u0625\u0630\u0627 \u0636\u0631\u0628\u0646\u0627\u0647 \u0641\u064A \u0645\u0626\u0629." },
       { name: "\u0627\u0644\u062A\u0643\u0631\u0627\u0631 \u0627\u0644\u0645\u062A\u062C\u0645\u0639", def: "\u0645\u062C\u0645\u0648\u0639 \u062A\u0643\u0631\u0627\u0631\u0627\u062A \u0627\u0644\u0642\u064A\u0645 \u0627\u0644\u0623\u0635\u063A\u0631 \u0645\u0646 \u0642\u064A\u0645\u0629 \u0645\u0639\u064A\u0651\u0646\u0629 \u0623\u0648 \u0627\u0644\u0645\u0633\u0627\u0648\u064A\u0629 \u0644\u0647\u0627." },
-      { name: "\u0627\u0644\u0645\u062A\u0648\u0633\u0637", def: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+      { name: "\u0627\u0644\u0645\u062A\u0648\u0633\u0637", def: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
         "\u0645\u062C\u0645\u0648\u0639 \u062C\u062F\u0627\u0621\u0627\u062A \u0643\u0644 \u0642\u064A\u0645\u0629 \u0641\u064A \u062A\u0643\u0631\u0627\u0631\u0647\u0627 \u0645\u0642\u0633\u0648\u0645\u0627\u064B \u0639\u0644\u0649 \u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u062A\u0643\u0631\u0627\u0631\u0627\u062A ",
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "N" }),
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "N" }),
           "."
         ] })
       ] }) },
@@ -15801,105 +16129,105 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0627\u0644\u0645\u062F\u0649", def: "\u0627\u0644\u0641\u0631\u0642 \u0628\u064A\u0646 \u0623\u0643\u0628\u0631 \u0642\u064A\u0645\u0629 \u0641\u064A \u0627\u0644\u0633\u0644\u0633\u0644\u0629 \u0648\u0623\u0635\u063A\u0631 \u0642\u064A\u0645\u0629 \u0641\u064A\u0647\u0627." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(import_jsx_runtime38.Fragment, { children: "\u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u062A\u0643\u0631\u0627\u0631\u0627\u062A \u064A\u0633\u0627\u0648\u064A \u0639\u062F\u062F \u0623\u0641\u0631\u0627\u062F \u0627\u0644\u0645\u062C\u062A\u0645\u0639 \u0623\u0648 \u0627\u0644\u0639\u064A\u0646\u0629 \u0627\u0644\u0645\u062F\u0631\u0648\u0633\u0629." }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: "\u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u062A\u0643\u0631\u0627\u0631\u0627\u062A \u064A\u0633\u0627\u0648\u064A \u0639\u062F\u062F \u0623\u0641\u0631\u0627\u062F \u0627\u0644\u0645\u062C\u062A\u0645\u0639 \u0623\u0648 \u0627\u0644\u0639\u064A\u0646\u0629 \u0627\u0644\u0645\u062F\u0631\u0648\u0633\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
         "\u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u062A\u0643\u0631\u0627\u0631\u0627\u062A \u0627\u0644\u0646\u0633\u0628\u064A\u0629 \u064A\u0633\u0627\u0648\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "1" }),
         "\u060C \u0648\u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u0646\u0633\u0628 \u0627\u0644\u0645\u0626\u0648\u064A\u0629 \u064A\u0633\u0627\u0648\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "100" }),
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "100" }),
           "."
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(import_jsx_runtime38.Fragment, { children: "\u0627\u0644\u062A\u0643\u0631\u0627\u0631 \u0627\u0644\u0645\u062A\u062C\u0645\u0639 \u0644\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0623\u062E\u064A\u0631\u0629 \u064A\u0633\u0627\u0648\u064A \u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u062A\u0643\u0631\u0627\u0631\u0627\u062A \u0643\u0644\u0647\u0627." }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: "\u0627\u0644\u062A\u0643\u0631\u0627\u0631 \u0627\u0644\u0645\u062A\u062C\u0645\u0639 \u0644\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0623\u062E\u064A\u0631\u0629 \u064A\u0633\u0627\u0648\u064A \u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u062A\u0643\u0631\u0627\u0631\u0627\u062A \u0643\u0644\u0647\u0627." }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
         "\u0627\u0644\u0645\u062A\u0648\u0633\u0637 \u064A\u0633\u0627\u0648\u064A \u0645\u062C\u0645\u0648\u0639 (\u0627\u0644\u0642\u064A\u0645\u0629 \xD7 \u062A\u0643\u0631\u0627\u0631\u0647\u0627) \u0645\u0642\u0633\u0648\u0645\u0627\u064B \u0639\u0644\u0649 ",
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "N" }),
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "N" }),
         "\u060C \u0648\u0642\u062F \u064A\u0643\u0648\u0646 \u0639\u062F\u062F\u0627\u064B \u063A\u064A\u0631 \u0635\u062D\u064A\u062D."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
         "\u0627\u0644\u0648\u0633\u064A\u0637: \u0646\u0631\u062A\u0628 \u0627\u0644\u0642\u064A\u0645 \u062A\u0635\u0627\u0639\u062F\u064A\u0627\u064B\u061B \u0625\u0630\u0627 \u0643\u0627\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "N" }),
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "N" }),
         " \u0641\u0631\u062F\u064A\u0627\u064B \u0641\u0647\u0648 \u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0648\u0633\u0637\u0649\u060C \u0648\u0625\u0630\u0627 \u0643\u0627\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "N" }),
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "N" }),
         " \u0632\u0648\u062C\u064A\u0627\u064B \u0641\u0647\u0648 \u0645\u0639\u062F\u0651\u0644 \u0627\u0644\u0642\u064A\u0645\u062A\u064A\u0646 \u0627\u0644\u0648\u0633\u0637\u064A\u062A\u064A\u0646."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(import_jsx_runtime38.Fragment, { children: "\u0627\u0644\u0645\u062F\u0649 \u064A\u0633\u0627\u0648\u064A \u0623\u0643\u0628\u0631 \u0642\u064A\u0645\u0629 \u0646\u0627\u0642\u0635 \u0623\u0635\u063A\u0631 \u0642\u064A\u0645\u0629\u060C \u0648\u064A\u0642\u064A\u0633 \u0627\u0646\u062A\u0634\u0627\u0631 \u0627\u0644\u0633\u0644\u0633\u0644\u0629." }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: "\u0627\u0644\u0645\u062F\u0649 \u064A\u0633\u0627\u0648\u064A \u0623\u0643\u0628\u0631 \u0642\u064A\u0645\u0629 \u0646\u0627\u0642\u0635 \u0623\u0635\u063A\u0631 \u0642\u064A\u0645\u0629\u060C \u0648\u064A\u0642\u064A\u0633 \u0627\u0646\u062A\u0634\u0627\u0631 \u0627\u0644\u0633\u0644\u0633\u0644\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
         "\u0627\u0644\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u0626\u0648\u064A\u0629 \u0644\u0642\u064A\u0645\u0629 \u0647\u064A \u062A\u0643\u0631\u0627\u0631\u0647\u0627 \u0627\u0644\u0646\u0633\u0628\u064A \u0645\u0636\u0631\u0648\u0628\u0627\u064B \u0641\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "100" }),
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "100" }),
           "."
         ] })
       ] })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
         "\u0639\u0644\u0627\u0645\u0627\u062A \u0639\u0634\u0631\u0629 \u062A\u0644\u0627\u0645\u064A\u0630: ",
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "8" }),
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "8" }),
         " \u0645\u0631\u062A\u064A\u0646\u060C ",
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "10" }),
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "10" }),
         " \u062E\u0645\u0633 \u0645\u0631\u0627\u062A\u060C ",
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "12" }),
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "12" }),
         " \u062B\u0644\u0627\u062B \u0645\u0631\u0627\u062A. \u0627\u062D\u0633\u0628 \u0627\u0644\u062A\u0643\u0631\u0627\u0631\u0627\u062A \u0627\u0644\u0646\u0633\u0628\u064A\u0629 \u0648\u0627\u0644\u0646\u0633\u0628 \u0627\u0644\u0645\u0626\u0648\u064A\u0629\u060C \u062B\u0645 \u0627\u0644\u0645\u062A\u0648\u0633\u0637 \u0648\u0627\u0644\u0648\u0633\u064A\u0637 \u0648\u0627\u0644\u0645\u062F\u0649."
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
           "\u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u062A\u0643\u0631\u0627\u0631\u0627\u062A: ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "2 + 5 + 3 = 10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "2 + 5 + 3 = 10" }),
           " \u062A\u0644\u0645\u064A\u0630\u0627\u064B."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
           "\u0627\u0644\u062A\u0643\u0631\u0627\u0631\u0627\u062A \u0627\u0644\u0646\u0633\u0628\u064A\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "2/10 = 0,2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "2/10 = 0,2" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "5/10 = 0,5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "5/10 = 0,5" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "3/10 = 0,3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "3/10 = 0,3" }),
           "\u060C \u0648\u0645\u062C\u0645\u0648\u0639\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "1" })
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "1" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
           "\u0627\u0644\u0646\u0633\u0628 \u0627\u0644\u0645\u0626\u0648\u064A\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "20%" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "20%" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "50%" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "50%" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "30%" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "30%" }),
           "\u060C \u0648\u0645\u062C\u0645\u0648\u0639\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "100%" })
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "100%" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
           "\u062C\u062F\u0627\u0621\u0627\u062A \u0627\u0644\u0642\u064A\u0645 \u0641\u064A \u062A\u0643\u0631\u0627\u0631\u0627\u062A\u0647\u0627: ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "8 \xD7 2 = 16" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "8 \xD7 2 = 16" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "10 \xD7 5 = 50" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "10 \xD7 5 = 50" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "12 \xD7 3 = 36" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "12 \xD7 3 = 36" }),
           "\u060C \u0648\u0627\u0644\u0645\u062C\u0645\u0648\u0639 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "102" })
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "102" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
           "\u0627\u0644\u0645\u062A\u0648\u0633\u0637: ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "102 \xF7 10 = 10,2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "102 \xF7 10 = 10,2" }),
           "\u060C \u0648\u0647\u0648 \u0645\u0639\u062F\u0644 \u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062A."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
           "\u0646\u0631\u062A\u0628 \u0627\u0644\u0642\u064A\u0645: ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "8 8 10 10 10 10 10 12 12 12" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "8 8 10 10 10 10 10 12 12 12" }),
             "."
           ] }),
           " \u0627\u0644\u0639\u062F\u062F \u0632\u0648\u062C\u064A\u060C \u0641\u0627\u0644\u0642\u064A\u0645\u062A\u0627\u0646 \u0627\u0644\u0648\u0633\u0637\u064A\u062A\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "10" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "10" }),
           "\u060C \u0641\u0627\u0644\u0648\u0633\u064A\u0637 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "10" })
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "10" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
           "\u0627\u0644\u0645\u062F\u0649: ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "12 \u2212 8 = 4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "12 \u2212 8 = 4" }),
           "\u060C \u0641\u0627\u0644\u0633\u0644\u0633\u0644\u0629 \u0645\u062A\u0642\u0627\u0631\u0628\u0629 \u062D\u0648\u0644 \u0627\u0644\u0645\u062A\u0648\u0633\u0637."
         ] })
       ]
@@ -15907,103 +16235,103 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
           "\u0633\u0644\u0633\u0644\u0629: \u0627\u0644\u0642\u064A\u0645\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "5" }),
           " \u062B\u0644\u0627\u062B \u0645\u0631\u0627\u062A \u0648\u0627\u0644\u0642\u064A\u0645\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "8" }),
           " \u0645\u0631\u062A\u064A\u0646. \u0645\u0627 \u0645\u062A\u0648\u0633\u0637\u0647\u0627\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
           "\u0627\u062C\u0645\u0639 \u0627\u0644\u062C\u062F\u0627\u0621\u0627\u062A ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "5 \xD7 3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "5 \xD7 3" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "8 \xD7 2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "8 \xD7 2" }),
           " \u062B\u0645 \u0627\u0642\u0633\u0645 \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "5" })
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "5" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(import_jsx_runtime38.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "(5 \xD7 3 + 8 \xD7 2) \xF7 5 = (15 + 16) \xF7 5 = 31 \xF7 5 = 6,2" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "(5 \xD7 3 + 8 \xD7 2) \xF7 5 = (15 + 16) \xF7 5 = 31 \xF7 5 = 6,2" }) }),
         accept: ["6.2", "6,2", "31/5"],
         target: "6.2"
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(import_jsx_runtime38.Fragment, { children: "\u0641\u064A \u0627\u0644\u0633\u0644\u0633\u0644\u0629 \u0646\u0641\u0633\u0647\u0627\u060C \u0645\u0627 \u0627\u0644\u0645\u062F\u0649\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(import_jsx_runtime38.Fragment, { children: "\u0627\u0644\u0645\u062F\u0649 \u0647\u0648 \u0627\u0644\u0641\u0631\u0642 \u0628\u064A\u0646 \u0623\u0643\u0628\u0631 \u0642\u064A\u0645\u0629 \u0648\u0623\u0635\u063A\u0631 \u0642\u064A\u0645\u0629." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(import_jsx_runtime38.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "8 \u2212 5 = 3" }) }),
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: "\u0641\u064A \u0627\u0644\u0633\u0644\u0633\u0644\u0629 \u0646\u0641\u0633\u0647\u0627\u060C \u0645\u0627 \u0627\u0644\u0645\u062F\u0649\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: "\u0627\u0644\u0645\u062F\u0649 \u0647\u0648 \u0627\u0644\u0641\u0631\u0642 \u0628\u064A\u0646 \u0623\u0643\u0628\u0631 \u0642\u064A\u0645\u0629 \u0648\u0623\u0635\u063A\u0631 \u0642\u064A\u0645\u0629." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "8 \u2212 5 = 3" }) }),
         accept: ["3"],
         target: "3"
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
           "\u0633\u0644\u0633\u0644\u0629 \u0645\u0631\u062A\u0628\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "3 7 9 12 15" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "3 7 9 12 15" }),
             "."
           ] }),
           " \u0645\u0627 \u0648\u0633\u064A\u0637\u0647\u0627\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(import_jsx_runtime38.Fragment, { children: "\u0627\u0644\u0639\u062F\u062F \u0641\u0631\u062F\u064A\u060C \u0641\u0627\u0644\u0648\u0633\u064A\u0637 \u0647\u0648 \u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0648\u0633\u0637\u0649." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: "\u0627\u0644\u0639\u062F\u062F \u0641\u0631\u062F\u064A\u060C \u0641\u0627\u0644\u0648\u0633\u064A\u0637 \u0647\u0648 \u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0648\u0633\u0637\u0649." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
           "\u0639\u062F\u062F \u0627\u0644\u0642\u064A\u0645 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "5" }),
           "\u060C \u0641\u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0648\u0633\u0637\u0649 \u0647\u064A \u0627\u0644\u062B\u0627\u0644\u062B\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "9" })
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "9" })
         ] }),
         accept: ["9"],
         target: "9"
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
           "\u0633\u0644\u0633\u0644\u0629 \u0641\u064A\u0647\u0627 \u0627\u0644\u0642\u064A\u0645\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "14" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "14" }),
           " \u0633\u062A \u0645\u0631\u0627\u062A \u0645\u0646 \u0623\u0635\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "10" }),
           " \u0623\u0641\u0631\u0627\u062F. \u0645\u0627 \u0627\u0644\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u0626\u0648\u064A\u0629 \u0644\u0647\u0630\u0647 \u0627\u0644\u0642\u064A\u0645\u0629\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
           "\u0627\u0644\u062A\u0643\u0631\u0627\u0631 \u0627\u0644\u0646\u0633\u0628\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "6/10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "6/10" }),
           "\u060C \u062B\u0645 \u0627\u0636\u0631\u0628\u0647 \u0641\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "100" })
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "100" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "6/10 = 0,6" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "6/10 = 0,6" }),
           "\u060C \u0623\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "60%" })
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "60%" })
         ] }),
         accept: ["60", "60%", "0.6", "0,6"],
         target: "60"
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
           "\u0627\u0644\u0642\u064A\u0645\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "10" }),
           " \u0623\u0631\u0628\u0639 \u0645\u0631\u0627\u062A \u0648\u0627\u0644\u0642\u064A\u0645\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "14" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "14" }),
           " \u0633\u062A \u0645\u0631\u0627\u062A. \u0645\u0627 \u0645\u062A\u0648\u0633\u0637 \u0627\u0644\u0633\u0644\u0633\u0644\u0629\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
           "\u0627\u0644\u0645\u062C\u0645\u0648\u0639 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "40 + 84" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "40 + 84" }),
           " \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "10" }),
           " \u0623\u0641\u0631\u0627\u062F."
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(import_jsx_runtime38.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "(10 \xD7 4 + 14 \xD7 6) \xF7 10 = (40 + 84) \xF7 10 = 124 \xF7 10 = 12,4" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "(10 \xD7 4 + 14 \xD7 6) \xF7 10 = (40 + 84) \xF7 10 = 124 \xF7 10 = 12,4" }) }),
         accept: ["12.4", "12,4", "62/5"],
         target: "12.4"
       }
     ],
     examIncluded: false,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(import_jsx_runtime38.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062D\u0627\u062F\u064A\u0629 \u0639\u0634\u0631\u0629 \u0644\u064A\u0633\u062A \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062D\u0627\u062F\u064A\u0629 \u0639\u0634\u0631\u0629 \u0644\u064A\u0633\u062A \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
   };
 
   // src/units/m12.tsx
-  var import_jsx_runtime39 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime40 = __toESM(require_jsx_runtime());
   var m12 = {
     title: "\u0627\u0644\u0645\u062B\u0644\u062B\u0627\u062A \u0627\u0644\u0645\u062A\u0634\u0627\u0628\u0647\u0629",
     fact: "\u0631\u064A\u0627\u0636\u064A\u0627\u062A \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 12 \xB7 Triangles semblables",
@@ -16016,174 +16344,174 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u062D\u0627\u0644\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647 AAA", def: "\u0625\u0630\u0627 \u062A\u0633\u0627\u0648\u062A \u0632\u0627\u0648\u064A\u062A\u0627\u0646 \u0641\u064A \u0645\u062B\u0644\u062B \u0645\u0639 \u0632\u0627\u0648\u064A\u062A\u064A\u0646 \u0641\u064A \u0645\u062B\u0644\u062B \u0622\u062E\u0631 \u0641\u0627\u0644\u0645\u062B\u0644\u062B\u0627\u0646 \u0645\u062A\u0634\u0627\u0628\u0647\u0627\u0646." },
       { name: "\u062D\u0627\u0644\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647 SAS", def: "\u0625\u0630\u0627 \u062A\u0633\u0627\u0648\u062A \u0632\u0627\u0648\u064A\u0629 \u0648\u062A\u0646\u0627\u0633\u0628 \u0627\u0644\u0636\u0644\u0639\u0627\u0646 \u0627\u0644\u0645\u062D\u064A\u0637\u0627\u0646 \u0628\u0647\u0627 \u0641\u064A \u0645\u062B\u0644\u062B\u064A\u0646 \u0641\u0627\u0644\u0645\u062B\u0644\u062B\u0627\u0646 \u0645\u062A\u0634\u0627\u0628\u0647\u0627\u0646." },
       { name: "\u062D\u0627\u0644\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647 SSS", def: "\u0625\u0630\u0627 \u062A\u0646\u0627\u0633\u0628\u062A \u0627\u0644\u0623\u0636\u0644\u0627\u0639 \u0627\u0644\u062B\u0644\u0627\u062B\u0629 \u0641\u064A \u0645\u062B\u0644\u062B \u0645\u0639 \u0646\u0638\u064A\u0631\u0627\u062A\u0647\u0627 \u0641\u064A \u0645\u062B\u0644\u062B \u0622\u062E\u0631 \u0641\u0627\u0644\u0645\u062B\u0644\u062B\u0627\u0646 \u0645\u062A\u0634\u0627\u0628\u0647\u0627\u0646." },
-      { name: "\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u062D\u064A\u0637\u064A\u0646", def: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+      { name: "\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u062D\u064A\u0637\u064A\u0646", def: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
         "\u0646\u0633\u0628\u0629 \u0645\u062D\u064A\u0637\u064A \u0645\u062B\u0644\u062B\u064A\u0646 \u0645\u062A\u0634\u0627\u0628\u0647\u064A\u0646 \u062A\u0633\u0627\u0648\u064A \u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "k" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "k" }),
           "."
         ] })
       ] }) },
-      { name: "\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u0633\u0627\u062D\u062A\u064A\u0646", def: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+      { name: "\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u0633\u0627\u062D\u062A\u064A\u0646", def: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
         "\u0646\u0633\u0628\u0629 \u0645\u0633\u0627\u062D\u062A\u064A \u0645\u062B\u0644\u062B\u064A\u0646 \u0645\u062A\u0634\u0627\u0628\u0647\u064A\u0646 \u062A\u0633\u0627\u0648\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "k\xB2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "k\xB2" }),
         "\u060C \u0623\u064A \u0645\u0631\u0628\u0639 \u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647."
       ] }) }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: "\u064A\u0643\u0641\u064A \u062A\u0633\u0627\u0648\u064A \u0632\u0627\u0648\u064A\u062A\u064A\u0646 \u0644\u062A\u0634\u0627\u0628\u0647 \u0627\u0644\u0645\u062B\u0644\u062B\u064A\u0646\u060C \u0644\u0623\u0646 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u0627\u0644\u062B\u0627\u0644\u062B\u0629 \u062A\u0643\u0648\u0646 \u0645\u062A\u0633\u0627\u0648\u064A\u0629 \u0628\u0627\u0644\u0636\u0631\u0648\u0631\u0629." }),
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u064A\u0643\u0641\u064A \u062A\u0633\u0627\u0648\u064A \u0632\u0627\u0648\u064A\u062A\u064A\u0646 \u0644\u062A\u0634\u0627\u0628\u0647 \u0627\u0644\u0645\u062B\u0644\u062B\u064A\u0646\u060C \u0644\u0623\u0646 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u0627\u0644\u062B\u0627\u0644\u062B\u0629 \u062A\u0643\u0648\u0646 \u0645\u062A\u0633\u0627\u0648\u064A\u0629 \u0628\u0627\u0644\u0636\u0631\u0648\u0631\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
         "\u0641\u064A \u0645\u062B\u0644\u062B\u064A\u0646 \u0645\u062A\u0634\u0627\u0628\u0647\u064A\u0646\u060C \u0627\u0644\u0632\u0648\u0627\u064A\u0627 \u0627\u0644\u0645\u062A\u0646\u0627\u0638\u0631\u0629 \u0645\u062A\u0633\u0627\u0648\u064A\u0629 \u0648\u0627\u0644\u0623\u0636\u0644\u0627\u0639 \u0627\u0644\u0645\u062A\u0646\u0627\u0638\u0631\u0629 \u0645\u062A\u0646\u0627\u0633\u0628\u0629 \u0628\u0627\u0644\u0646\u0633\u0628\u0629 \u0646\u0641\u0633\u0647\u0627 ",
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "k" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "k" }),
           "."
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
         "\u0625\u0630\u0627 \u0643\u0627\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "k < 1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "k < 1" }),
         " \u0641\u0627\u0644\u0645\u062B\u0644\u062B \u0627\u0644\u062B\u0627\u0646\u064A \u062A\u0635\u063A\u064A\u0631 \u0644\u0644\u0623\u0648\u0644\u060C \u0648\u0625\u0630\u0627 \u0643\u0627\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "k > 1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "k > 1" }),
         " \u0641\u0647\u0648 \u062A\u0643\u0628\u064A\u0631 \u0644\u0647."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
         "\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u062D\u064A\u0637\u064A\u0646 \u062A\u0633\u0627\u0648\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "k" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "k" }),
         "\u060C \u0648\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u0633\u0627\u062D\u062A\u064A\u0646 \u062A\u0633\u0627\u0648\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "k\xB2" })
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "k\xB2" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: "\u062E\u0627\u0635\u064A\u0629 \u0637\u0627\u0644\u064A\u0633: \u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0648\u0627\u0632\u064A \u0636\u0644\u0639\u0627\u064B \u0641\u064A \u0645\u062B\u0644\u062B \u064A\u0642\u0637\u0639 \u0627\u0644\u0636\u0644\u0639\u064A\u0646 \u0627\u0644\u0622\u062E\u0631\u064A\u0646\u060C \u0641\u064A\u0643\u0648\u0651\u0646 \u0645\u062B\u0644\u062B\u0627\u064B \u0645\u0634\u0627\u0628\u0647\u0627\u064B \u0644\u0644\u0645\u062B\u0644\u062B \u0627\u0644\u0623\u0635\u0644\u064A." }),
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: "\u0641\u064A \u0627\u0644\u062A\u0643\u0648\u064A\u0646 \u0628\u0637\u0627\u0644\u064A\u0633\u060C \u0627\u0644\u0646\u0633\u0628\u0629 \u0628\u064A\u0646 \u0627\u0644\u0636\u0644\u0639\u064A\u0646 \u0627\u0644\u0645\u0642\u0637\u0648\u0639\u064A\u0646 \u062A\u0633\u0627\u0648\u064A \u0627\u0644\u0646\u0633\u0628\u0629 \u0628\u064A\u0646 \u0627\u0644\u0636\u0644\u0639\u064A\u0646 \u0627\u0644\u0643\u0627\u0645\u0644\u064A\u0646." }),
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: "\u0644\u0643\u062A\u0627\u0628\u0629 \u0627\u0644\u062A\u0646\u0627\u0633\u0628 \u0628\u0634\u0643\u0644 \u0635\u062D\u064A\u062D \u0646\u0636\u0639 \u0627\u0644\u0623\u0636\u0644\u0627\u0639 \u0627\u0644\u0645\u062A\u0646\u0627\u0638\u0631\u0629 \u0641\u064A \u0627\u0644\u0628\u0633\u0637 \u0648\u0627\u0644\u0645\u0642\u0627\u0645 \u0628\u0627\u0644\u062A\u0631\u062A\u064A\u0628 \u0646\u0641\u0633\u0647." })
+      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u062E\u0627\u0635\u064A\u0629 \u0637\u0627\u0644\u064A\u0633: \u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0648\u0627\u0632\u064A \u0636\u0644\u0639\u0627\u064B \u0641\u064A \u0645\u062B\u0644\u062B \u064A\u0642\u0637\u0639 \u0627\u0644\u0636\u0644\u0639\u064A\u0646 \u0627\u0644\u0622\u062E\u0631\u064A\u0646\u060C \u0641\u064A\u0643\u0648\u0651\u0646 \u0645\u062B\u0644\u062B\u0627\u064B \u0645\u0634\u0627\u0628\u0647\u0627\u064B \u0644\u0644\u0645\u062B\u0644\u062B \u0627\u0644\u0623\u0635\u0644\u064A." }),
+      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u0641\u064A \u0627\u0644\u062A\u0643\u0648\u064A\u0646 \u0628\u0637\u0627\u0644\u064A\u0633\u060C \u0627\u0644\u0646\u0633\u0628\u0629 \u0628\u064A\u0646 \u0627\u0644\u0636\u0644\u0639\u064A\u0646 \u0627\u0644\u0645\u0642\u0637\u0648\u0639\u064A\u0646 \u062A\u0633\u0627\u0648\u064A \u0627\u0644\u0646\u0633\u0628\u0629 \u0628\u064A\u0646 \u0627\u0644\u0636\u0644\u0639\u064A\u0646 \u0627\u0644\u0643\u0627\u0645\u0644\u064A\u0646." }),
+      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u0644\u0643\u062A\u0627\u0628\u0629 \u0627\u0644\u062A\u0646\u0627\u0633\u0628 \u0628\u0634\u0643\u0644 \u0635\u062D\u064A\u062D \u0646\u0636\u0639 \u0627\u0644\u0623\u0636\u0644\u0627\u0639 \u0627\u0644\u0645\u062A\u0646\u0627\u0638\u0631\u0629 \u0641\u064A \u0627\u0644\u0628\u0633\u0637 \u0648\u0627\u0644\u0645\u0642\u0627\u0645 \u0628\u0627\u0644\u062A\u0631\u062A\u064A\u0628 \u0646\u0641\u0633\u0647." })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
         "\u0627\u0644\u0645\u062B\u0644\u062B ",
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "ABC" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "ABC" }),
         " \u0641\u064A\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "AB = 6" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "AB = 6" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "AC = 9" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "AC = 9" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "BC = 12" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "BC = 12" }),
           "."
         ] }),
         " \u0627\u0644\u0645\u062B\u0644\u062B ",
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "DEF" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "DEF" }),
         " \u0645\u0634\u0627\u0628\u0647 \u0644\u0647\u060C \u0648\u0627\u0644\u0636\u0644\u0639 ",
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "DE" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "DE" }),
         " \u064A\u0646\u0627\u0638\u0631 ",
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "AB" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "AB" }),
         " \u0648\u0637\u0648\u0644\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "4" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "4" }),
           "."
         ] }),
         " \u0645\u0627 \u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647\u061F \u0648\u0645\u0627 \u0637\u0648\u0644\u0627 ",
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "EF" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "EF" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "DF" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "DF" }),
         "\u061F \u0648\u0645\u0627 \u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u062D\u064A\u0637\u064A\u0646 \u0648\u0627\u0644\u0645\u0633\u0627\u062D\u062A\u064A\u0646\u061F"
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
           "\u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647 \u0647\u064A \u062E\u0627\u0631\u062C \u0642\u0633\u0645\u0629 \u0627\u0644\u0636\u0644\u0639 \u0641\u064A \u0627\u0644\u062B\u0627\u0646\u064A \u0639\u0644\u0649 \u0646\u0638\u064A\u0631\u0647 \u0641\u064A \u0627\u0644\u0623\u0648\u0644: ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "k = DE \xF7 AB = 4 \xF7 6 = 2/3" })
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "k = DE \xF7 AB = 4 \xF7 6 = 2/3" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
           "\u0627\u0644\u0636\u0644\u0639 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "EF" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "EF" }),
           " \u064A\u0646\u0627\u0638\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "BC" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "BC" }),
           "\u060C \u0625\u0630\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "EF = 12 \xD7 2/3 = 8" })
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "EF = 12 \xD7 2/3 = 8" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
           "\u0627\u0644\u0636\u0644\u0639 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "DF" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "DF" }),
           " \u064A\u0646\u0627\u0638\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "AC" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "AC" }),
           "\u060C \u0625\u0630\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "DF = 9 \xD7 2/3 = 6" })
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "DF = 9 \xD7 2/3 = 6" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
           "\u0645\u062D\u064A\u0637 \u0627\u0644\u0623\u0648\u0644: ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "6 + 9 + 12 = 27" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "6 + 9 + 12 = 27" }),
           "\u060C \u0648\u0645\u062D\u064A\u0637 \u0627\u0644\u062B\u0627\u0646\u064A: ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "4 + 6 + 8 = 18" })
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "4 + 6 + 8 = 18" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
           "\u0646\u062A\u062D\u0642\u0642 \u0645\u0646 \u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u062D\u064A\u0637\u064A\u0646: ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "18 \xF7 27 = 2/3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "18 \xF7 27 = 2/3" }),
           "\u060C \u0648\u0647\u064A \u062A\u0633\u0627\u0648\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "k" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "k" }),
           " \u0643\u0645\u0627 \u064A\u062C\u0628."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
           "\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u0633\u0627\u062D\u062A\u064A\u0646 \u062A\u0633\u0627\u0648\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "k\xB2 = (2/3)\xB2 = 4/9" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "k\xB2 = (2/3)\xB2 = 4/9" }),
           "\u060C \u0641\u0645\u0633\u0627\u062D\u0629 \u0627\u0644\u062B\u0627\u0646\u064A \u0623\u0635\u063A\u0631 \u0645\u0646 \u0645\u0633\u0627\u062D\u0629 \u0627\u0644\u0623\u0648\u0644."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
           "\u0648\u0644\u0623\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "k < 1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "k < 1" }),
           " \u0641\u0627\u0644\u0645\u062B\u0644\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "DEF" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "DEF" }),
           " \u062A\u0635\u063A\u064A\u0631 \u0644\u0644\u0645\u062B\u0644\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "ABC" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "ABC" }),
           " \u0628\u0627\u0644\u0646\u0633\u0628\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "2/3" })
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "2/3" })
         ] })
       ]
     },
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
           "\u0645\u062B\u0644\u062B\u0627\u0646 \u0645\u062A\u0634\u0627\u0628\u0647\u0627\u0646 \u0648\u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "2/3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "2/3" }),
             "."
           ] }),
           " \u0636\u0644\u0639 \u0641\u064A \u0627\u0644\u0645\u062B\u0644\u062B \u0627\u0644\u0623\u0648\u0644 \u0637\u0648\u0644\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "12" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "12" }),
           "\u060C \u0645\u0627 \u0637\u0648\u0644 \u0646\u0638\u064A\u0631\u0647 \u0641\u064A \u0627\u0644\u062B\u0627\u0646\u064A\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: "\u0627\u0636\u0631\u0628 \u0637\u0648\u0644 \u0627\u0644\u0636\u0644\u0639 \u0641\u064A \u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "12 \xD7 2/3 = 8" }) }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u0627\u0636\u0631\u0628 \u0637\u0648\u0644 \u0627\u0644\u0636\u0644\u0639 \u0641\u064A \u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "12 \xD7 2/3 = 8" }) }),
         accept: ["8"],
         target: "8"
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
           "\u0645\u062B\u0644\u062B\u0627\u0646 \u0645\u062A\u0634\u0627\u0628\u0647\u0627\u0646 \u0648\u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "3" }),
             "."
           ] }),
           " \u0645\u062D\u064A\u0637 \u0627\u0644\u0623\u0648\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "10" }),
           "\u060C \u0645\u0627 \u0645\u062D\u064A\u0637 \u0627\u0644\u062B\u0627\u0646\u064A\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: "\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u062D\u064A\u0637\u064A\u0646 \u062A\u0633\u0627\u0648\u064A \u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "10 \xD7 3 = 30" }) }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u062D\u064A\u0637\u064A\u0646 \u062A\u0633\u0627\u0648\u064A \u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "10 \xD7 3 = 30" }) }),
         accept: ["30"],
         target: "30"
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
           "\u0645\u062B\u0644\u062B\u0627\u0646 \u0645\u062A\u0634\u0627\u0628\u0647\u0627\u0646 \u0648\u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "2" }),
             "."
           ] }),
           " \u0645\u0627 \u0646\u0633\u0628\u0629 \u0645\u0633\u0627\u062D\u062A\u064A\u0647\u0645\u0627\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: "\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u0633\u0627\u062D\u062A\u064A\u0646 \u0647\u064A \u0645\u0631\u0628\u0639 \u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "k\xB2 = 2\xB2 = 4" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u0633\u0627\u062D\u062A\u064A\u0646 \u0647\u064A \u0645\u0631\u0628\u0639 \u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "k\xB2 = 2\xB2 = 4" }),
           "\u060C \u0641\u0645\u0633\u0627\u062D\u0629 \u0627\u0644\u062B\u0627\u0646\u064A \u0623\u0631\u0628\u0639\u0629 \u0623\u0636\u0639\u0627\u0641 \u0645\u0633\u0627\u062D\u0629 \u0627\u0644\u0623\u0648\u0644."
         ] }),
         accept: ["4"],
@@ -16191,78 +16519,78 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
           "\u0641\u064A \u0627\u0644\u0645\u062B\u0644\u062B ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "ABC" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "ABC" }),
           "\u060C \u0627\u0644\u0646\u0642\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "M" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "M" }),
           " \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "[AB]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "[AB]" }),
           " \u0648\u0627\u0644\u0646\u0642\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "N" }),
           " \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "[AC]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "[AC]" }),
           "\u060C \u0648\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "(MN)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "(MN)" }),
           " \u064A\u0648\u0627\u0632\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "(BC)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "(BC)" }),
             "."
           ] }),
           " \u0625\u0630\u0627 \u0643\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "AM = 3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "AM = 3" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "AB = 9" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "AB = 9" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "AN = 2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "AN = 2" }),
           "\u060C \u0641\u0645\u0627 \u0637\u0648\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "AC" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "AC" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
           "\u0628\u062D\u0633\u0628 \u0637\u0627\u0644\u064A\u0633: ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "AM/AB = AN/AC" })
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "AM/AB = AN/AC" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "3/9 = 2/AC" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "3/9 = 2/AC" }),
           "\u060C \u0625\u0630\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "AC = 2 \xD7 3 = 6" })
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "AC = 2 \xD7 3 = 6" })
         ] }),
         accept: ["6"],
         target: "6"
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
           "\u0645\u062B\u0644\u062B\u0627\u0646 \u0645\u062A\u0634\u0627\u0628\u0647\u0627\u0646\u060C \u0645\u0633\u0627\u062D\u0629 \u0627\u0644\u0623\u0648\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "9" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "9" }),
           " \u0648\u0645\u0633\u0627\u062D\u0629 \u0627\u0644\u062B\u0627\u0646\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "36" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "36" }),
             "."
           ] }),
           " \u0645\u0627 \u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647 \u0645\u0646 \u0627\u0644\u0623\u0648\u0644 \u0625\u0644\u0649 \u0627\u0644\u062B\u0627\u0646\u064A\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
           "\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u0633\u0627\u062D\u062A\u064A\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "9/36" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "9/36" }),
           "\u060C \u0648\u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647 \u062C\u0630\u0631\u0647\u0627 \u0627\u0644\u062A\u0631\u0628\u064A\u0639\u064A."
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "k\xB2 = 9/36 = 1/4" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "k\xB2 = 9/36 = 1/4" }),
           "\u060C \u0625\u0630\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "k = 1/2" })
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "k = 1/2" })
         ] }),
         accept: ["0.5", "0,5", "1/2"],
         target: "0.5"
       }
     ],
     examIncluded: false,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062B\u0627\u0646\u064A\u0629 \u0639\u0634\u0631\u0629 \u0644\u064A\u0633\u062A \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062B\u0627\u0646\u064A\u0629 \u0639\u0634\u0631\u0629 \u0644\u064A\u0633\u062A \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." })
   };
 
   // src/units/p1.tsx
-  var import_jsx_runtime40 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime41 = __toESM(require_jsx_runtime());
   var p1 = {
     title: "\u0627\u0644\u062A\u0648\u062A\u0631 \u0627\u0644\u0645\u0633\u062A\u0645\u0631",
     fact: "\u0641\u064A\u0632\u064A\u0627\u0621 \xB7 \u0627\u0644\u0641\u0635\u0644 1 \xB7 Tension continue",
@@ -16279,146 +16607,146 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0627\u0644\u062A\u0631\u0643\u064A\u0628 \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644", def: "\u0631\u0628\u0637 \u0627\u0644\u0639\u0646\u0627\u0635\u0631 \u0627\u0644\u0648\u0627\u062D\u062F \u062A\u0644\u0648 \u0627\u0644\u0622\u062E\u0631\u060C \u0628\u062D\u064A\u062B \u064A\u0645\u0631 \u0627\u0644\u062A\u064A\u0627\u0631 \u0646\u0641\u0633\u0647 \u0641\u064A\u0647\u0627." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
         "\u0627\u0644\u062A\u0648\u062A\u0631 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A \u064A\u064F\u0631\u0645\u0632 \u0644\u0647 \u0628\u0640 ",
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "U" }),
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "U" }),
         " \u0648\u0648\u062D\u062F\u062A\u0647 \u0627\u0644\u0641\u0648\u0644\u0637 ",
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "(V)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "(V)" }),
         "\u060C \u0648\u064A\u064F\u0642\u0627\u0633 \u0628\u0627\u0644\u0641\u0648\u0644\u0637 \u0645\u062A\u0631."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u064A\u064F\u0631\u0643\u0651\u0628 \u0627\u0644\u0641\u0648\u0644\u0637 \u0645\u062A\u0631 \u0639\u0644\u0649 \u0627\u0644\u062A\u0648\u0627\u0632\u064A \u0645\u0639 \u0627\u0644\u0639\u0646\u0635\u0631\u060C \u0644\u0627 \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644\u060C \u0648\u0625\u0644\u0627 \u062A\u063A\u064A\u0651\u0631\u062A \u0634\u062F\u0629 \u0627\u0644\u062A\u064A\u0627\u0631 \u0641\u064A \u0627\u0644\u062F\u0627\u0631\u0629." }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u0627\u0644\u062A\u0648\u062A\u0631 \u0627\u0644\u0645\u0633\u062A\u0645\u0631 \u062B\u0627\u0628\u062A \u0627\u0644\u0642\u064A\u0645\u0629 \u0648\u0627\u0644\u0627\u062A\u062C\u0627\u0647 \u0645\u0639 \u0627\u0644\u0632\u0645\u0646\u060C \u0648\u0644\u0627 \u064A\u062A\u063A\u064A\u0631 \u0627\u062A\u062C\u0627\u0647\u0647 \u0643\u0645\u0627 \u0641\u064A \u0627\u0644\u062A\u0648\u062A\u0631 \u0627\u0644\u0645\u062A\u0646\u0627\u0648\u0628." }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: "\u064A\u064F\u0631\u0643\u0651\u0628 \u0627\u0644\u0641\u0648\u0644\u0637 \u0645\u062A\u0631 \u0639\u0644\u0649 \u0627\u0644\u062A\u0648\u0627\u0632\u064A \u0645\u0639 \u0627\u0644\u0639\u0646\u0635\u0631\u060C \u0644\u0627 \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644\u060C \u0648\u0625\u0644\u0627 \u062A\u063A\u064A\u0651\u0631\u062A \u0634\u062F\u0629 \u0627\u0644\u062A\u064A\u0627\u0631 \u0641\u064A \u0627\u0644\u062F\u0627\u0631\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: "\u0627\u0644\u062A\u0648\u062A\u0631 \u0627\u0644\u0645\u0633\u062A\u0645\u0631 \u062B\u0627\u0628\u062A \u0627\u0644\u0642\u064A\u0645\u0629 \u0648\u0627\u0644\u0627\u062A\u062C\u0627\u0647 \u0645\u0639 \u0627\u0644\u0632\u0645\u0646\u060C \u0648\u0644\u0627 \u064A\u062A\u063A\u064A\u0631 \u0627\u062A\u062C\u0627\u0647\u0647 \u0643\u0645\u0627 \u0641\u064A \u0627\u0644\u062A\u0648\u062A\u0631 \u0627\u0644\u0645\u062A\u0646\u0627\u0648\u0628." }),
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
         "\u0625\u0630\u0627 \u0631\u064F\u0643\u0651\u0628 \u0645\u0648\u0644\u0651\u062F\u0627\u0646 \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644\u060C \u0641\u0627\u0644\u062A\u0648\u062A\u0631 \u0628\u064A\u0646 \u0637\u0631\u0641\u064A \u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0629 \u064A\u0633\u0627\u0648\u064A \u0645\u062C\u0645\u0648\u0639 \u062A\u0648\u062A\u0631\u064E\u064A\u0647\u0645\u0627: ",
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "U = U1 + U2" })
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "U = U1 + U2" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
         "\u0641\u064A \u062A\u0631\u0643\u064A\u0628 \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644\u060C \u0627\u0644\u062A\u0648\u062A\u0631 \u0628\u064A\u0646 \u0637\u0631\u0641\u064A \u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0629 \u064A\u0633\u0627\u0648\u064A \u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u062A\u0648\u062A\u0631\u0627\u062A \u0628\u064A\u0646 \u0637\u0631\u0641\u064A \u0627\u0644\u0639\u0646\u0627\u0635\u0631: ",
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "U = U1 + U2 + \u2026" })
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "U = U1 + U2 + \u2026" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u0641\u064A \u062A\u0631\u0643\u064A\u0628 \u0639\u0644\u0649 \u0627\u0644\u062A\u0648\u0627\u0632\u064A\u060C \u0627\u0644\u062A\u0648\u062A\u0631 \u0628\u064A\u0646 \u0637\u0631\u0641\u064A \u0643\u0644 \u0641\u0631\u0639 \u064A\u0633\u0627\u0648\u064A \u0627\u0644\u062A\u0648\u062A\u0631 \u0628\u064A\u0646 \u0637\u0631\u0641\u064A \u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0629." })
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: "\u0641\u064A \u062A\u0631\u0643\u064A\u0628 \u0639\u0644\u0649 \u0627\u0644\u062A\u0648\u0627\u0632\u064A\u060C \u0627\u0644\u062A\u0648\u062A\u0631 \u0628\u064A\u0646 \u0637\u0631\u0641\u064A \u0643\u0644 \u0641\u0631\u0639 \u064A\u0633\u0627\u0648\u064A \u0627\u0644\u062A\u0648\u062A\u0631 \u0628\u064A\u0646 \u0637\u0631\u0641\u064A \u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0629." })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
         "\u0628\u0637\u0627\u0631\u064A\u0629 \u062A\u0648\u062A\u0631\u0647\u0627 ",
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "9 V" }),
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "9 V" }),
         " \u0645\u0648\u0635\u0648\u0644\u0629 \u0628\u0639\u0646\u0635\u0631\u064A\u0646 \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644\u060C \u0648\u0627\u0644\u062A\u0648\u062A\u0631 \u0628\u064A\u0646 \u0637\u0631\u0641\u064A \u0627\u0644\u0639\u0646\u0635\u0631 \u0627\u0644\u0623\u0648\u0644 ",
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "4 V" }),
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "4 V" }),
           "."
         ] }),
         " \u0645\u0627 \u0627\u0644\u062A\u0648\u062A\u0631 \u0628\u064A\u0646 \u0637\u0631\u0641\u064A \u0627\u0644\u0639\u0646\u0635\u0631 \u0627\u0644\u062B\u0627\u0646\u064A\u061F \u062B\u0645 \u0645\u0627 \u062A\u0648\u062A\u0631 \u0645\u062C\u0645\u0648\u0639\u062A\u064A\u0646 \u0645\u0646 \u0628\u0637\u0627\u0631\u064A\u062A\u064A\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "1.5 V" }),
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "1.5 V" }),
         " \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644\u061F"
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
           "\u0627\u0644\u0639\u0646\u0635\u0631\u0627\u0646 \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644 \u0645\u0639 \u0627\u0644\u0628\u0637\u0627\u0631\u064A\u0629\u060C \u0641\u0627\u0644\u062A\u0648\u062A\u0631 \u0628\u064A\u0646 \u0637\u0631\u0641\u064A \u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0629 \u0647\u0648 \u062A\u0648\u062A\u0631 \u0627\u0644\u0628\u0637\u0627\u0631\u064A\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "U = 9 V" })
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "U = 9 V" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
           "\u0642\u0627\u0639\u062F\u0629 \u0627\u0644\u062C\u0645\u0639: ",
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "U = U1 + U2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "U = U1 + U2" }),
           "\u060C \u0623\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "9 = 4 + U2" })
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "9 = 4 + U2" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
           "\u0648\u0645\u0646\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "U2 = 5 V" })
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "U2 = 5 V" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
           "\u0646\u062A\u062D\u0642\u0642: ",
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "4 + 5 = 9 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "4 + 5 = 9 V" }),
           "\u060C \u0648\u0647\u0648 \u062A\u0648\u062A\u0631 \u0627\u0644\u0628\u0637\u0627\u0631\u064A\u0629."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
           "\u0645\u0648\u0644\u0651\u062F\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "1.5 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "1.5 V" }),
           " \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644: ",
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "1.5 + 1.5 = 3 V" })
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "1.5 + 1.5 = 3 V" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
           "\u0648\u0644\u0648 \u0631\u064F\u0643\u0651\u0628 \u0641\u0631\u0639\u0627\u0646 \u0639\u0644\u0649 \u0627\u0644\u062A\u0648\u0627\u0632\u064A \u0645\u0639 \u0647\u0630\u0647 \u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0629\u060C \u0641\u0627\u0644\u062A\u0648\u062A\u0631 \u0628\u064A\u0646 \u0637\u0631\u0641\u064A \u0643\u0644 \u0641\u0631\u0639 ",
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "3 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "3 V" }),
           "\u060C \u0644\u0623\u0646 \u0627\u0644\u062A\u0648\u062A\u0631 \u0644\u0627 \u064A\u062A\u062C\u0632\u0623 \u0639\u0644\u0649 \u0627\u0644\u062A\u0648\u0627\u0632\u064A."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u0648\u0644\u0642\u064A\u0627\u0633 \u062A\u0648\u062A\u0631 \u0627\u0644\u0628\u0637\u0627\u0631\u064A\u0629 \u0646\u0636\u0639 \u0627\u0644\u0641\u0648\u0644\u0637 \u0645\u062A\u0631 \u0639\u0644\u0649 \u0627\u0644\u062A\u0648\u0627\u0632\u064A \u0645\u0639\u0647\u0627\u060C \u0648\u0637\u0631\u0641\u0647 \u0627\u0644\u0645\u0648\u062C\u0628 \u0646\u062D\u0648 \u0642\u0637\u0628\u0647\u0627 \u0627\u0644\u0645\u0648\u062C\u0628." })
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: "\u0648\u0644\u0642\u064A\u0627\u0633 \u062A\u0648\u062A\u0631 \u0627\u0644\u0628\u0637\u0627\u0631\u064A\u0629 \u0646\u0636\u0639 \u0627\u0644\u0641\u0648\u0644\u0637 \u0645\u062A\u0631 \u0639\u0644\u0649 \u0627\u0644\u062A\u0648\u0627\u0632\u064A \u0645\u0639\u0647\u0627\u060C \u0648\u0637\u0631\u0641\u0647 \u0627\u0644\u0645\u0648\u062C\u0628 \u0646\u062D\u0648 \u0642\u0637\u0628\u0647\u0627 \u0627\u0644\u0645\u0648\u062C\u0628." })
       ]
     },
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
           "\u0628\u0637\u0627\u0631\u064A\u062A\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "1.5 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "1.5 V" }),
           " \u0645\u0648\u0635\u0648\u0644\u062A\u0627\u0646 \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644. \u0645\u0627 \u0627\u0644\u062A\u0648\u062A\u0631 \u0628\u064A\u0646 \u0637\u0631\u0641\u064A \u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0629 \u0628\u0627\u0644\u0641\u0648\u0644\u0637\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u0641\u064A \u0627\u0644\u062A\u0633\u0644\u0633\u0644 \u0646\u062C\u0645\u0639 \u0627\u0644\u062A\u0648\u062A\u0631\u0627\u062A." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "U = 1.5 + 1.5 = 3 V" }) }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: "\u0641\u064A \u0627\u0644\u062A\u0633\u0644\u0633\u0644 \u0646\u062C\u0645\u0639 \u0627\u0644\u062A\u0648\u062A\u0631\u0627\u062A." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "U = 1.5 + 1.5 = 3 V" }) }),
         accept: ["3"],
         target: "3"
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
           "\u0645\u062C\u0645\u0648\u0639\u0629 \u062A\u0648\u062A\u0631\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "12 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "12 V" }),
           " \u0648\u0639\u0646\u0635\u0631\u0627\u0646 \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644\u060C \u062A\u0648\u062A\u0631 \u0627\u0644\u0623\u0648\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "5 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "5 V" }),
             "."
           ] }),
           " \u0645\u0627 \u062A\u0648\u062A\u0631 \u0627\u0644\u062B\u0627\u0646\u064A \u0628\u0627\u0644\u0641\u0648\u0644\u0637\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
           "\u0627\u0633\u062A\u0639\u0645\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "U = U1 + U2" })
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "U = U1 + U2" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "12 = 5 + U2" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "12 = 5 + U2" }),
           "\u060C \u0648\u0645\u0646\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "U2 = 7 V" })
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "U2 = 7 V" })
         ] }),
         accept: ["7"],
         target: "7"
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u0645\u0627 \u0648\u062D\u062F\u0629 \u0642\u064A\u0627\u0633 \u0627\u0644\u062A\u0648\u062A\u0631 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u062A\u062D\u0645\u0644 \u0627\u0633\u0645 \u0627\u0644\u0639\u0627\u0644\u0645 \u0641\u0648\u0644\u0637\u0627." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: "\u0645\u0627 \u0648\u062D\u062F\u0629 \u0642\u064A\u0627\u0633 \u0627\u0644\u062A\u0648\u062A\u0631 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u062A\u062D\u0645\u0644 \u0627\u0633\u0645 \u0627\u0644\u0639\u0627\u0644\u0645 \u0641\u0648\u0644\u0637\u0627." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
           "\u0648\u062D\u062F\u0629 \u0627\u0644\u062A\u0648\u062A\u0631 \u0647\u064A \u0627\u0644\u0641\u0648\u0644\u0637\u060C \u0648\u0631\u0645\u0632\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "V" })
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "V" })
         ] }),
         accept: ["\u0627\u0644\u0641\u0648\u0644\u0637", "\u0641\u0648\u0644\u0637", "volt", "V", "\u0627\u0644\u0641\u0648\u0644\u062A", "\u0641\u0648\u0644\u062A"]
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u0643\u064A\u0641 \u064A\u064F\u0631\u0643\u0651\u0628 \u0627\u0644\u0641\u0648\u0644\u0637 \u0645\u062A\u0631 \u0641\u064A \u0627\u0644\u062F\u0627\u0631\u0629 \u0644\u0642\u064A\u0627\u0633 \u062A\u0648\u062A\u0631 \u0639\u0646\u0635\u0631: \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644 \u0623\u0645 \u0639\u0644\u0649 \u0627\u0644\u062A\u0648\u0627\u0632\u064A\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u0644\u0648 \u0645\u0631\u0651 \u0627\u0644\u062A\u064A\u0627\u0631 \u0643\u0644\u0647 \u0641\u064A \u0627\u0644\u0641\u0648\u0644\u0637 \u0645\u062A\u0631 \u0644\u062A\u063A\u064A\u0651\u0631\u062A \u0627\u0644\u062F\u0627\u0631\u0629." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u064A\u064F\u0631\u0643\u0651\u0628 \u0627\u0644\u0641\u0648\u0644\u0637 \u0645\u062A\u0631 \u0639\u0644\u0649 \u0627\u0644\u062A\u0648\u0627\u0632\u064A \u0645\u0639 \u0627\u0644\u0639\u0646\u0635\u0631\u060C \u0648\u0637\u0631\u0641\u0647 \u0627\u0644\u0645\u0648\u062C\u0628 \u0646\u062D\u0648 \u0627\u0644\u0642\u0637\u0628 \u0627\u0644\u0645\u0648\u062C\u0628 \u0644\u0644\u0645\u0648\u0644\u0651\u062F." }),
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: "\u0643\u064A\u0641 \u064A\u064F\u0631\u0643\u0651\u0628 \u0627\u0644\u0641\u0648\u0644\u0637 \u0645\u062A\u0631 \u0641\u064A \u0627\u0644\u062F\u0627\u0631\u0629 \u0644\u0642\u064A\u0627\u0633 \u062A\u0648\u062A\u0631 \u0639\u0646\u0635\u0631: \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644 \u0623\u0645 \u0639\u0644\u0649 \u0627\u0644\u062A\u0648\u0627\u0632\u064A\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: "\u0644\u0648 \u0645\u0631\u0651 \u0627\u0644\u062A\u064A\u0627\u0631 \u0643\u0644\u0647 \u0641\u064A \u0627\u0644\u0641\u0648\u0644\u0637 \u0645\u062A\u0631 \u0644\u062A\u063A\u064A\u0651\u0631\u062A \u0627\u0644\u062F\u0627\u0631\u0629." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: "\u064A\u064F\u0631\u0643\u0651\u0628 \u0627\u0644\u0641\u0648\u0644\u0637 \u0645\u062A\u0631 \u0639\u0644\u0649 \u0627\u0644\u062A\u0648\u0627\u0632\u064A \u0645\u0639 \u0627\u0644\u0639\u0646\u0635\u0631\u060C \u0648\u0637\u0631\u0641\u0647 \u0627\u0644\u0645\u0648\u062C\u0628 \u0646\u062D\u0648 \u0627\u0644\u0642\u0637\u0628 \u0627\u0644\u0645\u0648\u062C\u0628 \u0644\u0644\u0645\u0648\u0644\u0651\u062F." }),
         accept: ["\u0627\u0644\u062A\u0648\u0627\u0632\u064A", "\u0639\u0644\u0649 \u0627\u0644\u062A\u0648\u0627\u0632\u064A", "\u0645\u062A\u0648\u0627\u0632\u064A", "\u0628\u0627\u0644\u062A\u0648\u0627\u0632\u064A"]
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
           "\u062B\u0644\u0627\u062B \u0628\u0637\u0627\u0631\u064A\u0627\u062A ",
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "1.5 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "1.5 V" }),
           " \u0645\u0648\u0635\u0648\u0644\u0629 \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644. \u0645\u0627 \u0627\u0644\u062A\u0648\u062A\u0631 \u0627\u0644\u0643\u0644\u064A \u0628\u0627\u0644\u0641\u0648\u0644\u0637\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u0627\u062C\u0645\u0639 \u0627\u0644\u062A\u0648\u062A\u0631\u0627\u062A \u0627\u0644\u062B\u0644\u0627\u062B\u0629." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "1.5 + 1.5 + 1.5 = 4.5 V" }) }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: "\u0627\u062C\u0645\u0639 \u0627\u0644\u062A\u0648\u062A\u0631\u0627\u062A \u0627\u0644\u062B\u0644\u0627\u062B\u0629." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "1.5 + 1.5 + 1.5 = 4.5 V" }) }),
         accept: ["4.5"],
         target: "4.5"
       }
     ],
     examIncluded: true,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u0623\u0648\u0644 \u062F\u0627\u062E\u0644 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
-    caveat: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u0649 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A\u060C \u0627\u0644\u062A\u064A \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: "\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u0623\u0648\u0644 \u062F\u0627\u062E\u0644 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u0649 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A\u060C \u0627\u0644\u062A\u064A \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." })
   };
 
   // src/units/p2.tsx
-  var import_jsx_runtime41 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime42 = __toESM(require_jsx_runtime());
   var p2 = {
     title: "\u0627\u0644\u062A\u0648\u062A\u0631\u0627\u062A \u0627\u0644\u0645\u062A\u0646\u0627\u0648\u0628\u0629",
     fact: "\u0641\u064A\u0632\u064A\u0627\u0621 \xB7 \u0627\u0644\u0641\u0635\u0644 2 \xB7 Tensions alternatives",
@@ -16435,98 +16763,98 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0631\u0627\u0633\u0645 \u0627\u0644\u0625\u0634\u0627\u0631\u0629", def: "\u062C\u0647\u0627\u0632 \u064A\u0631\u0633\u0645 \u062A\u063A\u064A\u0631 \u0627\u0644\u062A\u0648\u062A\u0631 \u0645\u0639 \u0627\u0644\u0632\u0645\u0646 \u0639\u0644\u0649 \u0634\u0627\u0634\u0629 \u0630\u0627\u062A \u0634\u0628\u0643\u0629 \u0645\u062F\u0631\u0651\u062C\u0629." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: "\u0627\u0644\u062A\u0648\u062A\u0631 \u0627\u0644\u0645\u062A\u0646\u0627\u0648\u0628 \u064A\u062A\u063A\u064A\u0631 \u0627\u062A\u062C\u0627\u0647\u0647 \u0648\u0642\u064A\u0645\u062A\u0647 \u062F\u0648\u0631\u064A\u0627\u064B\u060C \u0648\u0645\u0635\u062F\u0631\u0647 \u0645\u0648\u0644\u0651\u062F \u0645\u062A\u0646\u0627\u0648\u0628 \u0644\u0627 \u0628\u0637\u0627\u0631\u064A\u0629." }),
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u0627\u0644\u062A\u0648\u062A\u0631 \u0627\u0644\u0645\u062A\u0646\u0627\u0648\u0628 \u064A\u062A\u063A\u064A\u0631 \u0627\u062A\u062C\u0627\u0647\u0647 \u0648\u0642\u064A\u0645\u062A\u0647 \u062F\u0648\u0631\u064A\u0627\u064B\u060C \u0648\u0645\u0635\u062F\u0631\u0647 \u0645\u0648\u0644\u0651\u062F \u0645\u062A\u0646\u0627\u0648\u0628 \u0644\u0627 \u0628\u0637\u0627\u0631\u064A\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
         "\u0627\u0644\u062F\u0648\u0631 ",
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "T" }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "T" }),
         " \u0645\u062F\u0629 \u062F\u0648\u0631\u0629 \u0643\u0627\u0645\u0644\u0629 \u0648\u0648\u062D\u062F\u062A\u0647 \u0627\u0644\u062B\u0627\u0646\u064A\u0629\u060C \u0648\u0627\u0644\u062A\u0648\u0627\u062A\u0631 ",
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "f" }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "f" }),
         " \u0639\u062F\u062F \u0627\u0644\u0623\u062F\u0648\u0627\u0631 \u0641\u064A \u0627\u0644\u062B\u0627\u0646\u064A\u0629 \u0648\u0648\u062D\u062F\u062A\u0647 \u0627\u0644\u0647\u0631\u062A\u0632."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
         "\u0627\u0644\u0639\u0644\u0627\u0642\u0629 \u0628\u064A\u0646 \u0627\u0644\u062F\u0648\u0631 \u0648\u0627\u0644\u062A\u0648\u0627\u062A\u0631: ",
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "f = 1/T" }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "f = 1/T" }),
         "\u060C \u0648\u0645\u0646\u0647\u0627 ",
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "T = 1/f" })
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "T = 1/f" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
         "\u0641\u064A \u0644\u0628\u0646\u0627\u0646: \u0627\u0644\u062A\u0648\u0627\u062A\u0631 ",
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "50 Hz" }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "50 Hz" }),
         "\u060C \u0641\u0627\u0644\u062F\u0648\u0631 ",
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "T = 0.02 s" }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "T = 0.02 s" }),
         "\u060C \u0648\u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0645\u0646\u062A\u062C\u0629 \u0644\u0644\u062A\u0648\u062A\u0631 ",
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "220 V" })
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "220 V" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
         "\u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0639\u0638\u0645\u0649 \u0623\u0643\u0628\u0631 \u0645\u0646 \u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0645\u0646\u062A\u062C\u0629: ",
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "Umax = Ueff \xD7 \u221A2 \u2248 1.41 \xD7 Ueff" }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "Umax = Ueff \xD7 \u221A2 \u2248 1.41 \xD7 Ueff" }),
         "\u060C \u0648\u0645\u0646\u0647\u0627 ",
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "Ueff \u2248 Umax / 1.41" })
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "Ueff \u2248 Umax / 1.41" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
         "\u0639\u0644\u0649 \u0631\u0627\u0633\u0645 \u0627\u0644\u0625\u0634\u0627\u0631\u0629: ",
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "Umax" }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "Umax" }),
         " \u0647\u064A \u0627\u0644\u0627\u0646\u062D\u0631\u0627\u0641 \u0627\u0644\u0639\u0645\u0648\u062F\u064A \u0645\u0636\u0631\u0648\u0628\u0627\u064B \u0628\u0627\u0644\u062D\u0633\u0627\u0633\u064A\u0629 \u0627\u0644\u0639\u0645\u0648\u062F\u064A\u0629\u060C \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "T" }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "T" }),
         " \u0647\u064A \u0627\u0644\u0627\u0646\u062D\u0631\u0627\u0641 \u0627\u0644\u0623\u0641\u0642\u064A \u0645\u0636\u0631\u0648\u0628\u0627\u064B \u0628\u0633\u0631\u0639\u0629 \u0627\u0644\u0645\u0633\u062D."
       ] })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
         "\u062A\u0648\u062A\u0631 \u0627\u0644\u0634\u0628\u0643\u0629 \u0642\u064A\u0645\u062A\u0647 \u0627\u0644\u0645\u0646\u062A\u062C\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "220 V" }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "220 V" }),
         " \u0648\u062A\u0648\u0627\u062A\u0631\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "50 Hz" }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "50 Hz" }),
           "."
         ] }),
         " \u0645\u0627 \u0642\u064A\u0645\u062A\u0647 \u0627\u0644\u0639\u0638\u0645\u0649\u061F \u0648\u0645\u0627 \u062F\u0648\u0631\u0647\u061F \u062B\u0645 \u0623\u0631\u0633\u0645 \u062A\u0648\u062A\u0631\u0627\u064B \u0639\u0644\u0649 \u0631\u0627\u0633\u0645 \u0627\u0644\u0625\u0634\u0627\u0631\u0629 \u0627\u0646\u062D\u0631\u0627\u0641\u0647 \u0627\u0644\u0639\u0645\u0648\u062F\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "4" }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "4" }),
         " \u062A\u062F\u0631\u064A\u062C\u0627\u062A \u0628\u062D\u0633\u0627\u0633\u064A\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "2 V/div" }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "2 V/div" }),
         "\u060C \u0648\u0627\u0646\u062D\u0631\u0627\u0641\u0647 \u0627\u0644\u0623\u0641\u0642\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "4" }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "4" }),
         " \u062A\u062F\u0631\u064A\u062C\u0627\u062A \u0628\u0633\u0631\u0639\u0629 \u0645\u0633\u062D ",
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "5 ms/div" }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "5 ms/div" }),
           "."
         ] }),
         " \u0645\u0627 \u0642\u064A\u0645\u062A\u0647 \u0627\u0644\u0639\u0638\u0645\u0649 \u0648\u0642\u064A\u0645\u062A\u0647 \u0627\u0644\u0645\u0646\u062A\u062C\u0629 \u0648\u062A\u0648\u0627\u062A\u0631\u0647\u061F"
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
           "\u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0639\u0638\u0645\u0649: ",
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "Umax = 1.41 \xD7 220 = 310.2 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "Umax = 1.41 \xD7 220 = 310.2 V" }),
           "\u060C \u0623\u064A \u0646\u062D\u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "311 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "311 V" }),
           " \u0628\u0627\u0644\u062A\u0642\u0631\u064A\u0628."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
           "\u0627\u0644\u062F\u0648\u0631: ",
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "T = 1/f = 1/50 = 0.02 s" }),
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "T = 1/f = 1/50 = 0.02 s" }),
           "\u060C \u0623\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "20 ms" })
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "20 ms" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
           "\u0646\u062A\u062D\u0642\u0642: ",
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "1/0.02 = 50 Hz" }),
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "1/0.02 = 50 Hz" }),
           "\u060C \u0648\u0647\u0648 \u0627\u0644\u062A\u0648\u0627\u062A\u0631 \u0627\u0644\u0645\u0639\u0637\u0649."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
           "\u0639\u0644\u0649 \u0631\u0627\u0633\u0645 \u0627\u0644\u0625\u0634\u0627\u0631\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "Umax = 4 \xD7 2 = 8 V" })
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "Umax = 4 \xD7 2 = 8 V" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
           "\u0648\u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0645\u0646\u062A\u062C\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "Ueff = 8 / 1.41 \u2248 5.7 V" })
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "Ueff = 8 / 1.41 \u2248 5.7 V" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
           "\u0648\u0627\u0644\u062F\u0648\u0631 \u0645\u0646 \u0627\u0644\u0627\u0646\u062D\u0631\u0627\u0641 \u0627\u0644\u0623\u0641\u0642\u064A: ",
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "T = 4 \xD7 5 ms = 20 ms = 0.02 s" })
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "T = 4 \xD7 5 ms = 20 ms = 0.02 s" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
           "\u0641\u0627\u0644\u062A\u0648\u0627\u062A\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "f = 1/0.02 = 50 Hz" }),
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "f = 1/0.02 = 50 Hz" }),
           "\u060C \u0648\u0647\u0648 \u062A\u0648\u0627\u062A\u0631 \u0627\u0644\u0634\u0628\u0643\u0629 \u0646\u0641\u0633\u0647."
         ] })
       ]
@@ -16534,96 +16862,96 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
           "\u062A\u0648\u062A\u0631 \u0645\u062A\u0646\u0627\u0648\u0628 \u062F\u0648\u0631\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "0.02 s" }),
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "0.02 s" }),
             "."
           ] }),
           " \u0645\u0627 \u062A\u0648\u0627\u062A\u0631\u0647 \u0628\u0627\u0644\u0647\u0631\u062A\u0632\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
           "\u0627\u0633\u062A\u0639\u0645\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "f = 1/T" })
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "f = 1/T" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "f = 1/0.02 = 50 Hz" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "f = 1/0.02 = 50 Hz" }) }),
         accept: ["50"],
         target: "50"
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
           "\u062A\u0648\u062A\u0631 \u0645\u062A\u0646\u0627\u0648\u0628 \u062A\u0648\u0627\u062A\u0631\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "50 Hz" }),
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "50 Hz" }),
             "."
           ] }),
           " \u0645\u0627 \u062F\u0648\u0631\u0647 \u0628\u0627\u0644\u062B\u0627\u0646\u064A\u0629\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "T = 1/f" }) }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "T = 1/50 = 0.02 s" }) }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "T = 1/f" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "T = 1/50 = 0.02 s" }) }),
         accept: ["0.02", "1/50"],
         target: "0.02"
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
           "\u0642\u064A\u0645\u0629 \u062A\u0648\u062A\u0631 \u0627\u0644\u0634\u0628\u0643\u0629 \u0627\u0644\u0645\u0646\u062A\u062C\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "220 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "220 V" }),
             "."
           ] }),
           " \u0645\u0627 \u0642\u064A\u0645\u062A\u0647 \u0627\u0644\u0639\u0638\u0645\u0649 \u0628\u0627\u0644\u0641\u0648\u0644\u0637\u060C \u0628\u0627\u0644\u062A\u0642\u0631\u064A\u0628 \u0625\u0644\u0649 \u0627\u0644\u0641\u0648\u0644\u0637\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
           "\u0627\u0636\u0631\u0628 \u0641\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "1.41" })
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "1.41" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "Umax = 1.41 \xD7 220 = 310.2 V" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "Umax = 1.41 \xD7 220 = 310.2 V" }),
           "\u060C \u0623\u064A \u0646\u062D\u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "311 V" })
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "311 V" })
         ] }),
         accept: ["311", "310", "310.2"],
         target: "311"
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
           "\u062A\u0648\u062A\u0631 \u0645\u062A\u0646\u0627\u0648\u0628 \u0642\u064A\u0645\u062A\u0647 \u0627\u0644\u0639\u0638\u0645\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "12 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "12 V" }),
             "."
           ] }),
           " \u0645\u0627 \u0642\u064A\u0645\u062A\u0647 \u0627\u0644\u0645\u0646\u062A\u062C\u0629 \u0628\u0627\u0644\u0641\u0648\u0644\u0637\u060C \u0628\u0627\u0644\u062A\u0642\u0631\u064A\u0628 \u0625\u0644\u0649 \u062C\u0632\u0621 \u0645\u0646 \u0639\u0634\u0631\u0629\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
           "\u0627\u0642\u0633\u0645 \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "1.41" })
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "1.41" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "Ueff = 12 / 1.41 \u2248 8.5 V" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "Ueff = 12 / 1.41 \u2248 8.5 V" }) }),
         accept: ["8.5", "8.51", "8.49"],
         target: "8.5"
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: "\u0645\u0627 \u0648\u062D\u062F\u0629 \u0642\u064A\u0627\u0633 \u0627\u0644\u062A\u0648\u0627\u062A\u0631\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: "\u062F\u0648\u0631 \u0648\u0627\u062D\u062F \u0641\u064A \u0627\u0644\u062B\u0627\u0646\u064A\u0629." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u0645\u0627 \u0648\u062D\u062F\u0629 \u0642\u064A\u0627\u0633 \u0627\u0644\u062A\u0648\u0627\u062A\u0631\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u062F\u0648\u0631 \u0648\u0627\u062D\u062F \u0641\u064A \u0627\u0644\u062B\u0627\u0646\u064A\u0629." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
           "\u0648\u062D\u062F\u0629 \u0627\u0644\u062A\u0648\u0627\u062A\u0631 \u0647\u064A \u0627\u0644\u0647\u0631\u062A\u0632\u060C \u0648\u0631\u0645\u0632\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "Hz" }),
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "Hz" }),
           "\u060C \u0648\u0647\u064A \u062A\u0639\u0646\u064A \u062F\u0648\u0631\u0627\u064B \u0648\u0627\u062D\u062F\u0627\u064B \u0641\u064A \u0627\u0644\u062B\u0627\u0646\u064A\u0629."
         ] }),
         accept: ["\u0647\u0631\u062A\u0632", "\u0627\u0644\u0647\u0631\u062A\u0632", "Hz", "\u0647\u064A\u0631\u062A\u0632"]
       }
     ],
     examIncluded: true,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: "\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u062B\u0627\u0646\u064A \u062F\u0627\u062E\u0644 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
-    caveat: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u0649 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A\u060C \u0627\u0644\u062A\u064A \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u062B\u0627\u0646\u064A \u062F\u0627\u062E\u0644 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u0649 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A\u060C \u0627\u0644\u062A\u064A \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." })
   };
 
   // src/units/p3.tsx
-  var import_jsx_runtime42 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime43 = __toESM(require_jsx_runtime());
   var p3 = {
     title: "\u062A\u0648\u062A\u0631 \u0627\u0644\u0634\u0628\u0643\u0629",
     fact: "\u0641\u064A\u0632\u064A\u0627\u0621 \xB7 \u0627\u0644\u0641\u0635\u0644 3 \xB7 La tension du secteur",
@@ -16640,135 +16968,135 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0645\u0623\u062E\u0630 \u0627\u0644\u062A\u064A\u0627\u0631", def: "\u0645\u0646\u0641\u0630 \u0641\u064A\u0647 \u062B\u0644\u0627\u062B\u0629 \u0623\u0633\u0644\u0627\u0643: \u0627\u0644\u0637\u0648\u0631 \u0648\u0627\u0644\u062D\u064A\u0627\u062F\u064A \u0648\u0633\u0644\u0643 \u0627\u0644\u0623\u0631\u0636." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
         "\u062A\u0648\u062A\u0631 \u0627\u0644\u0634\u0628\u0643\u0629 \u0641\u064A \u0644\u0628\u0646\u0627\u0646 \u0645\u062A\u0646\u0627\u0648\u0628\u060C \u0642\u064A\u0645\u062A\u0647 \u0627\u0644\u0645\u0646\u062A\u062C\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "220 V" }),
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "220 V" }),
         " \u0648\u062A\u0648\u0627\u062A\u0631\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "50 Hz" })
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "50 Hz" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u0641\u064A \u0645\u0623\u062E\u0630 \u0627\u0644\u062A\u064A\u0627\u0631 \u062B\u0644\u0627\u062B\u0629 \u0623\u0633\u0644\u0627\u0643: \u0627\u0644\u0637\u0648\u0631 \u0648\u0627\u0644\u062D\u064A\u0627\u062F\u064A \u0648\u0633\u0644\u0643 \u0627\u0644\u0623\u0631\u0636\u060C \u0648\u0644\u0643\u0644 \u0645\u0646\u0647\u0627 \u0644\u0648\u0646 \u0645\u062A\u0639\u0627\u0631\u0641 \u0639\u0644\u064A\u0647." }),
-      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u0633\u0644\u0643 \u0627\u0644\u0623\u0631\u0636 \u0644\u0627 \u064A\u0645\u0631 \u0641\u064A\u0647 \u062A\u064A\u0627\u0631 \u0641\u064A \u0627\u0644\u062D\u0627\u0644\u0629 \u0627\u0644\u0639\u0627\u062F\u064A\u0629\u060C \u0644\u0643\u0646\u0647 \u064A\u062D\u0645\u0644 \u0627\u0644\u062A\u064A\u0627\u0631 \u0627\u0644\u0645\u062A\u0633\u0631\u0628 \u0625\u0644\u0649 \u0627\u0644\u0623\u0631\u0636 \u0639\u0646\u062F \u0639\u0637\u0644." }),
-      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u0627\u0644\u0642\u0627\u0637\u0639 \u0627\u0644\u062A\u0641\u0627\u0636\u0644\u064A \u064A\u0642\u0637\u0639 \u0627\u0644\u062A\u064A\u0627\u0631 \u0639\u0646\u062F \u062A\u0633\u0631\u0628\u060C \u0648\u0627\u0644\u0645\u0635\u0647\u0631 \u064A\u0642\u0637\u0639 \u0627\u0644\u062A\u064A\u0627\u0631 \u0639\u0646\u062F \u062A\u062C\u0627\u0648\u0632 \u0634\u062F\u0629 \u0645\u0639\u064A\u0651\u0646\u0629\u060C \u0648\u0648\u0638\u064A\u0641\u062A\u0647\u0645\u0627 \u0645\u062E\u062A\u0644\u0641\u0629." }),
-      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u0647\u064A\u0643\u0644 \u062C\u0647\u0627\u0632 \u0645\u0639\u062F\u0646\u064A \u0645\u0644\u0627\u0645\u0633 \u0644\u0644\u0637\u0648\u0631 \u064A\u0635\u0628\u062D \u062A\u062D\u062A \u062A\u0648\u062A\u0631\u060C \u0648\u0644\u0645\u0633\u0647 \u064A\u0633\u0628\u0628 \u0635\u062F\u0645\u0629 \u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629." }),
-      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u0646\u0642\u0637\u0639 \u0627\u0644\u062A\u064A\u0627\u0631 \u0645\u0646 \u0627\u0644\u0642\u0627\u0637\u0639 \u0642\u0628\u0644 \u0623\u064A \u0639\u0645\u0644 \u0639\u0644\u0649 \u0627\u0644\u062F\u0627\u0631\u0629\u060C \u0648\u0644\u0627 \u0646\u0644\u0645\u0633 \u0623\u0633\u0644\u0627\u0643\u0627\u064B \u0645\u0643\u0634\u0648\u0641\u0629." })
+      /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: "\u0641\u064A \u0645\u0623\u062E\u0630 \u0627\u0644\u062A\u064A\u0627\u0631 \u062B\u0644\u0627\u062B\u0629 \u0623\u0633\u0644\u0627\u0643: \u0627\u0644\u0637\u0648\u0631 \u0648\u0627\u0644\u062D\u064A\u0627\u062F\u064A \u0648\u0633\u0644\u0643 \u0627\u0644\u0623\u0631\u0636\u060C \u0648\u0644\u0643\u0644 \u0645\u0646\u0647\u0627 \u0644\u0648\u0646 \u0645\u062A\u0639\u0627\u0631\u0641 \u0639\u0644\u064A\u0647." }),
+      /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: "\u0633\u0644\u0643 \u0627\u0644\u0623\u0631\u0636 \u0644\u0627 \u064A\u0645\u0631 \u0641\u064A\u0647 \u062A\u064A\u0627\u0631 \u0641\u064A \u0627\u0644\u062D\u0627\u0644\u0629 \u0627\u0644\u0639\u0627\u062F\u064A\u0629\u060C \u0644\u0643\u0646\u0647 \u064A\u062D\u0645\u0644 \u0627\u0644\u062A\u064A\u0627\u0631 \u0627\u0644\u0645\u062A\u0633\u0631\u0628 \u0625\u0644\u0649 \u0627\u0644\u0623\u0631\u0636 \u0639\u0646\u062F \u0639\u0637\u0644." }),
+      /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: "\u0627\u0644\u0642\u0627\u0637\u0639 \u0627\u0644\u062A\u0641\u0627\u0636\u0644\u064A \u064A\u0642\u0637\u0639 \u0627\u0644\u062A\u064A\u0627\u0631 \u0639\u0646\u062F \u062A\u0633\u0631\u0628\u060C \u0648\u0627\u0644\u0645\u0635\u0647\u0631 \u064A\u0642\u0637\u0639 \u0627\u0644\u062A\u064A\u0627\u0631 \u0639\u0646\u062F \u062A\u062C\u0627\u0648\u0632 \u0634\u062F\u0629 \u0645\u0639\u064A\u0651\u0646\u0629\u060C \u0648\u0648\u0638\u064A\u0641\u062A\u0647\u0645\u0627 \u0645\u062E\u062A\u0644\u0641\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: "\u0647\u064A\u0643\u0644 \u062C\u0647\u0627\u0632 \u0645\u0639\u062F\u0646\u064A \u0645\u0644\u0627\u0645\u0633 \u0644\u0644\u0637\u0648\u0631 \u064A\u0635\u0628\u062D \u062A\u062D\u062A \u062A\u0648\u062A\u0631\u060C \u0648\u0644\u0645\u0633\u0647 \u064A\u0633\u0628\u0628 \u0635\u062F\u0645\u0629 \u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: "\u0646\u0642\u0637\u0639 \u0627\u0644\u062A\u064A\u0627\u0631 \u0645\u0646 \u0627\u0644\u0642\u0627\u0637\u0639 \u0642\u0628\u0644 \u0623\u064A \u0639\u0645\u0644 \u0639\u0644\u0649 \u0627\u0644\u062F\u0627\u0631\u0629\u060C \u0648\u0644\u0627 \u0646\u0644\u0645\u0633 \u0623\u0633\u0644\u0627\u0643\u0627\u064B \u0645\u0643\u0634\u0648\u0641\u0629." })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
         "\u0645\u0635\u0628\u0627\u062D \u0645\u0642\u0627\u0648\u0645\u062A\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "1100 \u03A9" }),
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "1100 \u03A9" }),
         " \u0645\u0648\u0635\u0648\u0644 \u0628\u064A\u0646 \u0627\u0644\u0637\u0648\u0631 \u0648\u0627\u0644\u062D\u064A\u0627\u062F\u064A\u060C \u0648\u062A\u0648\u062A\u0631 \u0627\u0644\u0634\u0628\u0643\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "220 V" }),
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "220 V" }),
           "."
         ] }),
         " \u0645\u0627 \u0634\u062F\u0629 \u0627\u0644\u062A\u064A\u0627\u0631 \u0641\u064A\u0647\u061F \u0648\u0645\u0627 \u0642\u062F\u0631\u062A\u0647\u061F \u062B\u0645 \u0645\u0627\u0630\u0627 \u064A\u062D\u0635\u0644 \u0644\u0647\u064A\u0643\u0644 \u062C\u0647\u0627\u0632 \u0645\u0639\u062F\u0646\u064A \u0625\u0630\u0627 \u0644\u0645\u0633 \u0627\u0644\u0637\u0648\u0631 \u0648\u0643\u0627\u0646 \u0633\u0644\u0643 \u0627\u0644\u0623\u0631\u0636 \u0645\u0642\u0637\u0648\u0639\u0627\u064B\u061F"
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
           "\u0627\u0644\u062A\u0648\u062A\u0631 \u0628\u064A\u0646 \u0627\u0644\u0637\u0648\u0631 \u0648\u0627\u0644\u062D\u064A\u0627\u062F\u064A \u0647\u0648 \u062A\u0648\u062A\u0631 \u0627\u0644\u0634\u0628\u0643\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "U = 220 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "U = 220 V" }),
           "\u060C \u0648\u0627\u0644\u0645\u0642\u0627\u0648\u0645\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "R = 1100 \u03A9" })
+          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "R = 1100 \u03A9" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
           "\u0634\u062F\u0629 \u0627\u0644\u062A\u064A\u0627\u0631: ",
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "I = U/R = 220/1100 = 0.2 A" })
+          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "I = U/R = 220/1100 = 0.2 A" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
           "\u0642\u062F\u0631\u0629 \u0627\u0644\u0645\u0635\u0628\u0627\u062D: ",
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "P = U \xD7 I = 220 \xD7 0.2 = 44 W" })
+          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "P = U \xD7 I = 220 \xD7 0.2 = 44 W" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u0644\u0648 \u0643\u0627\u0646 \u0633\u0644\u0643 \u0627\u0644\u0623\u0631\u0636 \u0633\u0644\u064A\u0645\u0627\u064B\u060C \u0644\u0633\u0627\u0631 \u0627\u0644\u062A\u064A\u0627\u0631 \u0627\u0644\u0645\u062A\u0633\u0631\u0628 \u0641\u064A \u0627\u0644\u0647\u064A\u0643\u0644 \u0625\u0644\u0649 \u0627\u0644\u0623\u0631\u0636 \u0648\u0642\u0637\u0639 \u0627\u0644\u0642\u0627\u0637\u0639 \u0627\u0644\u062A\u0641\u0627\u0636\u0644\u064A \u0627\u0644\u062F\u0627\u0631\u0629." }),
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: "\u0644\u0648 \u0643\u0627\u0646 \u0633\u0644\u0643 \u0627\u0644\u0623\u0631\u0636 \u0633\u0644\u064A\u0645\u0627\u064B\u060C \u0644\u0633\u0627\u0631 \u0627\u0644\u062A\u064A\u0627\u0631 \u0627\u0644\u0645\u062A\u0633\u0631\u0628 \u0641\u064A \u0627\u0644\u0647\u064A\u0643\u0644 \u0625\u0644\u0649 \u0627\u0644\u0623\u0631\u0636 \u0648\u0642\u0637\u0639 \u0627\u0644\u0642\u0627\u0637\u0639 \u0627\u0644\u062A\u0641\u0627\u0636\u0644\u064A \u0627\u0644\u062F\u0627\u0631\u0629." }),
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
           "\u0648\u0644\u0648 \u0643\u0627\u0646 \u0633\u0644\u0643 \u0627\u0644\u0623\u0631\u0636 \u0645\u0642\u0637\u0648\u0639\u0627\u064B\u060C \u0644\u064A\u0628\u0642\u0649 \u0647\u064A\u0643\u0644 \u0627\u0644\u062C\u0647\u0627\u0632 \u062A\u062D\u062A \u062A\u0648\u062A\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "220 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "220 V" }),
           " \u062F\u0648\u0646 \u0623\u0646 \u064A\u0642\u0637\u0639 \u0634\u064A\u0621."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u0648\u0644\u0645\u0633 \u0627\u0644\u0647\u064A\u0643\u0644 \u062D\u064A\u0646\u0647\u0627 \u064A\u0639\u0631\u0651\u0636 \u0627\u0644\u0634\u062E\u0635 \u0644\u0635\u062F\u0645\u0629 \u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629\u060C \u0644\u0630\u0644\u0643 \u0646\u0635\u0644\u062D \u0633\u0644\u0643 \u0627\u0644\u0623\u0631\u0636 \u0642\u0628\u0644 \u0627\u0633\u062A\u0639\u0645\u0627\u0644 \u0627\u0644\u062C\u0647\u0627\u0632." })
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: "\u0648\u0644\u0645\u0633 \u0627\u0644\u0647\u064A\u0643\u0644 \u062D\u064A\u0646\u0647\u0627 \u064A\u0639\u0631\u0651\u0636 \u0627\u0644\u0634\u062E\u0635 \u0644\u0635\u062F\u0645\u0629 \u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629\u060C \u0644\u0630\u0644\u0643 \u0646\u0635\u0644\u062D \u0633\u0644\u0643 \u0627\u0644\u0623\u0631\u0636 \u0642\u0628\u0644 \u0627\u0633\u062A\u0639\u0645\u0627\u0644 \u0627\u0644\u062C\u0647\u0627\u0632." })
       ]
     },
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u0645\u0627 \u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0645\u0646\u062A\u062C\u0629 \u0644\u062A\u0648\u062A\u0631 \u0627\u0644\u0634\u0628\u0643\u0629 \u0641\u064A \u0644\u0628\u0646\u0627\u0646 \u0628\u0627\u0644\u0641\u0648\u0644\u0637\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u0647\u0648 \u0627\u0644\u062A\u0648\u062A\u0631 \u0627\u0644\u0645\u0643\u062A\u0648\u0628 \u0639\u0644\u0649 \u0627\u0644\u0623\u062C\u0647\u0632\u0629 \u0627\u0644\u0645\u0646\u0632\u0644\u064A\u0629." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: "\u0645\u0627 \u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0645\u0646\u062A\u062C\u0629 \u0644\u062A\u0648\u062A\u0631 \u0627\u0644\u0634\u0628\u0643\u0629 \u0641\u064A \u0644\u0628\u0646\u0627\u0646 \u0628\u0627\u0644\u0641\u0648\u0644\u0637\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: "\u0647\u0648 \u0627\u0644\u062A\u0648\u062A\u0631 \u0627\u0644\u0645\u0643\u062A\u0648\u0628 \u0639\u0644\u0649 \u0627\u0644\u0623\u062C\u0647\u0632\u0629 \u0627\u0644\u0645\u0646\u0632\u0644\u064A\u0629." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
           "\u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0645\u0646\u062A\u062C\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "220 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "220 V" }),
           "\u060C \u0648\u0627\u0644\u062A\u0648\u0627\u062A\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "50 Hz" })
+          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "50 Hz" })
         ] }),
         accept: ["220"],
         target: "220"
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u0645\u0627 \u062A\u0648\u0627\u062A\u0631 \u062A\u0648\u062A\u0631 \u0627\u0644\u0634\u0628\u0643\u0629 \u0641\u064A \u0644\u0628\u0646\u0627\u0646 \u0628\u0627\u0644\u0647\u0631\u062A\u0632\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: "\u0645\u0627 \u062A\u0648\u0627\u062A\u0631 \u062A\u0648\u062A\u0631 \u0627\u0644\u0634\u0628\u0643\u0629 \u0641\u064A \u0644\u0628\u0646\u0627\u0646 \u0628\u0627\u0644\u0647\u0631\u062A\u0632\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
           "\u0627\u0644\u062F\u0648\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "0.02 s" })
+          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "0.02 s" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
+        answer: /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
           "\u0627\u0644\u062A\u0648\u0627\u062A\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "50 Hz" }),
+          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "50 Hz" }),
           "\u060C \u0644\u0623\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "f = 1/0.02 = 50 Hz" })
+          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "f = 1/0.02 = 50 Hz" })
         ] }),
         accept: ["50"],
         target: "50"
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
           "\u0645\u0635\u0628\u0627\u062D \u0645\u0642\u0627\u0648\u0645\u062A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "1100 \u03A9" }),
+          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "1100 \u03A9" }),
           " \u0645\u0648\u0635\u0648\u0644 \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "220 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "220 V" }),
             "."
           ] }),
           " \u0645\u0627 \u0634\u062F\u0629 \u0627\u0644\u062A\u064A\u0627\u0631 \u0641\u064A\u0647 \u0628\u0627\u0644\u0623\u0645\u0628\u064A\u0631\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
           "\u0627\u0633\u062A\u0639\u0645\u0644 \u0642\u0627\u0646\u0648\u0646 \u0623\u0648\u0645 ",
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "I = U/R" })
+          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "I = U/R" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "I = 220/1100 = 0.2 A" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "I = 220/1100 = 0.2 A" }) }),
         accept: ["0.2", "0.20"],
         target: "0.2"
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u0623\u064A \u0633\u0644\u0643 \u0641\u064A \u0645\u0623\u062E\u0630 \u0627\u0644\u062A\u064A\u0627\u0631 \u064A\u062D\u0645\u064A \u0627\u0644\u0634\u062E\u0635 \u0645\u0646 \u0627\u0644\u062A\u0643\u0647\u0631\u0628 \u0639\u0646\u062F \u0639\u0637\u0644 \u0641\u064A \u062C\u0647\u0627\u0632 \u0645\u0639\u062F\u0646\u064A\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u0644\u0648\u0646\u0647 \u0623\u0635\u0641\u0631 \u0648\u0623\u062E\u0636\u0631\u060C \u0648\u0644\u0627 \u064A\u0645\u0631 \u0641\u064A\u0647 \u062A\u064A\u0627\u0631 \u0641\u064A \u0627\u0644\u062D\u0627\u0644\u0629 \u0627\u0644\u0639\u0627\u062F\u064A\u0629." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u0633\u0644\u0643 \u0627\u0644\u0623\u0631\u0636\u060C \u0644\u0623\u0646\u0647 \u064A\u0648\u0635\u0644 \u0627\u0644\u0647\u064A\u0643\u0644 \u0628\u0627\u0644\u0623\u0631\u0636 \u0641\u064A\u0633\u064A\u0631 \u0627\u0644\u062A\u064A\u0627\u0631 \u0627\u0644\u0645\u062A\u0633\u0631\u0628 \u0625\u0644\u064A\u0647\u0627 \u0648\u064A\u0642\u0637\u0639 \u0627\u0644\u0642\u0627\u0637\u0639." }),
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: "\u0623\u064A \u0633\u0644\u0643 \u0641\u064A \u0645\u0623\u062E\u0630 \u0627\u0644\u062A\u064A\u0627\u0631 \u064A\u062D\u0645\u064A \u0627\u0644\u0634\u062E\u0635 \u0645\u0646 \u0627\u0644\u062A\u0643\u0647\u0631\u0628 \u0639\u0646\u062F \u0639\u0637\u0644 \u0641\u064A \u062C\u0647\u0627\u0632 \u0645\u0639\u062F\u0646\u064A\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: "\u0644\u0648\u0646\u0647 \u0623\u0635\u0641\u0631 \u0648\u0623\u062E\u0636\u0631\u060C \u0648\u0644\u0627 \u064A\u0645\u0631 \u0641\u064A\u0647 \u062A\u064A\u0627\u0631 \u0641\u064A \u0627\u0644\u062D\u0627\u0644\u0629 \u0627\u0644\u0639\u0627\u062F\u064A\u0629." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: "\u0633\u0644\u0643 \u0627\u0644\u0623\u0631\u0636\u060C \u0644\u0623\u0646\u0647 \u064A\u0648\u0635\u0644 \u0627\u0644\u0647\u064A\u0643\u0644 \u0628\u0627\u0644\u0623\u0631\u0636 \u0641\u064A\u0633\u064A\u0631 \u0627\u0644\u062A\u064A\u0627\u0631 \u0627\u0644\u0645\u062A\u0633\u0631\u0628 \u0625\u0644\u064A\u0647\u0627 \u0648\u064A\u0642\u0637\u0639 \u0627\u0644\u0642\u0627\u0637\u0639." }),
         accept: ["\u0627\u0644\u0623\u0631\u0636", "\u0627\u0644\u0627\u0631\u0636", "\u0633\u0644\u0643 \u0627\u0644\u0623\u0631\u0636", "\u0633\u0644\u0643 \u0627\u0644\u0627\u0631\u0636", "\u0627\u0644\u0623\u0631\u0636\u064A", "\u0627\u0644\u0627\u0631\u0636\u064A"]
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
           "\u062C\u0647\u0627\u0632 \u0642\u062F\u0631\u062A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "2200 W" }),
+          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "2200 W" }),
           " \u0645\u0648\u0635\u0648\u0644 \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "220 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "220 V" }),
             "."
           ] }),
           " \u0645\u0627 \u0634\u062F\u0629 \u0627\u0644\u062A\u064A\u0627\u0631 \u0641\u064A\u0647 \u0628\u0627\u0644\u0623\u0645\u0628\u064A\u0631\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "I = P/U" }) }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "I = 2200/220 = 10 A" }) }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "I = P/U" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "I = 2200/220 = 10 A" }) }),
         accept: ["10"],
         target: "10"
       }
     ],
     examIncluded: true,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u062B\u0627\u0644\u062B \u062F\u0627\u062E\u0644 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
-    caveat: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u0649 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A\u060C \u0627\u0644\u062A\u064A \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: "\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u062B\u0627\u0644\u062B \u062F\u0627\u062E\u0644 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u0649 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A\u060C \u0627\u0644\u062A\u064A \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." })
   };
 
   // src/units/p4.tsx
-  var import_jsx_runtime43 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime44 = __toESM(require_jsx_runtime());
   var p4 = {
     title: "\u0627\u0644\u0646\u0648\u0627\u0642\u0644 \u0627\u0644\u0623\u0648\u0645\u064A\u0629",
     fact: "\u0641\u064A\u0632\u064A\u0627\u0621 \xB7 \u0627\u0644\u0641\u0635\u0644 4 \xB7 Conducteurs ohmiques",
@@ -16785,81 +17113,81 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0646\u0627\u0642\u0644 \u063A\u064A\u0631 \u0623\u0648\u0645\u064A", def: "\u0646\u0627\u0642\u0644 \u0644\u0627 \u062A\u062D\u0642\u0642 \u0645\u0642\u0627\u0648\u0645\u062A\u0647 \u0642\u0627\u0646\u0648\u0646 \u0623\u0648\u0645\u060C \u0645\u062B\u0644 \u0645\u0635\u0628\u0627\u062D \u0627\u0644\u062A\u0648\u0647\u062C \u0627\u0644\u0630\u064A \u062A\u062A\u063A\u064A\u0631 \u0645\u0642\u0627\u0648\u0645\u062A\u0647 \u0645\u0639 \u0627\u0644\u062D\u0631\u0627\u0631\u0629." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
         "\u0642\u0627\u0646\u0648\u0646 \u0623\u0648\u0645: ",
-        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "U = R \xD7 I" }),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "U = R \xD7 I" }),
         "\u060C \u0648\u0645\u0646\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "R = U/I" }),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "R = U/I" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "I = U/R" })
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "I = U/R" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
         "\u0648\u062D\u062F\u0629 \u0627\u0644\u0645\u0642\u0627\u0648\u0645\u0629 \u0627\u0644\u0623\u0648\u0645 ",
-        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "(\u03A9)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "(\u03A9)" }),
         "\u060C \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "1 \u03A9 = 1 V/A" })
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "1 \u03A9 = 1 V/A" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
         "\u0645\u0645\u064A\u0632\u0629 \u0646\u0627\u0642\u0644 \u0623\u0648\u0645\u064A \u062E\u0637 \u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0645\u0631 \u0628\u0627\u0644\u0645\u0628\u062F\u0623\u060C \u0648\u0645\u064A\u0644\u0647 \u0647\u0648 \u0627\u0644\u0645\u0642\u0627\u0648\u0645\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "R" })
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "R" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: "\u0645\u0642\u0627\u0648\u0645\u0629 \u0646\u0627\u0642\u0644 \u062A\u0632\u064A\u062F \u0645\u0639 \u0637\u0648\u0644\u0647\u060C \u0648\u062A\u0646\u0642\u0635 \u0625\u0630\u0627 \u0643\u0628\u0631 \u0645\u0642\u0637\u0639\u0647\u060C \u0648\u062A\u062E\u062A\u0644\u0641 \u0628\u062D\u0633\u0628 \u0645\u0627\u062F\u062A\u0647." }),
-      /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: "\u0645\u0642\u0627\u0648\u0645\u0629 \u0646\u0627\u0642\u0644 \u062A\u0632\u064A\u062F \u0645\u0639 \u0637\u0648\u0644\u0647\u060C \u0648\u062A\u0646\u0642\u0635 \u0625\u0630\u0627 \u0643\u0628\u0631 \u0645\u0642\u0637\u0639\u0647\u060C \u0648\u062A\u062E\u062A\u0644\u0641 \u0628\u062D\u0633\u0628 \u0645\u0627\u062F\u062A\u0647." }),
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
         "\u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644: \u0627\u0644\u0645\u0642\u0627\u0648\u0645\u0629 \u0627\u0644\u0645\u0643\u0627\u0641\u0626\u0629 \u0647\u064A \u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u0645\u0642\u0627\u0648\u0645\u0627\u062A\u060C ",
-        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "R = R1 + R2" })
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "R = R1 + R2" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
         "\u0639\u0644\u0649 \u0627\u0644\u062A\u0648\u0627\u0632\u064A: ",
-        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "1/R = 1/R1 + 1/R2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "1/R = 1/R1 + 1/R2" }),
         "\u060C \u0648\u0644\u0646\u0627\u0642\u0644\u064A\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "R = (R1 \xD7 R2)/(R1 + R2)" })
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "R = (R1 \xD7 R2)/(R1 + R2)" })
       ] })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
         "\u0646\u0627\u0642\u0644\u0627\u0646 \u0645\u0642\u0627\u0648\u0645\u062A\u0647\u0645\u0627 ",
-        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "R1 = 6 \u03A9" }),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "R1 = 6 \u03A9" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "R2 = 3 \u03A9" }),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "R2 = 3 \u03A9" }),
           "."
         ] }),
         " \u0645\u0627 \u0627\u0644\u0645\u0642\u0627\u0648\u0645\u0629 \u0627\u0644\u0645\u0643\u0627\u0641\u0626\u0629 \u0644\u0647\u0645\u0627 \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644 \u062B\u0645 \u0639\u0644\u0649 \u0627\u0644\u062A\u0648\u0627\u0632\u064A\u061F \u0648\u0625\u0630\u0627 \u0648\u064F\u0635\u0644\u062A \u0645\u062C\u0645\u0648\u0639\u0629 \u0627\u0644\u062A\u0633\u0644\u0633\u0644 \u0628\u0645\u0648\u0644\u0651\u062F \u062A\u0648\u062A\u0631\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "9 V" }),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "9 V" }),
         "\u060C \u0641\u0645\u0627 \u0634\u062F\u0629 \u0627\u0644\u062A\u064A\u0627\u0631 \u0648\u0645\u0627 \u0627\u0644\u062A\u0648\u062A\u0631 \u0628\u064A\u0646 \u0637\u0631\u0641\u064A \u0643\u0644 \u0646\u0627\u0642\u0644\u061F"
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
           "\u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644: ",
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "R = R1 + R2 = 6 + 3 = 9 \u03A9" })
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "R = R1 + R2 = 6 + 3 = 9 \u03A9" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
           "\u0639\u0644\u0649 \u0627\u0644\u062A\u0648\u0627\u0632\u064A: ",
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "1/R = 1/6 + 1/3 = 1/6 + 2/6 = 3/6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "1/R = 1/6 + 1/3 = 1/6 + 2/6 = 3/6" }),
           "\u060C \u0648\u0645\u0646\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "R = 2 \u03A9" })
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "R = 2 \u03A9" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
           "\u0646\u062A\u062D\u0642\u0642 \u0628\u0627\u0644\u0635\u064A\u063A\u0629 \u0627\u0644\u062B\u0627\u0646\u064A\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "(6 \xD7 3)/(6 + 3) = 18/9 = 2 \u03A9" })
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "(6 \xD7 3)/(6 + 3) = 18/9 = 2 \u03A9" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
           "\u0645\u062C\u0645\u0648\u0639\u0629 \u0627\u0644\u062A\u0633\u0644\u0633\u0644 \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "9 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "9 V" }),
           ": \u0634\u062F\u0629 \u0627\u0644\u062A\u064A\u0627\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "I = U/R = 9/9 = 1 A" })
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "I = U/R = 9/9 = 1 A" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
           "\u0627\u0644\u062A\u0648\u062A\u0631 \u0628\u064A\u0646 \u0637\u0631\u0641\u064A \u0627\u0644\u0646\u0627\u0642\u0644 \u0627\u0644\u0623\u0648\u0644: ",
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "U1 = R1 \xD7 I = 6 \xD7 1 = 6 V" })
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "U1 = R1 \xD7 I = 6 \xD7 1 = 6 V" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
           "\u0648\u0627\u0644\u062A\u0648\u062A\u0631 \u0628\u064A\u0646 \u0637\u0631\u0641\u064A \u0627\u0644\u062B\u0627\u0646\u064A: ",
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "U2 = R2 \xD7 I = 3 \xD7 1 = 3 V" })
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "U2 = R2 \xD7 I = 3 \xD7 1 = 3 V" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
           "\u0646\u062A\u062D\u0642\u0642: ",
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "6 + 3 = 9 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "6 + 3 = 9 V" }),
           "\u060C \u0648\u0647\u0648 \u062A\u0648\u062A\u0631 \u0627\u0644\u0645\u0648\u0644\u0651\u062F."
         ] })
       ]
@@ -16867,94 +17195,94 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
           "\u0646\u0627\u0642\u0644 \u0623\u0648\u0645\u064A \u0645\u0642\u0627\u0648\u0645\u062A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "4 \u03A9" }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "4 \u03A9" }),
           " \u0648\u062A\u0648\u062A\u0631\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "12 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "12 V" }),
             "."
           ] }),
           " \u0645\u0627 \u0634\u062F\u0629 \u0627\u0644\u062A\u064A\u0627\u0631 \u0641\u064A\u0647 \u0628\u0627\u0644\u0623\u0645\u0628\u064A\u0631\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "I = U/R" }) }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "I = 12/4 = 3 A" }) }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "I = U/R" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "I = 12/4 = 3 A" }) }),
         accept: ["3"],
         target: "3"
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
           "\u0646\u0627\u0642\u0644 \u0623\u0648\u0645\u064A \u0634\u062F\u0629 \u0627\u0644\u062A\u064A\u0627\u0631 \u0641\u064A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "0.5 A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "0.5 A" }),
           " \u0648\u062A\u0648\u062A\u0631\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "6 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "6 V" }),
             "."
           ] }),
           " \u0645\u0627 \u0645\u0642\u0627\u0648\u0645\u062A\u0647 \u0628\u0627\u0644\u0623\u0648\u0645\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "R = U/I" }) }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "R = 6/0.5 = 12 \u03A9" }) }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "R = U/I" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "R = 6/0.5 = 12 \u03A9" }) }),
         accept: ["12"],
         target: "12"
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
           "\u0646\u0627\u0642\u0644\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "4 \u03A9" }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "4 \u03A9" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "6 \u03A9" }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "6 \u03A9" }),
           " \u0645\u0648\u0635\u0648\u0644\u0627\u0646 \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644. \u0645\u0627 \u0627\u0644\u0645\u0642\u0627\u0648\u0645\u0629 \u0627\u0644\u0645\u0643\u0627\u0641\u0626\u0629 \u0628\u0627\u0644\u0623\u0648\u0645\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: "\u0641\u064A \u0627\u0644\u062A\u0633\u0644\u0633\u0644 \u0646\u062C\u0645\u0639 \u0627\u0644\u0645\u0642\u0627\u0648\u0645\u0627\u062A." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "R = 4 + 6 = 10 \u03A9" }) }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: "\u0641\u064A \u0627\u0644\u062A\u0633\u0644\u0633\u0644 \u0646\u062C\u0645\u0639 \u0627\u0644\u0645\u0642\u0627\u0648\u0645\u0627\u062A." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "R = 4 + 6 = 10 \u03A9" }) }),
         accept: ["10"],
         target: "10"
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
           "\u0646\u0627\u0642\u0644\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "6 \u03A9" }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "6 \u03A9" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "3 \u03A9" }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "3 \u03A9" }),
           " \u0645\u0648\u0635\u0648\u0644\u0627\u0646 \u0639\u0644\u0649 \u0627\u0644\u062A\u0648\u0627\u0632\u064A. \u0645\u0627 \u0627\u0644\u0645\u0642\u0627\u0648\u0645\u0629 \u0627\u0644\u0645\u0643\u0627\u0641\u0626\u0629 \u0628\u0627\u0644\u0623\u0648\u0645\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
           "\u0627\u0633\u062A\u0639\u0645\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "(R1 \xD7 R2)/(R1 + R2)" })
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "(R1 \xD7 R2)/(R1 + R2)" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "(6 \xD7 3)/(6 + 3) = 18/9 = 2 \u03A9" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "(6 \xD7 3)/(6 + 3) = 18/9 = 2 \u03A9" }) }),
         accept: ["2"],
         target: "2"
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
           "\u0646\u0627\u0642\u0644 \u0623\u0648\u0645\u064A \u0645\u0642\u0627\u0648\u0645\u062A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "1100 \u03A9" }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "1100 \u03A9" }),
           " \u0645\u0648\u0635\u0648\u0644 \u0639\u0644\u0649 \u062A\u0648\u062A\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "220 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "220 V" }),
             "."
           ] }),
           " \u0645\u0627 \u0634\u062F\u0629 \u0627\u0644\u062A\u064A\u0627\u0631 \u0641\u064A\u0647 \u0628\u0627\u0644\u0623\u0645\u0628\u064A\u0631\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "I = U/R" }) }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(F2, { children: "I = 220/1100 = 0.2 A" }) }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "I = U/R" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "I = 220/1100 = 0.2 A" }) }),
         accept: ["0.2", "0.20"],
         target: "0.2"
       }
     ],
     examIncluded: true,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: "\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u0631\u0627\u0628\u0639 \u062F\u0627\u062E\u0644 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
-    caveat: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_jsx_runtime43.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u0649 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A\u060C \u0627\u0644\u062A\u064A \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: "\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u0631\u0627\u0628\u0639 \u062F\u0627\u062E\u0644 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u0649 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A\u060C \u0627\u0644\u062A\u064A \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." })
   };
 
   // src/units/p5.tsx
-  var import_jsx_runtime44 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime45 = __toESM(require_jsx_runtime());
   var p5 = {
     title: "\u0627\u0644\u0642\u062F\u0631\u0629 \u0648\u0627\u0644\u0637\u0627\u0642\u0629 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629",
     fact: "\u0641\u064A\u0632\u064A\u0627\u0621 \xB7 \u0627\u0644\u0641\u0635\u0644 5 \xB7 Puissance et \xE9nergie \xE9lectrique",
@@ -16966,94 +17294,94 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0627\u0644\u0648\u0627\u0637", sym: "W", def: "\u0648\u062D\u062F\u0629 \u0627\u0644\u0642\u062F\u0631\u0629: \u0648\u0627\u0637 \u0648\u0627\u062D\u062F \u0644\u0643\u0644 \u062C\u0648\u0644 \u0641\u064A \u0627\u0644\u062B\u0627\u0646\u064A\u0629." },
       { name: "\u0627\u0644\u0637\u0627\u0642\u0629 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629", sym: "E", def: "\u0645\u0627 \u064A\u0633\u062A\u0647\u0644\u0643\u0647 \u0627\u0644\u062C\u0647\u0627\u0632 \u062E\u0644\u0627\u0644 \u0645\u062F\u0629 \u0632\u0645\u0646\u064A\u0629\u060C \u0648\u062A\u0633\u0627\u0648\u064A \u0627\u0644\u0642\u062F\u0631\u0629 \u0645\u0636\u0631\u0648\u0628\u0629 \u0628\u0627\u0644\u0645\u062F\u0629." },
       { name: "\u0627\u0644\u062C\u0648\u0644", sym: "J", def: "\u0648\u062D\u062F\u0629 \u0627\u0644\u0637\u0627\u0642\u0629 \u0641\u064A \u0627\u0644\u0646\u0638\u0627\u0645 \u0627\u0644\u062F\u0648\u0644\u064A." },
-      { name: "\u0627\u0644\u0643\u064A\u0644\u0648\u0648\u0627\u0637 \u0633\u0627\u0639\u0629", sym: "kWh", def: /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+      { name: "\u0627\u0644\u0643\u064A\u0644\u0648\u0648\u0627\u0637 \u0633\u0627\u0639\u0629", sym: "kWh", def: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
         "\u0648\u062D\u062F\u0629 \u0639\u0645\u0644\u064A\u0629 \u0644\u0644\u0637\u0627\u0642\u0629\u060C \u062A\u0633\u0627\u0648\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "3.6 \xD7 10\u2076 J" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "3.6 \xD7 10\u2076 J" }),
         "\u060C \u0648\u064A\u0642\u064A\u0633\u0647\u0627 \u0627\u0644\u0639\u062F\u0627\u062F."
       ] }) },
       { name: "\u0627\u0644\u0639\u062F\u0627\u062F \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A", def: "\u062C\u0647\u0627\u0632 \u064A\u0642\u064A\u0633 \u0627\u0644\u0637\u0627\u0642\u0629 \u0627\u0644\u0645\u0633\u062A\u0647\u0644\u0643\u0629 \u0641\u064A \u0627\u0644\u0645\u0646\u0632\u0644 \u0628\u0627\u0644\u0643\u064A\u0644\u0648\u0648\u0627\u0637 \u0633\u0627\u0639\u0629." },
       { name: "\u0627\u0644\u0627\u0633\u062A\u0637\u0627\u0639\u0629 \u0627\u0644\u0627\u0633\u0645\u064A\u0629", def: "\u0627\u0644\u0642\u062F\u0631\u0629 \u0627\u0644\u0645\u0643\u062A\u0648\u0628\u0629 \u0639\u0644\u0649 \u0644\u0648\u062D\u0629 \u0627\u0644\u062C\u0647\u0627\u0632\u060C \u0648\u0647\u064A \u0627\u0644\u0642\u062F\u0631\u0629 \u0627\u0644\u062A\u064A \u064A\u0633\u062A\u0647\u0644\u0643\u0647\u0627 \u0641\u064A \u0627\u0644\u0627\u0633\u062A\u0639\u0645\u0627\u0644 \u0627\u0644\u0639\u0627\u062F\u064A." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
         "\u0627\u0644\u0642\u062F\u0631\u0629 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629: ",
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "P = U \xD7 I" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "P = U \xD7 I" }),
         "\u060C \u0648\u0648\u062D\u062F\u062A\u0647\u0627 \u0627\u0644\u0648\u0627\u0637 ",
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "(W)" })
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "(W)" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
         "\u0644\u0644\u0646\u0627\u0642\u0644 \u0627\u0644\u0623\u0648\u0645\u064A: ",
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "P = R \xD7 I\xB2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "P = R \xD7 I\xB2" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "P = U\xB2/R" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "P = U\xB2/R" }),
         "\u060C \u0648\u0647\u064A \u0635\u064A\u063A \u0645\u0643\u0627\u0641\u0626\u0629 \u0644\u0642\u0627\u0646\u0648\u0646 \u0623\u0648\u0645."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
         "\u0627\u0644\u0637\u0627\u0642\u0629: ",
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "E = P \xD7 t" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "E = P \xD7 t" }),
         "\u060C \u0648\u0648\u062D\u062F\u062A\u0647\u0627 \u0627\u0644\u062C\u0648\u0644 \u0625\u0630\u0627 \u0643\u0627\u0646\u062A ",
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "P" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "P" }),
         " \u0628\u0627\u0644\u0648\u0627\u0637 \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "t" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "t" }),
         " \u0628\u0627\u0644\u062B\u0627\u0646\u064A\u0629."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
         "\u0627\u0644\u0643\u064A\u0644\u0648\u0648\u0627\u0637 \u0633\u0627\u0639\u0629 \u062A\u0633\u0627\u0648\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "3.6 \xD7 10\u2076 J" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "3.6 \xD7 10\u2076 J" }),
         "\u060C \u0648\u064A\u064F\u0633\u062A\u0639\u0645\u0644 \u0627\u0644\u0639\u062F\u0627\u062F \u0644\u0642\u064A\u0627\u0633 \u0627\u0644\u0637\u0627\u0642\u0629 \u0627\u0644\u0645\u0633\u062A\u0647\u0644\u0643\u0629 \u0628\u0647\u0627."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: "\u0643\u0644\u0641\u0629 \u0627\u0644\u0627\u0633\u062A\u0647\u0644\u0627\u0643 = \u0627\u0644\u0637\u0627\u0642\u0629 \u0628\u0627\u0644\u0643\u064A\u0644\u0648\u0648\u0627\u0637 \u0633\u0627\u0639\u0629 \xD7 \u0633\u0639\u0631 \u0627\u0644\u0643\u064A\u0644\u0648\u0648\u0627\u0637 \u0633\u0627\u0639\u0629." }),
-      /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0643\u0644\u0641\u0629 \u0627\u0644\u0627\u0633\u062A\u0647\u0644\u0627\u0643 = \u0627\u0644\u0637\u0627\u0642\u0629 \u0628\u0627\u0644\u0643\u064A\u0644\u0648\u0648\u0627\u0637 \u0633\u0627\u0639\u0629 \xD7 \u0633\u0639\u0631 \u0627\u0644\u0643\u064A\u0644\u0648\u0648\u0627\u0637 \u0633\u0627\u0639\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
         "\u0644\u0627\u062E\u062A\u064A\u0627\u0631 \u0627\u0644\u0645\u0635\u0647\u0631 \u0623\u0648 \u0627\u0644\u0642\u0627\u0637\u0639 \u0646\u062D\u0633\u0628 \u0627\u0644\u0634\u062F\u0629 \u0627\u0644\u0643\u0644\u064A\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "I = P/U" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "I = P/U" }),
         " \u0628\u0639\u062F \u062C\u0645\u0639 \u0642\u062F\u0631\u0627\u062A \u0627\u0644\u0623\u062C\u0647\u0632\u0629."
       ] })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
         "\u0633\u062E\u0627\u0646 \u0642\u062F\u0631\u062A\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "2000 W" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "2000 W" }),
         " \u0645\u0648\u0635\u0648\u0644 \u0639\u0644\u0649 ",
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "220 V" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "220 V" }),
         " \u0648\u064A\u0639\u0645\u0644 ",
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "3" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "3" }),
         " \u0633\u0627\u0639\u0627\u062A. \u0645\u0627 \u0634\u062F\u0629 \u0627\u0644\u062A\u064A\u0627\u0631 \u0641\u064A\u0647\u061F \u0648\u0645\u0627 \u0627\u0644\u0637\u0627\u0642\u0629 \u0627\u0644\u062A\u064A \u064A\u0633\u062A\u0647\u0644\u0643\u0647\u0627 \u0628\u0627\u0644\u0643\u064A\u0644\u0648\u0648\u0627\u0637 \u0633\u0627\u0639\u0629 \u0648\u0627\u0644\u062C\u0648\u0644\u061F \u0648\u0645\u0627 \u0643\u0644\u0641\u062A\u0647 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0633\u0639\u0631 \u0627\u0644\u0643\u064A\u0644\u0648\u0648\u0627\u0637 \u0633\u0627\u0639\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "0.1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "0.1" }),
         " \u0648\u062D\u062F\u0629 \u0646\u0642\u062F\u064A\u0629\u061F"
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
           "\u0634\u062F\u0629 \u0627\u0644\u062A\u064A\u0627\u0631: ",
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "I = P/U = 2000/220 \u2248 9.1 A" })
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "I = P/U = 2000/220 \u2248 9.1 A" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
           "\u0627\u0644\u0642\u062F\u0631\u0629 \u0628\u0627\u0644\u0643\u064A\u0644\u0648\u0648\u0627\u0637: ",
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "2 kW" }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "2 kW" }),
           "\u060C \u0648\u0627\u0644\u0645\u062F\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "3 h" })
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "3 h" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
           "\u0627\u0644\u0637\u0627\u0642\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "E = 2 \xD7 3 = 6 kWh" })
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "E = 2 \xD7 3 = 6 kWh" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
           "\u0628\u0627\u0644\u062C\u0648\u0644: ",
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "6 \xD7 3.6 \xD7 10\u2076 = 21.6 \xD7 10\u2076 J" })
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "6 \xD7 3.6 \xD7 10\u2076 = 21.6 \xD7 10\u2076 J" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
           "\u0627\u0644\u0643\u0644\u0641\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "6 \xD7 0.1 = 0.6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "6 \xD7 0.1 = 0.6" }),
           " \u0648\u062D\u062F\u0629 \u0646\u0642\u062F\u064A\u0629."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
           "\u0644\u0648 \u0639\u0645\u0644 \u0627\u0644\u0633\u062E\u0627\u0646 \u0633\u0627\u0639\u0629 \u0648\u0627\u062D\u062F\u0629 \u0641\u0642\u0637: ",
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "E = 2 \xD7 1 = 2 kWh" }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "E = 2 \xD7 1 = 2 kWh" }),
           "\u060C \u0648\u0627\u0644\u0643\u0644\u0641\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "0.2" })
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "0.2" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
           "\u0648\u0627\u0644\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u062E\u0635\u0635 \u0644\u0647 \u064A\u062C\u0628 \u0623\u0646 \u064A\u062A\u062D\u0645\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "9.1 A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "9.1 A" }),
           " \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644\u060C \u0641\u0646\u062E\u062A\u0627\u0631 \u0642\u0627\u0637\u0639\u0627\u064B \u0623\u0639\u0644\u0649 \u0645\u0646 \u0647\u0630\u0647 \u0627\u0644\u0634\u062F\u0629."
         ] })
       ]
@@ -17061,86 +17389,86 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
           "\u0645\u0635\u0628\u0627\u062D \u0642\u062F\u0631\u062A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "100 W" }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "100 W" }),
           " \u0645\u0648\u0635\u0648\u0644 \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "220 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "220 V" }),
             "."
           ] }),
           " \u0645\u0627 \u0634\u062F\u0629 \u0627\u0644\u062A\u064A\u0627\u0631 \u0641\u064A\u0647 \u0628\u0627\u0644\u0623\u0645\u0628\u064A\u0631\u060C \u0628\u0627\u0644\u062A\u0642\u0631\u064A\u0628 \u0625\u0644\u0649 \u062C\u0632\u0621 \u0645\u0646 \u0645\u0626\u0629\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "I = P/U" }) }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "I = 100/220 \u2248 0.45 A" }) }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "I = P/U" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "I = 100/220 \u2248 0.45 A" }) }),
         accept: ["0.45", "0.4545"],
         target: "0.45"
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
           "\u062C\u0647\u0627\u0632 \u0642\u062F\u0631\u062A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "500 W" }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "500 W" }),
           " \u064A\u0639\u0645\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "4" }),
           " \u0633\u0627\u0639\u0627\u062A. \u0645\u0627 \u0627\u0644\u0637\u0627\u0642\u0629 \u0627\u0644\u0645\u0633\u062A\u0647\u0644\u0643\u0629 \u0628\u0627\u0644\u0643\u064A\u0644\u0648\u0648\u0627\u0637 \u0633\u0627\u0639\u0629\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: "\u062D\u0648\u0651\u0644 \u0627\u0644\u0642\u062F\u0631\u0629 \u0625\u0644\u0649 \u0643\u064A\u0644\u0648\u0648\u0627\u0637 \u0623\u0648\u0644\u0627\u064B\u060C \u062B\u0645 \u0627\u0636\u0631\u0628 \u0628\u0627\u0644\u0645\u062F\u0629." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "P = 0.5 kW" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u062D\u0648\u0651\u0644 \u0627\u0644\u0642\u062F\u0631\u0629 \u0625\u0644\u0649 \u0643\u064A\u0644\u0648\u0648\u0627\u0637 \u0623\u0648\u0644\u0627\u064B\u060C \u062B\u0645 \u0627\u0636\u0631\u0628 \u0628\u0627\u0644\u0645\u062F\u0629." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "P = 0.5 kW" }),
           "\u060C \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "E = 0.5 \xD7 4 = 2 kWh" })
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "E = 0.5 \xD7 4 = 2 kWh" })
         ] }),
         accept: ["2"],
         target: "2"
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
           "\u0637\u0627\u0642\u0629 \u0645\u0642\u062F\u0627\u0631\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "7200000 J" }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "7200000 J" }),
             "."
           ] }),
           " \u0643\u0645 \u062A\u0633\u0627\u0648\u064A \u0628\u0627\u0644\u0643\u064A\u0644\u0648\u0648\u0627\u0637 \u0633\u0627\u0639\u0629\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
           "\u0627\u0642\u0633\u0645 \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "3.6 \xD7 10\u2076" })
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "3.6 \xD7 10\u2076" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "7200000 / 3600000 = 2 kWh" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "7200000 / 3600000 = 2 kWh" }) }),
         accept: ["2"],
         target: "2"
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
           "\u062C\u0647\u0627\u0632 \u064A\u0639\u0645\u0644 \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "220 V" }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "220 V" }),
           " \u0648\u0634\u062F\u0629 \u0627\u0644\u062A\u064A\u0627\u0631 \u0641\u064A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "5 A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "5 A" }),
             "."
           ] }),
           " \u0645\u0627 \u0642\u062F\u0631\u062A\u0647 \u0628\u0627\u0644\u0648\u0627\u0637\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "P = U \xD7 I" }) }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "P = 220 \xD7 5 = 1100 W" }) }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "P = U \xD7 I" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "P = 220 \xD7 5 = 1100 W" }) }),
         accept: ["1100"],
         target: "1100"
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
           "\u0627\u0633\u062A\u0647\u0644\u0643 \u0645\u0646\u0632\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "4 kWh" }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "4 kWh" }),
           " \u0641\u064A \u064A\u0648\u0645\u060C \u0648\u0633\u0639\u0631 \u0627\u0644\u0643\u064A\u0644\u0648\u0648\u0627\u0637 \u0633\u0627\u0639\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "0.15" }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "0.15" }),
           " \u0648\u062D\u062F\u0629 \u0646\u0642\u062F\u064A\u0629. \u0645\u0627 \u0643\u0644\u0641\u0629 \u0627\u0644\u0637\u0627\u0642\u0629 \u0641\u064A \u0630\u0644\u0643 \u0627\u0644\u064A\u0648\u0645\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: "\u0627\u0636\u0631\u0628 \u0627\u0644\u0637\u0627\u0642\u0629 \u0641\u064A \u0627\u0644\u0633\u0639\u0631." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(F2, { children: "4 \xD7 0.15 = 0.6" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0627\u0636\u0631\u0628 \u0627\u0644\u0637\u0627\u0642\u0629 \u0641\u064A \u0627\u0644\u0633\u0639\u0631." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "4 \xD7 0.15 = 0.6" }),
           " \u0648\u062D\u062F\u0629 \u0646\u0642\u062F\u064A\u0629."
         ] }),
         accept: ["0.6", "0.60"],
@@ -17148,12 +17476,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
     ],
     examIncluded: true,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: "\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u062E\u0627\u0645\u0633 \u062F\u0627\u062E\u0644 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
-    caveat: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_jsx_runtime44.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u0649 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A\u060C \u0627\u0644\u062A\u064A \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u062E\u0627\u0645\u0633 \u062F\u0627\u062E\u0644 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u0649 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A\u060C \u0627\u0644\u062A\u064A \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." })
   };
 
   // src/units/p6.tsx
-  var import_jsx_runtime45 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime46 = __toESM(require_jsx_runtime());
   var p6 = {
     title: "\u0627\u0644\u0639\u062F\u0633\u0627\u062A",
     fact: "\u0641\u064A\u0632\u064A\u0627\u0621 \xB7 \u0627\u0644\u0641\u0635\u0644 6 \xB7 Les lentilles",
@@ -17165,127 +17493,127 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0627\u0644\u0639\u062F\u0633\u0629 \u0627\u0644\u0645\u062C\u0645\u0639\u0629", def: "\u0639\u062F\u0633\u0629 \u0623\u0633\u0645\u0643 \u0641\u064A \u0648\u0633\u0637\u0647\u0627 \u0645\u0646\u0647\u0627 \u0639\u0644\u0649 \u062D\u0627\u0641\u062A\u0647\u0627\u060C \u062A\u062C\u0645\u0639 \u0627\u0644\u0623\u0634\u0639\u0629 \u0627\u0644\u0645\u062A\u0648\u0627\u0632\u064A\u0629 \u0641\u064A \u0646\u0642\u0637\u0629 \u0648\u0627\u062D\u062F\u0629." },
       { name: "\u0627\u0644\u0639\u062F\u0633\u0629 \u0627\u0644\u0645\u0641\u0631\u0642\u0629", def: "\u0639\u062F\u0633\u0629 \u0623\u0631\u0642 \u0641\u064A \u0648\u0633\u0637\u0647\u0627 \u0645\u0646\u0647\u0627 \u0639\u0644\u0649 \u062D\u0627\u0641\u062A\u0647\u0627\u060C \u062A\u0641\u0631\u0651\u0642 \u0627\u0644\u0623\u0634\u0639\u0629 \u0627\u0644\u0645\u062A\u0648\u0627\u0632\u064A\u0629." },
       { name: "\u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u0628\u0635\u0631\u064A", sym: "O", def: "\u0645\u0631\u0643\u0632 \u0627\u0644\u0639\u062F\u0633\u0629\u060C \u0648\u0627\u0644\u0623\u0634\u0639\u0629 \u0627\u0644\u0645\u0627\u0631\u0629 \u0628\u0647 \u0644\u0627 \u062A\u0646\u062D\u0631\u0641." },
-      { name: "\u0627\u0644\u0645\u062D\u0648\u0631 \u0627\u0644\u0628\u0635\u0631\u064A", def: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
+      { name: "\u0627\u0644\u0645\u062D\u0648\u0631 \u0627\u0644\u0628\u0635\u0631\u064A", def: /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
         "\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0627\u0644\u0639\u0645\u0648\u062F\u064A \u0639\u0644\u0649 \u0627\u0644\u0639\u062F\u0633\u0629 \u0648\u0627\u0644\u0645\u0627\u0631 \u0628\u0645\u0631\u0643\u0632\u0647\u0627 \u0627\u0644\u0628\u0635\u0631\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "O" }),
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "O" }),
           "."
         ] })
       ] }) },
       { name: "\u0627\u0644\u0628\u0624\u0631\u0629", sym: "F", def: "\u0627\u0644\u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u064A \u062A\u062A\u062C\u0645\u0639 \u0641\u064A\u0647\u0627 \u0627\u0644\u0623\u0634\u0639\u0629 \u0627\u0644\u0648\u0627\u0631\u062F\u0629 \u0627\u0644\u0645\u0648\u0627\u0632\u064A\u0629 \u0644\u0644\u0645\u062D\u0648\u0631 \u0627\u0644\u0628\u0635\u0631\u064A \u0641\u064A \u0627\u0644\u0639\u062F\u0633\u0629 \u0627\u0644\u0645\u062C\u0645\u0639\u0629." },
-      { name: "\u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0627\u0644\u0628\u0624\u0631\u064A\u0629", sym: "f", def: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
+      { name: "\u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0627\u0644\u0628\u0624\u0631\u064A\u0629", sym: "f", def: /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
         "\u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0628\u064A\u0646 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u0628\u0635\u0631\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "O" }),
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "O" }),
         " \u0648\u0627\u0644\u0628\u0624\u0631\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "F" }),
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "F" }),
         "\u060C \u0648\u062A\u0642\u0627\u0633 \u0628\u0627\u0644\u0645\u062A\u0631 \u0623\u0648 \u0628\u0627\u0644\u0633\u0646\u062A\u064A\u0645\u062A\u0631."
       ] }) },
       { name: "\u0627\u0644\u0635\u0648\u0631\u0629 \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629", def: "\u0635\u0648\u0631\u0629 \u062A\u062A\u0643\u0648\u0651\u0646 \u0645\u0646 \u062A\u0642\u0627\u0637\u0639 \u0627\u0644\u0623\u0634\u0639\u0629 \u0646\u0641\u0633\u0647\u0627 \u0628\u0639\u062F \u0627\u0644\u0639\u062F\u0633\u0629\u060C \u0648\u064A\u0645\u0643\u0646 \u0627\u0633\u062A\u0642\u0628\u0627\u0644\u0647\u0627 \u0639\u0644\u0649 \u0634\u0627\u0634\u0629." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
         "\u0627\u0644\u0639\u062F\u0633\u0629 \u0627\u0644\u0645\u062C\u0645\u0639\u0629 \u0623\u0633\u0645\u0643 \u0641\u064A \u0648\u0633\u0637\u0647\u0627\u060C \u0648\u0647\u064A \u062A\u062C\u0645\u0639 \u0627\u0644\u0623\u0634\u0639\u0629 \u0627\u0644\u0645\u062A\u0648\u0627\u0632\u064A\u0629 \u0641\u064A \u0628\u0624\u0631\u062A\u0647\u0627 ",
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "F" })
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "F" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0627\u0644\u0639\u062F\u0633\u0629 \u0627\u0644\u0645\u0641\u0631\u0642\u0629 \u0623\u0631\u0642 \u0641\u064A \u0648\u0633\u0637\u0647\u0627\u060C \u0648\u0647\u064A \u062A\u0641\u0631\u0651\u0642 \u0627\u0644\u0623\u0634\u0639\u0629 \u0627\u0644\u0648\u0627\u0631\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0627\u0632\u064A\u0629." }),
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0627\u0644\u0639\u062F\u0633\u0629 \u0627\u0644\u0645\u0641\u0631\u0642\u0629 \u0623\u0631\u0642 \u0641\u064A \u0648\u0633\u0637\u0647\u0627\u060C \u0648\u0647\u064A \u062A\u0641\u0631\u0651\u0642 \u0627\u0644\u0623\u0634\u0639\u0629 \u0627\u0644\u0648\u0627\u0631\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0627\u0632\u064A\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
         "\u0627\u0644\u0634\u0639\u0627\u0639 \u0627\u0644\u0645\u0627\u0631 \u0628\u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u0628\u0635\u0631\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "O" }),
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "O" }),
         " \u0644\u0627 \u064A\u0646\u062D\u0631\u0641\u060C \u0648\u0627\u0644\u0634\u0639\u0627\u0639 \u0627\u0644\u0645\u0648\u0627\u0632\u064A \u0644\u0644\u0645\u062D\u0648\u0631 \u0627\u0644\u0628\u0635\u0631\u064A \u064A\u062E\u0631\u062C \u0645\u0646 \u0627\u0644\u0639\u062F\u0633\u0629 \u0627\u0644\u0645\u062C\u0645\u0639\u0629 \u0645\u0627\u0631\u0627\u064B \u0628\u0627\u0644\u0628\u0624\u0631\u0629."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0627\u0644\u0628\u0624\u0631\u064A\u0629 \u0647\u064A \u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0628\u064A\u0646 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u0628\u0635\u0631\u064A \u0648\u0627\u0644\u0628\u0624\u0631\u0629\u060C \u0648\u0643\u0644\u0645\u0627 \u0635\u063A\u0631\u062A \u0643\u0627\u0646\u062A \u0627\u0644\u0639\u062F\u0633\u0629 \u0623\u0643\u062B\u0631 \u062A\u062C\u0645\u064A\u0639\u0627\u064B \u0644\u0644\u0623\u0634\u0639\u0629." }),
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0625\u0630\u0627 \u0643\u0627\u0646 \u0627\u0644\u062C\u0633\u0645 \u0639\u0644\u0649 \u0645\u0633\u0627\u0641\u0629 \u0623\u0643\u0628\u0631 \u0645\u0646 \u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0627\u0644\u0628\u0624\u0631\u064A\u0629\u060C \u0643\u0648\u0651\u0646\u062A \u0627\u0644\u0639\u062F\u0633\u0629 \u0627\u0644\u0645\u062C\u0645\u0639\u0629 \u0635\u0648\u0631\u0629 \u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0642\u0644\u0648\u0628\u0629 \u064A\u0645\u0643\u0646 \u0627\u0633\u062A\u0642\u0628\u0627\u0644\u0647\u0627 \u0639\u0644\u0649 \u0634\u0627\u0634\u0629." }),
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0627\u0644\u0628\u0624\u0631\u064A\u0629 \u0647\u064A \u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0628\u064A\u0646 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u0628\u0635\u0631\u064A \u0648\u0627\u0644\u0628\u0624\u0631\u0629\u060C \u0648\u0643\u0644\u0645\u0627 \u0635\u063A\u0631\u062A \u0643\u0627\u0646\u062A \u0627\u0644\u0639\u062F\u0633\u0629 \u0623\u0643\u062B\u0631 \u062A\u062C\u0645\u064A\u0639\u0627\u064B \u0644\u0644\u0623\u0634\u0639\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0625\u0630\u0627 \u0643\u0627\u0646 \u0627\u0644\u062C\u0633\u0645 \u0639\u0644\u0649 \u0645\u0633\u0627\u0641\u0629 \u0623\u0643\u0628\u0631 \u0645\u0646 \u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0627\u0644\u0628\u0624\u0631\u064A\u0629\u060C \u0643\u0648\u0651\u0646\u062A \u0627\u0644\u0639\u062F\u0633\u0629 \u0627\u0644\u0645\u062C\u0645\u0639\u0629 \u0635\u0648\u0631\u0629 \u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0642\u0644\u0648\u0628\u0629 \u064A\u0645\u0643\u0646 \u0627\u0633\u062A\u0642\u0628\u0627\u0644\u0647\u0627 \u0639\u0644\u0649 \u0634\u0627\u0634\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
         "\u0625\u0630\u0627 \u0643\u0627\u0646 \u0627\u0644\u062C\u0633\u0645 \u0641\u064A \u0627\u0644\u0628\u0624\u0631\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "F" }),
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "F" }),
         "\u060C \u062E\u0631\u062C\u062A \u0627\u0644\u0623\u0634\u0639\u0629 \u0645\u062A\u0648\u0627\u0632\u064A\u0629 \u0648\u0644\u0645 \u062A\u062A\u0643\u0648\u0646 \u0635\u0648\u0631\u0629."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0643\u0644\u0645\u0627 \u0627\u0628\u062A\u0639\u062F \u0627\u0644\u062C\u0633\u0645 \u0639\u0646 \u0627\u0644\u0639\u062F\u0633\u0629 \u0627\u0642\u062A\u0631\u0628\u062A \u0627\u0644\u0635\u0648\u0631\u0629 \u0645\u0646 \u0627\u0644\u0628\u0624\u0631\u0629 \u0648\u0635\u063A\u0631\u062A." })
+      /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0643\u0644\u0645\u0627 \u0627\u0628\u062A\u0639\u062F \u0627\u0644\u062C\u0633\u0645 \u0639\u0646 \u0627\u0644\u0639\u062F\u0633\u0629 \u0627\u0642\u062A\u0631\u0628\u062A \u0627\u0644\u0635\u0648\u0631\u0629 \u0645\u0646 \u0627\u0644\u0628\u0624\u0631\u0629 \u0648\u0635\u063A\u0631\u062A." })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
         "\u0639\u062F\u0633\u0629 \u0645\u062C\u0645\u0639\u0629 \u0645\u0633\u0627\u0641\u062A\u0647\u0627 \u0627\u0644\u0628\u0624\u0631\u064A\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "10 cm" }),
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "10 cm" }),
         "\u060C \u0648\u0634\u0645\u0639\u0629 \u0645\u0648\u0636\u0648\u0639\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u062D\u0648\u0631 \u0627\u0644\u0628\u0635\u0631\u064A \u0639\u0644\u0649 \u0628\u0639\u062F ",
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "30 cm" }),
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "30 cm" }),
         " \u0645\u0646 \u0645\u0631\u0643\u0632\u0647\u0627 \u0627\u0644\u0628\u0635\u0631\u064A. \u0643\u064A\u0641 \u0646\u0646\u0634\u0626 \u0627\u0644\u0635\u0648\u0631\u0629\u060C \u0648\u0645\u0627 \u062E\u0635\u0627\u0626\u0635\u0647\u0627\u061F"
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
           "\u0646\u0631\u0633\u0645 \u0627\u0644\u0645\u062D\u0648\u0631 \u0627\u0644\u0628\u0635\u0631\u064A \u0648\u0627\u0644\u0639\u062F\u0633\u0629\u060C \u0648\u0646\u0639\u0644\u0651\u0645 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u0628\u0635\u0631\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "O" }),
+          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "O" }),
           " \u0648\u0627\u0644\u0628\u0624\u0631\u062A\u064A\u0646 \u0639\u0644\u0649 \u0628\u0639\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "10 cm" }),
+          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "10 cm" }),
           " \u0645\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "O" }),
+          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "O" }),
           " \u0639\u0644\u0649 \u0627\u0644\u0645\u062D\u0648\u0631."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0646\u0631\u0633\u0645 \u0634\u0639\u0627\u0639\u0627\u064B \u0635\u0627\u062F\u0631\u0627\u064B \u0645\u0646 \u0631\u0623\u0633 \u0627\u0644\u0634\u0645\u0639\u0629 \u0648\u0645\u0648\u0627\u0632\u064A\u0627\u064B \u0644\u0644\u0645\u062D\u0648\u0631 \u0627\u0644\u0628\u0635\u0631\u064A\u061B \u0628\u0639\u062F \u0639\u0628\u0648\u0631\u0647 \u0627\u0644\u0639\u062F\u0633\u0629 \u064A\u0645\u0631 \u0628\u0627\u0644\u0628\u0624\u0631\u0629." }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0646\u0631\u0633\u0645 \u0634\u0639\u0627\u0639\u0627\u064B \u0635\u0627\u062F\u0631\u0627\u064B \u0645\u0646 \u0631\u0623\u0633 \u0627\u0644\u0634\u0645\u0639\u0629 \u0648\u0645\u0648\u0627\u0632\u064A\u0627\u064B \u0644\u0644\u0645\u062D\u0648\u0631 \u0627\u0644\u0628\u0635\u0631\u064A\u061B \u0628\u0639\u062F \u0639\u0628\u0648\u0631\u0647 \u0627\u0644\u0639\u062F\u0633\u0629 \u064A\u0645\u0631 \u0628\u0627\u0644\u0628\u0624\u0631\u0629." }),
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
           "\u0646\u0631\u0633\u0645 \u0634\u0639\u0627\u0639\u0627\u064B \u062B\u0627\u0646\u064A\u0627\u064B \u0645\u0646 \u0631\u0623\u0633 \u0627\u0644\u0634\u0645\u0639\u0629 \u0645\u0627\u0631\u0627\u064B \u0628\u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u0628\u0635\u0631\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "O" }),
+          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "O" }),
           "\u061B \u0647\u0630\u0627 \u0627\u0644\u0634\u0639\u0627\u0639 \u0644\u0627 \u064A\u0646\u062D\u0631\u0641."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u064A\u062A\u0642\u0627\u0637\u0639 \u0627\u0644\u0634\u0639\u0627\u0639\u0627\u0646 \u0628\u0639\u062F \u0627\u0644\u0639\u062F\u0633\u0629 \u0641\u064A \u0646\u0642\u0637\u0629\u060C \u0648\u0647\u064A \u0635\u0648\u0631\u0629 \u0631\u0623\u0633 \u0627\u0644\u0634\u0645\u0639\u0629." }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0627\u0644\u0635\u0648\u0631\u0629 \u062D\u0642\u064A\u0642\u064A\u0629 \u0644\u0623\u0646 \u0627\u0644\u0623\u0634\u0639\u0629 \u062A\u062A\u0642\u0627\u0637\u0639 \u0641\u0639\u0644\u0627\u064B \u0628\u0639\u062F \u0627\u0644\u0639\u062F\u0633\u0629\u060C \u0648\u064A\u0645\u0643\u0646 \u0627\u0633\u062A\u0642\u0628\u0627\u0644\u0647\u0627 \u0639\u0644\u0649 \u0634\u0627\u0634\u0629." }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0627\u0644\u0635\u0648\u0631\u0629 \u0645\u0642\u0644\u0648\u0628\u0629\u060C \u0644\u0623\u0646 \u0627\u0644\u0634\u0639\u0627\u0639\u064A\u0646 \u062A\u0639\u0627\u0645\u062F\u0627 \u0628\u0639\u062F \u062A\u0642\u0627\u0637\u0639\u0647\u0645\u0627 \u0645\u0639 \u0627\u0644\u0645\u062D\u0648\u0631 \u0627\u0644\u0628\u0635\u0631\u064A." }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0627\u0644\u0635\u0648\u0631\u0629 \u0623\u0635\u063A\u0631 \u0645\u0646 \u0627\u0644\u0634\u0645\u0639\u0629\u060C \u0644\u0623\u0646 \u0627\u0644\u0634\u0645\u0639\u0629 \u0623\u0628\u0639\u062F \u0645\u0646 \u0627\u0644\u0628\u0624\u0631\u0629 \u0628\u062B\u0644\u0627\u062B\u0629 \u0623\u0636\u0639\u0627\u0641 \u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0627\u0644\u0628\u0624\u0631\u064A\u0629." })
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u064A\u062A\u0642\u0627\u0637\u0639 \u0627\u0644\u0634\u0639\u0627\u0639\u0627\u0646 \u0628\u0639\u062F \u0627\u0644\u0639\u062F\u0633\u0629 \u0641\u064A \u0646\u0642\u0637\u0629\u060C \u0648\u0647\u064A \u0635\u0648\u0631\u0629 \u0631\u0623\u0633 \u0627\u0644\u0634\u0645\u0639\u0629." }),
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0627\u0644\u0635\u0648\u0631\u0629 \u062D\u0642\u064A\u0642\u064A\u0629 \u0644\u0623\u0646 \u0627\u0644\u0623\u0634\u0639\u0629 \u062A\u062A\u0642\u0627\u0637\u0639 \u0641\u0639\u0644\u0627\u064B \u0628\u0639\u062F \u0627\u0644\u0639\u062F\u0633\u0629\u060C \u0648\u064A\u0645\u0643\u0646 \u0627\u0633\u062A\u0642\u0628\u0627\u0644\u0647\u0627 \u0639\u0644\u0649 \u0634\u0627\u0634\u0629." }),
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0627\u0644\u0635\u0648\u0631\u0629 \u0645\u0642\u0644\u0648\u0628\u0629\u060C \u0644\u0623\u0646 \u0627\u0644\u0634\u0639\u0627\u0639\u064A\u0646 \u062A\u0639\u0627\u0645\u062F\u0627 \u0628\u0639\u062F \u062A\u0642\u0627\u0637\u0639\u0647\u0645\u0627 \u0645\u0639 \u0627\u0644\u0645\u062D\u0648\u0631 \u0627\u0644\u0628\u0635\u0631\u064A." }),
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0627\u0644\u0635\u0648\u0631\u0629 \u0623\u0635\u063A\u0631 \u0645\u0646 \u0627\u0644\u0634\u0645\u0639\u0629\u060C \u0644\u0623\u0646 \u0627\u0644\u0634\u0645\u0639\u0629 \u0623\u0628\u0639\u062F \u0645\u0646 \u0627\u0644\u0628\u0624\u0631\u0629 \u0628\u062B\u0644\u0627\u062B\u0629 \u0623\u0636\u0639\u0627\u0641 \u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0627\u0644\u0628\u0624\u0631\u064A\u0629." })
       ]
     },
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0639\u062F\u0633\u0629 \u0623\u0633\u0645\u0643 \u0641\u064A \u0648\u0633\u0637\u0647\u0627 \u0645\u0646\u0647\u0627 \u0639\u0644\u0649 \u062D\u0627\u0641\u062A\u0647\u0627: \u0647\u0644 \u0647\u064A \u0645\u062C\u0645\u0639\u0629 \u0623\u0645 \u0645\u0641\u0631\u0642\u0629\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0627\u0644\u0648\u0633\u0637 \u0627\u0644\u0623\u0633\u0645\u0643 \u064A\u062C\u0645\u0639 \u0627\u0644\u0623\u0634\u0639\u0629." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0645\u062C\u0645\u0639\u0629\u060C \u0644\u0623\u0646 \u0627\u0644\u0648\u0633\u0637 \u0627\u0644\u0623\u0633\u0645\u0643 \u064A\u062C\u0645\u0639 \u0627\u0644\u0623\u0634\u0639\u0629 \u0627\u0644\u0645\u062A\u0648\u0627\u0632\u064A\u0629 \u0641\u064A \u0627\u0644\u0628\u0624\u0631\u0629." }),
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0639\u062F\u0633\u0629 \u0623\u0633\u0645\u0643 \u0641\u064A \u0648\u0633\u0637\u0647\u0627 \u0645\u0646\u0647\u0627 \u0639\u0644\u0649 \u062D\u0627\u0641\u062A\u0647\u0627: \u0647\u0644 \u0647\u064A \u0645\u062C\u0645\u0639\u0629 \u0623\u0645 \u0645\u0641\u0631\u0642\u0629\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0627\u0644\u0648\u0633\u0637 \u0627\u0644\u0623\u0633\u0645\u0643 \u064A\u062C\u0645\u0639 \u0627\u0644\u0623\u0634\u0639\u0629." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0645\u062C\u0645\u0639\u0629\u060C \u0644\u0623\u0646 \u0627\u0644\u0648\u0633\u0637 \u0627\u0644\u0623\u0633\u0645\u0643 \u064A\u062C\u0645\u0639 \u0627\u0644\u0623\u0634\u0639\u0629 \u0627\u0644\u0645\u062A\u0648\u0627\u0632\u064A\u0629 \u0641\u064A \u0627\u0644\u0628\u0624\u0631\u0629." }),
         accept: ["\u0645\u062C\u0645\u0639\u0629", "\u0627\u0644\u0645\u062C\u0645\u0639\u0629", "\u0645\u062C\u0645\u0639\u0647"]
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0623\u064A\u0646 \u062A\u062A\u062C\u0645\u0639 \u0627\u0644\u0623\u0634\u0639\u0629 \u0627\u0644\u0648\u0627\u0631\u062F\u0629 \u0627\u0644\u0645\u0648\u0627\u0632\u064A\u0629 \u0644\u0644\u0645\u062D\u0648\u0631 \u0627\u0644\u0628\u0635\u0631\u064A \u0639\u0644\u0649 \u0639\u062F\u0633\u0629 \u0645\u062C\u0645\u0639\u0629\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0627\u0644\u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u064A \u062A\u062A\u062C\u0645\u0639 \u0641\u064A\u0647\u0627 \u0647\u0630\u0647 \u0627\u0644\u0623\u0634\u0639\u0629 \u0644\u0647\u0627 \u0627\u0633\u0645 \u062E\u0627\u0635." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0623\u064A\u0646 \u062A\u062A\u062C\u0645\u0639 \u0627\u0644\u0623\u0634\u0639\u0629 \u0627\u0644\u0648\u0627\u0631\u062F\u0629 \u0627\u0644\u0645\u0648\u0627\u0632\u064A\u0629 \u0644\u0644\u0645\u062D\u0648\u0631 \u0627\u0644\u0628\u0635\u0631\u064A \u0639\u0644\u0649 \u0639\u062F\u0633\u0629 \u0645\u062C\u0645\u0639\u0629\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0627\u0644\u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u064A \u062A\u062A\u062C\u0645\u0639 \u0641\u064A\u0647\u0627 \u0647\u0630\u0647 \u0627\u0644\u0623\u0634\u0639\u0629 \u0644\u0647\u0627 \u0627\u0633\u0645 \u062E\u0627\u0635." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
           "\u0641\u064A \u0627\u0644\u0628\u0624\u0631\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "F" }),
+          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "F" }),
           " \u0627\u0644\u0648\u0627\u0642\u0639\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u062D\u0648\u0631 \u0627\u0644\u0628\u0635\u0631\u064A \u0639\u0644\u0649 \u0628\u0639\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "f" }),
+          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "f" }),
           " \u0645\u0646 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u0628\u0635\u0631\u064A."
         ] }),
         accept: ["\u0627\u0644\u0628\u0624\u0631\u0629", "\u0627\u0644\u0628\u0624\u0631\u0647", "f", "F"]
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
           "\u0627\u0644\u0634\u0639\u0627\u0639 \u0627\u0644\u0645\u0627\u0631 \u0628\u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u0628\u0635\u0631\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(F2, { children: "O" }),
+          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "O" }),
           " \u0644\u0644\u0639\u062F\u0633\u0629: \u0647\u0644 \u064A\u0646\u062D\u0631\u0641\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u0628\u0635\u0631\u064A \u0646\u0642\u0637\u0629 \u062E\u0627\u0635\u0629 \u0641\u064A \u0627\u0644\u0639\u062F\u0633\u0629." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0644\u0627 \u064A\u0646\u062D\u0631\u0641\u060C \u0628\u0644 \u064A\u0645\u0636\u064A \u0639\u0644\u0649 \u0627\u0633\u062A\u0642\u0627\u0645\u062A\u0647." }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u0628\u0635\u0631\u064A \u0646\u0642\u0637\u0629 \u062E\u0627\u0635\u0629 \u0641\u064A \u0627\u0644\u0639\u062F\u0633\u0629." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0644\u0627 \u064A\u0646\u062D\u0631\u0641\u060C \u0628\u0644 \u064A\u0645\u0636\u064A \u0639\u0644\u0649 \u0627\u0633\u062A\u0642\u0627\u0645\u062A\u0647." }),
         accept: ["\u0644\u0627", "\u0644\u0627 \u064A\u0646\u062D\u0631\u0641", "\u0644\u0627 \u064A\u0646\u062D\u0631\u0641"]
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u062C\u0633\u0645 \u0645\u0648\u0636\u0648\u0639 \u0641\u064A \u0628\u0624\u0631\u0629 \u0639\u062F\u0633\u0629 \u0645\u062C\u0645\u0639\u0629. \u0647\u0644 \u062A\u062A\u0643\u0648\u0646 \u0644\u0647 \u0635\u0648\u0631\u0629\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0627\u0644\u0623\u0634\u0639\u0629 \u062A\u062E\u0631\u062C \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u062D\u0627\u0644\u0629 \u0645\u062A\u0648\u0627\u0632\u064A\u0629." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0644\u0627 \u062A\u062A\u0643\u0648\u0646 \u0635\u0648\u0631\u0629\u060C \u0644\u0623\u0646 \u0627\u0644\u0623\u0634\u0639\u0629 \u062A\u062E\u0631\u062C \u0645\u0646 \u0627\u0644\u0639\u062F\u0633\u0629 \u0645\u062A\u0648\u0627\u0632\u064A\u0629 \u0648\u0644\u0627 \u062A\u062A\u0642\u0627\u0637\u0639." }),
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u062C\u0633\u0645 \u0645\u0648\u0636\u0648\u0639 \u0641\u064A \u0628\u0624\u0631\u0629 \u0639\u062F\u0633\u0629 \u0645\u062C\u0645\u0639\u0629. \u0647\u0644 \u062A\u062A\u0643\u0648\u0646 \u0644\u0647 \u0635\u0648\u0631\u0629\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0627\u0644\u0623\u0634\u0639\u0629 \u062A\u062E\u0631\u062C \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u062D\u0627\u0644\u0629 \u0645\u062A\u0648\u0627\u0632\u064A\u0629." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0644\u0627 \u062A\u062A\u0643\u0648\u0646 \u0635\u0648\u0631\u0629\u060C \u0644\u0623\u0646 \u0627\u0644\u0623\u0634\u0639\u0629 \u062A\u062E\u0631\u062C \u0645\u0646 \u0627\u0644\u0639\u062F\u0633\u0629 \u0645\u062A\u0648\u0627\u0632\u064A\u0629 \u0648\u0644\u0627 \u062A\u062A\u0642\u0627\u0637\u0639." }),
         accept: ["\u0644\u0627", "\u0644\u0627 \u062A\u062A\u0643\u0648\u0646", "\u0644\u0627 \u062A\u062A\u0643\u0648\u0646 \u0635\u0648\u0631\u0629"]
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0635\u0648\u0631\u0629 \u064A\u0645\u0643\u0646 \u0627\u0633\u062A\u0642\u0628\u0627\u0644\u0647\u0627 \u0639\u0644\u0649 \u0634\u0627\u0634\u0629: \u0647\u0644 \u0647\u064A \u062D\u0642\u064A\u0642\u064A\u0629 \u0623\u0645 \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0627\u0644\u0634\u0627\u0634\u0629 \u062A\u0633\u062A\u0642\u0628\u0644 \u0627\u0644\u0623\u0634\u0639\u0629 \u0646\u0641\u0633\u0647\u0627." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u062D\u0642\u064A\u0642\u064A\u0629\u060C \u0644\u0623\u0646 \u0627\u0644\u0623\u0634\u0639\u0629 \u062A\u062A\u0642\u0627\u0637\u0639 \u0641\u0639\u0644\u0627\u064B \u0641\u064A \u0646\u0642\u0637\u0629 \u0627\u0644\u0635\u0648\u0631\u0629." }),
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0635\u0648\u0631\u0629 \u064A\u0645\u0643\u0646 \u0627\u0633\u062A\u0642\u0628\u0627\u0644\u0647\u0627 \u0639\u0644\u0649 \u0634\u0627\u0634\u0629: \u0647\u0644 \u0647\u064A \u062D\u0642\u064A\u0642\u064A\u0629 \u0623\u0645 \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0627\u0644\u0634\u0627\u0634\u0629 \u062A\u0633\u062A\u0642\u0628\u0644 \u0627\u0644\u0623\u0634\u0639\u0629 \u0646\u0641\u0633\u0647\u0627." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u062D\u0642\u064A\u0642\u064A\u0629\u060C \u0644\u0623\u0646 \u0627\u0644\u0623\u0634\u0639\u0629 \u062A\u062A\u0642\u0627\u0637\u0639 \u0641\u0639\u0644\u0627\u064B \u0641\u064A \u0646\u0642\u0637\u0629 \u0627\u0644\u0635\u0648\u0631\u0629." }),
         accept: ["\u062D\u0642\u064A\u0642\u064A\u0629", "\u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629", "\u062D\u0642\u064A\u0642\u064A\u0647"]
       }
     ],
     examIncluded: false,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u0633\u0627\u062F\u0633 \u0644\u064A\u0633 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
-    caveat: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u0649 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A\u060C \u0627\u0644\u062A\u064A \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633. \u0648\u0627\u0644\u062C\u0632\u0621 3 \u0645\u0646\u0647 (\u062A\u0628\u0627\u0639\u062F \u0627\u0644\u0639\u062F\u0633\u0629 \u0627\u0644\u0631\u0642\u064A\u0642\u0629) \u0645\u0633\u062A\u062B\u0646\u0649." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u0633\u0627\u062F\u0633 \u0644\u064A\u0633 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u0649 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A\u060C \u0627\u0644\u062A\u064A \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633. \u0648\u0627\u0644\u062C\u0632\u0621 3 \u0645\u0646\u0647 (\u062A\u0628\u0627\u0639\u062F \u0627\u0644\u0639\u062F\u0633\u0629 \u0627\u0644\u0631\u0642\u064A\u0642\u0629) \u0645\u0633\u062A\u062B\u0646\u0649." })
   };
 
   // src/units/p7.tsx
-  var import_jsx_runtime46 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime47 = __toESM(require_jsx_runtime());
   var p7 = {
     title: "\u0627\u0644\u0623\u0641\u0639\u0627\u0644 \u0627\u0644\u0645\u064A\u0643\u0627\u0646\u064A\u0643\u064A\u0629",
     fact: "\u0641\u064A\u0632\u064A\u0627\u0621 \xB7 \u0627\u0644\u0641\u0635\u0644 7 \xB7 Les actions m\xE9caniques",
@@ -17302,65 +17630,65 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0627\u0644\u0641\u0639\u0644 \u0639\u0646 \u0628\u0639\u062F", def: "\u0641\u0639\u0644 \u064A\u0645\u0627\u0631\u0633\u0647 \u062C\u0633\u0645 \u0639\u0644\u0649 \u0622\u062E\u0631 \u062F\u0648\u0646 \u062A\u0645\u0627\u0633\u060C \u0645\u062B\u0644 \u0627\u0644\u0648\u0632\u0646 \u0623\u0648 \u062C\u0630\u0628 \u0627\u0644\u0645\u063A\u0646\u0627\u0637\u064A\u0633." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0627\u0644\u0641\u0639\u0644 \u0627\u0644\u0645\u064A\u0643\u0627\u0646\u064A\u0643\u064A \u064A\u064F\u0646\u0645\u0630\u062C \u0628\u0634\u0639\u0627\u0639 \u0642\u0648\u0629\u060C \u0648\u064A\u064F\u062D\u062F\u062F \u0628\u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u0623\u062B\u064A\u0631 \u0648\u0627\u0644\u062D\u0627\u0645\u0644 \u0648\u0627\u0644\u062C\u0647\u0629 \u0648\u0627\u0644\u0634\u062F\u0629." }),
-      /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0627\u0644\u0641\u0639\u0644 \u0627\u0644\u0645\u064A\u0643\u0627\u0646\u064A\u0643\u064A \u064A\u064F\u0646\u0645\u0630\u062C \u0628\u0634\u0639\u0627\u0639 \u0642\u0648\u0629\u060C \u0648\u064A\u064F\u062D\u062F\u062F \u0628\u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u0623\u062B\u064A\u0631 \u0648\u0627\u0644\u062D\u0627\u0645\u0644 \u0648\u0627\u0644\u062C\u0647\u0629 \u0648\u0627\u0644\u0634\u062F\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
         "\u0634\u062F\u0629 \u0627\u0644\u0642\u0648\u0629 \u062A\u064F\u0642\u0627\u0633 \u0628\u0627\u0644\u062F\u064A\u0646\u0627\u0645\u0648\u0645\u062A\u0631\u060C \u0648\u0648\u062D\u062F\u062A\u0647\u0627 \u0627\u0644\u0646\u064A\u0648\u062A\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "(N)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "(N)" }),
           "."
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0627\u0644\u0641\u0639\u0644 \u0627\u0644\u0645\u064A\u0643\u0627\u0646\u064A\u0643\u064A \u0642\u062F \u064A\u0643\u0648\u0646 \u0628\u0627\u0644\u062A\u0645\u0627\u0633 (\u062F\u0641\u0639\u060C \u0634\u062F\u060C \u0627\u062D\u062A\u0643\u0627\u0643) \u0623\u0648 \u0639\u0646 \u0628\u0639\u062F (\u0627\u0644\u0648\u0632\u0646\u060C \u0627\u0644\u0645\u063A\u0646\u0627\u0637\u064A\u0633)." }),
-      /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0627\u0644\u0641\u0639\u0644 \u0627\u0644\u0645\u064A\u0643\u0627\u0646\u064A\u0643\u064A \u0642\u062F \u064A\u0643\u0648\u0646 \u0628\u0627\u0644\u062A\u0645\u0627\u0633 (\u062F\u0641\u0639\u060C \u0634\u062F\u060C \u0627\u062D\u062A\u0643\u0627\u0643) \u0623\u0648 \u0639\u0646 \u0628\u0639\u062F (\u0627\u0644\u0648\u0632\u0646\u060C \u0627\u0644\u0645\u063A\u0646\u0627\u0637\u064A\u0633)." }),
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
         "\u0627\u0644\u0648\u0632\u0646 \u0641\u0639\u0644 \u0639\u0646 \u0628\u0639\u062F \u064A\u0645\u0627\u0631\u0633\u0647 \u0633\u0637\u062D \u0627\u0644\u0623\u0631\u0636 \u0639\u0644\u0649 \u0627\u0644\u062C\u0633\u0645: ",
-        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "P = m \xD7 g" }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "P = m \xD7 g" }),
         "\u060C \u062D\u064A\u062B ",
-        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "g \u2248 9.8 N/kg" })
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "g \u2248 9.8 N/kg" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0627\u0644\u0648\u0632\u0646 \u0634\u0639\u0627\u0639 \u062C\u0647\u062A\u0647 \u0646\u062D\u0648 \u0627\u0644\u0623\u0633\u0641\u0644 \u062F\u0627\u0626\u0645\u0627\u064B\u060C \u0648\u0646\u0642\u0637\u0629 \u062A\u0623\u062B\u064A\u0631\u0647 \u0645\u0631\u0643\u0632 \u062B\u0642\u0644 \u0627\u0644\u062C\u0633\u0645." }),
-      /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0625\u0630\u0627 \u062A\u0648\u0627\u0632\u0646\u062A \u0627\u0644\u0642\u0648\u0649 \u0627\u0644\u0645\u0624\u062B\u0631\u0629 \u0641\u064A \u062C\u0633\u0645\u060C \u0628\u0642\u064A \u0633\u0627\u0643\u0646\u0627\u064B \u0623\u0648 \u0641\u064A \u062D\u0631\u0643\u0629 \u0645\u0633\u062A\u0642\u064A\u0645\u0629 \u0645\u0646\u062A\u0638\u0645\u0629." })
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0627\u0644\u0648\u0632\u0646 \u0634\u0639\u0627\u0639 \u062C\u0647\u062A\u0647 \u0646\u062D\u0648 \u0627\u0644\u0623\u0633\u0641\u0644 \u062F\u0627\u0626\u0645\u0627\u064B\u060C \u0648\u0646\u0642\u0637\u0629 \u062A\u0623\u062B\u064A\u0631\u0647 \u0645\u0631\u0643\u0632 \u062B\u0642\u0644 \u0627\u0644\u062C\u0633\u0645." }),
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0625\u0630\u0627 \u062A\u0648\u0627\u0632\u0646\u062A \u0627\u0644\u0642\u0648\u0649 \u0627\u0644\u0645\u0624\u062B\u0631\u0629 \u0641\u064A \u062C\u0633\u0645\u060C \u0628\u0642\u064A \u0633\u0627\u0643\u0646\u0627\u064B \u0623\u0648 \u0641\u064A \u062D\u0631\u0643\u0629 \u0645\u0633\u062A\u0642\u064A\u0645\u0629 \u0645\u0646\u062A\u0638\u0645\u0629." })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
         "\u062C\u0633\u0645 \u0643\u062A\u0644\u062A\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "2 kg" }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "2 kg" }),
         " \u0645\u0648\u0636\u0648\u0639 \u0639\u0644\u0649 \u0637\u0627\u0648\u0644\u0629 \u0623\u0641\u0642\u064A\u0629. \u0645\u0627 \u0648\u0632\u0646\u0647\u061F \u0648\u0645\u0627 \u0631\u062F \u0641\u0639\u0644 \u0627\u0644\u0637\u0627\u0648\u0644\u0629 \u0639\u0644\u064A\u0647\u061F \u062B\u0645 \u0645\u0627 \u0648\u0632\u0646 \u062C\u0633\u0645 \u0643\u062A\u0644\u062A\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "500 g" }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "500 g" }),
         "\u061F"
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
           "\u0627\u0644\u0648\u0632\u0646: ",
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "P = m \xD7 g" }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "P = m \xD7 g" }),
           "\u060C \u0648\u0627\u0644\u0643\u062A\u0644\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "m = 2 kg" }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "m = 2 kg" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "g = 9.8 N/kg" })
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "g = 9.8 N/kg" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
           "\u0625\u0630\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "P = 2 \xD7 9.8 = 19.6 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "P = 2 \xD7 9.8 = 19.6 N" }),
           "\u060C \u0648\u062C\u0647\u062A\u0647 \u0646\u062D\u0648 \u0627\u0644\u0623\u0633\u0641\u0644."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0627\u0644\u062C\u0633\u0645 \u0633\u0627\u0643\u0646 \u0639\u0644\u0649 \u0627\u0644\u0637\u0627\u0648\u0644\u0629\u060C \u0641\u0627\u0644\u0642\u0648\u062A\u0627\u0646 \u0627\u0644\u0645\u0624\u062B\u0631\u062A\u0627\u0646 \u0641\u064A\u0647 \u0645\u062A\u0648\u0627\u0632\u0646\u062A\u0627\u0646: \u0627\u0644\u0648\u0632\u0646 \u0648\u0631\u062F \u0641\u0639\u0644 \u0627\u0644\u0637\u0627\u0648\u0644\u0629." }),
-        /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0627\u0644\u062C\u0633\u0645 \u0633\u0627\u0643\u0646 \u0639\u0644\u0649 \u0627\u0644\u0637\u0627\u0648\u0644\u0629\u060C \u0641\u0627\u0644\u0642\u0648\u062A\u0627\u0646 \u0627\u0644\u0645\u0624\u062B\u0631\u062A\u0627\u0646 \u0641\u064A\u0647 \u0645\u062A\u0648\u0627\u0632\u0646\u062A\u0627\u0646: \u0627\u0644\u0648\u0632\u0646 \u0648\u0631\u062F \u0641\u0639\u0644 \u0627\u0644\u0637\u0627\u0648\u0644\u0629." }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
           "\u0631\u062F \u0641\u0639\u0644 \u0627\u0644\u0637\u0627\u0648\u0644\u0629 \u064A\u0633\u0627\u0648\u064A \u0627\u0644\u0648\u0632\u0646 \u0628\u0627\u0644\u0634\u062F\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "19.6 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "19.6 N" }),
           "\u060C \u0648\u064A\u0639\u0627\u0643\u0633\u0647 \u0628\u0627\u0644\u062C\u0647\u0629\u060C \u0623\u064A \u0646\u062D\u0648 \u0627\u0644\u0623\u0639\u0644\u0649."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
           "\u0644\u062C\u0633\u0645 \u0643\u062A\u0644\u062A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "500 g" }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "500 g" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "m = 0.5 kg" }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "m = 0.5 kg" }),
           "\u060C \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "P = 0.5 \xD7 9.8 = 4.9 N" })
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "P = 0.5 \xD7 9.8 = 4.9 N" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
           "\u0648\u0644\u0648 \u0623\u062E\u0630\u0646\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "g = 10 N/kg" }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "g = 10 N/kg" }),
           " \u0644\u0644\u062A\u0633\u0647\u064A\u0644 \u0644\u0643\u0627\u0646 \u0627\u0644\u0648\u0632\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "20 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "20 N" }),
           "\u060C \u0648\u0627\u0644\u0641\u0631\u0642 \u0646\u0627\u062A\u062C \u0639\u0646 \u0627\u0644\u062A\u0642\u0631\u064A\u0628 \u0641\u0642\u0637."
         ] })
       ]
@@ -17368,79 +17696,79 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
           "\u0645\u0627 \u0648\u0632\u0646 \u062C\u0633\u0645 \u0643\u062A\u0644\u062A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "5 kg" }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "5 kg" }),
           " \u0628\u0627\u0644\u0646\u064A\u0648\u062A\u0646\u060C \u0628\u0627\u0639\u062A\u0645\u0627\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "g = 9.8 N/kg" }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "g = 9.8 N/kg" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "P = m \xD7 g" }) }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "P = 5 \xD7 9.8 = 49 N" }) }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "P = m \xD7 g" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "P = 5 \xD7 9.8 = 49 N" }) }),
         accept: ["49"],
         target: "49"
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
           "\u062C\u0633\u0645 \u0648\u0632\u0646\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "19.6 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "19.6 N" }),
             "."
           ] }),
           " \u0645\u0627 \u0643\u062A\u0644\u062A\u0647 \u0628\u0627\u0644\u0643\u064A\u0644\u0648\u063A\u0631\u0627\u0645\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
           "\u0627\u0642\u0633\u0645 \u0627\u0644\u0648\u0632\u0646 \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "9.8" })
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "9.8" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "m = 19.6/9.8 = 2 kg" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "m = 19.6/9.8 = 2 kg" }) }),
         accept: ["2"],
         target: "2"
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0645\u0627 \u0648\u062D\u062F\u0629 \u0642\u064A\u0627\u0633 \u0634\u062F\u0629 \u0627\u0644\u0642\u0648\u0629\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u062A\u062D\u0645\u0644 \u0627\u0633\u0645 \u0627\u0644\u0639\u0627\u0644\u0645 \u0646\u064A\u0648\u062A\u0646." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0645\u0627 \u0648\u062D\u062F\u0629 \u0642\u064A\u0627\u0633 \u0634\u062F\u0629 \u0627\u0644\u0642\u0648\u0629\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u062A\u062D\u0645\u0644 \u0627\u0633\u0645 \u0627\u0644\u0639\u0627\u0644\u0645 \u0646\u064A\u0648\u062A\u0646." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
           "\u0648\u062D\u062F\u0629 \u0634\u062F\u0629 \u0627\u0644\u0642\u0648\u0629 \u0647\u064A \u0627\u0644\u0646\u064A\u0648\u062A\u0646\u060C \u0648\u0631\u0645\u0632\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "N" })
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "N" })
         ] }),
         accept: ["\u0627\u0644\u0646\u064A\u0648\u062A\u0646", "\u0646\u064A\u0648\u062A\u0646", "N", "newton"]
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0645\u0627 \u0627\u0633\u0645 \u0627\u0644\u062C\u0647\u0627\u0632 \u0627\u0644\u0630\u064A \u064A\u0642\u064A\u0633 \u0634\u062F\u0629 \u0627\u0644\u0642\u0648\u0629\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u064A\u0639\u062A\u0645\u062F \u0639\u0644\u0649 \u0627\u0633\u062A\u0637\u0627\u0644\u0629 \u0646\u0627\u0628\u0636 \u0645\u062F\u0631\u0651\u062C." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0627\u0644\u062F\u064A\u0646\u0627\u0645\u0648\u0645\u062A\u0631\u060C \u0648\u0647\u0648 \u0646\u0627\u0628\u0636 \u0645\u062F\u0631\u0651\u062C \u062A\u0642\u0631\u0623 \u0639\u0644\u064A\u0647 \u0634\u062F\u0629 \u0627\u0644\u0642\u0648\u0629 \u0628\u0627\u0644\u0646\u064A\u0648\u062A\u0646." }),
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0645\u0627 \u0627\u0633\u0645 \u0627\u0644\u062C\u0647\u0627\u0632 \u0627\u0644\u0630\u064A \u064A\u0642\u064A\u0633 \u0634\u062F\u0629 \u0627\u0644\u0642\u0648\u0629\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u064A\u0639\u062A\u0645\u062F \u0639\u0644\u0649 \u0627\u0633\u062A\u0637\u0627\u0644\u0629 \u0646\u0627\u0628\u0636 \u0645\u062F\u0631\u0651\u062C." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0627\u0644\u062F\u064A\u0646\u0627\u0645\u0648\u0645\u062A\u0631\u060C \u0648\u0647\u0648 \u0646\u0627\u0628\u0636 \u0645\u062F\u0631\u0651\u062C \u062A\u0642\u0631\u0623 \u0639\u0644\u064A\u0647 \u0634\u062F\u0629 \u0627\u0644\u0642\u0648\u0629 \u0628\u0627\u0644\u0646\u064A\u0648\u062A\u0646." }),
         accept: ["\u0627\u0644\u062F\u064A\u0646\u0627\u0645\u0648\u0645\u062A\u0631", "\u062F\u064A\u0646\u0627\u0645\u0648\u0645\u062A\u0631", "dynamometer"]
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
           "\u0645\u0627 \u0648\u0632\u0646 \u062C\u0633\u0645 \u0643\u062A\u0644\u062A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "200 g" }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "200 g" }),
           " \u0628\u0627\u0644\u0646\u064A\u0648\u062A\u0646\u060C \u0628\u0627\u0639\u062A\u0645\u0627\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "g = 9.8 N/kg" }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "g = 9.8 N/kg" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u062D\u0648\u0651\u0644 \u0627\u0644\u063A\u0631\u0627\u0645\u0627\u062A \u0625\u0644\u0649 \u0643\u064A\u0644\u0648\u063A\u0631\u0627\u0645 \u0623\u0648\u0644\u0627\u064B." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "m = 0.2 kg" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u062D\u0648\u0651\u0644 \u0627\u0644\u063A\u0631\u0627\u0645\u0627\u062A \u0625\u0644\u0649 \u0643\u064A\u0644\u0648\u063A\u0631\u0627\u0645 \u0623\u0648\u0644\u0627\u064B." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "m = 0.2 kg" }),
           "\u060C \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(F2, { children: "P = 0.2 \xD7 9.8 = 1.96 N" })
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "P = 0.2 \xD7 9.8 = 1.96 N" })
         ] }),
         accept: ["1.96"],
         target: "1.96"
       }
     ],
     examIncluded: true,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u0633\u0627\u0628\u0639 \u062F\u0627\u062E\u0644 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
-    caveat: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_jsx_runtime46.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u0649 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A\u060C \u0627\u0644\u062A\u064A \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u0633\u0627\u0628\u0639 \u062F\u0627\u062E\u0644 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u0649 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A\u060C \u0627\u0644\u062A\u064A \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." })
   };
 
   // src/units/p8.tsx
-  var import_jsx_runtime47 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime48 = __toESM(require_jsx_runtime());
   var p8 = {
     title: "\u062A\u0648\u0627\u0632\u0646 \u062C\u0633\u0645",
     fact: "\u0641\u064A\u0632\u064A\u0627\u0621 \xB7 \u0627\u0644\u0641\u0635\u0644 8 \xB7 \xC9quilibre d\u2019un corps",
@@ -17457,59 +17785,59 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0627\u0644\u062A\u0639\u0644\u064A\u0642", def: "\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u062C\u0633\u0645 \u0645\u0646 \u0646\u0642\u0637\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0641\u064A\u0623\u062E\u0630 \u0639\u0646\u062F \u0627\u0644\u062A\u0648\u0627\u0632\u0646 \u0648\u0636\u0639\u0627\u064B \u064A\u0645\u0631 \u0641\u064A\u0647 \u0627\u0644\u062D\u0627\u0645\u0644 \u0627\u0644\u0639\u0645\u0648\u062F\u064A \u0628\u0645\u0631\u0643\u0632 \u062B\u0642\u0644\u0647." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u064A\u0643\u0648\u0646 \u0627\u0644\u062C\u0633\u0645 \u0627\u0644\u0635\u0644\u0628 \u0641\u064A \u062A\u0648\u0627\u0632\u0646 \u0625\u0630\u0627 \u0643\u0627\u0646\u062A \u0645\u062D\u0635\u0644\u0629 \u0627\u0644\u0642\u0648\u0649 \u0627\u0644\u0645\u0624\u062B\u0631\u0629 \u0641\u064A\u0647 \u0645\u0639\u062F\u0648\u0645\u0629." }),
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0642\u0648\u062A\u0627\u0646 \u0645\u062A\u0648\u0627\u0632\u0646\u062A\u0627\u0646 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0644\u0647\u0645\u0627 \u0627\u0644\u062D\u0627\u0645\u0644 \u0646\u0641\u0633\u0647\u060C \u0648\u0634\u062F\u062A\u0627\u0646 \u0645\u062A\u0633\u0627\u0648\u064A\u062A\u0627\u0646\u060C \u0648\u062C\u0647\u062A\u0627\u0646 \u0645\u062A\u0639\u0627\u0643\u0633\u062A\u0627\u0646." }),
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u064A\u0643\u0648\u0646 \u0627\u0644\u062C\u0633\u0645 \u0627\u0644\u0635\u0644\u0628 \u0641\u064A \u062A\u0648\u0627\u0632\u0646 \u0625\u0630\u0627 \u0643\u0627\u0646\u062A \u0645\u062D\u0635\u0644\u0629 \u0627\u0644\u0642\u0648\u0649 \u0627\u0644\u0645\u0624\u062B\u0631\u0629 \u0641\u064A\u0647 \u0645\u0639\u062F\u0648\u0645\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u0642\u0648\u062A\u0627\u0646 \u0645\u062A\u0648\u0627\u0632\u0646\u062A\u0627\u0646 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0644\u0647\u0645\u0627 \u0627\u0644\u062D\u0627\u0645\u0644 \u0646\u0641\u0633\u0647\u060C \u0648\u0634\u062F\u062A\u0627\u0646 \u0645\u062A\u0633\u0627\u0648\u064A\u062A\u0627\u0646\u060C \u0648\u062C\u0647\u062A\u0627\u0646 \u0645\u062A\u0639\u0627\u0643\u0633\u062A\u0627\u0646." }),
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
         "\u0645\u062D\u0635\u0644\u0629 \u0642\u0648\u062A\u064A\u0646 \u0644\u0647\u0645\u0627 \u0627\u0644\u062D\u0627\u0645\u0644 \u0646\u0641\u0633\u0647 \u0648\u062C\u0647\u062A\u0627\u0646 \u0645\u062A\u0639\u0627\u0643\u0633\u062A\u0627\u0646: ",
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "R = |F1 \u2212 F2|" }),
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "R = |F1 \u2212 F2|" }),
         "\u060C \u0648\u062C\u0647\u062A\u0647\u0627 \u062C\u0647\u0629 \u0627\u0644\u0642\u0648\u0629 \u0627\u0644\u0623\u0643\u0628\u0631."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
         "\u0645\u062D\u0635\u0644\u0629 \u0642\u0648\u062A\u064A\u0646 \u0644\u0647\u0645\u0627 \u0627\u0644\u062D\u0627\u0645\u0644 \u0646\u0641\u0633\u0647 \u0648\u0627\u0644\u062C\u0647\u0629 \u0646\u0641\u0633\u0647\u0627: ",
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "R = F1 + F2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "R = F1 + F2" }),
         "\u060C \u0648\u062C\u0647\u062A\u0647\u0627 \u0627\u0644\u062C\u0647\u0629 \u0646\u0641\u0633\u0647\u0627."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0645\u0631\u0643\u0632 \u0627\u0644\u062B\u0642\u0644 \u0646\u0642\u0637\u0629 \u062A\u0623\u062B\u064A\u0631 \u0627\u0644\u0648\u0632\u0646\u060C \u0648\u0647\u0648 \u0641\u064A \u0627\u0644\u062C\u0633\u0645 \u0627\u0644\u0645\u062A\u062C\u0627\u0646\u0633 \u0645\u0631\u0643\u0632 \u062A\u0645\u0627\u062B\u0644\u0647." }),
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0627\u0644\u062C\u0633\u0645 \u0627\u0644\u0645\u0639\u0644\u0651\u0642 \u064A\u0643\u0648\u0646 \u0641\u064A \u062A\u0648\u0627\u0632\u0646 \u0639\u0646\u062F\u0645\u0627 \u064A\u0645\u0631 \u0627\u0644\u062D\u0627\u0645\u0644 \u0627\u0644\u0639\u0645\u0648\u062F\u064A \u0645\u0646 \u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u0639\u0644\u064A\u0642 \u0628\u0645\u0631\u0643\u0632 \u062B\u0642\u0644\u0647." })
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u0645\u0631\u0643\u0632 \u0627\u0644\u062B\u0642\u0644 \u0646\u0642\u0637\u0629 \u062A\u0623\u062B\u064A\u0631 \u0627\u0644\u0648\u0632\u0646\u060C \u0648\u0647\u0648 \u0641\u064A \u0627\u0644\u062C\u0633\u0645 \u0627\u0644\u0645\u062A\u062C\u0627\u0646\u0633 \u0645\u0631\u0643\u0632 \u062A\u0645\u0627\u062B\u0644\u0647." }),
+      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u0627\u0644\u062C\u0633\u0645 \u0627\u0644\u0645\u0639\u0644\u0651\u0642 \u064A\u0643\u0648\u0646 \u0641\u064A \u062A\u0648\u0627\u0632\u0646 \u0639\u0646\u062F\u0645\u0627 \u064A\u0645\u0631 \u0627\u0644\u062D\u0627\u0645\u0644 \u0627\u0644\u0639\u0645\u0648\u062F\u064A \u0645\u0646 \u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u0639\u0644\u064A\u0642 \u0628\u0645\u0631\u0643\u0632 \u062B\u0642\u0644\u0647." })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
         "\u062C\u0633\u0645 \u0648\u0632\u0646\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "20 N" }),
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "20 N" }),
         " \u0645\u0639\u0644\u0651\u0642 \u0628\u062E\u064A\u0637 \u0648\u0647\u0648 \u0633\u0627\u0643\u0646. \u0645\u0627 \u0634\u062F\u0629 \u0634\u062F \u0627\u0644\u062E\u064A\u0637\u061F \u062B\u0645 \u0645\u0627 \u0645\u062D\u0635\u0644\u0629 \u0642\u0648\u062A\u064A\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "30 N" }),
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "30 N" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "20 N" }),
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "20 N" }),
         " \u0639\u0644\u0649 \u0627\u0644\u062D\u0627\u0645\u0644 \u0646\u0641\u0633\u0647 \u0648\u062C\u0647\u062A\u0627\u0646 \u0645\u062A\u0639\u0627\u0643\u0633\u062A\u0627\u0646\u060C \u0648\u0645\u0627 \u0645\u062D\u0635\u0644\u062A\u0647\u0645\u0627 \u0644\u0648 \u0643\u0627\u0646\u062A\u0627 \u0628\u0646\u0641\u0633 \u0627\u0644\u062C\u0647\u0629\u061F"
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0627\u0644\u062C\u0633\u0645 \u0633\u0627\u0643\u0646\u060C \u0641\u0645\u062D\u0635\u0644\u0629 \u0627\u0644\u0642\u0648\u062A\u064A\u0646 \u0627\u0644\u0645\u0624\u062B\u0631\u062A\u064A\u0646 \u0641\u064A\u0647 \u0645\u0639\u062F\u0648\u0645\u0629: \u0627\u0644\u0648\u0632\u0646 \u0648\u0627\u0644\u0634\u062F." }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u0627\u0644\u062C\u0633\u0645 \u0633\u0627\u0643\u0646\u060C \u0641\u0645\u062D\u0635\u0644\u0629 \u0627\u0644\u0642\u0648\u062A\u064A\u0646 \u0627\u0644\u0645\u0624\u062B\u0631\u062A\u064A\u0646 \u0641\u064A\u0647 \u0645\u0639\u062F\u0648\u0645\u0629: \u0627\u0644\u0648\u0632\u0646 \u0648\u0627\u0644\u0634\u062F." }),
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
           "\u0625\u0630\u0646 \u0627\u0644\u0634\u062F \u064A\u0633\u0627\u0648\u064A \u0627\u0644\u0648\u0632\u0646 \u0628\u0627\u0644\u0634\u062F\u0629 \u0648\u064A\u0639\u0627\u0643\u0633\u0647 \u0628\u0627\u0644\u062C\u0647\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "T = 20 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "T = 20 N" }),
           "\u060C \u0648\u062C\u0647\u062A\u0647 \u0646\u062D\u0648 \u0627\u0644\u0623\u0639\u0644\u0649."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
           "\u0648\u0644\u0642\u0648\u062A\u064A\u0646 \u0645\u062A\u0639\u0627\u0643\u0633\u062A\u064A\u0646 \u0639\u0644\u0649 \u0627\u0644\u062D\u0627\u0645\u0644 \u0646\u0641\u0633\u0647: ",
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "R = 30 \u2212 20 = 10 N" })
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "R = 30 \u2212 20 = 10 N" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
           "\u0648\u062C\u0647\u0629 \u0627\u0644\u0645\u062D\u0635\u0644\u0629 \u062C\u0647\u0629 \u0627\u0644\u0642\u0648\u0629 \u0627\u0644\u0623\u0643\u0628\u0631\u060C \u0623\u064A \u062C\u0647\u0629 \u0627\u0644\u0642\u0648\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "30 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "30 N" }),
             "."
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
           "\u0648\u0644\u0648 \u0643\u0627\u0646\u062A\u0627 \u0628\u0646\u0641\u0633 \u0627\u0644\u062C\u0647\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "R = 30 + 20 = 50 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "R = 30 + 20 = 50 N" }),
           "\u060C \u0648\u062C\u0647\u062A\u0647\u0627 \u0627\u0644\u062C\u0647\u0629 \u0646\u0641\u0633\u0647\u0627."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
           "\u0646\u062A\u062D\u0642\u0642: ",
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "30 \u2212 20 = 10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "30 \u2212 20 = 10" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "30 + 20 = 50" }),
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "30 + 20 = 50" }),
           "\u060C \u0648\u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0627\u0646 \u064A\u0648\u0627\u0641\u0642\u0627\u0646 \u0627\u0644\u062D\u0633\u0627\u0628."
         ] })
       ]
@@ -17517,89 +17845,89 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
           "\u0642\u0648\u062A\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "30 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "30 N" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "20 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "20 N" }),
           " \u0639\u0644\u0649 \u0627\u0644\u062D\u0627\u0645\u0644 \u0646\u0641\u0633\u0647\u060C \u0648\u062C\u0647\u062A\u0647\u0645\u0627 \u0645\u062A\u0639\u0627\u0643\u0633\u062A\u0627\u0646. \u0645\u0627 \u0634\u062F\u0629 \u0645\u062D\u0635\u0644\u062A\u0647\u0645\u0627 \u0628\u0627\u0644\u0646\u064A\u0648\u062A\u0646\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0644\u0644\u0645\u062A\u0639\u0627\u0643\u0633\u062A\u064A\u0646 \u0646\u0637\u0631\u062D." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "R = 30 \u2212 20 = 10 N" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u0644\u0644\u0645\u062A\u0639\u0627\u0643\u0633\u062A\u064A\u0646 \u0646\u0637\u0631\u062D." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "R = 30 \u2212 20 = 10 N" }),
           "\u060C \u0648\u062C\u0647\u062A\u0647\u0627 \u062C\u0647\u0629 \u0627\u0644\u0642\u0648\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "30 N" })
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "30 N" })
         ] }),
         accept: ["10"],
         target: "10"
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
           "\u0642\u0648\u062A\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "15 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "15 N" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "25 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "25 N" }),
           " \u0639\u0644\u0649 \u0627\u0644\u062D\u0627\u0645\u0644 \u0646\u0641\u0633\u0647 \u0648\u0628\u0646\u0641\u0633 \u0627\u0644\u062C\u0647\u0629. \u0645\u0627 \u0634\u062F\u0629 \u0645\u062D\u0635\u0644\u062A\u0647\u0645\u0627 \u0628\u0627\u0644\u0646\u064A\u0648\u062A\u0646\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0644\u0644\u062A\u064A \u0641\u064A \u0627\u0644\u062C\u0647\u0629 \u0646\u0641\u0633\u0647\u0627 \u0646\u062C\u0645\u0639." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "R = 15 + 25 = 40 N" }) }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u0644\u0644\u062A\u064A \u0641\u064A \u0627\u0644\u062C\u0647\u0629 \u0646\u0641\u0633\u0647\u0627 \u0646\u062C\u0645\u0639." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "R = 15 + 25 = 40 N" }) }),
         accept: ["40"],
         target: "40"
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
           "\u062C\u0633\u0645 \u0648\u0632\u0646\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "50 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "50 N" }),
           " \u0645\u0639\u0644\u0651\u0642 \u0628\u062E\u064A\u0637 \u0648\u0647\u0648 \u0633\u0627\u0643\u0646. \u0645\u0627 \u0634\u062F\u0629 \u0634\u062F \u0627\u0644\u062E\u064A\u0637 \u0628\u0627\u0644\u0646\u064A\u0648\u062A\u0646\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0641\u064A \u0627\u0644\u062A\u0648\u0627\u0632\u0646 \u062A\u062A\u0633\u0627\u0648\u0649 \u0627\u0644\u0634\u062F\u062A\u0627\u0646." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u0641\u064A \u0627\u0644\u062A\u0648\u0627\u0632\u0646 \u062A\u062A\u0633\u0627\u0648\u0649 \u0627\u0644\u0634\u062F\u062A\u0627\u0646." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
           "\u0627\u0644\u062C\u0633\u0645 \u0641\u064A \u062A\u0648\u0627\u0632\u0646\u060C \u0641\u0627\u0644\u0634\u062F \u064A\u0633\u0627\u0648\u064A \u0627\u0644\u0648\u0632\u0646: ",
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "T = 50 N" })
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "T = 50 N" })
         ] }),
         accept: ["50"],
         target: "50"
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
           "\u0645\u0627 \u0648\u0632\u0646 \u062C\u0633\u0645 \u0643\u062A\u0644\u062A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "3 kg" }),
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "3 kg" }),
           " \u0628\u0627\u0644\u0646\u064A\u0648\u062A\u0646\u060C \u0628\u0627\u0639\u062A\u0645\u0627\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "g = 9.8 N/kg" }),
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "g = 9.8 N/kg" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "P = m \xD7 g" }) }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "P = 3 \xD7 9.8 = 29.4 N" }) }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "P = m \xD7 g" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "P = 3 \xD7 9.8 = 29.4 N" }) }),
         accept: ["29.4"],
         target: "29.4"
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
           "\u062C\u0633\u0645 \u062A\u0624\u062B\u0631 \u0641\u064A\u0647 \u0642\u0648\u062A\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "10 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "10 N" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "12 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "12 N" }),
           " \u0639\u0644\u0649 \u0627\u0644\u062D\u0627\u0645\u0644 \u0646\u0641\u0633\u0647 \u0648\u062C\u0647\u062A\u0627\u0646 \u0645\u062A\u0639\u0627\u0643\u0633\u062A\u0627\u0646. \u0647\u0644 \u064A\u0643\u0648\u0646 \u0641\u064A \u062A\u0648\u0627\u0632\u0646\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0627\u0644\u062A\u0648\u0627\u0632\u0646 \u064A\u0642\u062A\u0636\u064A \u0634\u062F\u062A\u064A\u0646 \u0645\u062A\u0633\u0627\u0648\u064A\u062A\u064A\u0646." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(F2, { children: "R = 12 \u2212 10 = 2 N" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u0627\u0644\u062A\u0648\u0627\u0632\u0646 \u064A\u0642\u062A\u0636\u064A \u0634\u062F\u062A\u064A\u0646 \u0645\u062A\u0633\u0627\u0648\u064A\u062A\u064A\u0646." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "R = 12 \u2212 10 = 2 N" }),
           "\u060C \u0648\u0627\u0644\u0645\u062D\u0635\u0644\u0629 \u063A\u064A\u0631 \u0645\u0639\u062F\u0648\u0645\u0629\u060C \u0641\u0627\u0644\u062C\u0633\u0645 \u0644\u0627 \u064A\u0643\u0648\u0646 \u0641\u064A \u062A\u0648\u0627\u0632\u0646."
         ] }),
         accept: ["\u0644\u0627", "\u0644\u064A\u0633 \u0641\u064A \u062A\u0648\u0627\u0632\u0646", "\u063A\u064A\u0631 \u0645\u062A\u0648\u0627\u0632\u0646", "no"]
       }
     ],
     examIncluded: true,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u062B\u0627\u0645\u0646 \u062F\u0627\u062E\u0644 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
-    caveat: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_jsx_runtime47.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u0649 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A\u060C \u0627\u0644\u062A\u064A \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u062B\u0627\u0645\u0646 \u062F\u0627\u062E\u0644 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u0649 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A\u060C \u0627\u0644\u062A\u064A \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." })
   };
 
   // src/units/p9.tsx
-  var import_jsx_runtime48 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime49 = __toESM(require_jsx_runtime());
   var p9 = {
     title: "\u062F\u0641\u0639 \u0623\u0631\u062E\u0645\u064A\u062F\u0633",
     fact: "\u0641\u064A\u0632\u064A\u0627\u0621 \xB7 \u0627\u0644\u0641\u0635\u0644 9 \xB7 Pouss\xE9e d'Archim\xE8de",
@@ -17610,10 +17938,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u062F\u0641\u0639 \u0623\u0631\u062E\u0645\u064A\u062F\u0633", sym: "F", def: "\u0642\u0648\u0629 \u0634\u0627\u0642\u0648\u0644\u064A\u0629 \u0646\u062D\u0648 \u0627\u0644\u0623\u0639\u0644\u0649 \u064A\u0637\u0628\u0642\u0647\u0627 \u0627\u0644\u0633\u0627\u0626\u0644 \u0639\u0644\u0649 \u0627\u0644\u062C\u0633\u0645 \u0627\u0644\u0645\u063A\u0645\u0648\u0631 \u0641\u064A\u0647." },
       { name: "\u0627\u0644\u062C\u0633\u0645 \u0627\u0644\u0645\u063A\u0645\u0648\u0631", def: "\u062C\u0633\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0633\u0627\u0626\u0644 \u0643\u0644\u064A\u0627\u064B \u0623\u0648 \u062C\u0632\u0626\u064A\u0627\u064B\u060C \u0648\u064A\u064F\u0633\u0645\u0649 \u062D\u062C\u0645 \u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u062F\u0627\u062E\u0644 \u0645\u0646\u0647 \u062D\u062C\u0645 \u0627\u0644\u062C\u0633\u0645 \u0627\u0644\u0645\u063A\u0645\u0648\u0631." },
       { name: "\u0627\u0644\u062D\u062C\u0645 \u0627\u0644\u0645\u0632\u0627\u062D", def: "\u062D\u062C\u0645 \u0627\u0644\u0633\u0627\u0626\u0644 \u0627\u0644\u0630\u064A \u0623\u0632\u0627\u062D\u0647 \u0627\u0644\u062C\u0633\u0645\u060C \u0648\u064A\u0633\u0627\u0648\u064A \u062D\u062C\u0645 \u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u0645\u063A\u0645\u0648\u0631 \u0645\u0646 \u0627\u0644\u062C\u0633\u0645." },
-      { name: "\u0643\u062B\u0627\u0641\u0629 \u0627\u0644\u0633\u0627\u0626\u0644", sym: "\u03C1", def: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+      { name: "\u0643\u062B\u0627\u0641\u0629 \u0627\u0644\u0633\u0627\u0626\u0644", sym: "\u03C1", def: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
         "\u0643\u062A\u0644\u0629 \u0648\u062D\u062F\u0629 \u0627\u0644\u062D\u062C\u0645 \u0645\u0646 \u0627\u0644\u0633\u0627\u0626\u0644\u060C \u0648\u062A\u0642\u0627\u0633 \u0628\u0627\u0644\u0643\u064A\u0644\u0648\u063A\u0631\u0627\u0645 \u0639\u0644\u0649 \u0627\u0644\u0645\u062A\u0631 \u0627\u0644\u0645\u0643\u0639\u0628 ",
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "(kg/m\xB3)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "(kg/m\xB3)" }),
           "."
         ] })
       ] }) },
@@ -17622,76 +17950,76 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0627\u0644\u063A\u0645\u0631 \u0627\u0644\u0643\u0644\u064A", def: "\u062F\u062E\u0648\u0644 \u0627\u0644\u062C\u0633\u0645 \u0643\u0644\u0647 \u0641\u064A \u0627\u0644\u0633\u0627\u0626\u0644\u060C \u0648\u0639\u0646\u062F\u0647\u0627 \u064A\u0643\u0648\u0646 \u0627\u0644\u062D\u062C\u0645 \u0627\u0644\u0645\u0632\u0627\u062D \u0623\u0643\u0628\u0631 \u0645\u0627 \u064A\u0645\u0643\u0646." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u062F\u0641\u0639 \u0623\u0631\u062E\u0645\u064A\u062F\u0633 \u0634\u0627\u0642\u0648\u0644\u064A \u0646\u062D\u0648 \u0627\u0644\u0623\u0639\u0644\u0649\u060C \u0648\u062E\u0637 \u062A\u0637\u0628\u064A\u0642\u0647 \u0645\u0631\u0643\u0632 \u062B\u0642\u0644 \u0627\u0644\u0633\u0627\u0626\u0644 \u0627\u0644\u0645\u0632\u0627\u062D." }),
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u062F\u0641\u0639 \u0623\u0631\u062E\u0645\u064A\u062F\u0633 \u0634\u0627\u0642\u0648\u0644\u064A \u0646\u062D\u0648 \u0627\u0644\u0623\u0639\u0644\u0649\u060C \u0648\u062E\u0637 \u062A\u0637\u0628\u064A\u0642\u0647 \u0645\u0631\u0643\u0632 \u062B\u0642\u0644 \u0627\u0644\u0633\u0627\u0626\u0644 \u0627\u0644\u0645\u0632\u0627\u062D." }),
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
         "\u0634\u062F\u0629 \u0627\u0644\u062F\u0641\u0639 \u062A\u064F\u062D\u0633\u0628 \u0628\u0627\u0644\u0639\u0644\u0627\u0642\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "F = \u03C1 \xD7 V \xD7 g" }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "F = \u03C1 \xD7 V \xD7 g" }),
         "\u060C \u062D\u064A\u062B ",
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "\u03C1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "\u03C1" }),
         " \u0643\u062B\u0627\u0641\u0629 \u0627\u0644\u0633\u0627\u0626\u0644 \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "V" }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "V" }),
         " \u062D\u062C\u0645 \u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u0645\u063A\u0645\u0648\u0631 \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "g = 9,8 N/kg" })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "g = 9,8 N/kg" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u0627\u0644\u062F\u0641\u0639 \u0644\u0627 \u064A\u0639\u062A\u0645\u062F \u0639\u0644\u0649 \u0643\u062A\u0644\u0629 \u0627\u0644\u062C\u0633\u0645 \u0648\u0644\u0627 \u0639\u0644\u0649 \u0639\u0645\u0642\u0647 \u0641\u064A \u0627\u0644\u0633\u0627\u0626\u0644\u060C \u0628\u0644 \u0639\u0644\u0649 \u062D\u062C\u0645 \u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u0645\u063A\u0645\u0648\u0631 \u0648\u0639\u0644\u0649 \u0643\u062B\u0627\u0641\u0629 \u0627\u0644\u0633\u0627\u0626\u0644." }),
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0627\u0644\u062F\u0641\u0639 \u0644\u0627 \u064A\u0639\u062A\u0645\u062F \u0639\u0644\u0649 \u0643\u062A\u0644\u0629 \u0627\u0644\u062C\u0633\u0645 \u0648\u0644\u0627 \u0639\u0644\u0649 \u0639\u0645\u0642\u0647 \u0641\u064A \u0627\u0644\u0633\u0627\u0626\u0644\u060C \u0628\u0644 \u0639\u0644\u0649 \u062D\u062C\u0645 \u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u0645\u063A\u0645\u0648\u0631 \u0648\u0639\u0644\u0649 \u0643\u062B\u0627\u0641\u0629 \u0627\u0644\u0633\u0627\u0626\u0644." }),
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
         "\u0627\u0644\u0648\u0632\u0646 \u0627\u0644\u0638\u0627\u0647\u0631\u064A \u064A\u0633\u0627\u0648\u064A \u0627\u0644\u0648\u0632\u0646 \u0627\u0644\u062D\u0642\u064A\u0642\u064A \u0646\u0627\u0642\u0635 \u062F\u0641\u0639 \u0623\u0631\u062E\u0645\u064A\u062F\u0633: ",
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "P\u2032 = P \u2212 F" })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "P\u2032 = P \u2212 F" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u064A\u0637\u0641\u0648 \u0627\u0644\u062C\u0633\u0645 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0648\u0632\u0646\u0647 \u0623\u0635\u063A\u0631 \u0645\u0646 \u062F\u0641\u0639 \u0623\u0631\u062E\u0645\u064A\u062F\u0633 \u0639\u0646\u062F \u0627\u0644\u063A\u0645\u0631 \u0627\u0644\u0643\u0644\u064A\u060C \u0623\u064A \u0625\u0630\u0627 \u0643\u0627\u0646\u062A \u0643\u062B\u0627\u0641\u062A\u0647 \u0623\u0635\u063A\u0631 \u0645\u0646 \u0643\u062B\u0627\u0641\u0629 \u0627\u0644\u0633\u0627\u0626\u0644." }),
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u064A\u063A\u0631\u0642 \u0627\u0644\u062C\u0633\u0645 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0648\u0632\u0646\u0647 \u0623\u0643\u0628\u0631 \u0645\u0646 \u062F\u0641\u0639 \u0623\u0631\u062E\u0645\u064A\u062F\u0633\u060C \u0623\u064A \u0625\u0630\u0627 \u0643\u0627\u0646\u062A \u0643\u062B\u0627\u0641\u062A\u0647 \u0623\u0643\u0628\u0631 \u0645\u0646 \u0643\u062B\u0627\u0641\u0629 \u0627\u0644\u0633\u0627\u0626\u0644." }),
-      /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u0639\u0646\u062F \u0627\u0644\u0637\u0641\u0648 \u064A\u062A\u0648\u0627\u0632\u0646 \u0627\u0644\u0648\u0632\u0646 \u0648\u0627\u0644\u062F\u0641\u0639\u060C \u0641\u064A\u0643\u0648\u0646 \u062D\u062C\u0645 \u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u0645\u063A\u0645\u0648\u0631 \u0647\u0648 \u0627\u0644\u062D\u062C\u0645 \u0627\u0644\u0630\u064A \u064A\u062C\u0639\u0644 \u0627\u0644\u062F\u0641\u0639 \u0645\u0633\u0627\u0648\u064A\u0627\u064B \u0644\u0644\u0648\u0632\u0646." })
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u064A\u0637\u0641\u0648 \u0627\u0644\u062C\u0633\u0645 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0648\u0632\u0646\u0647 \u0623\u0635\u063A\u0631 \u0645\u0646 \u062F\u0641\u0639 \u0623\u0631\u062E\u0645\u064A\u062F\u0633 \u0639\u0646\u062F \u0627\u0644\u063A\u0645\u0631 \u0627\u0644\u0643\u0644\u064A\u060C \u0623\u064A \u0625\u0630\u0627 \u0643\u0627\u0646\u062A \u0643\u062B\u0627\u0641\u062A\u0647 \u0623\u0635\u063A\u0631 \u0645\u0646 \u0643\u062B\u0627\u0641\u0629 \u0627\u0644\u0633\u0627\u0626\u0644." }),
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u064A\u063A\u0631\u0642 \u0627\u0644\u062C\u0633\u0645 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0648\u0632\u0646\u0647 \u0623\u0643\u0628\u0631 \u0645\u0646 \u062F\u0641\u0639 \u0623\u0631\u062E\u0645\u064A\u062F\u0633\u060C \u0623\u064A \u0625\u0630\u0627 \u0643\u0627\u0646\u062A \u0643\u062B\u0627\u0641\u062A\u0647 \u0623\u0643\u0628\u0631 \u0645\u0646 \u0643\u062B\u0627\u0641\u0629 \u0627\u0644\u0633\u0627\u0626\u0644." }),
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0639\u0646\u062F \u0627\u0644\u0637\u0641\u0648 \u064A\u062A\u0648\u0627\u0632\u0646 \u0627\u0644\u0648\u0632\u0646 \u0648\u0627\u0644\u062F\u0641\u0639\u060C \u0641\u064A\u0643\u0648\u0646 \u062D\u062C\u0645 \u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u0645\u063A\u0645\u0648\u0631 \u0647\u0648 \u0627\u0644\u062D\u062C\u0645 \u0627\u0644\u0630\u064A \u064A\u062C\u0639\u0644 \u0627\u0644\u062F\u0641\u0639 \u0645\u0633\u0627\u0648\u064A\u0627\u064B \u0644\u0644\u0648\u0632\u0646." })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
         "\u062C\u0633\u0645 \u062D\u062C\u0645\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "0,002 m\xB3" }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "0,002 m\xB3" }),
         " \u0648\u0648\u0632\u0646\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "24 N" }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "24 N" }),
         "\u060C \u063A\u064F\u0645\u0631 \u0643\u0644\u064A\u0627\u064B \u0641\u064A \u0627\u0644\u0645\u0627\u0621 \u0627\u0644\u0630\u064A \u0643\u062B\u0627\u0641\u062A\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "1000 kg/m\xB3" }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "1000 kg/m\xB3" }),
           "."
         ] }),
         " \u0627\u062D\u0633\u0628 \u062F\u0641\u0639 \u0623\u0631\u062E\u0645\u064A\u062F\u0633 \u0648\u0627\u0644\u0648\u0632\u0646 \u0627\u0644\u0638\u0627\u0647\u0631\u064A\u060C \u062B\u0645 \u0628\u064A\u0651\u0646 \u0647\u0644 \u064A\u0637\u0641\u0648 \u0627\u0644\u062C\u0633\u0645 \u0623\u0645 \u064A\u063A\u0631\u0642."
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
           "\u0646\u0643\u062A\u0628 \u0627\u0644\u0645\u0639\u0637\u064A\u0627\u062A: ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "V = 0,002 m\xB3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "V = 0,002 m\xB3" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "\u03C1 = 1000 kg/m\xB3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "\u03C1 = 1000 kg/m\xB3" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "g = 9,8 N/kg" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "g = 9,8 N/kg" }),
           " \u0648\u0627\u0644\u0648\u0632\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "P = 24 N" })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "P = 24 N" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
           "\u0646\u062D\u0633\u0628 \u0627\u0644\u062F\u0641\u0639: ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "F = \u03C1 \xD7 V \xD7 g = 1000 \xD7 0,002 \xD7 9,8" })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "F = \u03C1 \xD7 V \xD7 g = 1000 \xD7 0,002 \xD7 9,8" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
           "\u0625\u0630\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "F = 19,6 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "F = 19,6 N" }),
           "\u060C \u0648\u0647\u0648 \u0627\u0644\u062F\u0641\u0639 \u0627\u0644\u0630\u064A \u064A\u0637\u0628\u0642\u0647 \u0627\u0644\u0645\u0627\u0621 \u0639\u0644\u0649 \u0627\u0644\u062C\u0633\u0645 \u0627\u0644\u0645\u063A\u0645\u0648\u0631 \u0643\u0644\u064A\u0627\u064B."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
           "\u0627\u0644\u0648\u0632\u0646 \u0627\u0644\u0638\u0627\u0647\u0631\u064A: ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "P\u2032 = P \u2212 F = 24 \u2212 19,6 = 4,4 N" })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "P\u2032 = P \u2212 F = 24 \u2212 19,6 = 4,4 N" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u0627\u0644\u0648\u0632\u0646 \u0627\u0644\u0638\u0627\u0647\u0631\u064A \u0645\u0648\u062C\u0628\u060C \u0641\u0627\u0644\u062C\u0633\u0645 \u064A\u0628\u0642\u0649 \u062B\u0642\u064A\u0644\u0627\u064B \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u0627\u0621 \u0648\u0644\u0627 \u064A\u0635\u0639\u062F \u0645\u0646 \u0646\u0641\u0633\u0647." }),
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0627\u0644\u0648\u0632\u0646 \u0627\u0644\u0638\u0627\u0647\u0631\u064A \u0645\u0648\u062C\u0628\u060C \u0641\u0627\u0644\u062C\u0633\u0645 \u064A\u0628\u0642\u0649 \u062B\u0642\u064A\u0644\u0627\u064B \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u0627\u0621 \u0648\u0644\u0627 \u064A\u0635\u0639\u062F \u0645\u0646 \u0646\u0641\u0633\u0647." }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
           "\u0648\u0628\u0645\u0627 \u0623\u0646 \u0627\u0644\u0648\u0632\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "24 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "24 N" }),
           " \u0623\u0643\u0628\u0631 \u0645\u0646 \u0627\u0644\u062F\u0641\u0639 ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "19,6 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "19,6 N" }),
           "\u060C \u0641\u0627\u0644\u062C\u0633\u0645 \u064A\u063A\u0631\u0642."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
           "\u0648\u0646\u062A\u062D\u0642\u0642 \u0628\u0643\u062B\u0627\u0641\u0629 \u0627\u0644\u062C\u0633\u0645: ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "24 \xF7 (0,002 \xD7 9,8) \u2248 1224 kg/m\xB3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "24 \xF7 (0,002 \xD7 9,8) \u2248 1224 kg/m\xB3" }),
           "\u060C \u0648\u0647\u064A \u0623\u0643\u0628\u0631 \u0645\u0646 \u0643\u062B\u0627\u0641\u0629 \u0627\u0644\u0645\u0627\u0621 ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "1000 kg/m\xB3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "1000 kg/m\xB3" }),
           "\u060C \u0641\u064A\u063A\u0631\u0642."
         ] })
       ]
@@ -17699,95 +18027,95 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
           "\u062C\u0633\u0645 \u062D\u062C\u0645\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "0,003 m\xB3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "0,003 m\xB3" }),
           " \u0645\u063A\u0645\u0648\u0631 \u0643\u0644\u064A\u0627\u064B \u0641\u064A \u0627\u0644\u0645\u0627\u0621 ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "(\u03C1 = 1000 kg/m\xB3)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "(\u03C1 = 1000 kg/m\xB3)" }),
             "."
           ] }),
           " \u0645\u0627 \u0634\u062F\u0629 \u062F\u0641\u0639 \u0623\u0631\u062E\u0645\u064A\u062F\u0633 \u0639\u0644\u064A\u0647 \u0628\u0627\u0644\u0646\u064A\u0648\u062A\u0646\u061F (\u062E\u0630 ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "g = 9,8 N/kg" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "g = 9,8 N/kg" }),
           ")"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
           "\u0637\u0628\u0651\u0642 ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "F = \u03C1 \xD7 V \xD7 g" })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "F = \u03C1 \xD7 V \xD7 g" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "F = 1000 \xD7 0,003 \xD7 9,8 = 29,4 N" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "F = 1000 \xD7 0,003 \xD7 9,8 = 29,4 N" }) }),
         accept: ["29.4", "29,4"],
         target: "29.4"
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
           "\u0627\u0644\u062C\u0633\u0645 \u0646\u0641\u0633\u0647 \u0648\u0632\u0646\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "20 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "20 N" }),
           " \u0648\u062F\u0641\u0639\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "29,4 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "29,4 N" }),
             "."
           ] }),
           " \u0647\u0644 \u064A\u0637\u0641\u0648 \u0623\u0645 \u064A\u063A\u0631\u0642\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u0642\u0627\u0631\u0646 \u0627\u0644\u0648\u0632\u0646 \u0628\u0627\u0644\u062F\u0641\u0639." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u0627\u0644\u062F\u0641\u0639 \u0623\u0643\u0628\u0631 \u0645\u0646 \u0627\u0644\u0648\u0632\u0646\u060C \u0641\u0627\u0644\u062C\u0633\u0645 \u064A\u0635\u0639\u062F \u0648\u064A\u0637\u0641\u0648 \u0639\u0644\u0649 \u0633\u0637\u062D \u0627\u0644\u0645\u0627\u0621." }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0642\u0627\u0631\u0646 \u0627\u0644\u0648\u0632\u0646 \u0628\u0627\u0644\u062F\u0641\u0639." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0627\u0644\u062F\u0641\u0639 \u0623\u0643\u0628\u0631 \u0645\u0646 \u0627\u0644\u0648\u0632\u0646\u060C \u0641\u0627\u0644\u062C\u0633\u0645 \u064A\u0635\u0639\u062F \u0648\u064A\u0637\u0641\u0648 \u0639\u0644\u0649 \u0633\u0637\u062D \u0627\u0644\u0645\u0627\u0621." }),
         accept: ["\u064A\u0637\u0641\u0648", "\u0637\u0641\u0648", "\u064A\u0637\u0641\u0648"]
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
           "\u062C\u0633\u0645 \u0648\u0632\u0646\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "12 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "12 N" }),
           " \u0648\u062F\u0641\u0639 \u0623\u0631\u062E\u0645\u064A\u062F\u0633 \u0639\u0644\u064A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "4,5 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "4,5 N" }),
             "."
           ] }),
           " \u0645\u0627 \u0648\u0632\u0646\u0647 \u0627\u0644\u0638\u0627\u0647\u0631\u064A \u062F\u0627\u062E\u0644 \u0627\u0644\u0633\u0627\u0626\u0644 \u0628\u0627\u0644\u0646\u064A\u0648\u062A\u0646\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u0627\u0637\u0631\u062D \u0627\u0644\u062F\u0641\u0639 \u0645\u0646 \u0627\u0644\u0648\u0632\u0646." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "P\u2032 = 12 \u2212 4,5 = 7,5 N" }) }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0627\u0637\u0631\u062D \u0627\u0644\u062F\u0641\u0639 \u0645\u0646 \u0627\u0644\u0648\u0632\u0646." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "P\u2032 = 12 \u2212 4,5 = 7,5 N" }) }),
         accept: ["7.5", "7,5"],
         target: "7.5"
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u0647\u0644 \u064A\u0639\u062A\u0645\u062F \u062F\u0641\u0639 \u0623\u0631\u062E\u0645\u064A\u062F\u0633 \u0639\u0644\u0649 \u0639\u0645\u0642 \u0627\u0644\u062C\u0633\u0645 \u0641\u064A \u0627\u0644\u0633\u0627\u0626\u0644 \u0623\u0645 \u0639\u0644\u0649 \u062D\u062C\u0645 \u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u0645\u063A\u0645\u0648\u0631 \u0645\u0646\u0647\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0647\u0644 \u064A\u0639\u062A\u0645\u062F \u062F\u0641\u0639 \u0623\u0631\u062E\u0645\u064A\u062F\u0633 \u0639\u0644\u0649 \u0639\u0645\u0642 \u0627\u0644\u062C\u0633\u0645 \u0641\u064A \u0627\u0644\u0633\u0627\u0626\u0644 \u0623\u0645 \u0639\u0644\u0649 \u062D\u062C\u0645 \u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u0645\u063A\u0645\u0648\u0631 \u0645\u0646\u0647\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
           "\u0627\u0644\u0639\u0644\u0627\u0642\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "F = \u03C1 \xD7 V \xD7 g" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "F = \u03C1 \xD7 V \xD7 g" }),
           " \u0644\u0627 \u062A\u062D\u062A\u0648\u064A \u0627\u0644\u0639\u0645\u0642."
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u064A\u0639\u062A\u0645\u062F \u0639\u0644\u0649 \u062D\u062C\u0645 \u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u0645\u063A\u0645\u0648\u0631 \u0648\u0639\u0644\u0649 \u0643\u062B\u0627\u0641\u0629 \u0627\u0644\u0633\u0627\u0626\u0644\u060C \u0648\u0644\u0627 \u064A\u0639\u062A\u0645\u062F \u0639\u0644\u0649 \u0627\u0644\u0639\u0645\u0642." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u064A\u0639\u062A\u0645\u062F \u0639\u0644\u0649 \u062D\u062C\u0645 \u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u0645\u063A\u0645\u0648\u0631 \u0648\u0639\u0644\u0649 \u0643\u062B\u0627\u0641\u0629 \u0627\u0644\u0633\u0627\u0626\u0644\u060C \u0648\u0644\u0627 \u064A\u0639\u062A\u0645\u062F \u0639\u0644\u0649 \u0627\u0644\u0639\u0645\u0642." }),
         accept: ["\u062D\u062C\u0645 \u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u0645\u063A\u0645\u0648\u0631", "\u062D\u062C\u0645 \u0627\u0644\u062C\u0633\u0645 \u0627\u0644\u0645\u063A\u0645\u0648\u0631", "\u0627\u0644\u062D\u062C\u0645 \u0627\u0644\u0645\u063A\u0645\u0648\u0631"]
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
           "\u0645\u0643\u0639\u0628 \u062D\u062C\u0645\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "0,001 m\xB3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "0,001 m\xB3" }),
           " \u0645\u063A\u0645\u0648\u0631 \u0643\u0644\u064A\u0627\u064B \u0641\u064A \u0633\u0627\u0626\u0644 \u0643\u062B\u0627\u0641\u062A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "800 kg/m\xB3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "800 kg/m\xB3" }),
             "."
           ] }),
           " \u0645\u0627 \u062F\u0641\u0639 \u0623\u0631\u062E\u0645\u064A\u062F\u0633 \u0639\u0644\u064A\u0647 \u0628\u0627\u0644\u0646\u064A\u0648\u062A\u0646\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u0627\u0633\u062A\u0639\u0645\u0644 \u0643\u062B\u0627\u0641\u0629 \u0627\u0644\u0633\u0627\u0626\u0644 \u0644\u0627 \u0643\u062B\u0627\u0641\u0629 \u0627\u0644\u0645\u0627\u0621." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(F2, { children: "F = 800 \xD7 0,001 \xD7 9,8 = 7,84 N" }) }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0627\u0633\u062A\u0639\u0645\u0644 \u0643\u062B\u0627\u0641\u0629 \u0627\u0644\u0633\u0627\u0626\u0644 \u0644\u0627 \u0643\u062B\u0627\u0641\u0629 \u0627\u0644\u0645\u0627\u0621." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "F = 800 \xD7 0,001 \xD7 9,8 = 7,84 N" }) }),
         accept: ["7.84", "7,84"],
         target: "7.84"
       }
     ],
     examIncluded: false,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u062A\u0627\u0633\u0639 \u0644\u064A\u0633 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
-    caveat: /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_jsx_runtime48.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u0649 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A\u060C \u0627\u0644\u062A\u064A \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u062A\u0627\u0633\u0639 \u0644\u064A\u0633 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u0649 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A\u060C \u0627\u0644\u062A\u064A \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." })
   };
 
   // src/units/p10.tsx
-  var import_jsx_runtime49 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime50 = __toESM(require_jsx_runtime());
   var p10 = {
     title: "\u0627\u0644\u0636\u063A\u0637 \u0641\u064A \u0627\u0644\u0633\u0648\u0627\u0626\u0644",
     fact: "\u0641\u064A\u0632\u064A\u0627\u0621 \xB7 \u0627\u0644\u0641\u0635\u0644 10 \xB7 Pression dans les liquides",
@@ -17795,13 +18123,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     examDuration: "\u0633\u0627\u0639\u0629",
     intro: "\u062A\u062A\u0639\u0631\u0641 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0639\u0644\u0649 \u0627\u0644\u0636\u063A\u0637 \u0648\u0639\u0644\u0649 \u0648\u062D\u062F\u062A\u0647\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u0636\u063A\u0637 \u062F\u0627\u062E\u0644 \u0627\u0644\u0633\u0627\u0626\u0644 \u0648\u0639\u0644\u0627\u0642\u062A\u0647 \u0628\u0627\u0644\u0639\u0645\u0642\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u0623\u0648\u0639\u064A\u0629 \u0627\u0644\u0645\u062A\u0635\u0644\u0629 \u0648\u0645\u0628\u062F\u0623 \u0628\u0627\u0633\u0643\u0627\u0644. \u0648\u062A\u0646\u062A\u0647\u064A \u0628\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
     terms: [
-      { name: "\u0627\u0644\u0636\u063A\u0637", sym: "P", def: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
+      { name: "\u0627\u0644\u0636\u063A\u0637", sym: "P", def: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
         "\u0627\u0644\u0642\u0648\u0629 \u0627\u0644\u0636\u0627\u063A\u0637\u0629 \u0627\u0644\u0645\u0624\u062B\u0631\u0629 \u0639\u0645\u0648\u062F\u064A\u0627\u064B \u0639\u0644\u0649 \u0648\u062D\u062F\u0629 \u0627\u0644\u0645\u0633\u0627\u062D\u0629: ",
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "P = F \xF7 S" })
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "P = F \xF7 S" })
       ] }) },
-      { name: "\u0627\u0644\u0628\u0627\u0633\u0643\u0627\u0644", sym: "Pa", def: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
+      { name: "\u0627\u0644\u0628\u0627\u0633\u0643\u0627\u0644", sym: "Pa", def: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
         "\u0648\u062D\u062F\u0629 \u0627\u0644\u0636\u063A\u0637\u060C \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "1 Pa = 1 N/m\xB2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "1 Pa = 1 N/m\xB2" }),
         "\u060C \u0648\u064A\u064F\u0633\u062A\u0639\u0645\u0644 \u0623\u064A\u0636\u0627\u064B \u0627\u0644\u0643\u064A\u0644\u0648\u0628\u0627\u0633\u0643\u0627\u0644 \u0648\u0627\u0644\u0628\u0627\u0631."
       ] }) },
       { name: "\u0627\u0644\u0642\u0648\u0629 \u0627\u0644\u0636\u0627\u063A\u0637\u0629", sym: "F", def: "\u0642\u0648\u0629 \u0639\u0645\u0648\u062F\u064A\u0629 \u0639\u0644\u0649 \u0627\u0644\u0633\u0637\u062D\u060C \u0645\u0648\u0632\u0639\u0629 \u0639\u0644\u0649 \u0645\u0633\u0627\u062D\u062A\u0647." },
@@ -17811,82 +18139,82 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0645\u0628\u062F\u0623 \u0628\u0627\u0633\u0643\u0627\u0644", def: "\u0627\u0644\u0636\u063A\u0637 \u0627\u0644\u0645\u0637\u0628\u0651\u0642 \u0639\u0644\u0649 \u0633\u0627\u0626\u0644 \u0645\u062D\u0635\u0648\u0631 \u064A\u0646\u062A\u0642\u0644 \u0628\u062A\u0645\u0627\u0645\u0647 \u0625\u0644\u0649 \u0643\u0644 \u0646\u0642\u0627\u0637 \u0627\u0644\u0633\u0627\u0626\u0644." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
         "\u0627\u0644\u0636\u063A\u0637 \u064A\u0633\u0627\u0648\u064A \u0627\u0644\u0642\u0648\u0629 \u0627\u0644\u0636\u0627\u063A\u0637\u0629 \u0645\u0642\u0633\u0648\u0645\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u0627\u062D\u0629: ",
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "P = F \xF7 S" }),
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "P = F \xF7 S" }),
         "\u060C \u0648\u0648\u062D\u062F\u062A\u0647 \u0627\u0644\u0628\u0627\u0633\u0643\u0627\u0644."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0639\u0646\u062F \u0627\u0644\u0642\u0648\u0629 \u0646\u0641\u0633\u0647\u0627\u060C \u0643\u0644\u0645\u0627 \u0643\u0628\u0631\u062A \u0627\u0644\u0645\u0633\u0627\u062D\u0629 \u0635\u063A\u0631 \u0627\u0644\u0636\u063A\u0637\u060C \u0648\u0643\u0644\u0645\u0627 \u0635\u063A\u0631\u062A \u0627\u0644\u0645\u0633\u0627\u062D\u0629 \u0643\u0628\u0631 \u0627\u0644\u0636\u063A\u0637." }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: "\u0639\u0646\u062F \u0627\u0644\u0642\u0648\u0629 \u0646\u0641\u0633\u0647\u0627\u060C \u0643\u0644\u0645\u0627 \u0643\u0628\u0631\u062A \u0627\u0644\u0645\u0633\u0627\u062D\u0629 \u0635\u063A\u0631 \u0627\u0644\u0636\u063A\u0637\u060C \u0648\u0643\u0644\u0645\u0627 \u0635\u063A\u0631\u062A \u0627\u0644\u0645\u0633\u0627\u062D\u0629 \u0643\u0628\u0631 \u0627\u0644\u0636\u063A\u0637." }),
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
         "\u0641\u064A \u0633\u0627\u0626\u0644 \u0633\u0627\u0643\u0646\u060C \u0627\u0644\u0636\u063A\u0637 \u0627\u0644\u0646\u0633\u0628\u064A \u0639\u0646\u062F \u0639\u0645\u0642 ",
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "h" }),
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "h" }),
         " \u064A\u064F\u062D\u0633\u0628 \u0628\u0627\u0644\u0639\u0644\u0627\u0642\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "P = \u03C1 \xD7 g \xD7 h" })
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "P = \u03C1 \xD7 g \xD7 h" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0627\u0644\u0636\u063A\u0637 \u062F\u0627\u062E\u0644 \u0627\u0644\u0633\u0627\u0626\u0644 \u0644\u0627 \u064A\u0639\u062A\u0645\u062F \u0639\u0644\u0649 \u0634\u0643\u0644 \u0627\u0644\u0648\u0639\u0627\u0621 \u0648\u0644\u0627 \u0639\u0644\u0649 \u0643\u0645\u064A\u0629 \u0627\u0644\u0633\u0627\u0626\u0644\u060C \u0628\u0644 \u0639\u0644\u0649 \u0627\u0644\u0639\u0645\u0642 \u0648\u0643\u062B\u0627\u0641\u0629 \u0627\u0644\u0633\u0627\u0626\u0644." }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0633\u0637\u062D \u0627\u0644\u0633\u0627\u0626\u0644 \u0627\u0644\u0633\u0627\u0643\u0646 \u0623\u0641\u0642\u064A\u060C \u0648\u0641\u064A \u0627\u0644\u0623\u0648\u0639\u064A\u0629 \u0627\u0644\u0645\u062A\u0635\u0644\u0629 \u064A\u0633\u062A\u0642\u0631 \u0627\u0644\u0633\u0637\u062D \u0641\u064A \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0623\u0641\u0642\u064A \u0646\u0641\u0633\u0647 \u0641\u064A \u0643\u0644 \u0627\u0644\u0623\u0648\u0639\u064A\u0629." }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0628\u062D\u0633\u0628 \u0645\u0628\u062F\u0623 \u0628\u0627\u0633\u0643\u0627\u0644\u060C \u0632\u064A\u0627\u062F\u0629 \u0627\u0644\u0636\u063A\u0637 \u0641\u064A \u0646\u0642\u0637\u0629 \u0645\u0646 \u0633\u0627\u0626\u0644 \u0645\u062D\u0635\u0648\u0631 \u062A\u0646\u062A\u0642\u0644 \u0628\u062A\u0645\u0627\u0645\u0647\u0627 \u0625\u0644\u0649 \u0643\u0644 \u0646\u0642\u0627\u0637\u0647\u060C \u0648\u0647\u0630\u0627 \u0623\u0633\u0627\u0633 \u0627\u0644\u0645\u0643\u0628\u0633 \u0627\u0644\u0647\u064A\u062F\u0631\u0648\u0644\u064A\u0643\u064A." }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: "\u0627\u0644\u0636\u063A\u0637 \u062F\u0627\u062E\u0644 \u0627\u0644\u0633\u0627\u0626\u0644 \u0644\u0627 \u064A\u0639\u062A\u0645\u062F \u0639\u0644\u0649 \u0634\u0643\u0644 \u0627\u0644\u0648\u0639\u0627\u0621 \u0648\u0644\u0627 \u0639\u0644\u0649 \u0643\u0645\u064A\u0629 \u0627\u0644\u0633\u0627\u0626\u0644\u060C \u0628\u0644 \u0639\u0644\u0649 \u0627\u0644\u0639\u0645\u0642 \u0648\u0643\u062B\u0627\u0641\u0629 \u0627\u0644\u0633\u0627\u0626\u0644." }),
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: "\u0633\u0637\u062D \u0627\u0644\u0633\u0627\u0626\u0644 \u0627\u0644\u0633\u0627\u0643\u0646 \u0623\u0641\u0642\u064A\u060C \u0648\u0641\u064A \u0627\u0644\u0623\u0648\u0639\u064A\u0629 \u0627\u0644\u0645\u062A\u0635\u0644\u0629 \u064A\u0633\u062A\u0642\u0631 \u0627\u0644\u0633\u0637\u062D \u0641\u064A \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0623\u0641\u0642\u064A \u0646\u0641\u0633\u0647 \u0641\u064A \u0643\u0644 \u0627\u0644\u0623\u0648\u0639\u064A\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: "\u0628\u062D\u0633\u0628 \u0645\u0628\u062F\u0623 \u0628\u0627\u0633\u0643\u0627\u0644\u060C \u0632\u064A\u0627\u062F\u0629 \u0627\u0644\u0636\u063A\u0637 \u0641\u064A \u0646\u0642\u0637\u0629 \u0645\u0646 \u0633\u0627\u0626\u0644 \u0645\u062D\u0635\u0648\u0631 \u062A\u0646\u062A\u0642\u0644 \u0628\u062A\u0645\u0627\u0645\u0647\u0627 \u0625\u0644\u0649 \u0643\u0644 \u0646\u0642\u0627\u0637\u0647\u060C \u0648\u0647\u0630\u0627 \u0623\u0633\u0627\u0633 \u0627\u0644\u0645\u0643\u0628\u0633 \u0627\u0644\u0647\u064A\u062F\u0631\u0648\u0644\u064A\u0643\u064A." }),
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
         "\u0627\u0644\u0636\u063A\u0637 \u0627\u0644\u0643\u0644\u064A \u0639\u0646\u062F \u0639\u0645\u0642 ",
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "h" }),
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "h" }),
         " \u064A\u0633\u0627\u0648\u064A \u0627\u0644\u0636\u063A\u0637 \u0627\u0644\u062C\u0648\u064A \u0632\u0627\u0626\u062F ",
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "\u03C1 \xD7 g \xD7 h" })
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "\u03C1 \xD7 g \xD7 h" })
       ] })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
         "\u062E\u0632\u0627\u0646 \u0645\u0627\u0621 \u0639\u0645\u0642\u0647 ",
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "3 m" }),
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "3 m" }),
         " \u0648\u0643\u062B\u0627\u0641\u0629 \u0627\u0644\u0645\u0627\u0621 ",
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "1000 kg/m\xB3" }),
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "1000 kg/m\xB3" }),
           "."
         ] }),
         " \u0627\u062D\u0633\u0628 \u0627\u0644\u0636\u063A\u0637 \u0627\u0644\u0646\u0633\u0628\u064A \u0639\u0646\u062F \u0642\u0639\u0631 \u0627\u0644\u062E\u0632\u0627\u0646\u060C \u062B\u0645 \u0627\u0644\u0642\u0648\u0629 \u0627\u0644\u0636\u0627\u063A\u0637\u0629 \u0639\u0644\u0649 \u0635\u0641\u064A\u062D\u0629 \u0645\u0633\u0627\u062D\u062A\u0647\u0627 ",
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "0,02 m\xB2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "0,02 m\xB2" }),
         " \u0645\u0648\u0636\u0648\u0639\u0629 \u0641\u064A \u0627\u0644\u0642\u0639\u0631. (\u062E\u0630 ",
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "g = 9,8 N/kg" }),
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "g = 9,8 N/kg" }),
         ")"
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
           "\u0627\u0644\u0645\u0639\u0637\u064A\u0627\u062A: ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "h = 3 m" }),
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "h = 3 m" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "\u03C1 = 1000 kg/m\xB3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "\u03C1 = 1000 kg/m\xB3" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "g = 9,8 N/kg" }),
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "g = 9,8 N/kg" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "S = 0,02 m\xB2" })
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "S = 0,02 m\xB2" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
           "\u0627\u0644\u0636\u063A\u0637 \u0627\u0644\u0646\u0633\u0628\u064A: ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "P = \u03C1 \xD7 g \xD7 h = 1000 \xD7 9,8 \xD7 3" })
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "P = \u03C1 \xD7 g \xD7 h = 1000 \xD7 9,8 \xD7 3" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
           "\u0625\u0630\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "P = 29400 Pa" }),
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "P = 29400 Pa" }),
           "\u060C \u0623\u064A \u0646\u062D\u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "29,4 kPa" })
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "29,4 kPa" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
           "\u0627\u0644\u0642\u0648\u0629 \u0627\u0644\u0636\u0627\u063A\u0637\u0629: \u0645\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "P = F \xF7 S" }),
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "P = F \xF7 S" }),
           " \u0646\u062C\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "F = P \xD7 S" })
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "F = P \xD7 S" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
           "\u0625\u0630\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "F = 29400 \xD7 0,02 = 588 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "F = 29400 \xD7 0,02 = 588 N" }),
           "\u060C \u0648\u0647\u064A \u0642\u0648\u0629 \u0643\u0628\u064A\u0631\u0629 \u0639\u0644\u0649 \u0635\u0641\u064A\u062D\u0629 \u0635\u063A\u064A\u0631\u0629."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
           "\u0627\u0644\u0636\u063A\u0637 \u0627\u0644\u0643\u0644\u064A \u0639\u0646\u062F \u0627\u0644\u0642\u0639\u0631 \u064A\u0633\u0627\u0648\u064A \u0627\u0644\u0636\u063A\u0637 \u0627\u0644\u062C\u0648\u064A \u0632\u0627\u0626\u062F \u0627\u0644\u0636\u063A\u0637 \u0627\u0644\u0646\u0633\u0628\u064A\u060C \u0623\u064A \u0646\u062D\u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "130 kPa" })
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "130 kPa" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
           "\u0648\u0644\u0648 \u0643\u0627\u0646 \u0627\u0644\u0639\u0645\u0642 ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "6 m" }),
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "6 m" }),
           " \u0644\u062A\u0636\u0627\u0639\u0641 \u0627\u0644\u0636\u063A\u0637 \u0627\u0644\u0646\u0633\u0628\u064A\u060C \u0644\u0623\u0646\u0647 \u064A\u062A\u0646\u0627\u0633\u0628 \u0637\u0631\u062F\u0627\u064B \u0645\u0639 \u0627\u0644\u0639\u0645\u0642."
         ] })
       ]
@@ -17894,82 +18222,82 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
           "\u0642\u0648\u0629 \u0636\u0627\u063A\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "60 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "60 N" }),
           " \u0645\u0624\u062B\u0631\u0629 \u0639\u0644\u0649 \u0645\u0633\u0627\u062D\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "0,03 m\xB2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "0,03 m\xB2" }),
             "."
           ] }),
           " \u0645\u0627 \u0627\u0644\u0636\u063A\u0637 \u0628\u0627\u0644\u0628\u0627\u0633\u0643\u0627\u0644\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0627\u0642\u0633\u0645 \u0627\u0644\u0642\u0648\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u0627\u062D\u0629." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "P = 60 \xF7 0,03 = 2000 Pa" }) }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: "\u0627\u0642\u0633\u0645 \u0627\u0644\u0642\u0648\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u0627\u062D\u0629." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "P = 60 \xF7 0,03 = 2000 Pa" }) }),
         accept: ["2000", "2 000", "2kPa"],
         target: "2000"
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
           "\u0645\u0627\u0621 \u0639\u0644\u0649 \u0639\u0645\u0642 ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "2 m" }),
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "2 m" }),
           " ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "(\u03C1 = 1000 kg/m\xB3)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "(\u03C1 = 1000 kg/m\xB3)" }),
             "."
           ] }),
           " \u0645\u0627 \u0627\u0644\u0636\u063A\u0637 \u0627\u0644\u0646\u0633\u0628\u064A \u0639\u0646\u062F \u0647\u0630\u0627 \u0627\u0644\u0639\u0645\u0642 \u0628\u0627\u0644\u0628\u0627\u0633\u0643\u0627\u0644\u061F (\u062E\u0630 ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "g = 9,8 N/kg" }),
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "g = 9,8 N/kg" }),
           ")"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
           "\u0627\u0633\u062A\u0639\u0645\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "P = \u03C1 \xD7 g \xD7 h" })
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "P = \u03C1 \xD7 g \xD7 h" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "P = 1000 \xD7 9,8 \xD7 2 = 19600 Pa" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "P = 1000 \xD7 9,8 \xD7 2 = 19600 Pa" }) }),
         accept: ["19600", "19 600", "19.6kPa"],
         target: "19600"
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0625\u0630\u0627 \u062A\u0636\u0627\u0639\u0641\u062A \u0627\u0644\u0645\u0633\u0627\u062D\u0629 \u0648\u0628\u0642\u064A\u062A \u0627\u0644\u0642\u0648\u0629 \u0627\u0644\u0636\u0627\u063A\u0637\u0629 \u0646\u0641\u0633\u0647\u0627\u060C \u0641\u0645\u0627\u0630\u0627 \u064A\u062D\u062F\u062B \u0644\u0644\u0636\u063A\u0637\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0627\u0644\u0636\u063A\u0637 \u064A\u062A\u0646\u0627\u0633\u0628 \u0639\u0643\u0633\u0627\u064B \u0645\u0639 \u0627\u0644\u0645\u0633\u0627\u062D\u0629." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u064A\u0646\u0642\u0635 \u0627\u0644\u0636\u063A\u0637 \u0625\u0644\u0649 \u0627\u0644\u0646\u0635\u0641\u060C \u0644\u0623\u0646 \u0627\u0644\u0645\u0633\u0627\u062D\u0629 \u062A\u0636\u0627\u0639\u0641\u062A \u0648\u0627\u0644\u0642\u0648\u0629 \u0628\u0642\u064A\u062A \u062B\u0627\u0628\u062A\u0629." }),
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: "\u0625\u0630\u0627 \u062A\u0636\u0627\u0639\u0641\u062A \u0627\u0644\u0645\u0633\u0627\u062D\u0629 \u0648\u0628\u0642\u064A\u062A \u0627\u0644\u0642\u0648\u0629 \u0627\u0644\u0636\u0627\u063A\u0637\u0629 \u0646\u0641\u0633\u0647\u0627\u060C \u0641\u0645\u0627\u0630\u0627 \u064A\u062D\u062F\u062B \u0644\u0644\u0636\u063A\u0637\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: "\u0627\u0644\u0636\u063A\u0637 \u064A\u062A\u0646\u0627\u0633\u0628 \u0639\u0643\u0633\u0627\u064B \u0645\u0639 \u0627\u0644\u0645\u0633\u0627\u062D\u0629." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: "\u064A\u0646\u0642\u0635 \u0627\u0644\u0636\u063A\u0637 \u0625\u0644\u0649 \u0627\u0644\u0646\u0635\u0641\u060C \u0644\u0623\u0646 \u0627\u0644\u0645\u0633\u0627\u062D\u0629 \u062A\u0636\u0627\u0639\u0641\u062A \u0648\u0627\u0644\u0642\u0648\u0629 \u0628\u0642\u064A\u062A \u062B\u0627\u0628\u062A\u0629." }),
         accept: ["\u064A\u0646\u0642\u0635 \u0625\u0644\u0649 \u0627\u0644\u0646\u0635\u0641", "\u064A\u0646\u0642\u0635 \u0644\u0644\u0646\u0635\u0641", "\u064A\u0646\u0635\u0641", "\u064A\u0642\u0644 \u0625\u0644\u0649 \u0627\u0644\u0646\u0635\u0641"]
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0641\u064A \u0623\u0648\u0639\u064A\u0629 \u0645\u062A\u0635\u0644\u0629 \u0641\u064A\u0647\u0627 \u0633\u0627\u0626\u0644 \u0633\u0627\u0643\u0646\u060C \u0643\u064A\u0641 \u064A\u0643\u0648\u0646 \u0633\u0637\u062D \u0627\u0644\u0633\u0627\u0626\u0644 \u0641\u064A \u0627\u0644\u0623\u0648\u0639\u064A\u0629 \u0643\u0644\u0647\u0627\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0627\u0644\u0633\u0627\u0626\u0644 \u0627\u0644\u0633\u0627\u0643\u0646 \u0633\u0637\u062D\u0647 \u0627\u0644\u062D\u0631 \u0623\u0641\u0642\u064A." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0641\u064A \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0623\u0641\u0642\u064A \u0646\u0641\u0633\u0647\u060C \u0623\u064A\u0627\u064B \u0643\u0627\u0646 \u0634\u0643\u0644 \u0627\u0644\u0623\u0648\u0639\u064A\u0629." }),
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: "\u0641\u064A \u0623\u0648\u0639\u064A\u0629 \u0645\u062A\u0635\u0644\u0629 \u0641\u064A\u0647\u0627 \u0633\u0627\u0626\u0644 \u0633\u0627\u0643\u0646\u060C \u0643\u064A\u0641 \u064A\u0643\u0648\u0646 \u0633\u0637\u062D \u0627\u0644\u0633\u0627\u0626\u0644 \u0641\u064A \u0627\u0644\u0623\u0648\u0639\u064A\u0629 \u0643\u0644\u0647\u0627\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: "\u0627\u0644\u0633\u0627\u0626\u0644 \u0627\u0644\u0633\u0627\u0643\u0646 \u0633\u0637\u062D\u0647 \u0627\u0644\u062D\u0631 \u0623\u0641\u0642\u064A." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: "\u0641\u064A \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0623\u0641\u0642\u064A \u0646\u0641\u0633\u0647\u060C \u0623\u064A\u0627\u064B \u0643\u0627\u0646 \u0634\u0643\u0644 \u0627\u0644\u0623\u0648\u0639\u064A\u0629." }),
         accept: ["\u0641\u064A \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0623\u0641\u0642\u064A \u0646\u0641\u0633\u0647", "\u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0623\u0641\u0642\u064A", "\u0623\u0641\u0642\u064A", "\u0641\u064A \u0645\u0633\u062A\u0648\u0649 \u0623\u0641\u0642\u064A \u0648\u0627\u062D\u062F"]
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
           "\u0642\u0648\u0629 \u0636\u0627\u063A\u0637\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "200 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "200 N" }),
           " \u0639\u0644\u0649 \u0645\u0633\u0627\u062D\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "0,5 m\xB2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "0,5 m\xB2" }),
             "."
           ] }),
           " \u0645\u0627 \u0627\u0644\u0636\u063A\u0637 \u0628\u0627\u0644\u0628\u0627\u0633\u0643\u0627\u0644\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0627\u0642\u0633\u0645 \u0627\u0644\u0642\u0648\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u0627\u062D\u0629." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(F2, { children: "P = 200 \xF7 0,5 = 400 Pa" }) }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: "\u0627\u0642\u0633\u0645 \u0627\u0644\u0642\u0648\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u0627\u062D\u0629." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "P = 200 \xF7 0,5 = 400 Pa" }) }),
         accept: ["400"],
         target: "400"
       }
     ],
     examIncluded: false,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u0639\u0627\u0634\u0631 \u0644\u064A\u0633 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
-    caveat: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u0649 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A\u060C \u0627\u0644\u062A\u064A \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: "\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u0639\u0627\u0634\u0631 \u0644\u064A\u0633 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u0649 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A\u060C \u0627\u0644\u062A\u064A \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." })
   };
 
   // src/units/c1.tsx
-  var import_jsx_runtime50 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime51 = __toESM(require_jsx_runtime());
   var c1 = {
     title: "\u0628\u0646\u064A\u0629 \u0627\u0644\u0630\u0631\u0629",
     fact: "\u0643\u064A\u0645\u064A\u0627\u0621 \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 1 \xB7 Structure de l\u2019atome",
@@ -17986,104 +18314,104 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0643\u062A\u0644\u064A", sym: "A", def: "\u0639\u062F\u062F \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u0646\u0627\u062A \u0648\u0627\u0644\u0646\u064A\u0648\u062A\u0631\u0648\u0646\u0627\u062A \u0645\u0639\u0627\u064B \u0641\u064A \u0627\u0644\u0646\u0648\u0627\u0629." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
         "\u0627\u0644\u0630\u0631\u0629 \u0645\u062A\u0639\u0627\u062F\u0644\u0629 \u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0627\u064B\u060C \u0641\u0639\u062F\u062F \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u0647\u0627 \u064A\u0633\u0627\u0648\u064A \u0639\u062F\u062F \u0628\u0631\u0648\u062A\u0648\u0646\u0627\u062A\u0647\u0627\u060C \u0623\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "Z" }),
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Z" }),
           "."
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
         "\u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0630\u0631\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "Z" }),
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Z" }),
         " \u0647\u0648 \u0639\u062F\u062F \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u0646\u0627\u062A\u060C \u0648\u0647\u0648 \u0627\u0644\u0630\u064A \u064A\u062D\u062F\u062F \u0637\u0628\u064A\u0639\u0629 \u0627\u0644\u0639\u0646\u0635\u0631."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
         "\u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0643\u062A\u0644\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "A" }),
         " \u064A\u0633\u0627\u0648\u064A \u0639\u062F\u062F \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u0646\u0627\u062A \u0632\u0627\u0626\u062F \u0639\u062F\u062F \u0627\u0644\u0646\u064A\u0648\u062A\u0631\u0648\u0646\u0627\u062A."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
         "\u0639\u062F\u062F \u0627\u0644\u0646\u064A\u0648\u062A\u0631\u0648\u0646\u0627\u062A \u064A\u0633\u0627\u0648\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "A \u2212 Z" }),
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "A \u2212 Z" }),
           "."
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
         "\u0627\u0644\u0646\u0638\u0627\u0626\u0631 \u0630\u0631\u0627\u062A \u0644\u0644\u0639\u0646\u0635\u0631 \u0646\u0641\u0633\u0647\u060C \u062A\u062A\u0641\u0642 \u0641\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "Z" }),
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Z" }),
         " \u0648\u062A\u062E\u062A\u0644\u0641 \u0641\u064A \u0639\u062F\u062F \u0627\u0644\u0646\u064A\u0648\u062A\u0631\u0648\u0646\u0627\u062A\u060C \u0623\u064A \u0641\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "A" }),
           "."
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: "\u062A\u062A\u0643\u0648\u0646 \u0627\u0644\u0634\u0627\u0631\u062F\u0629 \u0628\u0641\u0642\u062F\u0627\u0646 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0623\u0648 \u0643\u0633\u0628\u0647\u0627\u060C \u0648\u0639\u062F\u062F \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u0646\u0627\u062A \u0644\u0627 \u064A\u062A\u063A\u064A\u0631: \u0627\u0644\u0634\u0627\u0631\u062F\u0629 \u0645\u0648\u062C\u0628\u0629 \u0625\u0630\u0627 \u0641\u0642\u062F\u062A \u0627\u0644\u0630\u0631\u0629 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u060C \u0648\u0633\u0627\u0644\u0628\u0629 \u0625\u0630\u0627 \u0643\u0633\u0628\u062A\u0647\u0627." })
+      /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(import_jsx_runtime51.Fragment, { children: "\u062A\u062A\u0643\u0648\u0646 \u0627\u0644\u0634\u0627\u0631\u062F\u0629 \u0628\u0641\u0642\u062F\u0627\u0646 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0623\u0648 \u0643\u0633\u0628\u0647\u0627\u060C \u0648\u0639\u062F\u062F \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u0646\u0627\u062A \u0644\u0627 \u064A\u062A\u063A\u064A\u0631: \u0627\u0644\u0634\u0627\u0631\u062F\u0629 \u0645\u0648\u062C\u0628\u0629 \u0625\u0630\u0627 \u0641\u0642\u062F\u062A \u0627\u0644\u0630\u0631\u0629 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u060C \u0648\u0633\u0627\u0644\u0628\u0629 \u0625\u0630\u0627 \u0643\u0633\u0628\u062A\u0647\u0627." })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
         "\u0630\u0631\u0629 \u0635\u0648\u062F\u064A\u0648\u0645 \u0639\u062F\u062F\u0647\u0627 \u0627\u0644\u0630\u0631\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "Z = 11" }),
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Z = 11" }),
         " \u0648\u0639\u062F\u062F\u0647\u0627 \u0627\u0644\u0643\u062A\u0644\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "A = 23" }),
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "A = 23" }),
           "."
         ] }),
         " \u0645\u0627 \u0639\u062F\u062F \u0628\u0631\u0648\u062A\u0648\u0646\u0627\u062A\u0647\u0627 \u0648\u0646\u064A\u0648\u062A\u0631\u0648\u0646\u0627\u062A\u0647\u0627 \u0648\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u0647\u0627\u061F \u0648\u0645\u0627 \u0639\u062F\u062F \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0634\u0627\u0631\u062F\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "Na\u207A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Na\u207A" }),
         "\u061F \u062B\u0645 \u0630\u0631\u0629 \u0643\u0644\u0648\u0631 ",
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "Z = 17" }),
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Z = 17" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "A = 35" }),
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "A = 35" }),
         ": \u0645\u0627 \u0639\u062F\u062F \u0646\u064A\u0648\u062A\u0631\u0648\u0646\u0627\u062A\u0647\u0627\u060C \u0648\u0643\u0645 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u064B \u0641\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "Cl\u207B" }),
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Cl\u207B" }),
         "\u061F"
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
           "\u0639\u062F\u062F \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u0646\u0627\u062A \u064A\u0633\u0627\u0648\u064A \u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0630\u0631\u064A: ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "11" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "11" }),
           " \u0628\u0631\u0648\u062A\u0648\u0646\u0627\u064B."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
           "\u0639\u062F\u062F \u0627\u0644\u0646\u064A\u0648\u062A\u0631\u0648\u0646\u0627\u062A: ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "A \u2212 Z = 23 \u2212 11 = 12" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "A \u2212 Z = 23 \u2212 11 = 12" }),
           " \u0646\u064A\u0648\u062A\u0631\u0648\u0646\u0627\u064B."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
           "\u0627\u0644\u0630\u0631\u0629 \u0645\u062A\u0639\u0627\u062F\u0644\u0629\u060C \u0641\u0639\u062F\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u064A\u0633\u0627\u0648\u064A \u0639\u062F\u062F \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u0646\u0627\u062A: ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "11" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "11" }),
           " \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u064B."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
           "\u0634\u0627\u0631\u062F\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "Na\u207A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Na\u207A" }),
           " \u0646\u062A\u062C\u062A \u0628\u0641\u0642\u062F\u0627\u0646 \u0625\u0644\u0643\u062A\u0631\u0648\u0646 \u0648\u0627\u062D\u062F\u060C \u0641\u0639\u062F\u062F \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "10" }),
             "."
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
           "\u0644\u0630\u0631\u0629 \u0627\u0644\u0643\u0644\u0648\u0631: \u0627\u0644\u0646\u064A\u0648\u062A\u0631\u0648\u0646\u0627\u062A ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "35 \u2212 17 = 18" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "35 \u2212 17 = 18" }),
           " \u0646\u064A\u0648\u062A\u0631\u0648\u0646\u0627\u064B."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
           "\u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "Cl\u207B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Cl\u207B" }),
           " \u0646\u062A\u062C\u062A \u0628\u0643\u0633\u0628 \u0625\u0644\u0643\u062A\u0631\u0648\u0646 \u0648\u0627\u062D\u062F\u060C \u0641\u0639\u062F\u062F \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "17 + 1 = 18" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "17 + 1 = 18" }),
             "."
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
           "\u0646\u062A\u062D\u0642\u0642: ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "11 + 12 = 23" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "11 + 12 = 23" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "17 + 18 = 35" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "17 + 18 = 35" }),
           "\u060C \u0648\u0647\u0648 \u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0643\u062A\u0644\u064A \u0641\u064A \u0627\u0644\u062D\u0627\u0644\u062A\u064A\u0646."
         ] })
       ]
@@ -18091,19 +18419,19 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
           "\u0630\u0631\u0629 \u0639\u062F\u062F\u0647\u0627 \u0627\u0644\u0630\u0631\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "Z = 11" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Z = 11" }),
           " \u0648\u0639\u062F\u062F\u0647\u0627 \u0627\u0644\u0643\u062A\u0644\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "A = 23" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "A = 23" }),
             "."
           ] }),
           " \u0645\u0627 \u0639\u062F\u062F \u0627\u0644\u0646\u064A\u0648\u062A\u0631\u0648\u0646\u0627\u062A\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "A \u2212 Z" }) }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "23 \u2212 11 = 12" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(import_jsx_runtime51.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "A \u2212 Z" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "23 \u2212 11 = 12" }),
           " \u0646\u064A\u0648\u062A\u0631\u0648\u0646\u0627\u064B."
         ] }),
         accept: ["12"],
@@ -18111,18 +18439,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
           "\u0630\u0631\u0629 \u0639\u062F\u062F\u0647\u0627 \u0627\u0644\u0630\u0631\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "Z = 17" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Z = 17" }),
             "."
           ] }),
           " \u0645\u0627 \u0639\u062F\u062F \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u0647\u0627\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: "\u0627\u0644\u0630\u0631\u0629 \u0645\u062A\u0639\u0627\u062F\u0644\u0629 \u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0627\u064B." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(import_jsx_runtime51.Fragment, { children: "\u0627\u0644\u0630\u0631\u0629 \u0645\u062A\u0639\u0627\u062F\u0644\u0629 \u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0627\u064B." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
           "\u0639\u062F\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u064A\u0633\u0627\u0648\u064A \u0639\u062F\u062F \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u0646\u0627\u062A\u060C \u0623\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "17" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "17" }),
           " \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u064B."
         ] }),
         accept: ["17"],
@@ -18130,19 +18458,19 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
           "\u0630\u0631\u0629 \u0639\u062F\u062F\u0647\u0627 \u0627\u0644\u0630\u0631\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "Z = 6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Z = 6" }),
           " \u0648\u0639\u062F\u062F\u0647\u0627 \u0627\u0644\u0643\u062A\u0644\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "A = 14" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "A = 14" }),
             "."
           ] }),
           " \u0645\u0627 \u0639\u062F\u062F \u0627\u0644\u0646\u064A\u0648\u062A\u0631\u0648\u0646\u0627\u062A\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "A \u2212 Z" }) }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "14 \u2212 6 = 8" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(import_jsx_runtime51.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "A \u2212 Z" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "14 \u2212 6 = 8" }),
           " \u0646\u064A\u0648\u062A\u0631\u0648\u0646\u0627\u062A."
         ] }),
         accept: ["8"],
@@ -18150,17 +18478,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
           "\u0634\u0627\u0631\u062F\u0629 \u0646\u062A\u062C\u062A \u0645\u0646 \u0630\u0631\u0629 \u0639\u062F\u062F\u0647\u0627 \u0627\u0644\u0630\u0631\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "Z = 11" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Z = 11" }),
           " \u0628\u0641\u0642\u062F\u0627\u0646 \u0625\u0644\u0643\u062A\u0631\u0648\u0646 \u0648\u0627\u062D\u062F. \u0645\u0627 \u0639\u062F\u062F \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u0647\u0627\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: "\u0627\u0644\u0641\u0642\u062F\u0627\u0646 \u064A\u0646\u0642\u0635 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u060C \u0648\u0644\u0627 \u064A\u063A\u064A\u0651\u0631 \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u0646\u0627\u062A." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(import_jsx_runtime51.Fragment, { children: "\u0627\u0644\u0641\u0642\u062F\u0627\u0646 \u064A\u0646\u0642\u0635 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u060C \u0648\u0644\u0627 \u064A\u063A\u064A\u0651\u0631 \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u0646\u0627\u062A." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
           "\u0627\u0644\u0630\u0631\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "11" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "11" }),
           " \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u064B\u060C \u0648\u0628\u0641\u0642\u062F\u0627\u0646 \u0648\u0627\u062D\u062F \u062A\u0635\u0628\u062D \u0627\u0644\u0634\u0627\u0631\u062F\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "10" }),
           " \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A."
         ] }),
         accept: ["10"],
@@ -18168,32 +18496,32 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
           "\u0630\u0631\u062A\u0627\u0646 \u0644\u0644\u0639\u0646\u0635\u0631 \u0646\u0641\u0633\u0647\u060C \u0639\u062F\u062F\u0627\u0647\u0645\u0627 \u0627\u0644\u0643\u062A\u0644\u064A\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "12" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "12" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "14" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "14" }),
           " \u0648\u0639\u062F\u062F\u0647\u0645\u0627 \u0627\u0644\u0630\u0631\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "6" }),
             "."
           ] }),
           " \u0647\u0644 \u0647\u0645\u0627 \u0646\u0638\u064A\u0631\u0627\u0646\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
           "\u0627\u0644\u0646\u0638\u0627\u0626\u0631 \u062A\u062A\u0641\u0642 \u0641\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "Z" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Z" }),
           " \u0648\u062A\u062E\u062A\u0644\u0641 \u0641\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "A" })
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "A" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+        answer: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
           "\u0646\u0639\u0645\u060C \u0647\u0645\u0627 \u0646\u0638\u064A\u0631\u0627\u0646: \u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0630\u0631\u064A \u0646\u0641\u0633\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "6" }),
           "\u060C \u0648\u064A\u062E\u062A\u0644\u0641 \u0639\u062F\u062F \u0627\u0644\u0646\u064A\u0648\u062A\u0631\u0648\u0646\u0627\u062A ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "6" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(F2, { children: "8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "8" }),
             "."
           ] })
         ] }),
@@ -18201,12 +18529,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
     ],
     examIncluded: true,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u0623\u0648\u0644\u0649 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
-    caveat: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_jsx_runtime50.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0645\u0623\u062E\u0648\u0630\u0629 \u0645\u0646 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0645\u0639 \u0627\u0633\u062A\u062B\u0646\u0627\u0621 \u0627\u0644\u0645\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u0648\u0642\u0648\u0641\u0629 \u0641\u064A\u0647\u0627." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(import_jsx_runtime51.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u0623\u0648\u0644\u0649 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(import_jsx_runtime51.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0645\u0623\u062E\u0648\u0630\u0629 \u0645\u0646 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0645\u0639 \u0627\u0633\u062A\u062B\u0646\u0627\u0621 \u0627\u0644\u0645\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u0648\u0642\u0648\u0641\u0629 \u0641\u064A\u0647\u0627." })
   };
 
   // src/units/c2.tsx
-  var import_jsx_runtime51 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime52 = __toESM(require_jsx_runtime());
   var c2 = {
     title: "\u062A\u0648\u0632\u064A\u0639 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0641\u064A \u0627\u0644\u0630\u0631\u0627\u062A \u0648\u0627\u0644\u062C\u062F\u0648\u0644 \u0627\u0644\u062F\u0648\u0631\u064A",
     fact: "\u0643\u064A\u0645\u064A\u0627\u0621 \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 2 \xB7 R\xE9partition des \xE9lectrons et tableau p\xE9riodique",
@@ -18223,84 +18551,84 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0627\u0644\u062C\u062F\u0648\u0644 \u0627\u0644\u062F\u0648\u0631\u064A \u0627\u0644\u062D\u062F\u064A\u062B", def: "\u062C\u062F\u0648\u0644 \u064A\u0631\u062A\u0651\u0628 \u0627\u0644\u0639\u0646\u0627\u0635\u0631 \u0628\u062D\u0633\u0628 \u062A\u0632\u0627\u064A\u062F \u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0630\u0631\u064A \u0648\u062A\u0648\u0632\u064A\u0639 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
         "\u062A\u062A\u0648\u0632\u0639 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0641\u064A \u0637\u0628\u0642\u0627\u062A: \u0627\u0644\u0637\u0628\u0642\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "K" }),
+        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "K" }),
         " \u062A\u062A\u0633\u0639 \u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A\u0646\u060C \u0648\u0627\u0644\u0637\u0628\u0642\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "L" }),
+        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "L" }),
         " \u0644\u062B\u0645\u0627\u0646\u064A\u0629\u060C \u0648\u0627\u0644\u0637\u0628\u0642\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "M" }),
+        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "M" }),
         " \u0644\u062B\u0645\u0627\u0646\u064A\u0629."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
         "\u0646\u0645\u0644\u0623 \u0627\u0644\u0637\u0628\u0642\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "K" }),
+        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "K" }),
         " \u0623\u0648\u0644\u0627\u064B\u060C \u062B\u0645 ",
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "L" }),
+        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "L" }),
         "\u060C \u062B\u0645 ",
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "M" }),
+        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "M" }),
         "\u060C \u0648\u0644\u0627 \u0646\u0634\u063A\u0644 \u0637\u0628\u0642\u0629 \u062C\u062F\u064A\u062F\u0629 \u0642\u0628\u0644 \u0627\u0645\u062A\u0644\u0627\u0621 \u0627\u0644\u0637\u0628\u0642\u0629 \u0627\u0644\u062A\u064A \u0642\u0628\u0644\u0647\u0627."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(import_jsx_runtime51.Fragment, { children: "\u0639\u062F\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0641\u064A \u0627\u0644\u0637\u0628\u0642\u0629 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629 \u064A\u062D\u062F\u062F \u0627\u0644\u0639\u0645\u0648\u062F \u0641\u064A \u0627\u0644\u062C\u062F\u0648\u0644 \u0627\u0644\u062F\u0648\u0631\u064A." }),
-      /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(import_jsx_runtime51.Fragment, { children: "\u0639\u062F\u062F \u0627\u0644\u0637\u0628\u0642\u0627\u062A \u0627\u0644\u0645\u0634\u063A\u0648\u0644\u0629 \u064A\u062D\u062F\u062F \u0627\u0644\u062F\u0648\u0631\u0629 \u0641\u064A \u0627\u0644\u062C\u062F\u0648\u0644 \u0627\u0644\u062F\u0648\u0631\u064A." }),
-      /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(import_jsx_runtime51.Fragment, { children: "\u0627\u0644\u0639\u0646\u0627\u0635\u0631 \u0641\u064A \u0627\u0644\u0639\u0645\u0648\u062F \u0646\u0641\u0633\u0647 \u0644\u0647\u0627 \u0639\u062F\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629 \u0646\u0641\u0633\u0647\u060C \u0648\u0644\u0630\u0644\u0643 \u062A\u062A\u0634\u0627\u0628\u0647 \u062E\u0635\u0627\u0626\u0635\u0647\u0627 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0626\u064A\u0629." }),
-      /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0639\u062F\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0641\u064A \u0627\u0644\u0637\u0628\u0642\u0629 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629 \u064A\u062D\u062F\u062F \u0627\u0644\u0639\u0645\u0648\u062F \u0641\u064A \u0627\u0644\u062C\u062F\u0648\u0644 \u0627\u0644\u062F\u0648\u0631\u064A." }),
+      /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0639\u062F\u062F \u0627\u0644\u0637\u0628\u0642\u0627\u062A \u0627\u0644\u0645\u0634\u063A\u0648\u0644\u0629 \u064A\u062D\u062F\u062F \u0627\u0644\u062F\u0648\u0631\u0629 \u0641\u064A \u0627\u0644\u062C\u062F\u0648\u0644 \u0627\u0644\u062F\u0648\u0631\u064A." }),
+      /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0627\u0644\u0639\u0646\u0627\u0635\u0631 \u0641\u064A \u0627\u0644\u0639\u0645\u0648\u062F \u0646\u0641\u0633\u0647 \u0644\u0647\u0627 \u0639\u062F\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629 \u0646\u0641\u0633\u0647\u060C \u0648\u0644\u0630\u0644\u0643 \u062A\u062A\u0634\u0627\u0628\u0647 \u062E\u0635\u0627\u0626\u0635\u0647\u0627 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0626\u064A\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
         "\u0627\u0644\u063A\u0627\u0632 \u0627\u0644\u0646\u0628\u064A\u0644 \u0637\u0628\u0642\u062A\u064F\u0647 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629 \u0645\u0645\u062A\u0644\u0626\u0629\u060C \u0641\u0647\u0648 \u062E\u0627\u0645\u0644 \u0643\u064A\u0645\u064A\u0627\u0626\u064A\u0627\u064B\u060C \u0648\u0645\u0646\u0647 \u0627\u0644\u0646\u064A\u0648\u0646 \u0628\u062A\u0648\u0632\u064A\u0639 ",
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "K2 L8" })
+        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "K2 L8" })
       ] })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
         "\u0627\u0643\u062A\u0628 \u062A\u0648\u0632\u064A\u0639 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0644\u0630\u0631\u0629 \u0627\u0644\u0635\u0648\u062F\u064A\u0648\u0645 ",
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "(Z = 11)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "(Z = 11)" }),
         " \u0648\u0630\u0631\u0629 \u0627\u0644\u0643\u0644\u0648\u0631 ",
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "(Z = 17)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "(Z = 17)" }),
         " \u0648\u0630\u0631\u0629 \u0627\u0644\u0645\u063A\u0646\u064A\u0632\u064A\u0648\u0645 ",
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "(Z = 12)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "(Z = 12)" }),
         "\u060C \u062B\u0645 \u062D\u062F\u0651\u062F \u0627\u0644\u062F\u0648\u0631\u0629 \u0648\u0627\u0644\u0639\u0645\u0648\u062F \u0644\u0643\u0644 \u0645\u0646\u0647\u0627."
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
           "\u0627\u0644\u0635\u0648\u062F\u064A\u0648\u0645 ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Z = 11" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "Z = 11" }),
           ": \u0646\u0645\u0644\u0623 ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "K" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "K" }),
           " \u0628\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A\u0646\u060C \u062B\u0645 ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "L" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "L" }),
           " \u0628\u062B\u0645\u0627\u0646\u064A\u0629\u060C \u0641\u064A\u0628\u0642\u0649 \u0625\u0644\u0643\u062A\u0631\u0648\u0646 \u0648\u0627\u062D\u062F \u0641\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "M" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "M" }),
           ": \u0627\u0644\u062A\u0648\u0632\u064A\u0639 ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "K2 L8 M1" })
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "K2 L8 M1" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(import_jsx_runtime51.Fragment, { children: "\u062B\u0644\u0627\u062B \u0637\u0628\u0642\u0627\u062A \u0645\u0634\u063A\u0648\u0644\u0629\u060C \u0641\u0627\u0644\u0635\u0648\u062F\u064A\u0648\u0645 \u0641\u064A \u0627\u0644\u062F\u0648\u0631\u0629 \u0627\u0644\u062B\u0627\u0644\u062B\u0629\u060C \u0648\u0625\u0644\u0643\u062A\u0631\u0648\u0646 \u0648\u0627\u062D\u062F \u0641\u064A \u0627\u0644\u0637\u0628\u0642\u0629 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629\u060C \u0641\u0647\u0648 \u0641\u064A \u0627\u0644\u0639\u0645\u0648\u062F \u0627\u0644\u0623\u0648\u0644." }),
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u062B\u0644\u0627\u062B \u0637\u0628\u0642\u0627\u062A \u0645\u0634\u063A\u0648\u0644\u0629\u060C \u0641\u0627\u0644\u0635\u0648\u062F\u064A\u0648\u0645 \u0641\u064A \u0627\u0644\u062F\u0648\u0631\u0629 \u0627\u0644\u062B\u0627\u0644\u062B\u0629\u060C \u0648\u0625\u0644\u0643\u062A\u0631\u0648\u0646 \u0648\u0627\u062D\u062F \u0641\u064A \u0627\u0644\u0637\u0628\u0642\u0629 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629\u060C \u0641\u0647\u0648 \u0641\u064A \u0627\u0644\u0639\u0645\u0648\u062F \u0627\u0644\u0623\u0648\u0644." }),
+        /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
           "\u0627\u0644\u0643\u0644\u0648\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Z = 17" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "Z = 17" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "K2 L8 M7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "K2 L8 M7" }),
           "\u060C \u0641\u062B\u0644\u0627\u062B \u0637\u0628\u0642\u0627\u062A \u0645\u0634\u063A\u0648\u0644\u0629\u060C \u0623\u064A \u0627\u0644\u062F\u0648\u0631\u0629 \u0627\u0644\u062B\u0627\u0644\u062B\u0629\u060C \u0648\u0633\u0628\u0639\u0629 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u062E\u0627\u0631\u062C\u064A\u0629\u060C \u0623\u064A \u0627\u0644\u0639\u0645\u0648\u062F \u0627\u0644\u0633\u0627\u0628\u0639 \u0639\u0634\u0631."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
           "\u0627\u0644\u0645\u063A\u0646\u064A\u0632\u064A\u0648\u0645 ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Z = 12" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "Z = 12" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "K2 L8 M2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "K2 L8 M2" }),
           "\u060C \u0641\u0627\u0644\u062F\u0648\u0631\u0629 \u0627\u0644\u062B\u0627\u0644\u062B\u0629\u060C \u0648\u0627\u0644\u0639\u0645\u0648\u062F \u0627\u0644\u062B\u0627\u0646\u064A."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
           "\u0646\u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u0645\u062C\u0645\u0648\u0639: ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "2 + 8 + 1 = 11" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "2 + 8 + 1 = 11" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "2 + 8 + 7 = 17" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "2 + 8 + 7 = 17" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "2 + 8 + 2 = 12" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "2 + 8 + 2 = 12" }),
           "\u060C \u0648\u0647\u0648 \u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0630\u0631\u064A \u0641\u064A \u0643\u0644 \u062D\u0627\u0644\u0629."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
           "\u0648\u0627\u0644\u0646\u064A\u0648\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Z = 10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "Z = 10" }),
           " \u062A\u0648\u0632\u064A\u0639\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "K2 L8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "K2 L8" }),
           "\u060C \u0641\u0637\u0628\u0642\u062A\u0647 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629 \u0645\u0645\u062A\u0644\u0626\u0629\u060C \u0648\u0647\u0648 \u063A\u0627\u0632 \u0646\u0628\u064A\u0644 \u062E\u0627\u0645\u0644."
         ] })
       ]
@@ -18308,29 +18636,29 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
           "\u0630\u0631\u0629 \u0639\u062F\u062F\u0647\u0627 \u0627\u0644\u0630\u0631\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Z = 11" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "Z = 11" }),
             "."
           ] }),
           " \u0645\u0627 \u0639\u062F\u062F \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0637\u0628\u0642\u062A\u0647\u0627 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
           "\u0648\u0632\u0651\u0639: ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "2" }),
           " \u0641\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "K" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "K" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "8" }),
           " \u0641\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "L" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "L" }),
           "\u060C \u0648\u0627\u0644\u0628\u0627\u0642\u064A \u0641\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "M" })
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "M" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+        answer: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
           "\u0627\u0644\u062A\u0648\u0632\u064A\u0639 ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "K2 L8 M1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "K2 L8 M1" }),
           "\u060C \u0641\u0625\u0644\u0643\u062A\u0631\u0648\u0646 \u0648\u0627\u062D\u062F \u0641\u064A \u0627\u0644\u0637\u0628\u0642\u0629 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629."
         ] }),
         accept: ["1"],
@@ -18338,22 +18666,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
           "\u0630\u0631\u0629 \u0639\u062F\u062F\u0647\u0627 \u0627\u0644\u0630\u0631\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Z = 17" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "Z = 17" }),
             "."
           ] }),
           " \u0645\u0627 \u0639\u062F\u062F \u0627\u0644\u0637\u0628\u0642\u0627\u062A \u0627\u0644\u0645\u0634\u063A\u0648\u0644\u0629 \u0641\u064A\u0647\u0627\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
           "\u0648\u0632\u0651\u0639 ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "17" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "17" }),
           " \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u064B \u0639\u0644\u0649 \u0627\u0644\u0637\u0628\u0642\u0627\u062A."
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+        answer: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
           "\u0627\u0644\u062A\u0648\u0632\u064A\u0639 ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "K2 L8 M7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "K2 L8 M7" }),
           "\u060C \u0641\u0639\u062F\u062F \u0627\u0644\u0637\u0628\u0642\u0627\u062A \u0627\u0644\u0645\u0634\u063A\u0648\u0644\u0629 \u062B\u0644\u0627\u062B."
         ] }),
         accept: ["3"],
@@ -18361,24 +18689,24 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
           "\u0630\u0631\u0629 \u0639\u062F\u062F\u0647\u0627 \u0627\u0644\u0630\u0631\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "Z = 12" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "Z = 12" }),
             "."
           ] }),
           " \u0645\u0627 \u0639\u062F\u062F \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u0647\u0627 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
           "\u0627\u0644\u062A\u0648\u0632\u064A\u0639 ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "K2 L8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "K2 L8" }),
           " \u062B\u0645 \u0627\u0644\u0628\u0627\u0642\u064A \u0641\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "M" })
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "M" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "12" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "12" }),
           " \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u064B: ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "K2 L8 M2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "K2 L8 M2" }),
           "\u060C \u0641\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u0646 \u0641\u064A \u0627\u0644\u0637\u0628\u0642\u0629 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629."
         ] }),
         accept: ["2"],
@@ -18386,36 +18714,36 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
           "\u0639\u0646\u0635\u0631 \u062A\u0648\u0632\u064A\u0639 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "K2 L8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "K2 L8" }),
             "."
           ] }),
           " \u0641\u064A \u0623\u064A \u062F\u0648\u0631\u0629 \u064A\u0642\u0639\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(import_jsx_runtime51.Fragment, { children: "\u0639\u062F\u062F \u0627\u0644\u0637\u0628\u0642\u0627\u062A \u0627\u0644\u0645\u0634\u063A\u0648\u0644\u0629 \u0647\u0648 \u0631\u0642\u0645 \u0627\u0644\u062F\u0648\u0631\u0629." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(import_jsx_runtime51.Fragment, { children: "\u0637\u0628\u0642\u062A\u0627\u0646 \u0645\u0634\u063A\u0648\u0644\u062A\u0627\u0646\u060C \u0641\u0627\u0644\u0639\u0646\u0635\u0631 \u0641\u064A \u0627\u0644\u062F\u0648\u0631\u0629 \u0627\u0644\u062B\u0627\u0646\u064A\u0629\u060C \u0648\u0647\u0648 \u0627\u0644\u0646\u064A\u0648\u0646." }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0639\u062F\u062F \u0627\u0644\u0637\u0628\u0642\u0627\u062A \u0627\u0644\u0645\u0634\u063A\u0648\u0644\u0629 \u0647\u0648 \u0631\u0642\u0645 \u0627\u0644\u062F\u0648\u0631\u0629." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0637\u0628\u0642\u062A\u0627\u0646 \u0645\u0634\u063A\u0648\u0644\u062A\u0627\u0646\u060C \u0641\u0627\u0644\u0639\u0646\u0635\u0631 \u0641\u064A \u0627\u0644\u062F\u0648\u0631\u0629 \u0627\u0644\u062B\u0627\u0646\u064A\u0629\u060C \u0648\u0647\u0648 \u0627\u0644\u0646\u064A\u0648\u0646." }),
         accept: ["2", "\u0627\u0644\u062B\u0627\u0646\u064A\u0629", "\u0627\u0644\u062B\u0627\u0646\u064A\u0647"],
         target: "2"
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
           "\u0623\u064A \u0627\u0644\u0639\u0646\u0635\u0631\u064A\u0646 \u064A\u0643\u0648\u0646 \u062E\u0627\u0645\u0644\u0627\u064B \u0643\u064A\u0645\u064A\u0627\u0626\u064A\u0627\u064B: \u0627\u0644\u0639\u0646\u0635\u0631 \u0630\u0648 \u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0630\u0631\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "10" }),
           " \u0623\u0645 \u0627\u0644\u0639\u0646\u0635\u0631 \u0630\u0648 \u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0630\u0631\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "11" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "11" }),
           "\u061F \u0627\u0643\u062A\u0628 \u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0630\u0631\u064A \u0641\u0642\u0637."
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(import_jsx_runtime51.Fragment, { children: "\u0627\u0644\u062E\u0627\u0645\u0644 \u0637\u0628\u0642\u062A\u0647 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629 \u0645\u0645\u062A\u0644\u0626\u0629." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0627\u0644\u062E\u0627\u0645\u0644 \u0637\u0628\u0642\u062A\u0647 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629 \u0645\u0645\u062A\u0644\u0626\u0629." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
           "\u0627\u0644\u0639\u0646\u0635\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "10" }),
           " \u062A\u0648\u0632\u064A\u0639\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "K2 L8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "K2 L8" }),
           " \u0641\u0637\u0628\u0642\u062A\u0647 \u0645\u0645\u062A\u0644\u0626\u0629\u060C \u0641\u0647\u0648 \u062E\u0627\u0645\u0644. \u0623\u0645\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(F2, { children: "11" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "11" }),
           " \u0641\u0644\u0647 \u0625\u0644\u0643\u062A\u0631\u0648\u0646 \u062E\u0627\u0631\u062C\u064A \u0648\u0627\u062D\u062F."
         ] }),
         accept: ["10"],
@@ -18423,12 +18751,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
     ],
     examIncluded: true,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(import_jsx_runtime51.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062B\u0627\u0646\u064A\u0629 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
-    caveat: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(import_jsx_runtime51.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0645\u0623\u062E\u0648\u0630\u0629 \u0645\u0646 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0645\u0639 \u0627\u0633\u062A\u062B\u0646\u0627\u0621 \u0627\u0644\u0645\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u0648\u0642\u0648\u0641\u0629 \u0641\u064A\u0647\u0627." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062B\u0627\u0646\u064A\u0629 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0645\u0623\u062E\u0648\u0630\u0629 \u0645\u0646 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0645\u0639 \u0627\u0633\u062A\u062B\u0646\u0627\u0621 \u0627\u0644\u0645\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u0648\u0642\u0648\u0641\u0629 \u0641\u064A\u0647\u0627." })
   };
 
   // src/units/c3.tsx
-  var import_jsx_runtime52 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime53 = __toESM(require_jsx_runtime());
   var c3 = {
     title: "\u0627\u0644\u0631\u0627\u0628\u0637\u0629 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0626\u064A\u0629",
     fact: "\u0643\u064A\u0645\u064A\u0627\u0621 \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 3 \xB7 Liaison chimique",
@@ -18445,145 +18773,145 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0627\u0644\u0635\u064A\u063A\u0629 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0626\u064A\u0629", def: "\u0643\u062A\u0627\u0628\u0629 \u0631\u0645\u0632\u064A\u0629 \u062A\u0628\u064A\u0646 \u0646\u0648\u0639 \u0627\u0644\u0630\u0631\u0627\u062A \u0641\u064A \u0627\u0644\u0645\u0631\u0643\u0628 \u0648\u0639\u062F\u062F\u0647\u0627." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u062A\u062A\u0631\u0627\u0628\u0637 \u0627\u0644\u0630\u0631\u0627\u062A \u0644\u062A\u0643\u0645\u0644 \u0637\u0628\u0642\u062A\u0647\u0627 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629: \u062B\u0645\u0627\u0646\u064A\u0629 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0644\u0644\u0627\u0641\u0644\u0632\u0627\u062A\u060C \u0648\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u0646 \u0644\u0644\u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646." }),
-      /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0641\u064A \u0627\u0644\u0631\u0627\u0628\u0637\u0629 \u0627\u0644\u0623\u064A\u0648\u0646\u064A\u0629 \u062A\u0646\u062A\u0642\u0644 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0645\u0646 \u0630\u0631\u0629 \u0641\u0644\u0632 \u0625\u0644\u0649 \u0630\u0631\u0629 \u0644\u0627\u0641\u0644\u0632\u060C \u0641\u062A\u062A\u0643\u0648\u0646 \u0634\u0627\u0631\u062F\u062A\u0627\u0646 \u0645\u062A\u062C\u0627\u0630\u0628\u062A\u0627\u0646." }),
-      /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u062A\u062A\u0631\u0627\u0628\u0637 \u0627\u0644\u0630\u0631\u0627\u062A \u0644\u062A\u0643\u0645\u0644 \u0637\u0628\u0642\u062A\u0647\u0627 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629: \u062B\u0645\u0627\u0646\u064A\u0629 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0644\u0644\u0627\u0641\u0644\u0632\u0627\u062A\u060C \u0648\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u0646 \u0644\u0644\u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646." }),
+      /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0641\u064A \u0627\u0644\u0631\u0627\u0628\u0637\u0629 \u0627\u0644\u0623\u064A\u0648\u0646\u064A\u0629 \u062A\u0646\u062A\u0642\u0644 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0645\u0646 \u0630\u0631\u0629 \u0641\u0644\u0632 \u0625\u0644\u0649 \u0630\u0631\u0629 \u0644\u0627\u0641\u0644\u0632\u060C \u0641\u062A\u062A\u0643\u0648\u0646 \u0634\u0627\u0631\u062F\u062A\u0627\u0646 \u0645\u062A\u062C\u0627\u0630\u0628\u062A\u0627\u0646." }),
+      /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
         "\u0641\u064A \u0643\u0644\u0648\u0631\u064A\u062F \u0627\u0644\u0635\u0648\u062F\u064A\u0648\u0645 \u064A\u0641\u0642\u062F ",
-        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "Na" }),
+        /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "Na" }),
         " \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u064B \u0641\u064A\u0635\u0628\u062D ",
-        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "Na\u207A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "Na\u207A" }),
         "\u060C \u0648\u064A\u0643\u0633\u0628 ",
-        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "Cl" }),
+        /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "Cl" }),
         " \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u064B \u0641\u064A\u0635\u0628\u062D ",
-        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "Cl\u207B" }),
+        /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "Cl\u207B" }),
         "\u060C \u0648\u0627\u0644\u062A\u062C\u0627\u0630\u0628 \u0628\u064A\u0646\u0647\u0645\u0627 \u0647\u0648 \u0627\u0644\u0631\u0627\u0628\u0637\u0629."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
         "\u0641\u064A \u0627\u0644\u0631\u0627\u0628\u0637\u0629 \u0627\u0644\u062A\u0633\u0627\u0647\u0645\u064A\u0629 \u062A\u062A\u0634\u0627\u0631\u0643 \u0630\u0631\u062A\u0627\u0646 \u0644\u0627\u0641\u0644\u0632\u064A\u062A\u0627\u0646 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u060C \u0643\u0645\u0627 \u0641\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "H2O" }),
+        /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "H2O" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "CO2" })
+        /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "CO2" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0627\u0644\u0635\u064A\u063A\u0629 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0626\u064A\u0629 \u0644\u0644\u0645\u0631\u0643\u0628 \u0627\u0644\u0623\u064A\u0648\u0646\u064A \u062A\u064F\u0643\u062A\u0628 \u0628\u062D\u064A\u062B \u064A\u0643\u0648\u0646 \u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u0634\u062D\u0646\u0627\u062A \u0645\u0639\u062F\u0648\u0645\u0627\u064B." }),
-      /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0627\u0644\u0645\u0631\u0643\u0628\u0627\u062A \u0627\u0644\u0623\u064A\u0648\u0646\u064A\u0629 \u062A\u064F\u0648\u0635\u0644 \u0627\u0644\u062A\u064A\u0627\u0631 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A \u0641\u064A \u0627\u0644\u0645\u062D\u0644\u0648\u0644 \u0623\u0648 \u0627\u0644\u0645\u0635\u0647\u0648\u0631\u060C \u0648\u0627\u0644\u0645\u0631\u0643\u0628\u0627\u062A \u0627\u0644\u062A\u0633\u0627\u0647\u0645\u064A\u0629 \u063A\u0627\u0644\u0628\u0627\u064B \u0644\u0627 \u062A\u064F\u0648\u0635\u0644\u0647." })
+      /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0627\u0644\u0635\u064A\u063A\u0629 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0626\u064A\u0629 \u0644\u0644\u0645\u0631\u0643\u0628 \u0627\u0644\u0623\u064A\u0648\u0646\u064A \u062A\u064F\u0643\u062A\u0628 \u0628\u062D\u064A\u062B \u064A\u0643\u0648\u0646 \u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u0634\u062D\u0646\u0627\u062A \u0645\u0639\u062F\u0648\u0645\u0627\u064B." }),
+      /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0627\u0644\u0645\u0631\u0643\u0628\u0627\u062A \u0627\u0644\u0623\u064A\u0648\u0646\u064A\u0629 \u062A\u064F\u0648\u0635\u0644 \u0627\u0644\u062A\u064A\u0627\u0631 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A \u0641\u064A \u0627\u0644\u0645\u062D\u0644\u0648\u0644 \u0623\u0648 \u0627\u0644\u0645\u0635\u0647\u0648\u0631\u060C \u0648\u0627\u0644\u0645\u0631\u0643\u0628\u0627\u062A \u0627\u0644\u062A\u0633\u0627\u0647\u0645\u064A\u0629 \u063A\u0627\u0644\u0628\u0627\u064B \u0644\u0627 \u062A\u064F\u0648\u0635\u0644\u0647." })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
         "\u0630\u0631\u0629 \u0645\u063A\u0646\u064A\u0632\u064A\u0648\u0645 ",
-        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "(Z = 12)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "(Z = 12)" }),
         " \u0648\u0630\u0631\u0629 \u0643\u0644\u0648\u0631 ",
-        /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "(Z = 17)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "(Z = 17)" }),
           "."
         ] }),
         " \u0645\u0627 \u0627\u0644\u0634\u0627\u0631\u062F\u0629 \u0627\u0644\u062A\u064A \u062A\u062A\u0643\u0648\u0646 \u0645\u0646 \u0643\u0644 \u0645\u0646\u0647\u0645\u0627\u060C \u0648\u0645\u0627 \u0635\u064A\u063A\u0629 \u0627\u0644\u0645\u0631\u0643\u0628 \u0627\u0644\u0646\u0627\u062A\u062C\u061F"
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
           "\u062A\u0648\u0632\u064A\u0639 \u0627\u0644\u0645\u063A\u0646\u064A\u0632\u064A\u0648\u0645 ",
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "K2 L8 M2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "K2 L8 M2" }),
           "\u060C \u0641\u0647\u0648 \u064A\u0641\u0642\u062F \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064E\u064A \u0637\u0628\u0642\u062A\u0647 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629 \u0644\u064A\u0635\u0628\u062D ",
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "Mg\xB2\u207A" })
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "Mg\xB2\u207A" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
           "\u062A\u0648\u0632\u064A\u0639 \u0627\u0644\u0643\u0644\u0648\u0631 ",
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "K2 L8 M7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "K2 L8 M7" }),
           "\u060C \u0641\u0647\u0648 \u064A\u062D\u062A\u0627\u062C \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u064B \u0648\u0627\u062D\u062F\u0627\u064B \u0644\u064A\u0643\u0645\u0644 \u0637\u0628\u0642\u062A\u0647\u060C \u0641\u064A\u0635\u0628\u062D ",
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "Cl\u207B" })
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "Cl\u207B" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0634\u0627\u0631\u062F\u0629 \u0627\u0644\u0645\u063A\u0646\u064A\u0632\u064A\u0648\u0645 \u062A\u062D\u0645\u0644 \u0634\u062D\u0646\u062A\u064A\u0646 \u0645\u0648\u062C\u0628\u062A\u064A\u0646\u060C \u0648\u0634\u0627\u0631\u062F\u0629 \u0627\u0644\u0643\u0644\u0648\u0631 \u0634\u062D\u0646\u0629 \u0633\u0627\u0644\u0628\u0629 \u0648\u0627\u062D\u062F\u0629." }),
-        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0644\u062A\u062D\u0642\u064A\u0642 \u0627\u0644\u062A\u0639\u0627\u062F\u0644 \u0646\u062D\u062A\u0627\u062C \u0634\u0627\u0631\u062F\u0629 \u0643\u0644\u0648\u0631 \u0648\u0627\u062D\u062F\u0629 \u0645\u0642\u0627\u0628\u0644 \u0643\u0644 \u0634\u062D\u0646\u0629 \u0645\u0648\u062C\u0628\u0629\u060C \u0623\u064A \u0634\u0627\u0631\u062F\u062A\u064E\u064A \u0643\u0644\u0648\u0631 \u0644\u0643\u0644 \u0634\u0627\u0631\u062F\u0629 \u0645\u063A\u0646\u064A\u0632\u064A\u0648\u0645." }),
-        /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0634\u0627\u0631\u062F\u0629 \u0627\u0644\u0645\u063A\u0646\u064A\u0632\u064A\u0648\u0645 \u062A\u062D\u0645\u0644 \u0634\u062D\u0646\u062A\u064A\u0646 \u0645\u0648\u062C\u0628\u062A\u064A\u0646\u060C \u0648\u0634\u0627\u0631\u062F\u0629 \u0627\u0644\u0643\u0644\u0648\u0631 \u0634\u062D\u0646\u0629 \u0633\u0627\u0644\u0628\u0629 \u0648\u0627\u062D\u062F\u0629." }),
+        /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0644\u062A\u062D\u0642\u064A\u0642 \u0627\u0644\u062A\u0639\u0627\u062F\u0644 \u0646\u062D\u062A\u0627\u062C \u0634\u0627\u0631\u062F\u0629 \u0643\u0644\u0648\u0631 \u0648\u0627\u062D\u062F\u0629 \u0645\u0642\u0627\u0628\u0644 \u0643\u0644 \u0634\u062D\u0646\u0629 \u0645\u0648\u062C\u0628\u0629\u060C \u0623\u064A \u0634\u0627\u0631\u062F\u062A\u064E\u064A \u0643\u0644\u0648\u0631 \u0644\u0643\u0644 \u0634\u0627\u0631\u062F\u0629 \u0645\u063A\u0646\u064A\u0632\u064A\u0648\u0645." }),
+        /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
           "\u0627\u0644\u0635\u064A\u063A\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "MgCl2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "MgCl2" }),
           "\u060C \u0648\u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u0634\u062D\u0646\u0627\u062A ",
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "(+2) + 2 \xD7 (\u22121) = 0" })
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "(+2) + 2 \xD7 (\u22121) = 0" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0646\u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u0623\u0639\u062F\u0627\u062F: \u0630\u0631\u0629 \u0645\u063A\u0646\u064A\u0632\u064A\u0648\u0645 \u0648\u0630\u0631\u062A\u0627 \u0643\u0644\u0648\u0631\u060C \u0648\u0642\u062F \u0627\u0646\u062A\u0642\u0644 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u0646 \u0645\u0646 \u0627\u0644\u0645\u063A\u0646\u064A\u0632\u064A\u0648\u0645 \u0625\u0644\u0649 \u0630\u0631\u062A\u064A \u0627\u0644\u0643\u0644\u0648\u0631\u060C \u0625\u0644\u0643\u062A\u0631\u0648\u0646 \u0644\u0643\u0644 \u0630\u0631\u0629." })
+        /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0646\u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u0623\u0639\u062F\u0627\u062F: \u0630\u0631\u0629 \u0645\u063A\u0646\u064A\u0632\u064A\u0648\u0645 \u0648\u0630\u0631\u062A\u0627 \u0643\u0644\u0648\u0631\u060C \u0648\u0642\u062F \u0627\u0646\u062A\u0642\u0644 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u0646 \u0645\u0646 \u0627\u0644\u0645\u063A\u0646\u064A\u0632\u064A\u0648\u0645 \u0625\u0644\u0649 \u0630\u0631\u062A\u064A \u0627\u0644\u0643\u0644\u0648\u0631\u060C \u0625\u0644\u0643\u062A\u0631\u0648\u0646 \u0644\u0643\u0644 \u0630\u0631\u0629." })
       ]
     },
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
           "\u0630\u0631\u0629 \u0639\u062F\u062F\u0647\u0627 \u0627\u0644\u0630\u0631\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "Z = 11" }),
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "Z = 11" }),
           " \u0641\u0642\u062F\u062A \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u064B \u0648\u0627\u062D\u062F\u0627\u064B. \u0645\u0627 \u0634\u062D\u0646\u0629 \u0627\u0644\u0634\u0627\u0631\u062F\u0629 \u0627\u0644\u0646\u0627\u062A\u062C\u0629\u061F \u0627\u0643\u062A\u0628 \u0627\u0644\u0634\u062D\u0646\u0629 \u0645\u0639 \u0627\u0644\u0625\u0634\u0627\u0631\u0629."
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0641\u0642\u062F\u0627\u0646 \u0625\u0644\u0643\u062A\u0631\u0648\u0646 \u064A\u0639\u0646\u064A \u0634\u062D\u0646\u0629 \u0645\u0648\u062C\u0628\u0629 \u0628\u0645\u0642\u062F\u0627\u0631 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646 \u0627\u0644\u0645\u0641\u0642\u0648\u062F." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0641\u0642\u062F\u0627\u0646 \u0625\u0644\u0643\u062A\u0631\u0648\u0646 \u064A\u0639\u0646\u064A \u0634\u062D\u0646\u0629 \u0645\u0648\u062C\u0628\u0629 \u0628\u0645\u0642\u062F\u0627\u0631 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646 \u0627\u0644\u0645\u0641\u0642\u0648\u062F." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
           "\u0627\u0644\u0634\u062D\u0646\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "+1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "+1" }),
           "\u060C \u0644\u0623\u0646 \u0627\u0644\u0630\u0631\u0629 \u0641\u0642\u062F\u062A \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u064B \u0648\u0627\u062D\u062F\u0627\u064B \u0633\u0627\u0644\u0628 \u0627\u0644\u0634\u062D\u0646\u0629."
         ] }),
         accept: ["+1", "1+", "1"]
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
           "\u0630\u0631\u0629 \u0639\u062F\u062F\u0647\u0627 \u0627\u0644\u0630\u0631\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "Z = 17" }),
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "Z = 17" }),
           " \u0643\u0633\u0628\u062A \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u064B \u0648\u0627\u062D\u062F\u0627\u064B. \u0645\u0627 \u0634\u062D\u0646\u0629 \u0627\u0644\u0634\u0627\u0631\u062F\u0629 \u0627\u0644\u0646\u0627\u062A\u062C\u0629\u061F \u0627\u0643\u062A\u0628 \u0627\u0644\u0634\u062D\u0646\u0629 \u0645\u0639 \u0627\u0644\u0625\u0634\u0627\u0631\u0629."
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0643\u0633\u0628 \u0625\u0644\u0643\u062A\u0631\u0648\u0646 \u064A\u0639\u0646\u064A \u0634\u062D\u0646\u0629 \u0633\u0627\u0644\u0628\u0629 \u0628\u0645\u0642\u062F\u0627\u0631 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646 \u0627\u0644\u0645\u0643\u062A\u0633\u0628." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0643\u0633\u0628 \u0625\u0644\u0643\u062A\u0631\u0648\u0646 \u064A\u0639\u0646\u064A \u0634\u062D\u0646\u0629 \u0633\u0627\u0644\u0628\u0629 \u0628\u0645\u0642\u062F\u0627\u0631 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646 \u0627\u0644\u0645\u0643\u062A\u0633\u0628." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
           "\u0627\u0644\u0634\u062D\u0646\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "\u22121" }),
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "\u22121" }),
           "\u060C \u0644\u0623\u0646 \u0627\u0644\u0630\u0631\u0629 \u0643\u0633\u0628\u062A \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u064B \u0648\u0627\u062D\u062F\u0627\u064B."
         ] }),
         accept: ["-1", "1-"]
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
           "\u0645\u0627 \u0635\u064A\u063A\u0629 \u0627\u0644\u0645\u0631\u0643\u0628 \u0627\u0644\u0646\u0627\u062A\u062C \u0645\u0646 \u0634\u0627\u0631\u062F\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "Mg\xB2\u207A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "Mg\xB2\u207A" }),
           " \u0648\u0634\u0627\u0631\u062F\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "Cl\u207B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "Cl\u207B" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0627\u062C\u0639\u0644 \u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u0634\u062D\u0646\u0627\u062A \u0645\u0639\u062F\u0648\u0645\u0627\u064B." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0627\u062C\u0639\u0644 \u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u0634\u062D\u0646\u0627\u062A \u0645\u0639\u062F\u0648\u0645\u0627\u064B." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
           "\u0634\u0627\u0631\u062F\u062A\u0627\u0646 \u0645\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "Cl\u207B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "Cl\u207B" }),
           " \u0644\u0643\u0644 ",
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "Mg\xB2\u207A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "Mg\xB2\u207A" }),
           "\u060C \u0641\u0627\u0644\u0635\u064A\u063A\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "MgCl2" })
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "MgCl2" })
         ] }),
         accept: ["MgCl2", "mgcl2", "Cl2Mg"]
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
           "\u0643\u0645 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u064B \u064A\u0634\u062A\u0631\u0643 \u0627\u0644\u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646 \u0641\u064A \u062C\u0632\u064A\u0621 ",
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "H2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "H2" }),
           " \u0644\u064A\u0643\u0645\u0644 \u0637\u0628\u0642\u062A\u0647 \u0627\u0644\u062A\u064A \u062A\u062A\u0633\u0639 \u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A\u0646\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0643\u0644 \u0630\u0631\u0629 \u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646 \u062A\u0645\u0644\u0643 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u064B \u0648\u0627\u062D\u062F\u0627\u064B." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u064A\u0634\u062A\u0631\u0643 \u0643\u0644 \u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646 \u0628\u0625\u0644\u0643\u062A\u0631\u0648\u0646 \u0648\u0627\u062D\u062F\u060C \u0641\u064A\u0635\u064A\u0631 \u0644\u0643\u0644 \u0645\u0646\u0647\u0645\u0627 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u0646 \u0645\u0634\u062A\u0631\u0643\u0627\u0646." }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0643\u0644 \u0630\u0631\u0629 \u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646 \u062A\u0645\u0644\u0643 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u064B \u0648\u0627\u062D\u062F\u0627\u064B." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u064A\u0634\u062A\u0631\u0643 \u0643\u0644 \u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646 \u0628\u0625\u0644\u0643\u062A\u0631\u0648\u0646 \u0648\u0627\u062D\u062F\u060C \u0641\u064A\u0635\u064A\u0631 \u0644\u0643\u0644 \u0645\u0646\u0647\u0645\u0627 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u0646 \u0645\u0634\u062A\u0631\u0643\u0627\u0646." }),
         accept: ["1"],
         target: "1"
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
           "\u0645\u0627 \u0646\u0648\u0639 \u0627\u0644\u0631\u0627\u0628\u0637\u0629 \u0641\u064A \u062C\u0632\u064A\u0621 \u0627\u0644\u0645\u0627\u0621 ",
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "H2O" }),
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "H2O" }),
           ": \u0623\u064A\u0648\u0646\u064A\u0629 \u0623\u0645 \u062A\u0633\u0627\u0647\u0645\u064A\u0629\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0627\u0644\u0645\u0627\u0621 \u0645\u0631\u0643\u0651\u0628 \u0645\u0646 \u0644\u0627\u0641\u0644\u0632\u064A\u0646 \u064A\u062A\u0634\u0627\u0631\u0643\u0627\u0646 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0627\u0644\u0631\u0627\u0628\u0637\u0629 \u062A\u0633\u0627\u0647\u0645\u064A\u0629\u060C \u0644\u0623\u0646 \u0627\u0644\u0623\u0643\u0633\u062C\u064A\u0646 \u0648\u0627\u0644\u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646 \u0644\u0627\u0641\u0644\u0632\u0627\u0646 \u064A\u062A\u0634\u0627\u0631\u0643\u0627\u0646 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A." }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0627\u0644\u0645\u0627\u0621 \u0645\u0631\u0643\u0651\u0628 \u0645\u0646 \u0644\u0627\u0641\u0644\u0632\u064A\u0646 \u064A\u062A\u0634\u0627\u0631\u0643\u0627\u0646 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0627\u0644\u0631\u0627\u0628\u0637\u0629 \u062A\u0633\u0627\u0647\u0645\u064A\u0629\u060C \u0644\u0623\u0646 \u0627\u0644\u0623\u0643\u0633\u062C\u064A\u0646 \u0648\u0627\u0644\u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646 \u0644\u0627\u0641\u0644\u0632\u0627\u0646 \u064A\u062A\u0634\u0627\u0631\u0643\u0627\u0646 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A." }),
         accept: ["\u062A\u0633\u0627\u0647\u0645\u064A\u0629", "\u0627\u0644\u062A\u0633\u0627\u0647\u0645\u064A\u0629", "\u062A\u0633\u0627\u0647\u0645\u064A\u0647", "covalent"]
       }
     ],
     examIncluded: true,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062B\u0627\u0644\u062B\u0629 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
-    caveat: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0645\u0623\u062E\u0648\u0630\u0629 \u0645\u0646 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0645\u0639 \u0627\u0633\u062A\u062B\u0646\u0627\u0621 \u0627\u0644\u0645\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u0648\u0642\u0648\u0641\u0629 \u0641\u064A\u0647\u0627." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062B\u0627\u0644\u062B\u0629 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0645\u0623\u062E\u0648\u0630\u0629 \u0645\u0646 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0645\u0639 \u0627\u0633\u062A\u062B\u0646\u0627\u0621 \u0627\u0644\u0645\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u0648\u0642\u0648\u0641\u0629 \u0641\u064A\u0647\u0627." })
   };
 
   // src/units/c4.tsx
-  var import_jsx_runtime53 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime54 = __toESM(require_jsx_runtime());
   var c4 = {
     title: "\u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629",
     fact: "\u0643\u064A\u0645\u064A\u0627\u0621 \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 4 \xB7 \xC9lectrochimie",
@@ -18600,114 +18928,114 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0627\u0644\u062F\u0627\u0631\u0629 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629", def: "\u0627\u0644\u0633\u0644\u0643 \u0627\u0644\u0630\u064A \u064A\u0635\u0644 \u0627\u0644\u0642\u0637\u0628\u064A\u0646\u060C \u0648\u0641\u064A\u0647 \u062A\u0646\u062A\u0642\u0644 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0645\u0646 \u0627\u0644\u0645\u0635\u0639\u062F \u0625\u0644\u0649 \u0627\u0644\u0645\u0647\u0628\u0637." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0627\u0644\u0623\u0643\u0633\u062F\u0629 \u0641\u0642\u062F\u0627\u0646 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u060C \u0648\u0627\u0644\u0625\u0631\u062C\u0627\u0639 \u0643\u0633\u0628 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u060C \u0648\u0644\u0627 \u064A\u062D\u062F\u062B \u0623\u062D\u062F\u0647\u0645\u0627 \u062F\u0648\u0646 \u0627\u0644\u0622\u062E\u0631." }),
-      /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0641\u064A \u0627\u0644\u062E\u0644\u064A\u0629 \u0627\u0644\u063A\u0644\u0641\u0627\u0646\u064A\u0629 \u064A\u062D\u062F\u062B \u0627\u0644\u062A\u0641\u0627\u0639\u0644 \u062A\u0644\u0642\u0627\u0626\u064A\u0627\u064B\u060C \u0641\u064A\u0646\u062A\u062C \u062A\u064A\u0627\u0631 \u0643\u0647\u0631\u0628\u0627\u0626\u064A \u0645\u0633\u062A\u0645\u0631 \u0645\u0627 \u062F\u0627\u0645 \u0627\u0644\u062A\u0641\u0627\u0639\u0644 \u062C\u0627\u0631\u064A\u0627\u064B." }),
-      /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0627\u0644\u0645\u0635\u0639\u062F \u0642\u0637\u0628 \u0627\u0644\u0623\u0643\u0633\u062F\u0629\u060C \u0648\u0627\u0644\u0645\u0647\u0628\u0637 \u0642\u0637\u0628 \u0627\u0644\u0625\u0631\u062C\u0627\u0639\u060C \u0648\u0647\u0645\u0627 \u062A\u0633\u0645\u064A\u062A\u0627\u0646 \u062A\u0639\u062A\u0645\u062F\u0627\u0646 \u0639\u0644\u0649 \u0627\u0644\u062A\u0641\u0627\u0639\u0644 \u0644\u0627 \u0639\u0644\u0649 \u0627\u0644\u0634\u062D\u0646\u0629." }),
-      /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0627\u0644\u0623\u0643\u0633\u062F\u0629 \u0641\u0642\u062F\u0627\u0646 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u060C \u0648\u0627\u0644\u0625\u0631\u062C\u0627\u0639 \u0643\u0633\u0628 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u060C \u0648\u0644\u0627 \u064A\u062D\u062F\u062B \u0623\u062D\u062F\u0647\u0645\u0627 \u062F\u0648\u0646 \u0627\u0644\u0622\u062E\u0631." }),
+      /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0641\u064A \u0627\u0644\u062E\u0644\u064A\u0629 \u0627\u0644\u063A\u0644\u0641\u0627\u0646\u064A\u0629 \u064A\u062D\u062F\u062B \u0627\u0644\u062A\u0641\u0627\u0639\u0644 \u062A\u0644\u0642\u0627\u0626\u064A\u0627\u064B\u060C \u0641\u064A\u0646\u062A\u062C \u062A\u064A\u0627\u0631 \u0643\u0647\u0631\u0628\u0627\u0626\u064A \u0645\u0633\u062A\u0645\u0631 \u0645\u0627 \u062F\u0627\u0645 \u0627\u0644\u062A\u0641\u0627\u0639\u0644 \u062C\u0627\u0631\u064A\u0627\u064B." }),
+      /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0627\u0644\u0645\u0635\u0639\u062F \u0642\u0637\u0628 \u0627\u0644\u0623\u0643\u0633\u062F\u0629\u060C \u0648\u0627\u0644\u0645\u0647\u0628\u0637 \u0642\u0637\u0628 \u0627\u0644\u0625\u0631\u062C\u0627\u0639\u060C \u0648\u0647\u0645\u0627 \u062A\u0633\u0645\u064A\u062A\u0627\u0646 \u062A\u0639\u062A\u0645\u062F\u0627\u0646 \u0639\u0644\u0649 \u0627\u0644\u062A\u0641\u0627\u0639\u0644 \u0644\u0627 \u0639\u0644\u0649 \u0627\u0644\u0634\u062D\u0646\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
         "\u0641\u064A \u062E\u0644\u064A\u0629 \u0627\u0644\u0632\u0646\u0643 \u0648\u0627\u0644\u0646\u062D\u0627\u0633 \u064A\u062A\u0623\u0643\u0633\u062F \u0627\u0644\u0632\u0646\u0643 \u0639\u0646\u062F \u0627\u0644\u0645\u0635\u0639\u062F:",
-        /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)("span", { className: "app-case", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)("span", { className: "app-case-code", children: "Zn \u2192 Zn\xB2\u207A + 2e\u207B" }),
-          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)("span", { className: "app-case-text", children: "\u0623\u0643\u0633\u062F\u0629 \u0627\u0644\u0632\u0646\u0643\u060C \u0641\u0647\u0648 \u0627\u0644\u0645\u0635\u0639\u062F." })
+        /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("span", { className: "app-case", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)("span", { className: "app-case-code", children: "Zn \u2192 Zn\xB2\u207A + 2e\u207B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)("span", { className: "app-case-text", children: "\u0623\u0643\u0633\u062F\u0629 \u0627\u0644\u0632\u0646\u0643\u060C \u0641\u0647\u0648 \u0627\u0644\u0645\u0635\u0639\u062F." })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)("span", { className: "app-case", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)("span", { className: "app-case-code", children: "Cu\xB2\u207A + 2e\u207B \u2192 Cu" }),
-          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)("span", { className: "app-case-text", children: "\u0625\u0631\u062C\u0627\u0639 \u0634\u0648\u0627\u0631\u062F \u0627\u0644\u0646\u062D\u0627\u0633\u060C \u0648\u0647\u0648 \u0627\u0644\u0645\u0647\u0628\u0637." })
+        /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("span", { className: "app-case", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)("span", { className: "app-case-code", children: "Cu\xB2\u207A + 2e\u207B \u2192 Cu" }),
+          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)("span", { className: "app-case-text", children: "\u0625\u0631\u062C\u0627\u0639 \u0634\u0648\u0627\u0631\u062F \u0627\u0644\u0646\u062D\u0627\u0633\u060C \u0648\u0647\u0648 \u0627\u0644\u0645\u0647\u0628\u0637." })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u062A\u0646\u062A\u0642\u0644 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0641\u064A \u0627\u0644\u062F\u0627\u0631\u0629 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629 \u0645\u0646 \u0627\u0644\u0645\u0635\u0639\u062F (\u0627\u0644\u0632\u0646\u0643) \u0625\u0644\u0649 \u0627\u0644\u0645\u0647\u0628\u0637 (\u0627\u0644\u0646\u062D\u0627\u0633)\u060C \u0623\u0645\u0627 \u0627\u0644\u062A\u064A\u0627\u0631 \u0627\u0644\u0627\u0635\u0637\u0644\u0627\u062D\u064A \u0641\u062C\u0647\u062A\u0647 \u0645\u0639\u0627\u0643\u0633\u0629." }),
-      /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0627\u0644\u062C\u0633\u0631 \u0627\u0644\u0645\u0644\u062D\u064A \u064A\u0633\u0645\u062D \u0628\u0627\u0646\u062A\u0642\u0627\u0644 \u0627\u0644\u0623\u064A\u0648\u0646\u0627\u062A \u0628\u064A\u0646 \u0627\u0644\u0645\u062D\u0644\u0648\u0644\u064A\u0646\u060C \u0641\u064A\u062D\u0641\u0638 \u0627\u0644\u062A\u0639\u0627\u062F\u0644 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A \u0648\u064A\u0633\u062A\u0645\u0631 \u0627\u0644\u062A\u0641\u0627\u0639\u0644." })
+      /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u062A\u0646\u062A\u0642\u0644 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0641\u064A \u0627\u0644\u062F\u0627\u0631\u0629 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629 \u0645\u0646 \u0627\u0644\u0645\u0635\u0639\u062F (\u0627\u0644\u0632\u0646\u0643) \u0625\u0644\u0649 \u0627\u0644\u0645\u0647\u0628\u0637 (\u0627\u0644\u0646\u062D\u0627\u0633)\u060C \u0623\u0645\u0627 \u0627\u0644\u062A\u064A\u0627\u0631 \u0627\u0644\u0627\u0635\u0637\u0644\u0627\u062D\u064A \u0641\u062C\u0647\u062A\u0647 \u0645\u0639\u0627\u0643\u0633\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0627\u0644\u062C\u0633\u0631 \u0627\u0644\u0645\u0644\u062D\u064A \u064A\u0633\u0645\u062D \u0628\u0627\u0646\u062A\u0642\u0627\u0644 \u0627\u0644\u0623\u064A\u0648\u0646\u0627\u062A \u0628\u064A\u0646 \u0627\u0644\u0645\u062D\u0644\u0648\u0644\u064A\u0646\u060C \u0641\u064A\u062D\u0641\u0638 \u0627\u0644\u062A\u0639\u0627\u062F\u0644 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A \u0648\u064A\u0633\u062A\u0645\u0631 \u0627\u0644\u062A\u0641\u0627\u0639\u0644." })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
         "\u0641\u064A \u062E\u0644\u064A\u0629 \u063A\u0644\u0641\u0627\u0646\u064A\u0629 \u0642\u0637\u0628\u0647\u0627 \u0627\u0644\u0623\u0648\u0644 \u0632\u0646\u0643 ",
-        /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "(Zn)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "(Zn)" }),
         " \u0648\u062B\u0627\u0646\u064A\u0647\u0627 \u0646\u062D\u0627\u0633 ",
-        /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "(Cu)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "(Cu)" }),
         "\u060C \u0648\u0645\u062D\u0644\u0648\u0644 \u0627\u0644\u0642\u0637\u0628\u064A\u0646 \u064A\u062D\u062A\u0648\u064A \u0634\u0627\u0631\u062F\u062A\u064E\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "Zn\xB2\u207A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "Zn\xB2\u207A" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "Cu\xB2\u207A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "Cu\xB2\u207A" }),
           "."
         ] }),
         " \u0645\u0627 \u0627\u0644\u0642\u0637\u0628 \u0627\u0644\u0630\u064A \u064A\u062A\u0623\u0643\u0633\u062F\u060C \u0648\u0623\u064A\u0646 \u064A\u062D\u062F\u062B \u0627\u0644\u0625\u0631\u062C\u0627\u0639\u060C \u0648\u0645\u0627 \u0627\u062A\u062C\u0627\u0647 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u060C \u0648\u0645\u0627 \u0627\u0644\u0630\u064A \u0646\u0644\u0627\u062D\u0638\u0647 \u0639\u0644\u0649 \u0627\u0644\u0642\u0637\u0628\u064A\u0646\u061F"
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0627\u0644\u0632\u0646\u0643 \u0623\u0643\u062B\u0631 \u0646\u0634\u0627\u0637\u0627\u064B \u0643\u064A\u0645\u064A\u0627\u0626\u064A\u0627\u064B \u0645\u0646 \u0627\u0644\u0646\u062D\u0627\u0633\u060C \u0641\u0647\u0648 \u0627\u0644\u0630\u064A \u064A\u0641\u0642\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u060C \u0623\u064A \u064A\u062A\u0623\u0643\u0633\u062F." }),
-        /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0627\u0644\u0632\u0646\u0643 \u0623\u0643\u062B\u0631 \u0646\u0634\u0627\u0637\u0627\u064B \u0643\u064A\u0645\u064A\u0627\u0626\u064A\u0627\u064B \u0645\u0646 \u0627\u0644\u0646\u062D\u0627\u0633\u060C \u0641\u0647\u0648 \u0627\u0644\u0630\u064A \u064A\u0641\u0642\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u060C \u0623\u064A \u064A\u062A\u0623\u0643\u0633\u062F." }),
+        /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
           "\u0625\u0630\u0646 \u0642\u0637\u0628 \u0627\u0644\u0632\u0646\u0643 \u0647\u0648 \u0627\u0644\u0645\u0635\u0639\u062F\u060C \u0648\u0627\u0644\u062A\u0641\u0627\u0639\u0644 \u0639\u0646\u062F\u0647: ",
-          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "Zn \u2192 Zn\xB2\u207A + 2e\u207B" })
+          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "Zn \u2192 Zn\xB2\u207A + 2e\u207B" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
           "\u0648\u0642\u0637\u0628 \u0627\u0644\u0646\u062D\u0627\u0633 \u0647\u0648 \u0627\u0644\u0645\u0647\u0628\u0637\u060C \u0648\u0627\u0644\u062A\u0641\u0627\u0639\u0644 \u0639\u0646\u062F\u0647 \u0625\u0631\u062C\u0627\u0639: ",
-          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "Cu\xB2\u207A + 2e\u207B \u2192 Cu" })
+          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "Cu\xB2\u207A + 2e\u207B \u2192 Cu" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u062A\u0646\u062A\u0642\u0644 \u0641\u064A \u0627\u0644\u062F\u0627\u0631\u0629 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629 \u0645\u0646 \u0627\u0644\u0632\u0646\u0643 \u0625\u0644\u0649 \u0627\u0644\u0646\u062D\u0627\u0633\u060C \u0641\u064A\u0645\u0631 \u062A\u064A\u0627\u0631 \u0641\u064A \u0627\u0644\u062F\u0627\u0631\u0629." }),
-        /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0646\u0644\u0627\u062D\u0638 \u0623\u0646 \u0635\u0641\u064A\u062D\u0629 \u0627\u0644\u0632\u0646\u0643 \u062A\u062A\u0622\u0643\u0644 \u0644\u0623\u0646 \u0630\u0631\u0627\u062A\u0647 \u062A\u062A\u062D\u0648\u0644 \u0625\u0644\u0649 \u0634\u0648\u0627\u0631\u062F \u0641\u064A \u0627\u0644\u0645\u062D\u0644\u0648\u0644\u060C \u0648\u0623\u0646 \u0627\u0644\u0646\u062D\u0627\u0633 \u064A\u062A\u0631\u0633\u0628 \u0639\u0644\u0649 \u0635\u0641\u064A\u062D\u0629 \u0627\u0644\u0646\u062D\u0627\u0633." }),
-        /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0627\u0644\u062C\u0633\u0631 \u0627\u0644\u0645\u0644\u062D\u064A \u064A\u0646\u0642\u0644 \u0627\u0644\u0623\u064A\u0648\u0646\u0627\u062A \u0644\u064A\u0639\u0648\u0651\u0636 \u062A\u0631\u0627\u0643\u0645 \u0627\u0644\u0634\u062D\u0646\u0627\u062A\u060C \u0641\u064A\u0628\u0642\u0649 \u0627\u0644\u0645\u062D\u0644\u0648\u0644\u0627\u0646 \u0645\u062A\u0639\u0627\u062F\u0644\u064A\u0646 \u0648\u064A\u0633\u062A\u0645\u0631 \u0627\u0644\u062A\u0641\u0627\u0639\u0644." }),
-        /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0646\u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u062A\u0648\u0627\u0632\u0646: \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u0646 \u064A\u064F\u0641\u0642\u062F\u0627\u0646 \u0639\u0646\u062F \u0627\u0644\u0632\u0646\u0643 \u0648\u064A\u064F\u0643\u062A\u0633\u0628\u0627\u0646 \u0639\u0646\u062F \u0627\u0644\u0646\u062D\u0627\u0633\u060C \u0641\u0627\u0644\u0639\u062F\u062F \u0646\u0641\u0633\u0647 \u0641\u064A \u0627\u0644\u0642\u0637\u0628\u064A\u0646." })
+        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u062A\u0646\u062A\u0642\u0644 \u0641\u064A \u0627\u0644\u062F\u0627\u0631\u0629 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629 \u0645\u0646 \u0627\u0644\u0632\u0646\u0643 \u0625\u0644\u0649 \u0627\u0644\u0646\u062D\u0627\u0633\u060C \u0641\u064A\u0645\u0631 \u062A\u064A\u0627\u0631 \u0641\u064A \u0627\u0644\u062F\u0627\u0631\u0629." }),
+        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0646\u0644\u0627\u062D\u0638 \u0623\u0646 \u0635\u0641\u064A\u062D\u0629 \u0627\u0644\u0632\u0646\u0643 \u062A\u062A\u0622\u0643\u0644 \u0644\u0623\u0646 \u0630\u0631\u0627\u062A\u0647 \u062A\u062A\u062D\u0648\u0644 \u0625\u0644\u0649 \u0634\u0648\u0627\u0631\u062F \u0641\u064A \u0627\u0644\u0645\u062D\u0644\u0648\u0644\u060C \u0648\u0623\u0646 \u0627\u0644\u0646\u062D\u0627\u0633 \u064A\u062A\u0631\u0633\u0628 \u0639\u0644\u0649 \u0635\u0641\u064A\u062D\u0629 \u0627\u0644\u0646\u062D\u0627\u0633." }),
+        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0627\u0644\u062C\u0633\u0631 \u0627\u0644\u0645\u0644\u062D\u064A \u064A\u0646\u0642\u0644 \u0627\u0644\u0623\u064A\u0648\u0646\u0627\u062A \u0644\u064A\u0639\u0648\u0651\u0636 \u062A\u0631\u0627\u0643\u0645 \u0627\u0644\u0634\u062D\u0646\u0627\u062A\u060C \u0641\u064A\u0628\u0642\u0649 \u0627\u0644\u0645\u062D\u0644\u0648\u0644\u0627\u0646 \u0645\u062A\u0639\u0627\u062F\u0644\u064A\u0646 \u0648\u064A\u0633\u062A\u0645\u0631 \u0627\u0644\u062A\u0641\u0627\u0639\u0644." }),
+        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0646\u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u062A\u0648\u0627\u0632\u0646: \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u0646 \u064A\u064F\u0641\u0642\u062F\u0627\u0646 \u0639\u0646\u062F \u0627\u0644\u0632\u0646\u0643 \u0648\u064A\u064F\u0643\u062A\u0633\u0628\u0627\u0646 \u0639\u0646\u062F \u0627\u0644\u0646\u062D\u0627\u0633\u060C \u0641\u0627\u0644\u0639\u062F\u062F \u0646\u0641\u0633\u0647 \u0641\u064A \u0627\u0644\u0642\u0637\u0628\u064A\u0646." })
       ]
     },
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0641\u064A \u062E\u0644\u064A\u0629 \u0627\u0644\u0632\u0646\u0643 \u0648\u0627\u0644\u0646\u062D\u0627\u0633\u060C \u0623\u064A \u0642\u0637\u0628 \u064A\u062A\u0623\u0643\u0633\u062F\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0627\u0644\u0641\u0644\u0632 \u0627\u0644\u0623\u0643\u062B\u0631 \u0646\u0634\u0627\u0637\u0627\u064B \u0647\u0648 \u0627\u0644\u0630\u064A \u064A\u0641\u0642\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0641\u064A \u062E\u0644\u064A\u0629 \u0627\u0644\u0632\u0646\u0643 \u0648\u0627\u0644\u0646\u062D\u0627\u0633\u060C \u0623\u064A \u0642\u0637\u0628 \u064A\u062A\u0623\u0643\u0633\u062F\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0627\u0644\u0641\u0644\u0632 \u0627\u0644\u0623\u0643\u062B\u0631 \u0646\u0634\u0627\u0637\u0627\u064B \u0647\u0648 \u0627\u0644\u0630\u064A \u064A\u0641\u0642\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
           "\u0642\u0637\u0628 \u0627\u0644\u0632\u0646\u0643\u060C \u0648\u0647\u0648 \u0627\u0644\u0645\u0635\u0639\u062F\u060C \u0644\u0623\u0646 \u0627\u0644\u0632\u0646\u0643 \u064A\u0641\u0642\u062F \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0648\u064A\u062A\u062D\u0648\u0644 \u0625\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "Zn\xB2\u207A" })
+          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "Zn\xB2\u207A" })
         ] }),
         accept: ["\u0627\u0644\u0632\u0646\u0643", "\u0632\u0646\u0643", "Zn", "\u0627\u0644\u0645\u0635\u0639\u062F", "\u0627\u0644\u0623\u0646\u0648\u062F"]
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
           "\u0643\u0645 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u064B \u062A\u0641\u0642\u062F \u0630\u0631\u0629 \u0627\u0644\u0632\u0646\u0643 \u0639\u0646\u062F\u0645\u0627 \u062A\u062A\u0623\u0643\u0633\u062F \u0625\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "Zn\xB2\u207A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "Zn\xB2\u207A" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0642\u0627\u0631\u0646 \u0634\u062D\u0646\u0629 \u0627\u0644\u0630\u0631\u0629 \u0628\u0634\u062D\u0646\u0629 \u0627\u0644\u0634\u0627\u0631\u062F\u0629." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0642\u0627\u0631\u0646 \u0634\u062D\u0646\u0629 \u0627\u0644\u0630\u0631\u0629 \u0628\u0634\u062D\u0646\u0629 \u0627\u0644\u0634\u0627\u0631\u062F\u0629." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
           "\u0634\u062D\u0646\u0629 \u0627\u0644\u0634\u0627\u0631\u062F\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "+2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "+2" }),
           "\u060C \u0641\u0630\u0631\u0629 \u0627\u0644\u0632\u0646\u0643 \u062A\u0641\u0642\u062F \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A\u0646: ",
-          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "Zn \u2192 Zn\xB2\u207A + 2e\u207B" })
+          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "Zn \u2192 Zn\xB2\u207A + 2e\u207B" })
         ] }),
         accept: ["2"],
         target: "2"
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0623\u064A\u0646 \u064A\u062D\u062F\u062B \u0627\u0644\u0625\u0631\u062C\u0627\u0639 \u0641\u064A \u0627\u0644\u062E\u0644\u064A\u0629 \u0627\u0644\u063A\u0644\u0641\u0627\u0646\u064A\u0629: \u0639\u0646\u062F \u0627\u0644\u0645\u0635\u0639\u062F \u0623\u0645 \u0639\u0646\u062F \u0627\u0644\u0645\u0647\u0628\u0637\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0627\u0644\u0625\u0631\u062C\u0627\u0639 \u0643\u0633\u0628 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u060C \u0648\u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u062A\u0635\u0644 \u0625\u0644\u0649 \u0627\u0644\u0645\u0647\u0628\u0637." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0639\u0646\u062F \u0627\u0644\u0645\u0647\u0628\u0637 (\u0627\u0644\u0643\u0627\u062B\u0648\u062F)\u060C \u062D\u064A\u062B \u062A\u0643\u062A\u0633\u0628 \u0634\u0648\u0627\u0631\u062F \u0627\u0644\u0646\u062D\u0627\u0633 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0648\u062A\u062A\u0631\u0633\u0628 \u0646\u062D\u0627\u0633\u0627\u064B." }),
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0623\u064A\u0646 \u064A\u062D\u062F\u062B \u0627\u0644\u0625\u0631\u062C\u0627\u0639 \u0641\u064A \u0627\u0644\u062E\u0644\u064A\u0629 \u0627\u0644\u063A\u0644\u0641\u0627\u0646\u064A\u0629: \u0639\u0646\u062F \u0627\u0644\u0645\u0635\u0639\u062F \u0623\u0645 \u0639\u0646\u062F \u0627\u0644\u0645\u0647\u0628\u0637\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0627\u0644\u0625\u0631\u062C\u0627\u0639 \u0643\u0633\u0628 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u060C \u0648\u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u062A\u0635\u0644 \u0625\u0644\u0649 \u0627\u0644\u0645\u0647\u0628\u0637." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0639\u0646\u062F \u0627\u0644\u0645\u0647\u0628\u0637 (\u0627\u0644\u0643\u0627\u062B\u0648\u062F)\u060C \u062D\u064A\u062B \u062A\u0643\u062A\u0633\u0628 \u0634\u0648\u0627\u0631\u062F \u0627\u0644\u0646\u062D\u0627\u0633 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0648\u062A\u062A\u0631\u0633\u0628 \u0646\u062D\u0627\u0633\u0627\u064B." }),
         accept: ["\u0627\u0644\u0645\u0647\u0628\u0637", "\u0627\u0644\u0643\u0627\u062B\u0648\u062F", "\u0639\u0646\u062F \u0627\u0644\u0645\u0647\u0628\u0637"]
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0641\u064A \u0623\u064A \u0627\u062A\u062C\u0627\u0647 \u062A\u0646\u062A\u0642\u0644 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0641\u064A \u0627\u0644\u062F\u0627\u0631\u0629 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629: \u0645\u0646 \u0627\u0644\u0632\u0646\u0643 \u0625\u0644\u0649 \u0627\u0644\u0646\u062D\u0627\u0633 \u0623\u0645 \u0645\u0646 \u0627\u0644\u0646\u062D\u0627\u0633 \u0625\u0644\u0649 \u0627\u0644\u0632\u0646\u0643\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u062A\u062E\u0631\u062C \u0645\u0646 \u0642\u0637\u0628 \u0627\u0644\u0623\u0643\u0633\u062F\u0629." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0645\u0646 \u0627\u0644\u0632\u0646\u0643 (\u0627\u0644\u0645\u0635\u0639\u062F) \u0625\u0644\u0649 \u0627\u0644\u0646\u062D\u0627\u0633 (\u0627\u0644\u0645\u0647\u0628\u0637)." }),
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0641\u064A \u0623\u064A \u0627\u062A\u062C\u0627\u0647 \u062A\u0646\u062A\u0642\u0644 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0641\u064A \u0627\u0644\u062F\u0627\u0631\u0629 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629: \u0645\u0646 \u0627\u0644\u0632\u0646\u0643 \u0625\u0644\u0649 \u0627\u0644\u0646\u062D\u0627\u0633 \u0623\u0645 \u0645\u0646 \u0627\u0644\u0646\u062D\u0627\u0633 \u0625\u0644\u0649 \u0627\u0644\u0632\u0646\u0643\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u062A\u062E\u0631\u062C \u0645\u0646 \u0642\u0637\u0628 \u0627\u0644\u0623\u0643\u0633\u062F\u0629." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0645\u0646 \u0627\u0644\u0632\u0646\u0643 (\u0627\u0644\u0645\u0635\u0639\u062F) \u0625\u0644\u0649 \u0627\u0644\u0646\u062D\u0627\u0633 (\u0627\u0644\u0645\u0647\u0628\u0637)." }),
         accept: ["\u0645\u0646 \u0627\u0644\u0632\u0646\u0643 \u0625\u0644\u0649 \u0627\u0644\u0646\u062D\u0627\u0633", "\u0645\u0646 \u0627\u0644\u0645\u0635\u0639\u062F \u0625\u0644\u0649 \u0627\u0644\u0645\u0647\u0628\u0637", "\u0645\u0646 \u0627\u0644\u0632\u0646\u0643 \u0627\u0644\u0649 \u0627\u0644\u0646\u062D\u0627\u0633", "\u0627\u0644\u0632\u0646\u0643 \u0625\u0644\u0649 \u0627\u0644\u0646\u062D\u0627\u0633"]
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0627\u0644\u0623\u0643\u0633\u062F\u0629: \u0647\u0644 \u0647\u064A \u0641\u0642\u062F\u0627\u0646 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0623\u0645 \u0643\u0633\u0628\u0647\u0627\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0627\u0644\u0623\u0643\u0633\u062F\u0629: \u0647\u0644 \u0647\u064A \u0641\u0642\u062F\u0627\u0646 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0623\u0645 \u0643\u0633\u0628\u0647\u0627\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
           "\u062A\u0630\u0643\u0651\u0631 \u062A\u0641\u0627\u0639\u0644 \u0627\u0644\u0632\u0646\u0643 ",
-          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "Zn \u2192 Zn\xB2\u207A + 2e\u207B" })
+          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "Zn \u2192 Zn\xB2\u207A + 2e\u207B" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0627\u0644\u0623\u0643\u0633\u062F\u0629 \u0641\u0642\u062F\u0627\u0646 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u060C \u0648\u0627\u0644\u0625\u0631\u062C\u0627\u0639 \u0643\u0633\u0628\u0647\u0627." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0627\u0644\u0623\u0643\u0633\u062F\u0629 \u0641\u0642\u062F\u0627\u0646 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A\u060C \u0648\u0627\u0644\u0625\u0631\u062C\u0627\u0639 \u0643\u0633\u0628\u0647\u0627." }),
         accept: ["\u0641\u0642\u062F\u0627\u0646", "\u0641\u0642\u062F\u0627\u0646 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A", "\u0641\u0642\u062F\u0627\u0646 \u0627\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A"]
       }
     ],
     examIncluded: true,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u0631\u0627\u0628\u0639\u0629 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
-    caveat: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0645\u0623\u062E\u0648\u0630\u0629 \u0645\u0646 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0645\u0639 \u0627\u0633\u062A\u062B\u0646\u0627\u0621 \u0627\u0644\u0645\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u0648\u0642\u0648\u0641\u0629 \u0641\u064A\u0647\u0627." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u0631\u0627\u0628\u0639\u0629 \u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0645\u0623\u062E\u0648\u0630\u0629 \u0645\u0646 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0645\u0639 \u0627\u0633\u062A\u062B\u0646\u0627\u0621 \u0627\u0644\u0645\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u0648\u0642\u0648\u0641\u0629 \u0641\u064A\u0647\u0627." })
   };
 
   // src/units/c5.tsx
-  var import_jsx_runtime54 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime55 = __toESM(require_jsx_runtime());
   var c5 = {
     title: "\u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0627\u0644\u0639\u0636\u0648\u064A\u0629: \u0627\u0644\u0647\u064A\u062F\u0631\u0648\u0643\u0631\u0628\u0648\u0646\u0627\u062A \u0627\u0644\u0623\u0644\u064A\u0641\u0627\u062A\u064A\u0629",
     fact: "\u0643\u064A\u0645\u064A\u0627\u0621 \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 5 \xB7 Hydrocarbures aliphatiques",
@@ -18717,26 +19045,26 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     terms: [
       { name: "\u0627\u0644\u0647\u064A\u062F\u0631\u0648\u0643\u0631\u0628\u0648\u0646", def: "\u0645\u0631\u0643\u0651\u0628 \u0639\u0636\u0648\u064A \u064A\u062A\u0623\u0644\u0641 \u0645\u0646 \u0639\u0646\u0635\u0631\u064A \u0627\u0644\u0643\u0631\u0628\u0648\u0646 \u0648\u0627\u0644\u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646 \u0641\u0642\u0637." },
       { name: "\u0627\u0644\u0623\u0644\u064A\u0641\u0627\u062A\u064A", def: "\u0647\u064A\u062F\u0631\u0648\u0643\u0631\u0628\u0648\u0646 \u0633\u0644\u0633\u0644\u062A\u0647 \u0645\u0641\u062A\u0648\u062D\u0629\u060C \u0623\u064A \u063A\u064A\u0631 \u062D\u0644\u0642\u064A\u0629." },
-      { name: "\u0627\u0644\u0643\u0627\u0646", def: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+      { name: "\u0627\u0644\u0643\u0627\u0646", def: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
         "\u0647\u064A\u062F\u0631\u0648\u0643\u0631\u0628\u0648\u0646 \u0645\u0634\u0628\u0639 \u0635\u064A\u063A\u062A\u0647 \u0627\u0644\u0639\u0627\u0645\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "CnH2n+2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CnH2n+2" }),
         "\u060C \u0648\u0643\u0644 \u0631\u0648\u0627\u0628\u0637 \u0627\u0644\u0643\u0631\u0628\u0648\u0646 \u0641\u064A\u0647 \u0628\u0633\u064A\u0637\u0629."
       ] }) },
-      { name: "\u0627\u0644\u0623\u0644\u0643\u064A\u0646", def: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+      { name: "\u0627\u0644\u0623\u0644\u0643\u064A\u0646", def: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
         "\u0647\u064A\u062F\u0631\u0648\u0643\u0631\u0628\u0648\u0646 \u063A\u064A\u0631 \u0645\u0634\u0628\u0639 \u0641\u064A\u0647 \u0631\u0627\u0628\u0637\u0629 \u0645\u0632\u062F\u0648\u062C\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "C=C" }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "C=C" }),
         "\u060C \u0648\u0635\u064A\u063A\u062A\u0647 \u0627\u0644\u0639\u0627\u0645\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "CnH2n" }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CnH2n" }),
           "."
         ] })
       ] }) },
-      { name: "\u0627\u0644\u0623\u0644\u0643\u0627\u064A\u0646", def: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+      { name: "\u0627\u0644\u0623\u0644\u0643\u0627\u064A\u0646", def: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
         "\u0647\u064A\u062F\u0631\u0648\u0643\u0631\u0628\u0648\u0646 \u063A\u064A\u0631 \u0645\u0634\u0628\u0639 \u0641\u064A\u0647 \u0631\u0627\u0628\u0637\u0629 \u062B\u0644\u0627\u062B\u064A\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "C\u2261C" }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "C\u2261C" }),
         "\u060C \u0648\u0635\u064A\u063A\u062A\u0647 \u0627\u0644\u0639\u0627\u0645\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "CnH2n\u22122" }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CnH2n\u22122" }),
           "."
         ] })
       ] }) },
@@ -18744,100 +19072,100 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0627\u0644\u0627\u062D\u062A\u0631\u0627\u0642", def: "\u062A\u0641\u0627\u0639\u0644 \u0627\u0644\u0647\u064A\u062F\u0631\u0648\u0643\u0631\u0628\u0648\u0646 \u0645\u0639 \u0627\u0644\u0623\u0643\u0633\u062C\u064A\u0646\u060C \u0641\u064A\u0639\u0637\u064A \u062B\u0627\u0646\u064A \u0623\u0643\u0633\u064A\u062F \u0627\u0644\u0643\u0631\u0628\u0648\u0646 \u0648\u0645\u0627\u0621 \u0625\u0630\u0627 \u0643\u0627\u0646 \u062A\u0627\u0645\u0627\u064B." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0627\u0644\u0647\u064A\u062F\u0631\u0648\u0643\u0631\u0628\u0648\u0646 \u064A\u062A\u0623\u0644\u0641 \u0645\u0646 \u0627\u0644\u0643\u0631\u0628\u0648\u0646 \u0648\u0627\u0644\u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646 \u0641\u0642\u0637\u060C \u0648\u0627\u0644\u0643\u0631\u0628\u0648\u0646 \u0631\u0628\u0627\u0639\u064A \u0627\u0644\u062A\u0643\u0627\u0641\u0624 \u0641\u064A\u0631\u062A\u0628\u0637 \u0628\u0623\u0631\u0628\u0639 \u0631\u0648\u0627\u0628\u0637." }),
-      /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0627\u0644\u0647\u064A\u062F\u0631\u0648\u0643\u0631\u0628\u0648\u0646 \u064A\u062A\u0623\u0644\u0641 \u0645\u0646 \u0627\u0644\u0643\u0631\u0628\u0648\u0646 \u0648\u0627\u0644\u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646 \u0641\u0642\u0637\u060C \u0648\u0627\u0644\u0643\u0631\u0628\u0648\u0646 \u0631\u0628\u0627\u0639\u064A \u0627\u0644\u062A\u0643\u0627\u0641\u0624 \u0641\u064A\u0631\u062A\u0628\u0637 \u0628\u0623\u0631\u0628\u0639 \u0631\u0648\u0627\u0628\u0637." }),
+      /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
         "\u0635\u064A\u063A\u0629 \u0627\u0644\u0643\u0627\u0646 \u0627\u0644\u0639\u0627\u0645\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "CnH2n+2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CnH2n+2" }),
         ": \u0627\u0644\u0645\u064A\u062B\u0627\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "CH4" }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CH4" }),
         " \u062B\u0645 \u0627\u0644\u0625\u064A\u062B\u0627\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "C2H6" }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "C2H6" }),
         " \u0641\u0627\u0644\u0628\u0631\u0648\u0628\u0627\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "C3H8" }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "C3H8" }),
         " \u0641\u0627\u0644\u0628\u064A\u0648\u062A\u0627\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "C4H10" })
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "C4H10" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
         "\u0635\u064A\u063A\u0629 \u0627\u0644\u0623\u0644\u0643\u064A\u0646 \u0627\u0644\u0639\u0627\u0645\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "CnH2n" }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CnH2n" }),
         "\u060C \u0648\u0623\u0648\u0644\u0647\u0627 \u0627\u0644\u0625\u064A\u062B\u064A\u0644\u064A\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "C2H4" }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "C2H4" }),
         " \u0648\u0641\u064A\u0647 \u0631\u0627\u0628\u0637\u0629 \u0645\u0632\u062F\u0648\u062C\u0629."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
         "\u0635\u064A\u063A\u0629 \u0627\u0644\u0623\u0644\u0643\u0627\u064A\u0646 \u0627\u0644\u0639\u0627\u0645\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "CnH2n\u22122" }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CnH2n\u22122" }),
         "\u060C \u0648\u0623\u0648\u0644\u0647\u0627 \u0627\u0644\u0623\u0633\u064A\u062A\u064A\u0644\u064A\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "C2H2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "C2H2" }),
         " \u0648\u0641\u064A\u0647 \u0631\u0627\u0628\u0637\u0629 \u062B\u0644\u0627\u062B\u064A\u0629."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
         "\u0627\u0644\u0627\u062D\u062A\u0631\u0627\u0642 \u0627\u0644\u062A\u0627\u0645 \u064A\u0639\u0637\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "CO2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CO2" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "H2O" }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "H2O" }),
         " \u0648\u064A\u062D\u062A\u0627\u062C \u0623\u0643\u0633\u062C\u064A\u0646\u0627\u064B \u0643\u0627\u0641\u064A\u0627\u064B\u060C \u0623\u0645\u0627 \u0627\u0644\u0627\u062D\u062A\u0631\u0627\u0642 \u063A\u064A\u0631 \u0627\u0644\u062A\u0627\u0645 \u0641\u064A\u0639\u0637\u064A \u0623\u062D\u0627\u062F\u064A \u0623\u0643\u0633\u064A\u062F \u0627\u0644\u0643\u0631\u0628\u0648\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "CO" }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CO" }),
         " \u0648\u0627\u0644\u0641\u062D\u0645."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
         "\u0644\u0645\u0648\u0627\u0632\u0646\u0629 \u0627\u062D\u062A\u0631\u0627\u0642 \u0643\u0627\u0646: ",
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "CnH2n+2 + (3n+1)/2 O2 \u2192 n CO2 + (n+1) H2O" })
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CnH2n+2 + (3n+1)/2 O2 \u2192 n CO2 + (n+1) H2O" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0639\u062F\u062F \u0630\u0631\u0627\u062A \u0627\u0644\u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646 \u0641\u064A \u0627\u0644\u0643\u0627\u0646 \u064A\u0633\u0627\u0648\u064A \u0636\u0639\u0641 \u0639\u062F\u062F \u0630\u0631\u0627\u062A \u0627\u0644\u0643\u0631\u0628\u0648\u0646 \u0632\u0627\u0626\u062F \u0627\u062B\u0646\u064A\u0646." })
+      /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0639\u062F\u062F \u0630\u0631\u0627\u062A \u0627\u0644\u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646 \u0641\u064A \u0627\u0644\u0643\u0627\u0646 \u064A\u0633\u0627\u0648\u064A \u0636\u0639\u0641 \u0639\u062F\u062F \u0630\u0631\u0627\u062A \u0627\u0644\u0643\u0631\u0628\u0648\u0646 \u0632\u0627\u0626\u062F \u0627\u062B\u0646\u064A\u0646." })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
         "\u0627\u0643\u062A\u0628 \u0645\u0639\u0627\u062F\u0644\u0629 \u0627\u0644\u0627\u062D\u062A\u0631\u0627\u0642 \u0627\u0644\u062A\u0627\u0645 \u0644\u0644\u0628\u0631\u0648\u0628\u0627\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "C3H8" }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "C3H8" }),
         "\u060C \u0648\u0628\u064A\u0651\u0646 \u0639\u062F\u062F \u062C\u0632\u064A\u0626\u0627\u062A \u0627\u0644\u0623\u0643\u0633\u062C\u064A\u0646 \u0648\u062B\u0627\u0646\u064A \u0623\u0643\u0633\u064A\u062F \u0627\u0644\u0643\u0631\u0628\u0648\u0646 \u0648\u0627\u0644\u0645\u0627\u0621 \u0627\u0644\u0644\u0627\u0632\u0645\u0629."
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
           "\u0646\u0643\u062A\u0628 \u0627\u0644\u0635\u064A\u063A\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "C3H8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "C3H8" }),
           "\u060C \u0648\u0641\u064A\u0647\u0627 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "3" }),
           " \u0630\u0631\u0627\u062A \u0643\u0631\u0628\u0648\u0646 \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "8" }),
           " \u0630\u0631\u0627\u062A \u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
           "\u0627\u0644\u0643\u0631\u0628\u0648\u0646 \u064A\u0639\u0637\u064A \u062B\u0627\u0646\u064A \u0623\u0643\u0633\u064A\u062F \u0627\u0644\u0643\u0631\u0628\u0648\u0646: ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "3 CO2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "3 CO2" }),
           "\u060C \u0644\u0623\u0646 \u0643\u0644 \u0630\u0631\u0629 \u0643\u0631\u0628\u0648\u0646 \u062A\u0639\u0637\u064A \u062C\u0632\u064A\u0621 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "CO2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CO2" }),
             "."
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
           "\u0627\u0644\u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646 \u064A\u0639\u0637\u064A \u0627\u0644\u0645\u0627\u0621: ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "8 \xF7 2 = 4 H2O" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "8 \xF7 2 = 4 H2O" }),
           "\u060C \u0644\u0623\u0646 \u0643\u0644 \u062C\u0632\u064A\u0621 \u0645\u0627\u0621 \u064A\u062D\u062A\u0627\u062C \u0630\u0631\u062A\u064A \u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
           "\u0646\u0639\u062F\u0651 \u0630\u0631\u0627\u062A \u0627\u0644\u0623\u0643\u0633\u062C\u064A\u0646 \u0641\u064A \u0627\u0644\u0646\u0648\u0627\u062A\u062C: ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "3 \xD7 2 + 4 = 10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "3 \xD7 2 + 4 = 10" }),
           " \u0630\u0631\u0627\u062A."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
           "\u0625\u0630\u0646 \u0646\u062D\u062A\u0627\u062C ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "10 \xF7 2 = 5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "10 \xF7 2 = 5" }),
           " \u062C\u0632\u064A\u0626\u0627\u062A \u0623\u0643\u0633\u062C\u064A\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "O2" })
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "O2" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
           "\u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629 \u0627\u0644\u0645\u0648\u0632\u0648\u0646\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "C3H8 + 5 O2 \u2192 3 CO2 + 4 H2O" })
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "C3H8 + 5 O2 \u2192 3 CO2 + 4 H2O" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
           "\u0646\u062A\u062D\u0642\u0642: \u0627\u0644\u0643\u0631\u0628\u0648\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "3 = 3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "3 = 3" }),
           "\u060C \u0648\u0627\u0644\u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "8 = 8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "8 = 8" }),
           "\u060C \u0648\u0627\u0644\u0623\u0643\u0633\u062C\u064A\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "10 = 10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "10 = 10" }),
           "\u060C \u0641\u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629 \u0645\u0648\u0632\u0648\u0646\u0629."
         ] })
       ]
@@ -18845,22 +19173,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
           "\u0643\u0627\u0646 \u0641\u064A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "4" }),
           " \u0630\u0631\u0627\u062A \u0643\u0631\u0628\u0648\u0646. \u0643\u0645 \u0630\u0631\u0629 \u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646 \u0641\u064A\u0647\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
           "\u0635\u064A\u063A\u0629 \u0627\u0644\u0643\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "CnH2n+2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CnH2n+2" }),
             "."
           ] })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "2n + 2 = 2 \xD7 4 + 2 = 10" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "2n + 2 = 2 \xD7 4 + 2 = 10" }),
           "\u060C \u0641\u0627\u0644\u0635\u064A\u063A\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "C4H10" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "C4H10" }),
           " \u0648\u0647\u064A \u0627\u0644\u0628\u064A\u0648\u062A\u0627\u0646."
         ] }),
         accept: ["10", "\u0639\u0634\u0631\u0629"],
@@ -18868,23 +19196,23 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
           "\u0623\u0644\u0643\u064A\u0646 \u0641\u064A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "3" }),
           " \u0630\u0631\u0627\u062A \u0643\u0631\u0628\u0648\u0646. \u0643\u0645 \u0630\u0631\u0629 \u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646 \u0641\u064A\u0647\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
           "\u0635\u064A\u063A\u0629 \u0627\u0644\u0623\u0644\u0643\u064A\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "CnH2n" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CnH2n" }),
             "."
           ] })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "2n = 2 \xD7 3 = 6" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "2n = 2 \xD7 3 = 6" }),
           "\u060C \u0641\u0627\u0644\u0635\u064A\u063A\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "C3H6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "C3H6" }),
             "."
           ] })
         ] }),
@@ -18893,19 +19221,19 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
           "\u0643\u0645 \u062C\u0632\u064A\u0621 \u0623\u0643\u0633\u062C\u064A\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "O2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "O2" }),
           " \u064A\u0644\u0632\u0645 \u0644\u0644\u0627\u062D\u062A\u0631\u0627\u0642 \u0627\u0644\u062A\u0627\u0645 \u0644\u062C\u0632\u064A\u0621 \u0645\u064A\u062B\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "CH4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CH4" }),
           "\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
           "\u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629: ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "CH4 + 2 O2 \u2192 CO2 + 2 H2O" })
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CH4 + 2 O2 \u2192 CO2 + 2 H2O" })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "CH4 + 2 O2 \u2192 CO2 + 2 H2O" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CH4 + 2 O2 \u2192 CO2 + 2 H2O" }),
           "\u060C \u0641\u064A\u0644\u0632\u0645 \u062C\u0632\u064A\u0626\u0627\u0646 \u0645\u0646 \u0627\u0644\u0623\u0643\u0633\u062C\u064A\u0646."
         ] }),
         accept: ["2", "\u0627\u062B\u0646\u0627\u0646"],
@@ -18913,23 +19241,23 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
           "\u0643\u0627\u0646 \u0641\u064A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "5" }),
           " \u0630\u0631\u0627\u062A \u0643\u0631\u0628\u0648\u0646. \u0643\u0645 \u0630\u0631\u0629 \u0647\u064A\u062F\u0631\u0648\u062C\u064A\u0646 \u0641\u064A\u0647\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
           "\u0637\u0628\u0651\u0642 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "2n + 2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "2n + 2" }),
             "."
           ] })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "2 \xD7 5 + 2 = 12" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "2 \xD7 5 + 2 = 12" }),
           "\u060C \u0641\u0627\u0644\u0635\u064A\u063A\u0629 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "C5H12" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "C5H12" }),
             "."
           ] })
         ] }),
@@ -18938,25 +19266,25 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
           "\u0627\u0644\u0627\u062D\u062A\u0631\u0627\u0642 \u0627\u0644\u062A\u0627\u0645 \u0644\u062C\u0632\u064A\u0621 \u0625\u064A\u062B\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "C2H6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "C2H6" }),
           ": \u0643\u0645 \u062C\u0632\u064A\u0621 \u062B\u0627\u0646\u064A \u0623\u0643\u0633\u064A\u062F \u0643\u0631\u0628\u0648\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "CO2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CO2" }),
           " \u064A\u0646\u062A\u062C\u061F"
         ] }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
+        hint: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
           "\u0643\u0644 \u0630\u0631\u0629 \u0643\u0631\u0628\u0648\u0646 \u062A\u0639\u0637\u064A \u062C\u0632\u064A\u0621 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "CO2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CO2" }),
             "."
           ] })
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "C2H6 + 7/2 O2 \u2192 2 CO2 + 3 H2O" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "C2H6 + 7/2 O2 \u2192 2 CO2 + 3 H2O" }),
           "\u060C \u0641\u064A\u0646\u062A\u062C \u062C\u0632\u064A\u0626\u0627\u0646 \u0645\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(F2, { children: "CO2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CO2" }),
             "."
           ] })
         ] }),
@@ -18965,12 +19293,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
     ],
     examIncluded: false,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062E\u0627\u0645\u0633\u0629 \u0644\u064A\u0633\u062A \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
-    caveat: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_jsx_runtime54.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0645\u0623\u062E\u0648\u0630\u0629 \u0645\u0646 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0645\u0639 \u0627\u0633\u062A\u062B\u0646\u0627\u0621 \u0627\u0644\u0645\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u0648\u0642\u0648\u0641\u0629 \u0641\u064A\u0647\u0627." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062E\u0627\u0645\u0633\u0629 \u0644\u064A\u0633\u062A \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0645\u0623\u062E\u0648\u0630\u0629 \u0645\u0646 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0645\u0639 \u0627\u0633\u062A\u062B\u0646\u0627\u0621 \u0627\u0644\u0645\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u0648\u0642\u0648\u0641\u0629 \u0641\u064A\u0647\u0627." })
   };
 
   // src/units/c6.tsx
-  var import_jsx_runtime55 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime56 = __toESM(require_jsx_runtime());
   var c6 = {
     title: "\u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0648\u0627\u0644\u0628\u064A\u0626\u0629: \u0622\u062B\u0627\u0631 \u0627\u0644\u062A\u0644\u0648\u062B",
     fact: "\u0643\u064A\u0645\u064A\u0627\u0621 \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 6 \xB7 Effets de la pollution",
@@ -18988,96 +19316,96 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0627\u0644\u0648\u0642\u0648\u062F \u0627\u0644\u0623\u062D\u0641\u0648\u0631\u064A", def: "\u0641\u062D\u0645 \u0648\u0646\u0641\u0637 \u0648\u063A\u0627\u0632 \u0637\u0628\u064A\u0639\u064A\u060C \u0627\u062D\u062A\u0631\u0627\u0642\u0647 \u0645\u0635\u062F\u0631 \u0631\u0626\u064A\u0633\u064A \u0644\u0644\u0645\u0644\u0648\u062B\u0627\u062A \u0648\u062B\u0627\u0646\u064A \u0623\u0643\u0633\u064A\u062F \u0627\u0644\u0643\u0631\u0628\u0648\u0646." }
     ],
     rules: [
-      /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0644\u0644\u062A\u0644\u0648\u062B \u0623\u0646\u0648\u0627\u0639: \u062A\u0644\u0648\u062B \u0627\u0644\u0647\u0648\u0627\u0621 \u0648\u0627\u0644\u0645\u0627\u0621 \u0648\u0627\u0644\u062A\u0631\u0628\u0629\u060C \u0648\u0642\u062F \u064A\u0643\u0648\u0646 \u0637\u0628\u064A\u0639\u064A\u0627\u064B \u0623\u0648 \u0646\u0627\u062A\u062C\u0627\u064B \u0639\u0646 \u0646\u0634\u0627\u0637 \u0627\u0644\u0625\u0646\u0633\u0627\u0646." }),
-      /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(import_jsx_runtime56.Fragment, { children: "\u0644\u0644\u062A\u0644\u0648\u062B \u0623\u0646\u0648\u0627\u0639: \u062A\u0644\u0648\u062B \u0627\u0644\u0647\u0648\u0627\u0621 \u0648\u0627\u0644\u0645\u0627\u0621 \u0648\u0627\u0644\u062A\u0631\u0628\u0629\u060C \u0648\u0642\u062F \u064A\u0643\u0648\u0646 \u0637\u0628\u064A\u0639\u064A\u0627\u064B \u0623\u0648 \u0646\u0627\u062A\u062C\u0627\u064B \u0639\u0646 \u0646\u0634\u0627\u0637 \u0627\u0644\u0625\u0646\u0633\u0627\u0646." }),
+      /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(import_jsx_runtime56.Fragment, { children: [
         "\u0627\u062D\u062A\u0631\u0627\u0642 \u0627\u0644\u0648\u0642\u0648\u062F \u0627\u0644\u0623\u062D\u0641\u0648\u0631\u064A \u064A\u0639\u0637\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CO2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "CO2" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CO" }),
+        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "CO" }),
         " \u0648\u0623\u0643\u0627\u0633\u064A\u062F \u0627\u0644\u0643\u0628\u0631\u064A\u062A ",
-        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "SO2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "SO2" }),
         " \u0648\u0623\u0643\u0627\u0633\u064A\u062F \u0627\u0644\u0622\u0632\u0648\u062A ",
-        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "NOx" }),
+        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "NOx" }),
         " \u0648\u062C\u0633\u064A\u0645\u0627\u062A."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "SO2" }),
+      /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(import_jsx_runtime56.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "SO2" }),
         " \u0648 ",
-        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "NOx" }),
+        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "NOx" }),
         " \u064A\u062A\u062D\u062F\u0627\u0646 \u0645\u0639 \u0628\u062E\u0627\u0631 \u0627\u0644\u0645\u0627\u0621 \u0641\u064A \u0627\u0644\u062C\u0648 \u0641\u064A\u0643\u0648\u0651\u0646\u0627\u0646 \u062D\u0645\u0636\u064A\u0646\u060C \u0641\u064A\u0646\u0632\u0644 \u0627\u0644\u0645\u0637\u0631 \u062D\u0645\u0636\u064A\u0627\u064B \u0648\u064A\u0636\u0631\u0651 \u0627\u0644\u0646\u0628\u0627\u062A\u0627\u062A \u0648\u0627\u0644\u0628\u062D\u064A\u0631\u0627\u062A \u0648\u0627\u0644\u0645\u0628\u0627\u0646\u064A."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(import_jsx_runtime56.Fragment, { children: [
         "\u0632\u064A\u0627\u062F\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CO2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "CO2" }),
         " \u062A\u0639\u0632\u0651\u0632 \u0627\u0644\u0627\u062D\u062A\u0628\u0627\u0633 \u0627\u0644\u062D\u0631\u0627\u0631\u064A\u060C \u0641\u064A\u0631\u062A\u0641\u0639 \u0645\u0639\u062F\u0644 \u062D\u0631\u0627\u0631\u0629 \u0627\u0644\u0623\u0631\u0636 \u0648\u062A\u062A\u063A\u064A\u0631 \u0627\u0644\u0645\u0646\u0627\u062E\u0627\u062A."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0628\u0639\u0636 \u0627\u0644\u063A\u0627\u0632\u0627\u062A \u0627\u0644\u0645\u0635\u0646\u0648\u0639\u0629\u060C \u0645\u062B\u0644 \u0627\u0644\u0643\u0644\u0648\u0631\u0648\u0641\u0644\u0648\u0631\u0648\u0643\u0631\u0628\u0648\u0646\u060C \u062A\u062A\u0644\u0641 \u0637\u0628\u0642\u0629 \u0627\u0644\u0623\u0648\u0632\u0648\u0646 \u0641\u062A\u0635\u0644 \u0623\u0634\u0639\u0629 \u0641\u0648\u0642 \u0628\u0646\u0641\u0633\u062C\u064A\u0629 \u0623\u0643\u062B\u0631 \u0625\u0644\u0649 \u0627\u0644\u0623\u0631\u0636." }),
-      /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(import_jsx_runtime56.Fragment, { children: "\u0628\u0639\u0636 \u0627\u0644\u063A\u0627\u0632\u0627\u062A \u0627\u0644\u0645\u0635\u0646\u0648\u0639\u0629\u060C \u0645\u062B\u0644 \u0627\u0644\u0643\u0644\u0648\u0631\u0648\u0641\u0644\u0648\u0631\u0648\u0643\u0631\u0628\u0648\u0646\u060C \u062A\u062A\u0644\u0641 \u0637\u0628\u0642\u0629 \u0627\u0644\u0623\u0648\u0632\u0648\u0646 \u0641\u062A\u0635\u0644 \u0623\u0634\u0639\u0629 \u0641\u0648\u0642 \u0628\u0646\u0641\u0633\u062C\u064A\u0629 \u0623\u0643\u062B\u0631 \u0625\u0644\u0649 \u0627\u0644\u0623\u0631\u0636." }),
+      /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(import_jsx_runtime56.Fragment, { children: [
         "\u0623\u062D\u0627\u062F\u064A \u0623\u0643\u0633\u064A\u062F \u0627\u0644\u0643\u0631\u0628\u0648\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CO" }),
+        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "CO" }),
         " \u0633\u0627\u0645\u060C \u0648\u064A\u0646\u062A\u062C \u0639\u0646 \u0627\u0644\u0627\u062D\u062A\u0631\u0627\u0642 \u063A\u064A\u0631 \u0627\u0644\u062A\u0627\u0645 \u0641\u064A \u0627\u0644\u062C\u0648 \u0627\u0644\u0642\u0644\u064A\u0644 \u0627\u0644\u0623\u0643\u0633\u062C\u064A\u0646."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0627\u0644\u062A\u0642\u0644\u064A\u0644 \u0645\u0646 \u0627\u0644\u062A\u0644\u0648\u062B \u064A\u0628\u062F\u0623 \u0645\u0646 \u0627\u0644\u0645\u0635\u062F\u0631: \u062A\u0631\u0634\u064A\u062F \u0627\u0644\u0637\u0627\u0642\u0629\u060C \u0627\u0644\u0646\u0642\u0644 \u0627\u0644\u0639\u0627\u0645\u060C \u0627\u0644\u0637\u0627\u0642\u0627\u062A \u0627\u0644\u0645\u062A\u062C\u062F\u062F\u0629\u060C \u062B\u0645 \u0641\u0631\u0632 \u0627\u0644\u0646\u0641\u0627\u064A\u0627\u062A \u0648\u0625\u0639\u0627\u062F\u0629 \u062A\u062F\u0648\u064A\u0631\u0647\u0627." })
+      /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(import_jsx_runtime56.Fragment, { children: "\u0627\u0644\u062A\u0642\u0644\u064A\u0644 \u0645\u0646 \u0627\u0644\u062A\u0644\u0648\u062B \u064A\u0628\u062F\u0623 \u0645\u0646 \u0627\u0644\u0645\u0635\u062F\u0631: \u062A\u0631\u0634\u064A\u062F \u0627\u0644\u0637\u0627\u0642\u0629\u060C \u0627\u0644\u0646\u0642\u0644 \u0627\u0644\u0639\u0627\u0645\u060C \u0627\u0644\u0637\u0627\u0642\u0627\u062A \u0627\u0644\u0645\u062A\u062C\u062F\u062F\u0629\u060C \u062B\u0645 \u0641\u0631\u0632 \u0627\u0644\u0646\u0641\u0627\u064A\u0627\u062A \u0648\u0625\u0639\u0627\u062F\u0629 \u062A\u062F\u0648\u064A\u0631\u0647\u0627." })
     ],
     example: {
-      prompt: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(import_jsx_runtime56.Fragment, { children: [
         "\u064A\u062D\u0631\u0642 \u0645\u0639\u0645\u0644 \u0648\u0642\u0648\u062F\u0627\u064B \u0641\u064A\u0647 \u0643\u0628\u0631\u064A\u062A. \u0627\u0634\u0631\u062D \u0643\u064A\u0641 \u064A\u062A\u0643\u0648\u0651\u0646 \u0627\u0644\u0645\u0637\u0631 \u0627\u0644\u062D\u0645\u0636\u064A \u0627\u0646\u0637\u0644\u0627\u0642\u0627\u064B \u0645\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "SO2" }),
+        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "SO2" }),
         "\u060C \u0648\u0645\u0627 \u0623\u062B\u0631\u0647 \u0639\u0644\u0649 \u0627\u0644\u0628\u064A\u0626\u0629\u060C \u0648\u0643\u064A\u0641 \u0646\u062E\u0641\u0641 \u0639\u0646\u0647."
       ] }),
       steps: [
-        /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(import_jsx_runtime56.Fragment, { children: [
           "\u0627\u062D\u062A\u0631\u0627\u0642 \u0627\u0644\u0648\u0642\u0648\u062F \u064A\u062D\u0631\u0651\u0631 \u0627\u0644\u0643\u0628\u0631\u064A\u062A \u0639\u0644\u0649 \u0634\u0643\u0644 \u062B\u0627\u0646\u064A \u0623\u0643\u0633\u064A\u062F \u0627\u0644\u0643\u0628\u0631\u064A\u062A: ",
-          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "S + O2 \u2192 SO2" })
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "S + O2 \u2192 SO2" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(import_jsx_runtime56.Fragment, { children: [
           "\u0641\u064A \u0627\u0644\u062C\u0648 \u064A\u062A\u0623\u0643\u0633\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "SO2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "SO2" }),
           " \u0625\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "SO3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "SO3" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "2 SO2 + O2 \u2192 2 SO3" })
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "2 SO2 + O2 \u2192 2 SO3" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(import_jsx_runtime56.Fragment, { children: [
           "\u064A\u062A\u062D\u062F ",
-          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "SO3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "SO3" }),
           " \u0645\u0639 \u0628\u062E\u0627\u0631 \u0627\u0644\u0645\u0627\u0621 \u0641\u064A\u0639\u0637\u064A \u062D\u0645\u0636 \u0627\u0644\u0643\u0628\u0631\u064A\u062A: ",
-          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "SO3 + H2O \u2192 H2SO4" })
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "SO3 + H2O \u2192 H2SO4" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(import_jsx_runtime56.Fragment, { children: [
           "\u0643\u0630\u0644\u0643 \u064A\u0639\u0637\u064A ",
-          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CO2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "CO2" }),
           " \u062D\u0645\u0636 \u0627\u0644\u0643\u0631\u0628\u0648\u0646 \u0645\u0639 \u0627\u0644\u0645\u0627\u0621: ",
-          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CO2 + H2O \u2192 H2CO3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "CO2 + H2O \u2192 H2CO3" }),
           "\u060C \u0648\u0647\u0648 \u062D\u0645\u0636 \u0623\u0636\u0639\u0641."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u064A\u0646\u0632\u0644 \u0647\u0630\u0627 \u0627\u0644\u0645\u0627\u0621 \u062D\u0645\u0636\u064A\u0627\u064B \u0641\u064A\u0632\u064A\u062F \u062D\u0645\u0648\u0636\u0629 \u0627\u0644\u062A\u0631\u0628\u0629 \u0648\u0627\u0644\u0628\u062D\u064A\u0631\u0627\u062A\u060C \u0648\u064A\u0636\u0631\u0651 \u0627\u0644\u062C\u0630\u0648\u0631 \u0648\u0627\u0644\u0623\u0633\u0645\u0627\u0643 \u0648\u064A\u0623\u0643\u0644 \u0627\u0644\u062D\u062C\u0631 \u0648\u0627\u0644\u062D\u062F\u064A\u062F." }),
-        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0623\u062B\u0631\u0647 \u064A\u0646\u062A\u0642\u0644 \u0628\u064A\u0646 \u0627\u0644\u0623\u0648\u0633\u0627\u0637: \u0645\u0644\u0648\u0651\u062B \u0627\u0644\u0647\u0648\u0627\u0621 \u064A\u0635\u0644 \u0628\u0627\u0644\u0645\u0637\u0631 \u0625\u0644\u0649 \u0627\u0644\u0645\u0627\u0621 \u062B\u0645 \u0625\u0644\u0649 \u0627\u0644\u062A\u0631\u0628\u0629." }),
-        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0644\u0644\u062A\u062E\u0641\u064A\u0641 \u0646\u0632\u064A\u0644 \u0627\u0644\u0643\u0628\u0631\u064A\u062A \u0645\u0646 \u0627\u0644\u0648\u0642\u0648\u062F\u060C \u0648\u0646\u0633\u062A\u0639\u0645\u0644 \u0645\u0631\u0634\u0651\u062D\u0627\u062A \u0641\u064A \u0627\u0644\u0645\u0635\u0627\u0646\u0639\u060C \u0648\u0646\u0633\u062A\u0628\u062F\u0644 \u0627\u0644\u0648\u0642\u0648\u062F \u0627\u0644\u0623\u062D\u0641\u0648\u0631\u064A \u0628\u0637\u0627\u0642\u0627\u062A \u0623\u0646\u0638\u0641." })
+        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(import_jsx_runtime56.Fragment, { children: "\u064A\u0646\u0632\u0644 \u0647\u0630\u0627 \u0627\u0644\u0645\u0627\u0621 \u062D\u0645\u0636\u064A\u0627\u064B \u0641\u064A\u0632\u064A\u062F \u062D\u0645\u0648\u0636\u0629 \u0627\u0644\u062A\u0631\u0628\u0629 \u0648\u0627\u0644\u0628\u062D\u064A\u0631\u0627\u062A\u060C \u0648\u064A\u0636\u0631\u0651 \u0627\u0644\u062C\u0630\u0648\u0631 \u0648\u0627\u0644\u0623\u0633\u0645\u0627\u0643 \u0648\u064A\u0623\u0643\u0644 \u0627\u0644\u062D\u062C\u0631 \u0648\u0627\u0644\u062D\u062F\u064A\u062F." }),
+        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(import_jsx_runtime56.Fragment, { children: "\u0623\u062B\u0631\u0647 \u064A\u0646\u062A\u0642\u0644 \u0628\u064A\u0646 \u0627\u0644\u0623\u0648\u0633\u0627\u0637: \u0645\u0644\u0648\u0651\u062B \u0627\u0644\u0647\u0648\u0627\u0621 \u064A\u0635\u0644 \u0628\u0627\u0644\u0645\u0637\u0631 \u0625\u0644\u0649 \u0627\u0644\u0645\u0627\u0621 \u062B\u0645 \u0625\u0644\u0649 \u0627\u0644\u062A\u0631\u0628\u0629." }),
+        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(import_jsx_runtime56.Fragment, { children: "\u0644\u0644\u062A\u062E\u0641\u064A\u0641 \u0646\u0632\u064A\u0644 \u0627\u0644\u0643\u0628\u0631\u064A\u062A \u0645\u0646 \u0627\u0644\u0648\u0642\u0648\u062F\u060C \u0648\u0646\u0633\u062A\u0639\u0645\u0644 \u0645\u0631\u0634\u0651\u062D\u0627\u062A \u0641\u064A \u0627\u0644\u0645\u0635\u0627\u0646\u0639\u060C \u0648\u0646\u0633\u062A\u0628\u062F\u0644 \u0627\u0644\u0648\u0642\u0648\u062F \u0627\u0644\u0623\u062D\u0641\u0648\u0631\u064A \u0628\u0637\u0627\u0642\u0627\u062A \u0623\u0646\u0638\u0641." })
       ]
     },
     exercises: [
       {
         n: 1,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0623\u064A \u063A\u0627\u0632 \u0646\u0627\u062A\u062C \u0639\u0646 \u0627\u062D\u062A\u0631\u0627\u0642 \u0627\u0644\u0648\u0642\u0648\u062F \u0627\u0644\u0623\u062D\u0641\u0648\u0631\u064A \u0647\u0648 \u0627\u0644\u0623\u0647\u0645 \u0641\u064A \u0627\u0644\u0627\u062D\u062A\u0628\u0627\u0633 \u0627\u0644\u062D\u0631\u0627\u0631\u064A\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0647\u0648 \u0627\u0644\u063A\u0627\u0632 \u0646\u0641\u0633\u0647 \u0627\u0644\u0630\u064A \u062A\u0646\u062A\u062C\u0647 \u0639\u0645\u0644\u064A\u0629 \u0627\u0644\u062A\u0646\u0641\u0633 \u0648\u0627\u0644\u0627\u062D\u062A\u0631\u0627\u0642 \u0627\u0644\u062A\u0627\u0645." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(import_jsx_runtime56.Fragment, { children: "\u0623\u064A \u063A\u0627\u0632 \u0646\u0627\u062A\u062C \u0639\u0646 \u0627\u062D\u062A\u0631\u0627\u0642 \u0627\u0644\u0648\u0642\u0648\u062F \u0627\u0644\u0623\u062D\u0641\u0648\u0631\u064A \u0647\u0648 \u0627\u0644\u0623\u0647\u0645 \u0641\u064A \u0627\u0644\u0627\u062D\u062A\u0628\u0627\u0633 \u0627\u0644\u062D\u0631\u0627\u0631\u064A\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(import_jsx_runtime56.Fragment, { children: "\u0647\u0648 \u0627\u0644\u063A\u0627\u0632 \u0646\u0641\u0633\u0647 \u0627\u0644\u0630\u064A \u062A\u0646\u062A\u062C\u0647 \u0639\u0645\u0644\u064A\u0629 \u0627\u0644\u062A\u0646\u0641\u0633 \u0648\u0627\u0644\u0627\u062D\u062A\u0631\u0627\u0642 \u0627\u0644\u062A\u0627\u0645." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(import_jsx_runtime56.Fragment, { children: [
           "\u062B\u0627\u0646\u064A \u0623\u0643\u0633\u064A\u062F \u0627\u0644\u0643\u0631\u0628\u0648\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CO2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "CO2" }),
           "\u060C \u0644\u0623\u0646\u0647 \u063A\u0627\u0632 \u062F\u0641\u064A\u0626\u0629 \u064A\u062A\u0631\u0627\u0643\u0645 \u0641\u064A \u0627\u0644\u062C\u0648."
         ] }),
         accept: ["CO2", "co2", "\u062B\u0627\u0646\u064A \u0623\u0643\u0633\u064A\u062F \u0627\u0644\u0643\u0631\u0628\u0648\u0646"]
       },
       {
         n: 2,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0623\u064A \u063A\u0627\u0632\u064A\u0646 \u0645\u0633\u0624\u0648\u0644\u0627\u0646 \u0623\u0633\u0627\u0633\u0627\u064B \u0639\u0646 \u0627\u0644\u0645\u0637\u0631 \u0627\u0644\u062D\u0645\u0636\u064A\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0623\u062D\u062F\u0647\u0645\u0627 \u0645\u0646 \u0627\u0644\u0643\u0628\u0631\u064A\u062A \u0648\u0627\u0644\u0622\u062E\u0631 \u0645\u0646 \u0627\u0644\u0622\u0632\u0648\u062A." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(import_jsx_runtime56.Fragment, { children: "\u0623\u064A \u063A\u0627\u0632\u064A\u0646 \u0645\u0633\u0624\u0648\u0644\u0627\u0646 \u0623\u0633\u0627\u0633\u0627\u064B \u0639\u0646 \u0627\u0644\u0645\u0637\u0631 \u0627\u0644\u062D\u0645\u0636\u064A\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(import_jsx_runtime56.Fragment, { children: "\u0623\u062D\u062F\u0647\u0645\u0627 \u0645\u0646 \u0627\u0644\u0643\u0628\u0631\u064A\u062A \u0648\u0627\u0644\u0622\u062E\u0631 \u0645\u0646 \u0627\u0644\u0622\u0632\u0648\u062A." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(import_jsx_runtime56.Fragment, { children: [
           "\u062B\u0627\u0646\u064A \u0623\u0643\u0633\u064A\u062F \u0627\u0644\u0643\u0628\u0631\u064A\u062A ",
-          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "SO2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "SO2" }),
           " \u0648\u0623\u0643\u0627\u0633\u064A\u062F \u0627\u0644\u0622\u0632\u0648\u062A ",
-          /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "NOx" }),
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "NOx" }),
             "."
           ] })
         ] }),
@@ -19085,41 +19413,41 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0623\u064A \u063A\u0627\u0632 \u0633\u0627\u0645 \u064A\u0646\u062A\u062C \u0639\u0646 \u0627\u0644\u0627\u062D\u062A\u0631\u0627\u0642 \u063A\u064A\u0631 \u0627\u0644\u062A\u0627\u0645\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(import_jsx_runtime56.Fragment, { children: "\u0623\u064A \u063A\u0627\u0632 \u0633\u0627\u0645 \u064A\u0646\u062A\u062C \u0639\u0646 \u0627\u0644\u0627\u062D\u062A\u0631\u0627\u0642 \u063A\u064A\u0631 \u0627\u0644\u062A\u0627\u0645\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(import_jsx_runtime56.Fragment, { children: [
           "\u0635\u064A\u063A\u062A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CO" }),
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "CO" }),
           "\u060C \u0648\u0641\u064A\u0647 \u0630\u0631\u0629 \u0643\u0631\u0628\u0648\u0646 \u0648\u0627\u062D\u062F\u0629."
         ] }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
+        answer: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(import_jsx_runtime56.Fragment, { children: [
           "\u0623\u062D\u0627\u062F\u064A \u0623\u0643\u0633\u064A\u062F \u0627\u0644\u0643\u0631\u0628\u0648\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(F2, { children: "CO" }),
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: "CO" }),
           "\u060C \u0648\u0647\u0648 \u0633\u0627\u0645 \u0644\u0623\u0646\u0647 \u064A\u062D\u0644 \u0645\u062D\u0644 \u0627\u0644\u0623\u0643\u0633\u062C\u064A\u0646 \u0641\u064A \u0627\u0644\u062F\u0645."
         ] }),
         accept: ["CO", "co", "\u0623\u062D\u0627\u062F\u064A \u0623\u0643\u0633\u064A\u062F \u0627\u0644\u0643\u0631\u0628\u0648\u0646", "\u0627\u062D\u0627\u062F\u064A \u0627\u0643\u0633\u064A\u062F \u0627\u0644\u0643\u0631\u0628\u0648\u0646"]
       },
       {
         n: 4,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0645\u0646 \u0645\u0627\u0630\u0627 \u062A\u062D\u0645\u064A \u0637\u0628\u0642\u0629 \u0627\u0644\u0623\u0648\u0632\u0648\u0646 \u0627\u0644\u0643\u0627\u0626\u0646\u0627\u062A \u0627\u0644\u062D\u064A\u0629\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0623\u0634\u0639\u0629 \u0636\u0627\u0631\u0629 \u062A\u0623\u062A\u064A \u0645\u0646 \u0627\u0644\u0634\u0645\u0633." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u062A\u062D\u0645\u064A \u0645\u0646 \u0627\u0644\u0623\u0634\u0639\u0629 \u0641\u0648\u0642 \u0627\u0644\u0628\u0646\u0641\u0633\u062C\u064A\u0629 \u0627\u0644\u0622\u062A\u064A\u0629 \u0645\u0646 \u0627\u0644\u0634\u0645\u0633." }),
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(import_jsx_runtime56.Fragment, { children: "\u0645\u0646 \u0645\u0627\u0630\u0627 \u062A\u062D\u0645\u064A \u0637\u0628\u0642\u0629 \u0627\u0644\u0623\u0648\u0632\u0648\u0646 \u0627\u0644\u0643\u0627\u0626\u0646\u0627\u062A \u0627\u0644\u062D\u064A\u0629\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(import_jsx_runtime56.Fragment, { children: "\u0623\u0634\u0639\u0629 \u0636\u0627\u0631\u0629 \u062A\u0623\u062A\u064A \u0645\u0646 \u0627\u0644\u0634\u0645\u0633." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(import_jsx_runtime56.Fragment, { children: "\u062A\u062D\u0645\u064A \u0645\u0646 \u0627\u0644\u0623\u0634\u0639\u0629 \u0641\u0648\u0642 \u0627\u0644\u0628\u0646\u0641\u0633\u062C\u064A\u0629 \u0627\u0644\u0622\u062A\u064A\u0629 \u0645\u0646 \u0627\u0644\u0634\u0645\u0633." }),
         accept: ["\u0627\u0644\u0623\u0634\u0639\u0629 \u0641\u0648\u0642 \u0627\u0644\u0628\u0646\u0641\u0633\u062C\u064A\u0629", "\u0627\u0644\u0627\u0634\u0639\u0629 \u0641\u0648\u0642 \u0627\u0644\u0628\u0646\u0641\u0633\u062C\u064A\u0629", "\u0641\u0648\u0642 \u0627\u0644\u0628\u0646\u0641\u0633\u062C\u064A\u0629"]
       },
       {
         n: 5,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0623\u064A \u0645\u0645\u0627\u0631\u0633\u0629 \u062A\u064F\u0642\u0644\u0651\u0644 \u0627\u0644\u062A\u0644\u0648\u062B: \u062D\u0631\u0642 \u0627\u0644\u0646\u0641\u0627\u064A\u0627\u062A \u0641\u064A \u0627\u0644\u0647\u0648\u0627\u0621 \u0627\u0644\u0637\u0644\u0642 \u0623\u0645 \u0641\u0631\u0632 \u0627\u0644\u0646\u0641\u0627\u064A\u0627\u062A \u0648\u0625\u0639\u0627\u062F\u0629 \u062A\u062F\u0648\u064A\u0631\u0647\u0627\u061F" }),
-        hint: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0627\u0644\u062D\u0631\u0642 \u0641\u064A \u0627\u0644\u0647\u0648\u0627\u0621 \u0627\u0644\u0637\u0644\u0642 \u064A\u0639\u0637\u064A \u063A\u0627\u0632\u0627\u062A \u0633\u0627\u0645\u0629." }),
-        answer: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0641\u0631\u0632 \u0627\u0644\u0646\u0641\u0627\u064A\u0627\u062A \u0648\u0625\u0639\u0627\u062F\u0629 \u062A\u062F\u0648\u064A\u0631\u0647\u0627\u060C \u0644\u0623\u0646\u0647\u0627 \u062A\u0642\u0644\u0651\u0644 \u0627\u0644\u0646\u0641\u0627\u064A\u0627\u062A \u0648\u0627\u0644\u0645\u0648\u0627\u062F \u0627\u0644\u0623\u0648\u0644\u064A\u0629 \u0627\u0644\u0645\u0633\u062A\u0647\u0644\u0643\u0629." }),
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(import_jsx_runtime56.Fragment, { children: "\u0623\u064A \u0645\u0645\u0627\u0631\u0633\u0629 \u062A\u064F\u0642\u0644\u0651\u0644 \u0627\u0644\u062A\u0644\u0648\u062B: \u062D\u0631\u0642 \u0627\u0644\u0646\u0641\u0627\u064A\u0627\u062A \u0641\u064A \u0627\u0644\u0647\u0648\u0627\u0621 \u0627\u0644\u0637\u0644\u0642 \u0623\u0645 \u0641\u0631\u0632 \u0627\u0644\u0646\u0641\u0627\u064A\u0627\u062A \u0648\u0625\u0639\u0627\u062F\u0629 \u062A\u062F\u0648\u064A\u0631\u0647\u0627\u061F" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(import_jsx_runtime56.Fragment, { children: "\u0627\u0644\u062D\u0631\u0642 \u0641\u064A \u0627\u0644\u0647\u0648\u0627\u0621 \u0627\u0644\u0637\u0644\u0642 \u064A\u0639\u0637\u064A \u063A\u0627\u0632\u0627\u062A \u0633\u0627\u0645\u0629." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(import_jsx_runtime56.Fragment, { children: "\u0641\u0631\u0632 \u0627\u0644\u0646\u0641\u0627\u064A\u0627\u062A \u0648\u0625\u0639\u0627\u062F\u0629 \u062A\u062F\u0648\u064A\u0631\u0647\u0627\u060C \u0644\u0623\u0646\u0647\u0627 \u062A\u0642\u0644\u0651\u0644 \u0627\u0644\u0646\u0641\u0627\u064A\u0627\u062A \u0648\u0627\u0644\u0645\u0648\u0627\u062F \u0627\u0644\u0623\u0648\u0644\u064A\u0629 \u0627\u0644\u0645\u0633\u062A\u0647\u0644\u0643\u0629." }),
         accept: ["\u0641\u0631\u0632 \u0627\u0644\u0646\u0641\u0627\u064A\u0627\u062A \u0648\u0625\u0639\u0627\u062F\u0629 \u062A\u062F\u0648\u064A\u0631\u0647\u0627", "\u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u062A\u062F\u0648\u064A\u0631", "\u0627\u0639\u0627\u062F\u0629 \u0627\u0644\u062A\u062F\u0648\u064A\u0631", "\u0627\u0644\u0641\u0631\u0632 \u0648\u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u062A\u062F\u0648\u064A\u0631"]
       }
     ],
     examIncluded: false,
-    examLead: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u0633\u0627\u062F\u0633\u0629 \u0644\u064A\u0633\u062A \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
-    caveat: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0645\u0623\u062E\u0648\u0630\u0629 \u0645\u0646 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0645\u0639 \u0627\u0633\u062A\u062B\u0646\u0627\u0621 \u0627\u0644\u0645\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u0648\u0642\u0648\u0641\u0629 \u0641\u064A\u0647\u0627." })
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(import_jsx_runtime56.Fragment, { children: "\u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u0633\u0627\u062F\u0633\u0629 \u0644\u064A\u0633\u062A \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0634\u0647\u0627\u062F\u0629 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0628\u062D\u0633\u0628 \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(import_jsx_runtime56.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0645\u0623\u062E\u0648\u0630\u0629 \u0645\u0646 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0645\u0639 \u0627\u0633\u062A\u062B\u0646\u0627\u0621 \u0627\u0644\u0645\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u0648\u0642\u0648\u0641\u0629 \u0641\u064A\u0647\u0627." })
   };
 
   // src/App.tsx
-  var import_jsx_runtime56 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime57 = __toESM(require_jsx_runtime());
   var lessonsBySubject = {
     math: { "1": m1, "2": m2, "3": m3, "4": m4, "5": m5, "6": m6, "7": m7, "8": m8, "9": m9, "10": m10, "11": m11, "12": m12 },
     physics: { "1": p1, "2": p2, "3": p3, "4": p4, "5": p5, "6": p6, "7": p7, "8": p8, "9": p9, "10": p10 },
@@ -19130,6 +19458,21 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     physics: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
     chemistry: ["1", "2", "3", "4", "5", "6"]
   };
+  var monogram = { math: "\u0631", physics: "\u0641", chemistry: "\u0643" };
+  var exerciseCount = subjects.reduce(
+    (total, subject) => total + subject.units.reduce((sum, unit) => sum + (lessonsBySubject[subject.id][unit.number]?.exercises.length ?? 0), 0),
+    0
+  );
+  var marksPlan = subjects.map((subject) => ({
+    id: subject.id,
+    name: subject.name,
+    units: subject.units.filter((unit) => unit.ready).map((unit) => ({
+      number: unit.number,
+      arabic: unit.arabic,
+      key: unitKey(subject.id, unit.number),
+      total: lessonsBySubject[subject.id][unit.number]?.exercises.length ?? 5
+    }))
+  }));
   function initialView() {
     const route = globalThis.window?.instinctFile?.initialRoute ?? "/";
     const match = route.replace(/\/+$/, "").match(/^\/(math|physics|chemistry)(?:\/(\d{1,2}))?$/);
@@ -19138,53 +19481,154 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (match[2] && lessonsBySubject[id2][match[2]]) return { kind: "unit", id: id2, number: match[2] };
     return { kind: "subject", id: id2 };
   }
-  function UnitRow({ unit, onOpen }) {
-    const body = /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(import_jsx_runtime56.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("span", { className: "app-unit-number", children: unit.number }),
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("div", { className: "app-unit-body", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("div", { className: "app-unit-name", children: unit.arabic }),
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("bdi", { children: unit.original }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("div", { className: "app-unit-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("span", { className: "app-hours", children: [
+  function UnitRow({ unit, onOpen, solved }) {
+    const body = /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)(import_jsx_runtime57.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("span", { className: "app-unit-number", children: unit.number }),
+      /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("div", { className: "app-unit-body", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("div", { className: "app-unit-name", children: unit.arabic }),
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("bdi", { children: unit.original }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("div", { className: "app-unit-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("span", { className: "app-hours", children: [
             "\u0627\u0644\u062D\u0635\u0635: ",
-            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("bdi", { dir: "ltr", children: unit.hours })
+            /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("bdi", { dir: "ltr", children: unit.hours })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? "\u0641\u064A \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646" : "\u062E\u0627\u0631\u062C \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629" }),
-          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? "\u062C\u0627\u0647\u0632\u0629" : "\u0642\u064A\u062F \u0627\u0644\u0625\u0639\u062F\u0627\u062F" })
+          /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? "\u0641\u064A \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646" : "\u062E\u0627\u0631\u062C \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629" }),
+          /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? "\u062C\u0627\u0647\u0632\u0629" : "\u0642\u064A\u062F \u0627\u0644\u0625\u0639\u062F\u0627\u062F" }),
+          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("span", { className: "app-badge is-score", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { children: solved }),
+            " \u0645\u0646 ",
+            /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { children: "5" })
+          ] })
         ] }),
-        unit.note && /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("p", { className: "app-unit-note", children: unit.note })
+        unit.note && /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("p", { className: "app-unit-note", children: unit.note })
       ] })
     ] });
     if (!unit.ready) {
-      return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("div", { className: "app-unit is-todo", children: body });
+      return /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("div", { className: "app-unit is-todo", children: body });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": `\u0627\u0641\u062A\u062D \u0648\u062D\u062F\u0629 ${unit.arabic}`, children: body });
+    return /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": `\u0627\u0641\u062A\u062D \u0648\u062D\u062F\u0629 ${unit.arabic}`, children: body });
   }
-  function Home({ onOpenSubject }) {
-    const readyUnits = subjects.flatMap(
-      (subject) => subject.units.filter((unit) => unit.ready).map((unit) => ({ subject, unit }))
-    );
-    const physicsReady = subjects[1].units.filter((unit) => unit.ready).length;
-    const chemistryReady = subjects[2].units.filter((unit) => unit.ready).length;
-    return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(cu, { lang: "ar", dir: "rtl", children: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("div", { className: "app-shell", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(
-        Fo,
-        {
-          title: "\u0627\u0644\u0635\u0641 \u0627\u0644\u062A\u0627\u0633\u0639 \u0627\u0644\u0623\u0633\u0627\u0633\u064A",
-          fact: "28 \u0648\u062D\u062F\u0629 \u0641\u064A \u062B\u0644\u0627\u062B \u0645\u0648\u0627\u062F",
-          intro: "\u062A\u0637\u0628\u064A\u0642 \u062F\u0631\u0627\u0633\u0629 \u0644\u0644\u0635\u0641 \u0627\u0644\u062A\u0627\u0633\u0639 \u0627\u0644\u0623\u0633\u0627\u0633\u064A \u0641\u064A \u0627\u0644\u0631\u064A\u0627\u0636\u064A\u0627\u062A \u0648\u0627\u0644\u0641\u064A\u0632\u064A\u0627\u0621 \u0648\u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621. \u0643\u0644 \u0648\u062D\u062F\u0629 \u062A\u0641\u062A\u062D \u0639\u0644\u0649 \u0645\u0635\u0637\u0644\u062D\u0627\u062A \u0648\u0642\u0648\u0627\u0639\u062F \u0648\u0645\u062B\u0627\u0644 \u0645\u062D\u0644\u0648\u0644 \u062E\u0637\u0648\u0629 \u062E\u0637\u0648\u0629\u060C \u0648\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B."
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("div", { className: "app-progress", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("div", { className: "app-progress-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("span", { className: "app-progress-label", children: "\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u062C\u0627\u0647\u0632\u0629" }),
-          /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("span", { className: "app-progress-count", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: readyCount }),
-            " \u0645\u0646 ",
-            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: unitCount })
+  function SubjectCard({
+    subject,
+    student,
+    onOpenSubject,
+    onOpenUnit
+  }) {
+    const id2 = subject.id;
+    const ready = subject.units.filter((unit) => unit.ready).length;
+    return /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("section", { className: "app-subject-card", "data-subject": id2, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("button", { type: "button", className: "app-subject-card-head", onClick: onOpenSubject, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: monogram[id2] }),
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("span", { className: "app-subject-text", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("span", { className: "app-subject-title", children: subject.name }),
+          /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("span", { className: "app-subject-meta", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { children: subject.units.length }),
+            " \u0648\u062D\u062F\u0629 \xB7 ",
+            /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { children: ready }),
+            " \u062C\u0627\u0647\u0632\u0629"
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("span", { className: "app-subject-go", children: "\u0643\u0644 \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("div", { className: "app-subject-lessons", children: subject.units.filter((unit) => unit.ready).map((unit) => {
+        const progress = student?.units[unitKey(subject.id, unit.number)];
+        const solved = progress?.solved.length ?? 0;
+        const total = lessonsBySubject[id2][unit.number]?.exercises.length ?? 5;
+        return /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("button", { type: "button", className: "app-lesson", onClick: () => onOpenUnit(unit), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("span", { className: "app-lesson-n", children: unit.number }),
+          /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("span", { className: "app-lesson-name", children: unit.arabic }),
+          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("span", { className: solved >= total ? "app-lesson-score is-full" : "app-lesson-score", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { children: solved }),
+            " \u0645\u0646 ",
+            /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { children: total })
+          ] })
+        ] }, unit.number);
+      }) })
+    ] });
+  }
+  function Home({
+    student,
+    onOpenSubject,
+    onOpenUnit,
+    onMarks,
+    onSwitch
+  }) {
+    const totals = studentTotals(student);
+    const readyUnits = subjects.reduce((total, subject) => total + subject.units.filter((unit) => unit.ready).length, 0);
+    const physicsReady = subjects[1].units.filter((unit) => unit.ready).length;
+    const chemistryReady = subjects[2].units.filter((unit) => unit.ready).length;
+    return /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(cu, { lang: "ar", dir: "rtl", children: /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("div", { className: "app-shell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(StudentBar, { student, onMarks, onSwitch }),
+      /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("header", { className: "app-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("p", { className: "app-hero-kicker", children: "\u062A\u0637\u0628\u064A\u0642 \u062F\u0631\u0627\u0633\u0629" }),
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("h1", { className: "app-hero-title", children: "\u0627\u0644\u0635\u0641 \u0627\u0644\u062A\u0627\u0633\u0639 \u0627\u0644\u0623\u0633\u0627\u0633\u064A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("p", { className: "app-hero-sub", children: "\u0627\u0644\u0631\u064A\u0627\u0636\u064A\u0627\u062A \u0648\u0627\u0644\u0641\u064A\u0632\u064A\u0627\u0621 \u0648\u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621" }),
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("p", { className: "app-hero-intro", children: "\u0643\u0644 \u0648\u062D\u062F\u0629 \u062A\u0641\u062A\u062D \u0639\u0644\u0649 \u0645\u0635\u0637\u0644\u062D\u0627\u062A \u0648\u0642\u0648\u0627\u0639\u062F \u0648\u0645\u062B\u0627\u0644 \u0645\u062D\u0644\u0648\u0644 \u062E\u0637\u0648\u0629 \u062E\u0637\u0648\u0629\u060C \u0648\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B." }),
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("div", { className: "app-hero-stats", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("span", { className: "app-hero-stat", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { children: unitCount }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("span", { children: "\u0648\u062D\u062F\u0629" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("span", { className: "app-hero-stat", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { children: subjects.length }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("span", { children: "\u0645\u0648\u0627\u062F" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("span", { className: "app-hero-stat", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { children: exerciseCount }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("span", { children: "\u062A\u0645\u0631\u064A\u0646\u0627\u064B" })
+          ] })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("div", { className: "app-progress is-student", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("div", { className: "app-progress-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("span", { className: "app-progress-label", children: "\u062A\u0642\u062F\u0651\u0645\u0643" }),
+          /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("span", { className: "app-progress-count", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { children: totals.finished }),
+            " \u0645\u0646 ",
+            /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { children: unitCount }),
+            " \u0648\u062D\u062F\u0629 \u0645\u0643\u062A\u0645\u0644\u0629"
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(
+          "div",
+          {
+            className: "app-progress-track",
+            role: "progressbar",
+            "aria-valuemin": 0,
+            "aria-valuemax": unitCount,
+            "aria-valuenow": totals.finished,
+            "aria-label": "\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u0645\u0643\u062A\u0645\u0644\u0629",
+            children: /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("div", { className: "app-progress-fill", style: { width: `${Math.round(totals.finished / unitCount * 100)}%` } })
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("p", { className: "app-progress-note", children: [
+          "\u0641\u062A\u062D\u062A ",
+          /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { children: totals.opened }),
+          " \u0648\u062D\u062F\u0629 \u0648\u062D\u0644\u0651\u064A\u062A ",
+          /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { children: totals.solved }),
+          " \u062A\u0645\u0631\u064A\u0646\u0627\u064B. \u062A\u0642\u062F\u0651\u0645\u0643 \u0645\u062D\u0641\u0648\u0638 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632\u060C \u0648\u062A\u0631\u062C\u0639 \u062A\u0643\u0645\u0644 \u0645\u0646 \u062D\u064A\u062B \u062A\u0648\u0642\u0641\u062A."
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(Vo, { label: "\u0627\u0644\u0645\u0648\u0627\u062F", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(
+        SubjectCard,
+        {
+          subject,
+          student,
+          onOpenSubject: () => onOpenSubject(subject.id),
+          onOpenUnit: (unit) => onOpenUnit(subject.id, unit)
+        },
+        subject.id
+      )) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(Vo, { label: "\u062D\u0627\u0644\u0629 \u0627\u0644\u0645\u062D\u062A\u0648\u0649", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("div", { className: "app-progress", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("div", { className: "app-progress-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("span", { className: "app-progress-label", children: "\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u062C\u0627\u0647\u0632\u0629" }),
+          /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("span", { className: "app-progress-count", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { children: readyCount }),
+            " \u0645\u0646 ",
+            /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { children: unitCount })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(
           "div",
           {
             className: "app-progress-track",
@@ -19193,63 +19637,29 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             "aria-valuemax": unitCount,
             "aria-valuenow": readyCount,
             "aria-label": "\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u062C\u0627\u0647\u0632\u0629",
-            children: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("div", { className: "app-progress-fill", style: { width: `${Math.round(readyCount / unitCount * 100)}%` } })
+            children: /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("div", { className: "app-progress-fill", style: { width: `${Math.round(readyCount / unitCount * 100)}%` } })
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("p", { className: "app-progress-note", children: readyCount === unitCount ? "\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u062B\u0645\u0627\u0646\u064A\u0629 \u0648\u0627\u0644\u0639\u0634\u0631\u0648\u0646 \u062C\u0627\u0647\u0632\u0629 \u0643\u0644\u0647\u0627\u060C \u0641\u064A \u0627\u0644\u0645\u0648\u0627\u062F \u0627\u0644\u062B\u0644\u0627\u062B." : chemistryReady > 0 ? "\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646 \u0635\u0627\u0631\u062A \u062C\u0627\u0647\u0632\u0629 \u0641\u064A \u0627\u0644\u0645\u0648\u0627\u062F \u0627\u0644\u062B\u0644\u0627\u062B. \u0648\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u0628\u0627\u0642\u064A\u0629 \u0642\u064A\u062F \u0627\u0644\u0625\u0639\u062F\u0627\u062F." : physicsReady > 0 ? "\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u062C\u0627\u0647\u0632\u0629 \u0627\u0644\u064A\u0648\u0645 \u0641\u064A \u0627\u0644\u0631\u064A\u0627\u0636\u064A\u0627\u062A \u0648\u0627\u0644\u0641\u064A\u0632\u064A\u0627\u0621. \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0628\u0639\u062F\u0647\u0627." : "\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u062C\u0627\u0647\u0632\u0629 \u0627\u0644\u064A\u0648\u0645 \u0643\u0644\u0647\u0627 \u0641\u064A \u0627\u0644\u0631\u064A\u0627\u0636\u064A\u0627\u062A. \u0627\u0644\u0641\u064A\u0632\u064A\u0627\u0621 \u0648\u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0628\u0639\u062F\u0647\u0627." })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Vo, { label: "\u0639\u0644\u0649 \u0647\u0627\u062A\u0641\u0643", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Go, { title: "\u0623\u0636\u0641 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0625\u0644\u0649 \u0634\u0627\u0634\u062A\u0643 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629", tone: "note", children: "\u0644\u064A\u0641\u062A\u062D \u0628\u0636\u063A\u0637\u0629 \u0648\u0627\u062D\u062F\u0629: \u0639\u0644\u0649 \u0627\u0644\u0622\u064A\u0641\u0648\u0646 \u0645\u0646 \u0633\u0641\u0627\u0631\u064A \u0627\u0636\u063A\u0637 \u0632\u0631 \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0629 \u062B\u0645 \xAB\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629\xBB\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u0623\u0646\u062F\u0631\u0648\u064A\u062F \u0645\u0646 \u0643\u0631\u0648\u0645 \u0627\u0636\u063A\u0637 \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u062B\u0645 \xAB\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629\xBB. \u0648\u062A\u0641\u062A\u062D \u0627\u0644\u0623\u064A\u0642\u0648\u0646\u0629 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0641\u064A \u0627\u0644\u0645\u062A\u0635\u0641\u062D." }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Vo, { label: "\u0627\u0644\u0645\u0648\u0627\u062F", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("div", { className: "app-subjects", children: subjects.map((subject) => {
-        const ready = subject.units.filter((unit) => unit.ready).length;
-        return /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(
-          "button",
-          {
-            type: "button",
-            className: "app-subject",
-            onClick: () => onOpenSubject(subject.id),
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("span", { className: "app-subject-row", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("span", { className: "app-subject-name", children: subject.name }),
-                /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("span", { className: "app-subject-count", children: subject.count })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("span", { className: "app-subject-status", children: ready > 0 ? /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(import_jsx_runtime56.Fragment, { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: ready }),
-                " \u0648\u062D\u062F\u0627\u062A \u062C\u0627\u0647\u0632\u0629 \u0645\u0646 ",
-                /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { children: subject.units.length })
-              ] }) : /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(import_jsx_runtime56.Fragment, { children: "\u0643\u0644 \u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0642\u064A\u062F \u0627\u0644\u0625\u0639\u062F\u0627\u062F" }) })
-            ]
-          },
-          subject.id
-        );
-      }) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Vo, { label: "\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u062C\u0627\u0647\u0632\u0629", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("div", { className: "app-ready-list", children: readyUnits.map(({ subject, unit }) => /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(
-        "button",
-        {
-          type: "button",
-          className: "app-ready",
-          onClick: () => onOpenSubject(subject.id),
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("span", { className: "app-ready-number", children: unit.number }),
-            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("span", { className: "app-ready-name", children: unit.arabic }),
-            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("span", { className: "app-ready-subject", children: subject.name })
-          ]
-        },
-        `${subject.id}-${unit.number}`
-      )) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Vo, { label: "\u0645\u0646 \u0623\u064A\u0646 \u062A\u0623\u062A\u064A \u0627\u0644\u0648\u062D\u062F\u0627\u062A", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Go, { title: "\u0627\u0644\u062A\u0631\u062A\u064A\u0628 \u0645\u0646 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A", tone: "note", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("p", { className: "app-progress-note", children: readyCount === unitCount ? "\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u062B\u0645\u0627\u0646\u064A\u0629 \u0648\u0627\u0644\u0639\u0634\u0631\u0648\u0646 \u062C\u0627\u0647\u0632\u0629 \u0643\u0644\u0647\u0627\u060C \u0641\u064A \u0627\u0644\u0645\u0648\u0627\u062F \u0627\u0644\u062B\u0644\u0627\u062B." : chemistryReady > 0 ? "\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u062F\u0627\u062E\u0644\u0629 \u0641\u064A \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646 \u0635\u0627\u0631\u062A \u062C\u0627\u0647\u0632\u0629 \u0641\u064A \u0627\u0644\u0645\u0648\u0627\u062F \u0627\u0644\u062B\u0644\u0627\u062B. \u0648\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u0628\u0627\u0642\u064A\u0629 \u0642\u064A\u062F \u0627\u0644\u0625\u0639\u062F\u0627\u062F." : physicsReady > 0 ? "\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u062C\u0627\u0647\u0632\u0629 \u0627\u0644\u064A\u0648\u0645 \u0641\u064A \u0627\u0644\u0631\u064A\u0627\u0636\u064A\u0627\u062A \u0648\u0627\u0644\u0641\u064A\u0632\u064A\u0627\u0621. \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0628\u0639\u062F\u0647\u0627." : "\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u062C\u0627\u0647\u0632\u0629 \u0627\u0644\u064A\u0648\u0645 \u0643\u0644\u0647\u0627 \u0641\u064A \u0627\u0644\u0631\u064A\u0627\u0636\u064A\u0627\u062A. \u0627\u0644\u0641\u064A\u0632\u064A\u0627\u0621 \u0648\u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0628\u0639\u062F\u0647\u0627." })
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(Vo, { label: "\u0639\u0644\u0649 \u0647\u0627\u062A\u0641\u0643", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(Go, { title: "\u0623\u0636\u0641 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0625\u0644\u0649 \u0634\u0627\u0634\u062A\u0643 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629", tone: "note", children: "\u0644\u064A\u0641\u062A\u062D \u0628\u0636\u063A\u0637\u0629 \u0648\u0627\u062D\u062F\u0629: \u0639\u0644\u0649 \u0627\u0644\u0622\u064A\u0641\u0648\u0646 \u0645\u0646 \u0633\u0641\u0627\u0631\u064A \u0627\u0636\u063A\u0637 \u0632\u0631 \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0629 \u062B\u0645 \xAB\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629\xBB\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u0623\u0646\u062F\u0631\u0648\u064A\u062F \u0645\u0646 \u0643\u0631\u0648\u0645 \u0627\u0636\u063A\u0637 \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u062B\u0645 \xAB\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629\xBB. \u0648\u062A\u0641\u062A\u062D \u0627\u0644\u0623\u064A\u0642\u0648\u0646\u0629 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0628\u0645\u0644\u0621 \u0627\u0644\u0634\u0627\u0634\u0629 \u0628\u0644\u0627 \u0634\u0631\u064A\u0637 \u0645\u062A\u0635\u0641\u062D\u060C \u0648\u064A\u0639\u0645\u0644 \u0628\u0644\u0627 \u0625\u0646\u062A\u0631\u0646\u062A \u0628\u0639\u062F \u0623\u0648\u0644 \u0641\u062A\u062D\u0629." }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(Vo, { label: "\u0645\u0646 \u0623\u064A\u0646 \u062A\u0623\u062A\u064A \u0627\u0644\u0648\u062D\u062F\u0627\u062A", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)(Go, { title: "\u0627\u0644\u062A\u0631\u062A\u064A\u0628 \u0645\u0646 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A", tone: "note", children: [
         "\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0648\u0623\u0631\u0642\u0627\u0645 \u0627\u0644\u062D\u0635\u0635 \u0645\u0623\u062E\u0648\u0630\u0629 \u0645\u0646 \u0627\u0644\u0645\u0636\u0627\u0645\u064A\u0646 \u0627\u0644\u062A\u0639\u0644\u064A\u0645\u064A\u0629 \u0644\u0644\u0639\u0627\u0645 \u0627\u0644\u062F\u0631\u0627\u0633\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { ltr: true, children: "2026-2027" }),
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { ltr: true, children: "2026-2027" }),
         "\u060C \u0648\u0627\u0644\u062A\u0631\u062A\u064A\u0628 \u0647\u0648 \u062A\u0631\u062A\u064A\u0628 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629. \u0648\u0627\u0644\u0634\u0627\u0631\u0629 \xAB\u0641\u064A \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646\xBB \u062A\u0639\u0646\u064A \u0623\u0646 \u0627\u0644\u0648\u062D\u062F\u0629 \u0648\u0627\u0631\u062F\u0629 \u0641\u064A \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 \u0631\u0633\u0645\u064A\u0629 \u0645\u0646\u0634\u0648\u0631\u0629\u060C \u0648\u0647\u064A \u0644\u0627\u0626\u062D\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { ltr: true, children: "2025-2026" }),
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { ltr: true, children: "2025-2026" }),
         "\u060C \u0644\u0623\u0646 \u0644\u0627\u0626\u062D\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { ltr: true, children: "2027" }),
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { ltr: true, children: "2027" }),
         " \u0644\u0645 \u062A\u064F\u0646\u0634\u0631 \u0628\u0639\u062F. \u0648\u0641\u064A \u0627\u0644\u0641\u064A\u0632\u064A\u0627\u0621 \u062A\u0639\u0631\u0636 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u0623\u0642\u0633\u0627\u0645 \u0643\u0644 \u0641\u0635\u0644 \u0644\u0645 \u062A\u064F\u062B\u0628\u062A \u0628\u0639\u062F \u0639\u0644\u064A\u0647\u0627."
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Vo, { label: "\u0642\u0628\u0644 \u0623\u0646 \u062A\u0628\u062F\u0623", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Go, { title: "\u0645\u0627 \u0647\u0630\u0627 \u0627\u0644\u062A\u0637\u0628\u064A\u0642", tone: "note", children: "\u062A\u0637\u0628\u064A\u0642 \u062F\u0631\u0627\u0633\u0629 \u0644\u0644\u0635\u0641 \u0627\u0644\u062A\u0627\u0633\u0639 \u0627\u0644\u0623\u0633\u0627\u0633\u064A: \u062B\u0645\u0627\u0646\u064A \u0648\u0639\u0634\u0631\u0648\u0646 \u0648\u062D\u062F\u0629 \u0641\u064A \u0627\u0644\u0631\u064A\u0627\u0636\u064A\u0627\u062A \u0648\u0627\u0644\u0641\u064A\u0632\u064A\u0627\u0621 \u0648\u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621\u060C \u0643\u0644 \u0648\u062D\u062F\u0629 \u0628\u0645\u0635\u0637\u0644\u062D\u0627\u062A\u0647\u0627 \u0648\u0642\u0648\u0627\u0639\u062F\u0647\u0627 \u0648\u0645\u062B\u0627\u0644 \u0645\u062D\u0644\u0648\u0644 \u062E\u0637\u0648\u0629 \u062E\u0637\u0648\u0629 \u0648\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B. \u0648\u0627\u0644\u0645\u062D\u062A\u0648\u0649 \u064A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633 \u0642\u0628\u0644 \u0623\u0646 \u064A\u0639\u062A\u0645\u062F \u0639\u0644\u064A\u0647 \u0637\u0627\u0644\u0628. \u0648\u0627\u0644\u062A\u0642\u062F\u0651\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0648\u062D\u062F\u0629 \u0644\u0627 \u064A\u064F\u062D\u0641\u0638 \u0628\u0639\u062F \u0625\u0639\u0627\u062F\u0629 \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u0635\u0641\u062D\u0629." }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Jo, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(Vo, { label: "\u0642\u0628\u0644 \u0623\u0646 \u062A\u0628\u062F\u0623", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)(Go, { title: "\u0645\u0627 \u0647\u0630\u0627 \u0627\u0644\u062A\u0637\u0628\u064A\u0642", tone: "note", children: [
+        "\u062A\u0637\u0628\u064A\u0642 \u062F\u0631\u0627\u0633\u0629 \u0644\u0644\u0635\u0641 \u0627\u0644\u062A\u0627\u0633\u0639 \u0627\u0644\u0623\u0633\u0627\u0633\u064A: \u062B\u0645\u0627\u0646\u064A \u0648\u0639\u0634\u0631\u0648\u0646 \u0648\u062D\u062F\u0629 \u0641\u064A \u0627\u0644\u0631\u064A\u0627\u0636\u064A\u0627\u062A \u0648\u0627\u0644\u0641\u064A\u0632\u064A\u0627\u0621 \u0648\u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621\u060C \u0643\u0644 \u0648\u062D\u062F\u0629 \u0628\u0645\u0635\u0637\u0644\u062D\u0627\u062A\u0647\u0627 \u0648\u0642\u0648\u0627\u0639\u062F\u0647\u0627 \u0648\u0645\u062B\u0627\u0644 \u0645\u062D\u0644\u0648\u0644 \u062E\u0637\u0648\u0629 \u062E\u0637\u0648\u0629 \u0648\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B. \u0648\u0627\u0644\u0645\u062D\u062A\u0648\u0649 \u064A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633 \u0642\u0628\u0644 \u0623\u0646 \u064A\u0639\u062A\u0645\u062F \u0639\u0644\u064A\u0647 \u0637\u0627\u0644\u0628. \u0648\u0627\u0644\u0627\u0633\u0645 \u0648\u0627\u0644\u062A\u0642\u062F\u0651\u0645 \u0648\u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062A \u062A\u064F\u062D\u0641\u0638 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632 \u0648\u062D\u062F\u0647\u060C \u0648\u0644\u0643\u0644 \u0637\u0627\u0644\u0628 \u0645\u0644\u0641\u0651\u0647.",
+        !storageWorks() && " \u0648\u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0644\u0627 \u064A\u0633\u0645\u062D \u0628\u0627\u0644\u062D\u0641\u0638 \u0627\u0644\u0622\u0646\u060C \u0641\u064A\u0628\u0642\u0649 \u0627\u0644\u062A\u0642\u062F\u0651\u0645 \u0644\u0647\u0630\u0647 \u0627\u0644\u062C\u0644\u0633\u0629 \u0641\u0642\u0637."
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)(Jo, { children: [
         "\u0627\u0644\u0645\u062D\u062A\u0648\u0649 \u0645\u0628\u0646\u064A \u0639\u0644\u0649 \u0628\u0631\u0646\u0627\u0645\u062C \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062A\u0631\u0628\u0648\u064A \u0644\u0644\u0628\u062D\u0648\u062B \u0648\u0627\u0644\u0625\u0646\u0645\u0627\u0621 \u0644\u0644\u0639\u0627\u0645 \u0627\u0644\u062F\u0631\u0627\u0633\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { ltr: true, children: "2026-2027" }),
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { ltr: true, children: "2026-2027" }),
           "."
         ] })
       ] })
@@ -19257,28 +19667,44 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function SubjectPage({
     subject,
+    student,
     onBack,
-    onOpenUnit
+    onOpenUnit,
+    onMarks,
+    onSwitch
   }) {
+    const id2 = subject.id;
     const ready = subject.units.filter((unit) => unit.ready).length;
     const intro = subject.id === "physics" ? "\u0627\u0644\u0641\u0635\u0648\u0644 \u0627\u0644\u0639\u0634\u0631\u0629 \u0628\u062A\u0631\u062A\u064A\u0628 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629. \u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u062C\u0627\u0647\u0632 \u0644\u062A\u0641\u062A\u062D \u0627\u0644\u062F\u0631\u0633 \u0648\u0627\u0644\u062A\u0645\u0627\u0631\u064A\u0646. \u0648\u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u062A\u0639\u0631\u0636 \u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0635\u0648\u0644 \u0641\u0642\u0637\u060C \u0641\u0623\u0642\u0633\u0627\u0645 \u0643\u0644 \u0641\u0635\u0644 \u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." : subject.id === "chemistry" ? "\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u0633\u062A \u0628\u062A\u0631\u062A\u064A\u0628 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629. \u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062C\u0627\u0647\u0632\u0629 \u0644\u062A\u0641\u062A\u062D \u0627\u0644\u062F\u0631\u0633 \u0648\u0627\u0644\u062A\u0645\u0627\u0631\u064A\u0646. \u0648\u0627\u0644\u0645\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u0648\u0642\u0648\u0641\u0629 \u0641\u064A \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0645\u0633\u062A\u062B\u0646\u0627\u0629 \u0645\u0646 \u0627\u0644\u0645\u062D\u062A\u0648\u0649." : "\u0627\u0644\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u0627\u062B\u0646\u062A\u0627 \u0639\u0634\u0631\u0629 \u0628\u062A\u0631\u062A\u064A\u0628 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629. \u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0627\u0644\u0648\u062D\u062F\u0629 \u0627\u0644\u062C\u0627\u0647\u0632\u0629 \u0644\u062A\u0641\u062A\u062D \u0627\u0644\u062F\u0631\u0633 \u0648\u0627\u0644\u062A\u0645\u0627\u0631\u064A\u0646.";
-    return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(cu, { lang: "ar", dir: "rtl", children: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("div", { className: "app-shell", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: "\u0631\u062C\u0648\u0639 \u0625\u0644\u0649 \u0627\u0644\u0645\u0648\u0627\u062F" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Fo, { title: subject.name, fact: `${subject.count} \xB7 ${ready} \u062C\u0627\u0647\u0632\u0629`, intro }),
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Vo, { label: "\u0627\u0644\u0648\u062D\u062F\u0627\u062A", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(UnitRow, { unit, onOpen: () => onOpenUnit(unit) }, unit.number)) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Vo, { label: "\u0645\u0644\u0627\u062D\u0638\u0629", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Go, { title: "\u0643\u0644 \u0627\u0644\u0648\u062D\u062F\u0627\u062A \u062C\u0627\u0647\u0632\u0629", tone: "note", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(cu, { lang: "ar", dir: "rtl", children: /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(StudentBar, { student, onMarks, onSwitch }),
+      /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: "\u0631\u062C\u0648\u0639 \u0625\u0644\u0649 \u0627\u0644\u0645\u0648\u0627\u062F" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("div", { className: "app-subject-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: monogram[id2] }),
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(Fo, { title: subject.name, fact: `${subject.count} \xB7 ${ready} \u062C\u0627\u0647\u0632\u0629`, intro })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(Vo, { label: "\u0627\u0644\u0648\u062D\u062F\u0627\u062A", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(
+        UnitRow,
+        {
+          unit,
+          solved: student.units[unitKey(subject.id, unit.number)]?.solved.length ?? 0,
+          onOpen: () => onOpenUnit(unit)
+        },
+        unit.number
+      )) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(Vo, { label: "\u0645\u0644\u0627\u062D\u0638\u0629", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)(Go, { title: "\u0643\u0644 \u0627\u0644\u0648\u062D\u062F\u0627\u062A \u062C\u0627\u0647\u0632\u0629", tone: "note", children: [
         "\u0648\u062D\u062F\u0627\u062A \u0647\u0630\u0647 \u0627\u0644\u0645\u0627\u062F\u0629 \u0645\u0643\u062A\u0648\u0628\u0629 \u0643\u0644\u0647\u0627. \u0648\u0634\u0627\u0631\u0629 \xAB\u062E\u0627\u0631\u062C \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629\xBB \u062A\u0639\u0646\u064A \u0623\u0646 \u0627\u0644\u0648\u062D\u062F\u0629 \u0644\u064A\u0633\u062A \u0641\u064A \u0644\u0627\u0626\u062D\u0629 \u0627\u0645\u062A\u062D\u0627\u0646 ",
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { ltr: true, children: "2025-2026" }),
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { ltr: true, children: "2025-2026" }),
         "\u060C \u0648\u0642\u062F \u062A\u062A\u063A\u064A\u0631 \u0641\u064A \u0644\u0627\u0626\u062D\u0629 ",
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { ltr: true, children: "2027" }),
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { ltr: true, children: "2027" }),
           "."
         ] })
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(Jo, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)(Jo, { children: [
         "\u0627\u0644\u062A\u0631\u062A\u064A\u0628 \u0648\u0623\u0631\u0642\u0627\u0645 \u0627\u0644\u062D\u0635\u0635 \u0645\u0646 \u0627\u0644\u0645\u0636\u0627\u0645\u064A\u0646 \u0627\u0644\u062A\u0639\u0644\u064A\u0645\u064A\u0629 \u0644\u0644\u0639\u0627\u0645 \u0627\u0644\u062F\u0631\u0627\u0633\u064A ",
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(F2, { ltr: true, children: "2026-2027" }),
+        /* @__PURE__ */ (0, import_jsx_runtime57.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(F2, { ltr: true, children: "2026-2027" }),
           "."
         ] }),
         " \u0627\u0644\u0648\u062D\u062F\u0627\u062A \u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633 \u0642\u0628\u0644 \u0623\u0646 \u064A\u0639\u062A\u0645\u062F\u0647\u0627 \u0637\u0627\u0644\u0628."
@@ -19286,18 +19712,79 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ] }) });
   }
   function App() {
-    const [view, setView] = (0, import_react31.useState)(initialView);
+    const [store, setStore] = (0, import_react32.useState)(() => {
+      const loaded = loadStore();
+      if (!storageWorks() && loaded.students.length === 0) return addStudent(emptyStore(), "\u0632\u0627\u0626\u0631");
+      return loaded;
+    });
+    const [view, setView] = (0, import_react32.useState)(initialView);
+    const student = activeStudent(store);
+    const commit = (next) => {
+      setStore(next);
+      saveStore(next);
+    };
+    const openUnit = (id2, number) => {
+      setView({ kind: "unit", id: id2, number });
+      if (student) commit(markOpened(store, student.id, unitKey(id2, number)));
+    };
+    if (!student) {
+      return /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(
+        NameScreen,
+        {
+          onStart: (name) => {
+            const next = addStudent(store.students.length ? store : emptyStore(), name);
+            commit(next);
+          }
+        }
+      );
+    }
+    const bar = { onMarks: () => setView({ kind: "marks" }), onSwitch: () => setView({ kind: "students" }) };
+    if (view.kind === "students") {
+      return /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(
+        StudentsScreen,
+        {
+          store,
+          onSwitch: (id2) => {
+            commit(switchStudent(store, id2));
+            setView({ kind: "home" });
+          },
+          onAdd: (name) => {
+            commit(addStudent(store, name));
+            setView({ kind: "home" });
+          },
+          onRemove: (id2) => commit(removeStudent(store, id2)),
+          onBack: () => setView({ kind: "home" })
+        }
+      );
+    }
+    if (view.kind === "marks") {
+      return /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(
+        MarksScreen,
+        {
+          student,
+          plan: marksPlan,
+          onOpenUnit: (subjectId, number) => openUnit(subjectId, number),
+          onBack: () => setView({ kind: "home" })
+        }
+      );
+    }
     if (view.kind === "unit") {
       const lesson = lessonsBySubject[view.id][view.number];
       const order = orderBySubject[view.id];
       const position = order.indexOf(view.number);
       const nextNumber = position >= 0 && position + 1 < order.length ? order[position + 1] : void 0;
-      return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(
+      const key = unitKey(view.id, view.number);
+      return /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(
         LessonPage,
         {
           lesson,
+          subjectId: view.id,
+          solved: student.units[key]?.solved ?? [],
+          onSolve: (n) => commit(markSolved(store, student.id, key, n)),
+          saved: storageWorks(),
+          studentBar: /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch }),
           onBack: () => setView({ kind: "subject", id: view.id }),
-          onNext: nextNumber ? () => setView({ kind: "unit", id: view.id, number: nextNumber }) : void 0,
+          onNext: nextNumber ? () => openUnit(view.id, nextNumber) : void 0,
           nextLabel: nextNumber ? lessonsBySubject[view.id][nextNumber].title : void 0
         },
         `${view.id}-${view.number}`
@@ -19305,23 +19792,37 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     if (view.kind === "subject") {
       const subject = subjects.find((entry) => entry.id === view.id) ?? subjects[0];
-      return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(
         SubjectPage,
         {
           subject,
+          student,
           onBack: () => setView({ kind: "home" }),
           onOpenUnit: (unit) => {
-            if (unit.ready) setView({ kind: "unit", id: view.id, number: unit.number });
-          }
+            if (unit.ready) openUnit(view.id, unit.number);
+          },
+          onMarks: bar.onMarks,
+          onSwitch: bar.onSwitch
         }
       );
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Home, { onOpenSubject: (id2) => setView({ kind: "subject", id: id2 }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(
+      Home,
+      {
+        student,
+        onOpenSubject: (id2) => setView({ kind: "subject", id: id2 }),
+        onOpenUnit: (id2, unit) => {
+          if (unit.ready) openUnit(id2, unit.number);
+        },
+        onMarks: bar.onMarks,
+        onSwitch: bar.onSwitch
+      }
+    );
   }
 
   // src/main.tsx
-  var import_jsx_runtime57 = __toESM(require_jsx_runtime());
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime57.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(App, {}) }));
+  var import_jsx_runtime58 = __toESM(require_jsx_runtime());
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime58.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(App, {}) }));
 })();
 /*! Bundled license information:
 
