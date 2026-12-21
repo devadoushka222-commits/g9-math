@@ -15052,11 +15052,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
         "\u0647\u0630\u0627 \u0627\u0644\u062E\u0627\u0631\u062C \u0627\u0644\u062B\u0627\u0628\u062A \u0647\u0648 \u0645\u0639\u0627\u0645\u0644 \u0627\u0644\u062A\u0646\u0627\u0633\u0628 ",
         /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "k" }),
-        "\u060C \u0648\u062A\u0643\u062A\u0628 \u0627\u0644\u0639\u0644\u0627\u0642\u0629 \u0639\u0644\u0649 \u0627\u0644\u0634\u0643\u0644 ",
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(F2, { children: "y = kx" }),
-          "."
-        ] })
+        "\u060C \u0648\u0647\u0648 \u0646\u0641\u0633\u0647 \u0641\u064A \u0643\u0644 \u0639\u0645\u0648\u062F\u060C \u0648\u0645\u0646\u0647 \u0646\u0643\u062A\u0628 \u0627\u0644\u0639\u0644\u0627\u0642\u0629 \u0628\u064A\u0646 \u0627\u0644\u0645\u0642\u062F\u0627\u0631\u064A\u0646."
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
         "\u0641\u064A \u0627\u0644\u0645\u0639\u0644\u0645\u060C \u062A\u0645\u062B\u064A\u0644 ",
