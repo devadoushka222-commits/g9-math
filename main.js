@@ -12584,6 +12584,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     progressNote: "\u0641\u062A\u062D\u062A {opened} \u0648\u062D\u062F\u0629 \u0648\u062D\u0644\u0651\u064A\u062A {solved} \u062A\u0645\u0631\u064A\u0646\u0627\u064B.",
     progressNoteSaved: " \u062A\u0642\u062F\u0651\u0645\u0643 \u0645\u062D\u0641\u0648\u0638 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632\u060C \u0648\u062A\u0631\u062C\u0639 \u062A\u0643\u0645\u0644 \u0645\u0646 \u062D\u064A\u062B \u062A\u0648\u0642\u0641\u062A.",
     progressNoteSession: " \u0648\u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0644\u0627 \u064A\u0633\u0645\u062D \u0628\u0627\u0644\u062D\u0641\u0638\u060C \u0641\u064A\u0628\u0642\u0649 \u0627\u0644\u062A\u0642\u062F\u0651\u0645 \u0644\u0647\u0630\u0647 \u0627\u0644\u062C\u0644\u0633\u0629 \u0641\u0642\u0637.",
+    chooseSubject: "\u0627\u062E\u062A\u0631 \u0627\u0644\u0645\u0627\u062F\u0629",
     groupSubjects: "\u0627\u0644\u0645\u0648\u0627\u062F",
     subjectAll: "\u0643\u0644 \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644",
     subjectMeta: "{units} \u0648\u062D\u062F\u0629 \xB7 {ready} \u062C\u0627\u0647\u0632\u0629",
@@ -12773,6 +12774,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     progressNote: "Unit\xE9s ouvertes : {opened} \xB7 exercices faits : {solved}.",
     progressNoteSaved: " Votre progression est enregistr\xE9e sur cet appareil ; vous reprenez o\xF9 vous vous \xEAtes arr\xEAt\xE9.",
     progressNoteSession: " Ce navigateur n\u2019autorise pas l\u2019enregistrement : la progression ne dure que cette s\xE9ance.",
+    chooseSubject: "Choisissez une mati\xE8re",
     groupSubjects: "Mati\xE8res",
     subjectAll: "Tout voir",
     subjectMeta: "{units} unit\xE9s \xB7 {ready} pr\xEAtes",
@@ -12961,6 +12963,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     progressNote: "Units opened: {opened} \xB7 exercises done: {solved}.",
     progressNoteSaved: " Your progress is saved on this device; you carry on where you stopped.",
     progressNoteSession: " This browser does not allow saving, so progress lasts only for this session.",
+    chooseSubject: "Choose a subject",
     groupSubjects: "Subjects",
     subjectAll: "All details",
     subjectMeta: "{units} units \xB7 {ready} ready",
@@ -13815,13 +13818,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ] });
   }
   function NameScreen({ onStart }) {
-    const { t, lang, dir } = useI18n();
+    const { t, lang, dir, setLang } = useI18n();
     const [name, setName] = (0, import_react33.useState)("");
     const ready = name.trim().length > 0;
     const go2 = () => {
       if (ready) onStart(name);
     };
     return /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "app-shell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "app-topline", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(LangSwitch, { lang, onChange: setLang })
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Fo, { title: t("nameTitle"), fact: t("nameFact"), intro: t("nameIntro") }),
       /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(Vo, { label: t("groupName"), heading: true, children: [
         /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", { className: "app-field", children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
@@ -13857,12 +13864,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     onBack,
     onLogout
   }) {
-    const { t, lang, dir } = useI18n();
+    const { t, lang, dir, setLang } = useI18n();
     const [name, setName] = (0, import_react33.useState)("");
     const [confirming, setConfirming] = (0, import_react33.useState)(null);
     const ready = name.trim().length > 0;
     return /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "app-shell", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("back") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "app-topline", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("back") }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(LangSwitch, { lang, onChange: setLang })
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
         Fo,
         {
@@ -13936,10 +13946,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     onOpenUnit,
     onBack
   }) {
-    const { t, lang, dir } = useI18n();
+    const { t, lang, dir, setLang } = useI18n();
     const totals = studentTotals(student);
     return /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "app-shell", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("back") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "app-topline", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("back") }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(LangSwitch, { lang, onChange: setLang })
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
         Fo,
         {
@@ -21822,144 +21835,52 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
   }
-  function SubjectCard({
-    subject,
-    student,
-    onOpenSubject,
-    onOpenUnit
-  }) {
+  function SubjectCard({ subject, onOpen }) {
     const { t, lang } = useI18n();
     const id2 = subject.id;
     const ready = subject.units.filter((unit) => unit.ready).length;
-    return /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("section", { className: "app-subject-card", "data-subject": id2, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("button", { type: "button", className: "app-subject-card-head", onClick: onOpenSubject, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-subject-text", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
-          /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-subject-meta", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: subject.units.length }),
-            " ",
-            t("units"),
-            " \xB7 ",
-            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: ready }),
-            " ",
-            t("ready")
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-subject-go", children: t("subjectAll") })
+    return /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("button", { type: "button", className: "app-subject-card", "data-subject": id2, onClick: onOpen, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-subject-text", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-subject-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: subject.units.length }),
+          " ",
+          t("units"),
+          " \xB7 ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: ready }),
+          " ",
+          t("ready")
+        ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-subject-lessons", children: subject.units.filter((unit) => unit.ready).map((unit) => {
-        const progress = student?.units[unitKey(subject.id, unit.number)];
-        const solved = progress?.solved.length ?? 0;
-        const total = lessonsBySubject[id2][unit.number]?.ar.exercises.length ?? 5;
-        return /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("button", { type: "button", className: "app-lesson", onClick: () => onOpenUnit(unit), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-lesson-n", children: unit.number }),
-          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-lesson-name", children: unitTitle(id2, unit, lang) }),
-          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: solved >= total ? "app-lesson-score is-full" : "app-lesson-score", dir: "ltr", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: solved }),
-            " / ",
-            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: total })
-          ] })
-        ] }, unit.number);
-      }) })
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-subject-chevron", "aria-hidden": "true" })
     ] });
   }
   function Home({
     student,
     onOpenSubject,
-    onOpenUnit,
     onMarks,
     onSwitch,
     onLogout
   }) {
     const { t, lang, dir } = useI18n();
-    const totals = studentTotals(student);
-    const physicsReady = subjects[1].units.filter((unit) => unit.ready).length;
-    const chemistryReady = subjects[2].units.filter((unit) => unit.ready).length;
     const year = "2026-2027";
     return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-shell", children: [
       /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("header", { className: "app-hero", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("header", { className: "app-hero is-compact", children: [
         /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
         /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("p", { className: "app-hero-sub", children: t("heroSub") }),
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("p", { className: "app-hero-intro", children: t("heroIntro") }),
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-hero-stats", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-hero-stat", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: unitCount }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { children: t("units") })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-hero-stat", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: subjects.length }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { children: t("subjects") })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-hero-stat", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: exerciseCount }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { children: t("statExercises") })
-          ] })
-        ] })
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("p", { className: "app-hero-sub", children: t("heroSub") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-progress is-student", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-progress-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-progress-label", children: t("yourProgress") }),
-          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-progress-count", children: t("unitsComplete", { n: totals.finished, m: unitCount }) })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
-          "div",
-          {
-            className: "app-progress-track",
-            role: "progressbar",
-            "aria-valuemin": 0,
-            "aria-valuemax": unitCount,
-            "aria-valuenow": totals.finished,
-            "aria-label": t("unitsComplete", { n: totals.finished, m: unitCount }),
-            children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-progress-fill", style: { width: `${Math.round(totals.finished / unitCount * 100)}%` } })
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("p", { className: "app-progress-note", children: [
-          t("progressNote", { opened: totals.opened, solved: totals.solved }),
-          storageWorks() ? t("progressNoteSaved") : t("progressNoteSession")
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Vo, { label: t("groupSubjects"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("p", { className: "app-choose", children: t("chooseSubject") }),
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
         SubjectCard,
         {
           subject,
-          student,
-          onOpenSubject: () => onOpenSubject(subject.id),
-          onOpenUnit: (unit) => onOpenUnit(subject.id, unit)
+          onOpen: () => onOpenSubject(subject.id)
         },
         subject.id
-      )) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Vo, { label: t("groupContent"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-progress", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-progress-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-progress-label", children: t("unitsReady") }),
-          /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-progress-count", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: readyCount }),
-            " / ",
-            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: unitCount })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
-          "div",
-          {
-            className: "app-progress-track",
-            role: "progressbar",
-            "aria-valuemin": 0,
-            "aria-valuemax": unitCount,
-            "aria-valuenow": readyCount,
-            "aria-label": t("unitsReady"),
-            children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-progress-fill", style: { width: `${Math.round(readyCount / unitCount * 100)}%` } })
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("p", { className: "app-progress-note", children: readyCount === unitCount ? t("readyAll") : chemistryReady > 0 ? t("readyThree") : physicsReady > 0 ? t("readyTwo") : t("readyOne") })
-      ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Vo, { label: t("groupOnPhone"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Go, { title: t("installTitle"), tone: "note", children: t("installBody") }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Vo, { label: t("groupSource"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Go, { title: t("sourceTitle"), tone: "note", children: t("sourceBody", { year, exam: "2025-2026", next: "2027" }) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(Go, { title: t("aboutTitle"), tone: "note", children: [
-        t("aboutBody"),
-        !storageWorks() && t("storageOffNote")
-      ] }) }),
+      )) }),
       /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Jo, { children: t("homeClosing", { year }) })
     ] }) });
   }
@@ -22161,9 +22082,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       {
         student,
         onOpenSubject: (id2) => setView({ kind: "subject", id: id2 }),
-        onOpenUnit: (id2, unit) => {
-          if (unit.ready) openUnit(id2, unit.number);
-        },
         onMarks: bar.onMarks,
         onSwitch: bar.onSwitch,
         onLogout

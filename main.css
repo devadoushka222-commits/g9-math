@@ -6005,4 +6005,110 @@ body {
   direction: ltr;
   unicode-bidi: isolate;
 }
+.app-hero.is-compact {
+  padding-bottom: 0;
+}
+.app-hero.is-compact .app-hero-title {
+  font-size: 27px;
+  line-height: 35px;
+}
+.app-hero.is-compact .app-hero-sub {
+  margin-bottom: 0;
+}
+.app-choose {
+  margin: 24px 0 12px;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0.02em;
+  color: var(--ds-ink-2);
+}
+.app-subject-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.app-subject-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 0;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--ds-hairline);
+  background: var(--ds-raised);
+  box-shadow: 0 1px 2px rgba(20, 33, 61, 0.04);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color 0.12s ease,
+    box-shadow 0.12s ease,
+    transform 0.12s ease;
+}
+.app-subject-card:hover {
+  border-color: var(--ds-ink-2);
+  box-shadow: 0 2px 10px rgba(20, 33, 61, 0.07);
+}
+.app-subject-card:active {
+  transform: scale(0.995);
+}
+.app-subject-card[data-subject=math] {
+  --tint: rgba(28, 110, 84, 0.1);
+  --accent: #1c6e54;
+}
+.app-subject-card[data-subject=physics] {
+  --tint: rgba(47, 75, 143, 0.1);
+  --accent: #2f4b8f;
+}
+.app-subject-card[data-subject=chemistry] {
+  --tint: rgba(162, 102, 26, 0.1);
+  --accent: #a2661a;
+}
+.app-subject-card .app-subject-mark {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: var(--tint, rgba(20, 33, 61, 0.08));
+  color: var(--accent, var(--ds-ink));
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 600;
+}
+.app-subject-card .app-subject-title {
+  font-size: 19px;
+  line-height: 27px;
+  font-weight: 600;
+  color: var(--ds-ink);
+}
+.app-subject-chevron {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-inline-start: 4px;
+  border-top: 2px solid var(--ds-ink-2);
+  border-inline-end: 2px solid var(--ds-ink-2);
+  transform: rotate(45deg);
+  opacity: 0.55;
+}
+[dir=rtl] .app-subject-chevron {
+  transform: rotate(-135deg);
+}
+.app-unit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.app-unit.is-open {
+  border-radius: 14px;
+  border: 1px solid var(--ds-hairline);
+  background: var(--ds-raised);
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.app-unit.is-open:hover {
+  border-color: var(--subj-ink, var(--ds-ink-2));
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
