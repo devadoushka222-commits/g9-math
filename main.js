@@ -17024,6 +17024,37 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     subjectName: "\u0627\u0644\u0631\u064A\u0627\u0636\u064A\u0627\u062A",
     examDuration: "\u0633\u0627\u0639\u062A\u0627\u0646",
     intro: "\u062A\u062A\u0639\u0631\u0641 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0639\u0644\u0649 \u0627\u0644\u0634\u0639\u0627\u0639 \u0648\u0639\u0644\u0649 \u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628\u060C \u0648\u0639\u0644\u0649 \u062A\u0633\u0627\u0648\u064A \u0634\u0639\u0627\u0639\u064A\u0646 \u0648\u0645\u062C\u0645\u0648\u0639\u0647\u0645\u0627\u060C \u0648\u0639\u0644\u0649 \u0625\u062D\u062F\u0627\u062B\u064A\u064A \u0634\u0639\u0627\u0639 \u0641\u064A \u0645\u0639\u0644\u0645. \u0648\u062A\u0646\u062A\u0647\u064A \u0628\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
+    explain: [
+      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+        "\u0627\u0644\u0634\u0639\u0627\u0639 \u0644\u0647 \u0645\u0628\u062F\u0623 \u0648\u0646\u0647\u0627\u064A\u0629\u060C \u0648\u064A\u0648\u0635\u0641 \u0628\u0627\u0644\u0627\u062A\u062C\u0627\u0647 \u0648\u0627\u0644\u062C\u0647\u0629 \u0648\u0627\u0644\u0637\u0648\u0644\u060C \u0648\u0646\u0643\u062A\u0628\u0647 ",
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "AB" }),
+        " \u0645\u0646 ",
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "A" }),
+        " \u0625\u0644\u0649 ",
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "B" }),
+        "."
+      ] }),
+      "\u0634\u0639\u0627\u0639\u0627\u0646 \u0645\u062A\u0633\u0627\u0648\u064A\u0627\u0646 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0644\u0647\u0645\u0627 \u0627\u0644\u0637\u0648\u0644 \u0646\u0641\u0633\u0647 \u0648\u0627\u0644\u0627\u062A\u062C\u0627\u0647 \u0646\u0641\u0633\u0647 \u0648\u0627\u0644\u062C\u0647\u0629 \u0646\u0641\u0633\u0647\u0627\u060C \u0648\u0644\u0648 \u0627\u062E\u062A\u0644\u0641 \u0645\u0648\u0636\u0639\u0647\u0645\u0627 \u0641\u064A \u0627\u0644\u0634\u0643\u0644.",
+      "\u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628 \u062A\u062D\u0648\u064A\u0644 \u064A\u0646\u0642\u0644 \u0643\u0644 \u0646\u0642\u0637\u0629 \u0628\u0627\u0644\u0634\u0639\u0627\u0639 \u0646\u0641\u0633\u0647\u060C \u0641\u0644\u0627 \u064A\u063A\u064A\u0651\u0631 \u0627\u0644\u0623\u0637\u0648\u0627\u0644 \u0648\u0644\u0627 \u0627\u0644\u062A\u0648\u0627\u0632\u064A \u0648\u0644\u0627 \u0627\u0644\u0632\u0648\u0627\u064A\u0627.",
+      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+        "\u0646\u062C\u0645\u0639 \u0634\u0639\u0627\u0639\u064A\u0646 \u0645\u062A\u062A\u0627\u0644\u064A\u064A\u0646 \u0628\u0639\u0644\u0627\u0642\u0629 \u0634\u0627\u0644: ",
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "AB + BC = AC" }),
+        "\u060C \u0641\u062A\u064F\u062D\u0630\u0641 \u0627\u0644\u0646\u0642\u0637\u0629 \u0627\u0644\u0645\u0634\u062A\u0631\u0643\u0629."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+        "\u0641\u064A \u0645\u0639\u0644\u0645\u060C \u0625\u062D\u062F\u0627\u062B\u064A\u0627 \u0627\u0644\u0634\u0639\u0627\u0639 ",
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "AB" }),
+        " \u0647\u0645\u0627 ",
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "(x_B \u2212 x_A ; y_B \u2212 y_A)" }),
+        "\u060C \u0648\u0635\u0648\u0631\u0629 ",
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "M(x ; y)" }),
+        " \u0628\u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628 \u0627\u0644\u0630\u064A \u0634\u0639\u0627\u0639\u0647 ",
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "u(a ; b)" }),
+        " \u0647\u064A ",
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "M\u2032(x + a ; y + b)" }),
+        "."
+      ] })
+    ],
     terms: [
       { name: "\u0627\u0644\u0634\u0639\u0627\u0639", sym: "AB", def: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
         "\u0627\u0644\u0645\u064F\u062A\u062C\u0647 \u0627\u0644\u0630\u064A \u0645\u0628\u062F\u0624\u0647 ",
@@ -17079,6 +17110,26 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "AB(x_B \u2212 x_A ; y_B \u2212 y_A)" })
       ] }) }
     ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+        "\u064A\u062E\u0644\u0637 \u0628\u064A\u0646 \u0627\u0644\u0634\u0639\u0627\u0639 \u0648\u0627\u0644\u0642\u0637\u0639\u0629 \u0641\u064A\u0638\u0646 \u0623\u0646 ",
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "AB" }),
+        " \u0648 ",
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "BA" }),
+        " \u0634\u0639\u0627\u0639 \u0648\u0627\u062D\u062F\u060C \u0623\u0648 \u064A\u0637\u0631\u062D \u0627\u0644\u0625\u062D\u062F\u0627\u062B\u064A\u064A\u0646 \u0628\u062F\u0644 \u0623\u0646 \u064A\u062C\u0645\u0639\u0647\u0627 \u0639\u0646\u062F \u062D\u0633\u0627\u0628 \u0635\u0648\u0631\u0629 \u0646\u0642\u0637\u0629\u060C \u0623\u0648 \u064A\u0643\u062A\u0628 \u0625\u062D\u062F\u0627\u062B\u064A\u064A \u0627\u0644\u0634\u0639\u0627\u0639 \u0645\u0639\u0643\u0648\u0633\u064A\u0646 ",
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "(x_A \u2212 x_B ; y_A \u2212 y_B)" }),
+        "."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+        "\u0644\u0644\u0634\u0639\u0627\u0639 \u062C\u0647\u0629: ",
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "AB \u2260 BA" }),
+        "\u060C \u0648\u0645\u0639\u0627\u0643\u0633\u0647 ",
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "BA" }),
+        ". \u0648\u0625\u062D\u062F\u0627\u062B\u064A\u0627 \u0627\u0644\u0634\u0639\u0627\u0639 \u0647\u0645\u0627 \u0646\u0647\u0627\u064A\u0629 \u0646\u0627\u0642\u0635 \u0645\u0628\u062F\u0623\u060C \u0623\u0645\u0627 \u0635\u0648\u0631\u0629 \u0646\u0642\u0637\u0629 \u0628\u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628 \u0641\u062A\u064F\u062D\u0633\u0628 \u0628\u0627\u0644\u062C\u0645\u0639: ",
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "M\u2032(x + a ; y + b)" }),
+        "."
+      ] })
+    },
     rules: [
       /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(import_jsx_runtime40.Fragment, { children: "\u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628 \u064A\u062D\u0641\u0638 \u0627\u0644\u0623\u0637\u0648\u0627\u0644 \u0648\u0627\u0644\u062A\u0648\u0627\u0632\u064A \u0648\u0627\u0644\u0632\u0648\u0627\u064A\u0627\u060C \u0648\u064A\u062D\u0648\u0651\u0644 \u0645\u0633\u062A\u0642\u064A\u0645\u0627\u064B \u0625\u0644\u0649 \u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0648\u0627\u0632\u064A\u0647." }),
       /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
@@ -17288,7 +17339,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(F2, { children: "[CD]" }),
           " \u0645\u062A\u0648\u0627\u0632\u064A\u0627\u0646 \u0648\u0645\u062A\u0633\u0627\u0648\u064A\u0627\u0646."
         ] }),
-        accept: ["\u0645\u062A\u0648\u0627\u0632\u064A \u0623\u0636\u0644\u0627\u0639", "\u0645\u062A\u0648\u0627\u0632\u064A \u0627\u0636\u0644\u0627\u0639", "\u0645\u062A\u0648\u0627\u0632\u064A \u0627\u0644\u0627\u0636\u0644\u0627\u0639", "parallelogramme"]
+        accept: ["\u0645\u062A\u0648\u0627\u0632\u064A \u0623\u0636\u0644\u0627\u0639", "\u0645\u062A\u0648\u0627\u0632\u064A \u0627\u0636\u0644\u0627\u0639", "\u0645\u062A\u0648\u0627\u0632\u064A \u0627\u0644\u0627\u0636\u0644\u0627\u0639", "parallelogramme", "parall\xE9logramme", "parallelogram"]
       },
       {
         n: 5,
@@ -26530,6 +26581,656 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     examLead: /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(import_jsx_runtime76.Fragment, { children: "The ninth unit is not in the intermediate certificate exam list, according to the last official published list." })
   };
 
+  // src/units/m10.fr.tsx
+  var import_jsx_runtime77 = __toESM(require_jsx_runtime());
+  var m10fr = {
+    title: "Translations et vecteurs",
+    fact: "Math\xE9matiques \xB7 Unit\xE9 10 \xB7 Translations et vecteurs",
+    intro: "Cette unit\xE9 pr\xE9sente le vecteur et la translation, l\u2019\xE9galit\xE9 de deux vecteurs et leur somme, ainsi que les coordonn\xE9es d\u2019un vecteur dans un rep\xE8re. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "Un vecteur a une origine et une extr\xE9mit\xE9, et il est d\xE9crit par sa direction, son sens et sa longueur : on l\u2019\xE9crit AB, de A vers B.",
+      "Deux vecteurs sont \xE9gaux s\u2019ils ont la m\xEAme longueur, la m\xEAme direction et le m\xEAme sens, m\xEAme s\u2019ils sont plac\xE9s ailleurs sur la figure.",
+      "Une translation est un d\xE9placement qui envoie chaque point par le m\xEAme vecteur : elle conserve les longueurs, le parall\xE9lisme et les angles.",
+      "On additionne deux vecteurs qui se suivent avec la relation de Chasles : AB + BC = AC, o\xF9 le point interm\xE9diaire dispara\xEEt.",
+      "Dans un rep\xE8re, les coordonn\xE9es du vecteur AB sont (x_B \u2212 x_A ; y_B \u2212 y_A), et l\u2019image de M(x ; y) par la translation de vecteur u(a ; b) est M\u2032(x + a ; y + b)."
+    ],
+    terms: [
+      { name: "Vecteur", sym: "AB", def: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+        "Objet d\xE9fini par une origine ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "A" }),
+        " et une extr\xE9mit\xE9 ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "B" }),
+        ", avec une direction, un sens et une longueur."
+      ] }) },
+      { name: "Longueur d\u2019un vecteur", sym: "AB", def: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+        "La distance entre son origine et son extr\xE9mit\xE9, c\u2019est-\xE0-dire la longueur du segment ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "[AB]" }),
+          "."
+        ] })
+      ] }) },
+      { name: "Translation", def: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+        "Transformation qui envoie chaque point ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "M" }),
+        " sur un point ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "M\u2032" }),
+        " tel que ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "MM\u2032 = u" }),
+        ", o\xF9 ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "u" }),
+        " est un vecteur fix\xE9."
+      ] }) },
+      { name: "Vecteur de la translation", sym: "u", def: "Le vecteur qui d\xE9finit la translation : sa direction, son sens et sa longueur." },
+      { name: "\xC9galit\xE9 de deux vecteurs", def: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "AB = CD" }),
+        " lorsque les deux vecteurs ont la m\xEAme longueur, la m\xEAme direction et le m\xEAme sens."
+      ] }) },
+      { name: "Relation de Chasles", def: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+        "Pour trois points ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "A" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "B" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "C" }),
+        " : ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "AB + BC = AC" })
+      ] }) },
+      { name: "Vecteur oppos\xE9", def: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "\u2212AB = BA" }),
+        " : m\xEAme direction et m\xEAme longueur, mais sens contraire."
+      ] }) },
+      { name: "Coordonn\xE9es d\u2019un vecteur", def: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+        "Si ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "A(x_A ; y_A)" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "B(x_B ; y_B)" }),
+        ", alors ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "AB(x_B \u2212 x_A ; y_B \u2212 y_A)" })
+      ] }) }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+        "Confondre un vecteur et un segment et croire que ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "AB" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "BA" }),
+        " sont le m\xEAme vecteur, soustraire les coordonn\xE9es au lieu de les additionner pour l\u2019image d\u2019un point, ou \xE9crire les coordonn\xE9es du vecteur dans l\u2019ordre inverse, ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "(x_A \u2212 x_B ; y_A \u2212 y_B)" }),
+        "."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+        "Un vecteur a un sens : ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "AB \u2260 BA" }),
+        ", et l\u2019oppos\xE9 de ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "AB" }),
+        " est ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "BA" }),
+        ". Les coordonn\xE9es d\u2019un vecteur sont extr\xE9mit\xE9 moins origine, tandis que l\u2019image d\u2019un point par une translation s\u2019obtient en ajoutant : ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "M\u2032(x + a ; y + b)" }),
+        "."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(import_jsx_runtime77.Fragment, { children: "Une translation conserve les longueurs, le parall\xE9lisme et les angles, et transforme une droite en une droite qui lui est parall\xE8le." }),
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+        "Si ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "M\u2032" }),
+        " est l\u2019image de ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "M" }),
+        " par la translation de vecteur ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "u" }),
+        ", alors ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "MM\u2032 = u" }),
+        " ; chaque point a son image par ce m\xEAme vecteur."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "AB = CD" }),
+        " \xE9quivaut \xE0 dire que le quadrilat\xE8re ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "ABDC" }),
+        " est un parall\xE9logramme, donc que ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "[AB]" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "[CD]" }),
+        " sont parall\xE8les et de m\xEAme longueur."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+        "Relation de Chasles : ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "AB + BC = AC" }),
+        ", qui sert \xE0 additionner deux vecteurs qui se suivent."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+        "Les coordonn\xE9es du vecteur ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "AB" }),
+        " sont la diff\xE9rence entre celles de son extr\xE9mit\xE9 et celles de son origine : ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "(x_B \u2212 x_A ; y_B \u2212 y_A)" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+        "L\u2019image du point ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "M(x ; y)" }),
+        " par la translation de vecteur ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "u(a ; b)" }),
+        " est le point ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "M\u2032(x + a ; y + b)" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(import_jsx_runtime77.Fragment, { children: "Une translation ne change pas la direction : l\u2019image d\u2019une droite est une droite parall\xE8le, et l\u2019image d\u2019un segment est un segment de m\xEAme longueur." })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+        "Dans un rep\xE8re, ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "A(1 ; 2)" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "B(4 ; 3)" }),
+          "."
+        ] }),
+        " Soit ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "u = AB" }),
+        ", et ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "M(2 ; 0)" }),
+          "."
+        ] }),
+        " Quelles sont les coordonn\xE9es du vecteur ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "u" }),
+        " ? Quelle est l\u2019image de ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "M" }),
+        " par la translation de vecteur ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "u" }),
+        " ? Et celle de ",
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "A" }),
+        " ?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+          "On calcule les coordonn\xE9es du vecteur : ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "AB(4 \u2212 1 ; 3 \u2212 2) = AB(3 ; 1)" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+          "La translation d\xE9cale donc chaque point de ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "3" }),
+          " en abscisse et de ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "1" }),
+          " en ordonn\xE9e."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+          "L\u2019image de ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "M(2 ; 0)" }),
+          " est ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "M\u2032(2 + 3 ; 0 + 1) = M\u2032(5 ; 1)" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+          "V\xE9rification : ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "MM\u2032(5 \u2212 2 ; 1 \u2212 0) = MM\u2032(3 ; 1)" }),
+          ", qui vaut bien ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "u" }),
+          " : l\u2019image est correcte."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+          "L\u2019image de ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "A" }),
+          " par la m\xEAme translation est le point ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "A\u2032" }),
+          " tel que ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "AA\u2032 = AB" }),
+          " : c\u2019est donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "B" }),
+          " lui-m\xEAme."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+          "Et par la relation de Chasles : ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "AB + BM\u2032 = AM\u2032" }),
+          ", les points v\xE9rifient la m\xEAme somme."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+          "Si ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "C(1 ; 5)" }),
+          ", son image est ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "C\u2032(1 + 3 ; 5 + 1) = C\u2032(4 ; 6)" })
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+          "Si ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "A(2 ; 1)" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "B(5 ; 5)" }),
+          ", quelle est l\u2019abscisse du vecteur ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "AB" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+          "L\u2019abscisse du vecteur est ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "x_B \u2212 x_A" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "AB(5 \u2212 2 ; 5 \u2212 1) = AB(3 ; 4)" }),
+          " : l\u2019abscisse est ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "3" }),
+          " et l\u2019ordonn\xE9e ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "4" }),
+          "."
+        ] }),
+        accept: m10.exercises[0].accept,
+        target: m10.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+          "Le point ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "M(1 ; 2)" }),
+          " et la translation de vecteur ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "u(2 ; 3)" }),
+            "."
+          ] }),
+          " Quelle est l\u2019ordonn\xE9e de l\u2019image de ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "M" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+          "Ajoutez l\u2019ordonn\xE9e ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "2" }),
+          " et l\u2019ordonn\xE9e ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "3" }),
+            "."
+          ] })
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "M\u2032(1 + 2 ; 2 + 3) = M\u2032(3 ; 5)" }),
+          " : l\u2019ordonn\xE9e est ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "5" }),
+          "."
+        ] }),
+        accept: m10.exercises[1].accept,
+        target: m10.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+          "D\u2019apr\xE8s la relation de Chasles, quel vecteur est \xE9gal \xE0 ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "AB + BC" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(import_jsx_runtime77.Fragment, { children: "L\u2019extr\xE9mit\xE9 du premier vecteur est l\u2019origine du second." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "AB + BC = AC" }),
+          ", car les deux points interm\xE9diaires s\u2019annulent."
+        ] }),
+        accept: m10.exercises[2].accept,
+        target: m10.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+          "Si ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "AB = CD" }),
+          ", quelle est la nature du quadrilat\xE8re ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "ABDC" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(import_jsx_runtime77.Fragment, { children: "Deux segments parall\xE8les et de m\xEAme longueur." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+          "Le quadrilat\xE8re ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "ABDC" }),
+          " est un parall\xE9logramme, car ses c\xF4t\xE9s ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "[AB]" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "[CD]" }),
+          " sont parall\xE8les et de m\xEAme longueur."
+        ] }),
+        accept: m10.exercises[3].accept,
+        target: m10.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+          "Quel est le vecteur oppos\xE9 au vecteur ",
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "AB" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(import_jsx_runtime77.Fragment, { children: "Le sens s\u2019inverse, et l\u2019origine devient l\u2019extr\xE9mit\xE9." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "\u2212AB = BA" }),
+          " : m\xEAme direction et m\xEAme longueur, mais sens contraire."
+        ] }),
+        accept: m10.exercises[4].accept,
+        target: m10.exercises[4].target
+      }
+    ],
+    examIncluded: m10.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(import_jsx_runtime77.Fragment, { children: "La dixi\xE8me unit\xE9 ne figure pas dans la liste de l\u2019examen du brevet, d\u2019apr\xE8s la derni\xE8re liste officielle publi\xE9e." })
+  };
+
+  // src/units/m10.en.tsx
+  var import_jsx_runtime78 = __toESM(require_jsx_runtime());
+  var m10en = {
+    title: "Translations and vectors",
+    fact: "Mathematics \xB7 Unit 10 \xB7 Translations and vectors",
+    intro: "This unit covers the vector and the translation, equal vectors and their sum, and the coordinates of a vector in a coordinate plane. It ends with five exercises checked instantly.",
+    explain: [
+      "A vector has a start point and an end point, and it is described by its direction, its sense and its length: we write AB, from A to B.",
+      "Two vectors are equal when they have the same length, the same direction and the same sense, even if they sit elsewhere on the figure.",
+      "A translation moves every point by the same vector, so it keeps lengths, parallel lines and angles unchanged.",
+      "We add two vectors that follow each other with Chasles\u2019 relation: AB + BC = AC, where the middle point disappears.",
+      "In a coordinate plane, the coordinates of the vector AB are (x_B \u2212 x_A ; y_B \u2212 y_A), and the image of M(x ; y) under the translation of vector u(a ; b) is M\u2032(x + a ; y + b)."
+    ],
+    terms: [
+      { name: "Vector", sym: "AB", def: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+        "An object fixed by a start point ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "A" }),
+        " and an end point ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "B" }),
+        ", with a direction, a sense and a length."
+      ] }) },
+      { name: "Length of a vector", sym: "AB", def: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+        "The distance between its start and its end, that is the length of the segment ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "[AB]" }),
+          "."
+        ] })
+      ] }) },
+      { name: "Translation", def: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+        "A transformation that sends every point ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "M" }),
+        " to a point ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "M\u2032" }),
+        " with ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "MM\u2032 = u" }),
+        ", where ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "u" }),
+        " is a fixed vector."
+      ] }) },
+      { name: "Translation vector", sym: "u", def: "The vector that defines the translation: its direction, its sense and its length." },
+      { name: "Equal vectors", def: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "AB = CD" }),
+        " when the two vectors have the same length, the same direction and the same sense."
+      ] }) },
+      { name: "Chasles\u2019 relation", def: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+        "For three points ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "A" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "B" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "C" }),
+        ": ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "AB + BC = AC" })
+      ] }) },
+      { name: "Opposite vector", def: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "\u2212AB = BA" }),
+        ": same direction and same length, but the opposite sense."
+      ] }) },
+      { name: "Coordinates of a vector", def: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+        "If ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "A(x_A ; y_A)" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "B(x_B ; y_B)" }),
+        ", then ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "AB(x_B \u2212 x_A ; y_B \u2212 y_A)" })
+      ] }) }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+        "Mixing up a vector and a segment and thinking ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "AB" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "BA" }),
+        " are the same vector, subtracting the coordinates instead of adding them when finding the image of a point, or writing the vector\u2019s coordinates the other way round, ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "(x_A \u2212 x_B ; y_A \u2212 y_B)" }),
+        "."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+        "A vector has a sense: ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "AB \u2260 BA" }),
+        ", and the opposite of ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "AB" }),
+        " is ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "BA" }),
+        ". A vector\u2019s coordinates are end minus start, while the image of a point under a translation is found by adding: ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "M\u2032(x + a ; y + b)" }),
+        "."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(import_jsx_runtime78.Fragment, { children: "A translation keeps lengths, parallel lines and angles, and turns a line into a line parallel to it." }),
+      /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+        "If ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "M\u2032" }),
+        " is the image of ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "M" }),
+        " under the translation of vector ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "u" }),
+        ", then ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "MM\u2032 = u" }),
+        "; every point takes its image under that same vector."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "AB = CD" }),
+        " means the quadrilateral ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "ABDC" }),
+        " is a parallelogram, so ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "[AB]" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "[CD]" }),
+        " are parallel and of equal length."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+        "Chasles\u2019 relation: ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "AB + BC = AC" }),
+        ", used to add two vectors that follow each other."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+        "The coordinates of the vector ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "AB" }),
+        " are the end coordinates minus the start coordinates: ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "(x_B \u2212 x_A ; y_B \u2212 y_A)" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+        "The image of the point ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "M(x ; y)" }),
+        " under the translation of vector ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "u(a ; b)" }),
+        " is the point ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "M\u2032(x + a ; y + b)" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(import_jsx_runtime78.Fragment, { children: "A translation does not change direction: the image of a line is a parallel line, and the image of a segment is a segment of the same length." })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+        "In a coordinate plane, ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "A(1 ; 2)" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "B(4 ; 3)" }),
+          "."
+        ] }),
+        " Let ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "u = AB" }),
+        ", and ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "M(2 ; 0)" }),
+          "."
+        ] }),
+        " What are the coordinates of the vector ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "u" }),
+        "? What is the image of ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "M" }),
+        " under the translation of vector ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "u" }),
+        "? And the image of ",
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "A" }),
+        "?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+          "Work out the coordinates of the vector: ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "AB(4 \u2212 1 ; 3 \u2212 2) = AB(3 ; 1)" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+          "So the translation moves every point ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "3" }),
+          " across and ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "1" }),
+          " up."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+          "The image of ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "M(2 ; 0)" }),
+          " is ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "M\u2032(2 + 3 ; 0 + 1) = M\u2032(5 ; 1)" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+          "Check: ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "MM\u2032(5 \u2212 2 ; 1 \u2212 0) = MM\u2032(3 ; 1)" }),
+          ", which is ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "u" }),
+          ", so the image is right."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+          "The image of ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "A" }),
+          " under the same translation is the point ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "A\u2032" }),
+          " with ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "AA\u2032 = AB" }),
+          ", so it is ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "B" }),
+          " itself."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+          "And by Chasles\u2019 relation: ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "AB + BM\u2032 = AM\u2032" }),
+          ", so the points satisfy the same sum."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+          "If ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "C(1 ; 5)" }),
+          ", its image is ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "C\u2032(1 + 3 ; 5 + 1) = C\u2032(4 ; 6)" })
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+          "If ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "A(2 ; 1)" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "B(5 ; 5)" }),
+          ", what is the x-coordinate of the vector ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "AB" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+          "The x-coordinate of the vector is ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "x_B \u2212 x_A" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "AB(5 \u2212 2 ; 5 \u2212 1) = AB(3 ; 4)" }),
+          ", so the x-coordinate is ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "3" }),
+          " and the y-coordinate ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "4" }),
+          "."
+        ] }),
+        accept: m10.exercises[0].accept,
+        target: m10.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+          "The point ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "M(1 ; 2)" }),
+          " and the translation of vector ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "u(2 ; 3)" }),
+            "."
+          ] }),
+          " What is the y-coordinate of the image of ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "M" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+          "Add the y-coordinate ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "2" }),
+          " and the y-coordinate ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "3" }),
+            "."
+          ] })
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "M\u2032(1 + 2 ; 2 + 3) = M\u2032(3 ; 5)" }),
+          ", so the y-coordinate is ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "5" }),
+          "."
+        ] }),
+        accept: m10.exercises[1].accept,
+        target: m10.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+          "By Chasles\u2019 relation, which vector equals ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "AB + BC" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(import_jsx_runtime78.Fragment, { children: "The end of the first vector is the start of the second." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "AB + BC = AC" }),
+          ", because the two middle points cancel out."
+        ] }),
+        accept: m10.exercises[2].accept,
+        target: m10.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+          "If ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "AB = CD" }),
+          ", what kind of quadrilateral is ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "ABDC" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(import_jsx_runtime78.Fragment, { children: "Two segments that are parallel and of equal length." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+          "The quadrilateral ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "ABDC" }),
+          " is a parallelogram, because its sides ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "[AB]" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "[CD]" }),
+          " are parallel and of equal length."
+        ] }),
+        accept: m10.exercises[3].accept,
+        target: m10.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+          "Which vector is the opposite of the vector ",
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "AB" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(import_jsx_runtime78.Fragment, { children: "The sense reverses, and the start becomes the end." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(F2, { children: "\u2212AB = BA" }),
+          ": same direction and same length, but the opposite sense."
+        ] }),
+        accept: m10.exercises[4].accept,
+        target: m10.exercises[4].target
+      }
+    ],
+    examIncluded: m10.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(import_jsx_runtime78.Fragment, { children: "The tenth unit is not in the intermediate certificate exam list, according to the last official published list." })
+  };
+
   // src/units/maths-translations.ts
   var mathsTranslations = {
     "1": { fr: m1fr, en: m1en },
@@ -26540,11 +27241,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     "6": { fr: m6fr, en: m6en },
     "7": { fr: m7fr, en: m7en },
     "8": { fr: m8fr, en: m8en },
-    "9": { fr: m9fr, en: m9en }
+    "9": { fr: m9fr, en: m9en },
+    "10": { fr: m10fr, en: m10en }
   };
 
   // src/App.tsx
-  var import_jsx_runtime77 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime79 = __toESM(require_jsx_runtime());
   function localize(ar3, translated) {
     return { ar: ar3, fr: translated?.fr, en: translated?.en };
   }
@@ -26642,52 +27344,52 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const { t, lang } = useI18n();
     const name = unitTitle(subjectId, unit, lang);
     const showOriginal = unit.original.trim() !== name.trim();
-    const body = /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("span", { className: "app-unit-number", children: unit.number }),
-      /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("div", { className: "app-unit-body", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("div", { className: "app-unit-name", children: name }),
-        showOriginal && /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("bdi", { children: unit.original }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("div", { className: "app-unit-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("span", { className: "app-hours", children: [
+    const body = /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("span", { className: "app-unit-number", children: unit.number }),
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { className: "app-unit-body", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("div", { className: "app-unit-name", children: name }),
+        showOriginal && /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("bdi", { children: unit.original }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { className: "app-unit-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("span", { className: "app-hours", children: [
             t("hours"),
             " ",
-            /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("bdi", { dir: "ltr", children: unit.hours })
+            /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("bdi", { dir: "ltr", children: unit.hours })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
-          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
-          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: solved }),
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
+          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: solved }),
             " / ",
-            /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "5" })
+            /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "5" })
           ] })
         ] }),
-        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("p", { className: "app-unit-note", children: unit.note })
+        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("p", { className: "app-unit-note", children: unit.note })
       ] })
     ] });
     if (!unit.ready) {
-      return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("div", { className: "app-unit is-todo", children: body });
+      return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("div", { className: "app-unit is-todo", children: body });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
+    return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
   }
   function SubjectCard({ subject, onOpen }) {
     const { t, lang } = useI18n();
     const id2 = subject.id;
     const ready = subject.units.filter((unit) => unit.ready).length;
-    return /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("button", { type: "button", className: "app-subject-card", "data-subject": id2, onClick: onOpen, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-      /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("span", { className: "app-subject-text", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
-        /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("span", { className: "app-subject-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: subject.units.length }),
+    return /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("button", { type: "button", className: "app-subject-card", "data-subject": id2, onClick: onOpen, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("span", { className: "app-subject-text", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("span", { className: "app-subject-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: subject.units.length }),
           " ",
           t("units"),
           " \xB7 ",
-          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: ready }),
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: ready }),
           " ",
           t("ready")
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("span", { className: "app-subject-chevron", "aria-hidden": "true" })
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("span", { className: "app-subject-chevron", "aria-hidden": "true" })
     ] });
   }
   function Home({
@@ -26699,15 +27401,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }) {
     const { t, lang, dir } = useI18n();
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("div", { className: "app-shell", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("header", { className: "app-hero is-compact", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
-        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
-        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("p", { className: "app-hero-sub", children: t("heroSub") })
+    return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { className: "app-shell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("header", { className: "app-hero is-compact", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("p", { className: "app-hero-sub", children: t("heroSub") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("p", { className: "app-choose", children: t("chooseSubject") }),
-      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("p", { className: "app-choose", children: t("chooseSubject") }),
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
         SubjectCard,
         {
           subject,
@@ -26715,7 +27417,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         subject.id
       )) }),
-      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(Jo, { children: t("homeClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Jo, { children: t("homeClosing", { year }) })
     ] }) });
   }
   function SubjectPage({
@@ -26732,12 +27434,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const ready = subject.units.filter((unit) => unit.ready).length;
     const intro = id2 === "physics" ? t("introPhysics") : id2 === "chemistry" ? t("introChemistry") : t("introMath");
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("div", { className: "app-subject-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { className: "app-subject-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
           Fo,
           {
             title: subjectTitle(id2, t),
@@ -26746,7 +27448,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(Vo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Vo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
         UnitRow,
         {
           subjectId: id2,
@@ -26756,8 +27458,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         unit.number
       )) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(Go, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(Jo, { children: t("subjectClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Go, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Jo, { children: t("subjectClosing", { year }) })
     ] }) });
   }
   var LANG_KEY = "g9.lang.v1";
@@ -26784,7 +27486,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       document.documentElement.lang = lang;
       document.documentElement.dir = dirOf(lang);
     }, [lang]);
-    return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
   }
   function AppShell({
     student: account,
@@ -26828,7 +27530,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (student) commit(markOpened(store, student.id, unitKey(id2, number)));
     };
     if (!student) {
-      return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
         NameScreen,
         {
           onStart: (name) => {
@@ -26840,7 +27542,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     const bar = { onMarks: () => setView({ kind: "marks" }), onSwitch: () => setView({ kind: "students" }), onLogout };
     if (view.kind === "students") {
-      return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
         StudentsScreen,
         {
           store,
@@ -26859,7 +27561,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       );
     }
     if (view.kind === "marks") {
-      return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
         MarksScreen,
         {
           student,
@@ -26877,7 +27579,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const nextNumber = position >= 0 && position + 1 < order.length ? order[position + 1] : void 0;
       const nextLocalized = nextNumber ? lessonsBySubject[view.id][nextNumber] : void 0;
       const key = unitKey(view.id, view.number);
-      return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
         LessonPage,
         {
           lesson: picked.lesson,
@@ -26886,7 +27588,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           solved: student.units[key]?.solved ?? [],
           onSolve: (n) => commit(markSolved(store, student.id, key, n)),
           saved: storageWorks(),
-          studentBar: /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
+          studentBar: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
           onBack: () => setView({ kind: "subject", id: view.id }),
           onNext: nextNumber ? () => openUnit(view.id, nextNumber) : void 0,
           nextLabel: nextLocalized ? pickLesson(nextLocalized, lang).lesson.title : void 0
@@ -26896,7 +27598,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     if (view.kind === "subject") {
       const subject = subjects.find((entry) => entry.id === view.id) ?? subjects[0];
-      return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
         SubjectPage,
         {
           subject,
@@ -26911,7 +27613,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
       );
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
       Home,
       {
         student,
@@ -26924,8 +27626,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/main.tsx
-  var import_jsx_runtime78 = __toESM(require_jsx_runtime());
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime78.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(App, {}) }));
+  var import_jsx_runtime80 = __toESM(require_jsx_runtime());
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime80.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(App, {}) }));
 })();
 /*! Bundled license information:
 
