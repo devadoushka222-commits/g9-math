@@ -746,28 +746,28 @@ body {
 }
 @font-face {
   font-family: GT America;
-  src: url("./fonts/font-3f73a32e31ae.woff2") format("woff2");
+  src: url("./fonts/font-32184a469634.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: GT America;
-  src: url("./fonts/font-418e17ab7bbc.woff2") format("woff2");
+  src: url("./fonts/font-57a819df4570.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: GT America;
-  src: url("./fonts/font-2605cc8e080c.woff2") format("woff2");
+  src: url("./fonts/font-23008020bac1.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: Season Mix;
-  src: url("./fonts/font-4a57ab18d5e2.woff2") format("woff2");
+  src: url("./fonts/font-6cf97cfa2bd1.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -775,7 +775,7 @@ body {
 }
 @font-face {
   font-family: Season Mix;
-  src: url("./fonts/font-18b4446dcb1f.woff2") format("woff2");
+  src: url("./fonts/font-3d9b668c707c.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -783,28 +783,28 @@ body {
 }
 @font-face {
   font-family: Aime;
-  src: url("./fonts/font-580eecf26992.woff2") format("woff2");
+  src: url("./fonts/font-5959e8add8fe.woff2") format("woff2");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: Aime;
-  src: url("./fonts/font-6679e58d2d25.woff2") format("woff2");
+  src: url("./fonts/font-338d15cfce11.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: Aime;
-  src: url("./fonts/font-804fd4de47e3.woff2") format("woff2");
+  src: url("./fonts/font-30f65cda3e52.woff2") format("woff2");
   font-weight: 800;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: KMR Melange Grotesk;
-  src: url("./fonts/font-c159a1e98cae.woff2") format("woff2");
+  src: url("./fonts/font-79206276c721.woff2") format("truetype");
   font-weight: 350;
   font-style: normal;
   font-display: swap;
@@ -812,7 +812,7 @@ body {
 }
 @font-face {
   font-family: KMR Melange Grotesk;
-  src: url("./fonts/font-86595a6699b5.woff2") format("woff2");
+  src: url("./fonts/font-d404215fd60c.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -820,7 +820,7 @@ body {
 }
 @font-face {
   font-family: KMR Melange Grotesk;
-  src: url("./fonts/font-b92ec0b99a6d.woff2") format("woff2");
+  src: url("./fonts/font-f6e6cd65cbdf.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -828,7 +828,7 @@ body {
 }
 @font-face {
   font-family: KMR Melange Grotesk;
-  src: url("./fonts/font-c8c17a5ae1ab.woff2") format("woff2");
+  src: url("./fonts/font-6864caabb855.woff2") format("opentype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -1066,7 +1066,7 @@ body {
 }
 @font-face {
   font-family: Aime;
-  src: url("./fonts/font-7c12d11a3267.woff2") format("woff2");
+  src: url("./fonts/font-ad0d283aa4db.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -5892,5 +5892,63 @@ body {
   color: #7a5a1c;
   font-size: 13px;
   line-height: 21px;
+}
+.app-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(20, 33, 61, 0.06);
+  border: 1px solid rgba(20, 33, 61, 0.1);
+}
+.app-lang-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ds-muted);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  min-width: 34px;
+  text-align: center;
+}
+.app-lang-btn.is-on {
+  background: #ffffff;
+  color: var(--ds-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(20, 33, 61, 0.12);
+}
+.app-lang-btn:hover {
+  color: var(--ds-ink);
+}
+.app-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+[dir=rtl] .app-lang-btn[lang=fr],
+[dir=rtl] .app-lang-btn[lang=en] {
+  direction: ltr;
+}
+@media (max-width: 420px) {
+  .app-student-bar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .app-student-actions {
+    gap: 10px;
+  }
+  .app-lang-btn {
+    padding: 6px 8px;
+    min-width: 30px;
+    font-size: 11px;
+  }
 }
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
