@@ -14328,6 +14328,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     title: "\u0627\u0644\u062A\u0639\u0627\u0628\u064A\u0631 \u0627\u0644\u062C\u0628\u0631\u064A\u0629",
     fact: "\u0631\u064A\u0627\u0636\u064A\u0627\u062A \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 2 \xB7 Expressions alg\xE9briques",
     intro: "\u062A\u062A\u0639\u0631\u0641 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0639\u0644\u0649 \u0643\u062B\u064A\u0631 \u0627\u0644\u062D\u062F\u0648\u062F \u0648\u0639\u0646\u0627\u0635\u0631\u0647\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u0639\u0645\u0644\u064A\u0627\u062A \u0639\u0644\u064A\u0647\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0639\u062F\u062F\u064A\u0629 \u0648\u0627\u0644\u062C\u0630\u0648\u0631\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u062A\u0639\u0627\u0628\u064A\u0631 \u0627\u0644\u0643\u0633\u0631\u064A\u0629 \u0648\u0645\u0639\u0627\u062F\u0644\u0629 \u0645\u0646 \u0627\u0644\u0634\u0643\u0644 (ax+b)/(cx+d)=0. \u0648\u062A\u0646\u062A\u0647\u064A \u0628\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
+    explain: [
+      "\u0643\u062B\u064A\u0631 \u0627\u0644\u062D\u062F\u0648\u062F \u062A\u0639\u0628\u064A\u0631 \u0645\u0646 \u0645\u062C\u0645\u0648\u0639 \u062D\u062F\u0648\u062F\u060C \u0648\u0643\u0644 \u062D\u062F \u0639\u062F\u062F \u0645\u0636\u0631\u0648\u0628 \u0628\u0645\u062C\u0647\u0648\u0644 \u0645\u0631\u0641\u0648\u0639 \u0625\u0644\u0649 \u0623\u0633 \u0637\u0628\u064A\u0639\u064A.",
+      "\u062F\u0631\u062C\u0629 \u0643\u062B\u064A\u0631 \u0627\u0644\u062D\u062F\u0648\u062F \u0647\u064A \u0623\u0643\u0628\u0631 \u0623\u0633 \u0645\u0639\u0627\u0645\u0644\u0647 \u063A\u064A\u0631 \u0645\u0639\u062F\u0648\u0645\u061B \u0641\u0625\u0630\u0627 \u062A\u0644\u0627\u0634\u0649 \u0627\u0644\u062D\u062F \u0627\u0644\u0623\u0639\u0644\u0649 \u0628\u0627\u0644\u062A\u0628\u0633\u064A\u0637\u060C \u062A\u0646\u0632\u0644 \u0627\u0644\u062F\u0631\u062C\u0629.",
+      "\u0646\u062C\u0645\u0639 \u0648\u0646\u0637\u0631\u062D \u0627\u0644\u062D\u062F\u0648\u062F \u0627\u0644\u0645\u062A\u0634\u0627\u0628\u0647\u0629 \u0641\u0642\u0637\u060C \u0648\u0646\u0633\u062A\u0639\u0645\u0644 \u0627\u0644\u0645\u062A\u0637\u0627\u0628\u0642\u0627\u062A \u0627\u0644\u062B\u0644\u0627\u062B \u0644\u0644\u0646\u0634\u0631.",
+      "\u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u0639\u062F\u062F\u064A\u0629 \u0647\u064A \u0646\u0627\u062A\u062C \u0627\u0644\u062A\u0639\u0648\u064A\u0636\u060C \u0648\u062C\u0630\u0631 \u0643\u062B\u064A\u0631 \u0627\u0644\u062D\u062F\u0648\u062F \u0639\u062F\u062F \u064A\u062C\u0639\u0644\u0647 \u064A\u0633\u0627\u0648\u064A \u0635\u0641\u0631\u0627\u064B.",
+      "\u0627\u0644\u062A\u0639\u0628\u064A\u0631 \u0627\u0644\u0643\u0633\u0631\u064A \u0645\u0639\u0631\u0651\u0641 \u0625\u0630\u0627 \u0644\u0645 \u064A\u0643\u0646 \u0627\u0644\u0645\u0642\u0627\u0645 \u0645\u0639\u062F\u0648\u0645\u0627\u064B\u060C \u0648\u0627\u0644\u0643\u0633\u0631 \u064A\u0633\u0627\u0648\u064A \u0635\u0641\u0631\u0627\u064B \u0639\u0646\u062F\u0645\u0627 \u064A\u0633\u0627\u0648\u064A \u0628\u0633\u0637\u0647 \u0635\u0641\u0631\u0627\u064B."
+    ],
     terms: [
       { name: "\u0643\u062B\u064A\u0631 \u0627\u0644\u062D\u062F\u0648\u062F", def: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
         "\u0645\u062C\u0645\u0648\u0639 \u062D\u062F\u0648\u062F \u0645\u0646 \u0627\u0644\u0634\u0643\u0644 ",
@@ -14372,6 +14379,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         def: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_jsx_runtime32.Fragment, { children: "\u062A\u0639\u0628\u064A\u0631 \u0628\u0633\u0637\u0647 \u0648\u0645\u0642\u0627\u0645\u0647 \u0643\u062B\u064A\u0631\u0627 \u062D\u062F\u0648\u062F. \u0648\u0647\u0648 \u0645\u0639\u0631\u0651\u0641 \u0644\u0643\u0644 \u0642\u064A\u0645\u0629 \u0644\u0644\u0645\u062C\u0647\u0648\u0644 \u0644\u0627 \u064A\u064F\u0639\u062F\u0645 \u0639\u0646\u062F\u0647\u0627 \u0627\u0644\u0645\u0642\u0627\u0645." })
       }
     ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        "\u0627\u0644\u062E\u0644\u0637 \u0641\u064A \u0625\u0634\u0627\u0631\u0629 \u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0633\u0627\u0644\u0628 \u0639\u0646\u062F \u0627\u0644\u062A\u0639\u0648\u064A\u0636: \u064A\u062D\u0633\u0628 \u0627\u0644\u0637\u0627\u0644\u0628 ",
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "(\u22122)\xB2" }),
+        " \u0639\u0644\u0649 \u0623\u0646\u0647\u0627 ",
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "\u22124" }),
+        "\u060C \u0648\u064A\u0646\u0633\u0649 \u0642\u0644\u0628 \u0627\u0644\u0625\u0634\u0627\u0631\u0627\u062A \u0639\u0646\u062F \u0627\u0644\u0637\u0631\u062D."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        "\u0636\u0639 \u0627\u0644\u0639\u062F\u062F \u0627\u0644\u0633\u0627\u0644\u0628 \u0628\u064A\u0646 \u0642\u0648\u0633\u064A\u0646: ",
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "(\u22122)\xB2 = 4" }),
+        " \u0648 ",
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: "\u22122\xB2 = \u22124" }),
+        ". \u0648\u0639\u0646\u062F \u0627\u0644\u0637\u0631\u062D\u060C \u0627\u0642\u0644\u0628 \u0625\u0634\u0627\u0631\u0627\u062A \u0643\u0644 \u062D\u062F\u0648\u062F \u0645\u0627 \u0628\u0639\u062F \u0625\u0634\u0627\u0631\u0629 \u0627\u0644\u0637\u0631\u062D \u0642\u0628\u0644 \u0627\u0644\u062C\u0645\u0639."
+      ] })
+    },
     rules: [
       /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
         "\u0643\u062B\u064A\u0631 \u0627\u0644\u062D\u062F\u0648\u062F \u0645\u062C\u0645\u0648\u0639 \u062D\u062F\u0648\u062F \u0645\u0646 \u0627\u0644\u0634\u0643\u0644 ",
@@ -21019,13 +21042,664 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     examLead: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(import_jsx_runtime60.Fragment, { children: "Unit one is on the grade 9 official exam list according to the last published official list." })
   };
 
+  // src/units/m2.fr.tsx
+  var import_jsx_runtime61 = __toESM(require_jsx_runtime());
+  var m2fr = {
+    title: "Expressions alg\xE9briques",
+    fact: "Math\xE9matiques \xB7 Unit\xE9 2 \xB7 Expressions alg\xE9briques",
+    intro: "Cette unit\xE9 pr\xE9sente le polyn\xF4me et ses \xE9l\xE9ments, les op\xE9rations sur les polyn\xF4mes, la valeur num\xE9rique et les racines, puis les expressions fractionnaires et l\u2019\xE9quation (ax+b)/(cx+d)=0. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "Un polyn\xF4me est une somme de termes, chaque terme \xE9tant un nombre multipli\xE9 par l\u2019inconnue \xE9lev\xE9e \xE0 une puissance enti\xE8re naturelle.",
+      "Son degr\xE9 est la plus grande puissance dont le coefficient n\u2019est pas nul ; si le terme de plus haut degr\xE9 dispara\xEEt apr\xE8s simplification, le degr\xE9 baisse.",
+      "On additionne et on soustrait seulement les termes semblables, et on d\xE9veloppe avec les trois identit\xE9s remarquables.",
+      "La valeur num\xE9rique est le r\xE9sultat de la substitution, et une racine est un nombre qui annule le polyn\xF4me.",
+      "Une expression fractionnaire est d\xE9finie lorsque le d\xE9nominateur n\u2019est pas nul, et une fraction est nulle lorsque son num\xE9rateur est nul."
+    ],
+    terms: [
+      { name: "Polyn\xF4me", def: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+        "Une somme de termes de la forme ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "a\xB7x\u207F" }),
+        ", o\xF9 ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "a" }),
+        " est un r\xE9el et ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "n" }),
+        " un entier naturel."
+      ] }) },
+      { name: "Degr\xE9 du polyn\xF4me", def: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+        "La plus grande puissance de l\u2019inconnue dont le coefficient n\u2019est pas nul. Exemple : le degr\xE9 de ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "4x\xB2 \u2212 x \u2212 4" }),
+        " est 2."
+      ] }) },
+      { name: "Coefficient", def: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+        "Le nombre par lequel on multiplie l\u2019inconnue dans un terme. Dans ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "3x\xB2" }),
+        ", le coefficient est 3."
+      ] }) },
+      { name: "Terme constant", def: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+        "Le terme qui ne contient pas l\u2019inconnue. Dans ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "2x\xB2 \u2212 3x + 1" }),
+        ", le terme constant est 1."
+      ] }) },
+      { name: "Valeur num\xE9rique", def: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+        "Le r\xE9sultat obtenu lorsqu\u2019on remplace l\u2019inconnue par un nombre donn\xE9. On \xE9crit ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "P(2)" }),
+        " pour la valeur de ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "P" }),
+        " en ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "x = 2" }),
+        "."
+      ] }) },
+      { name: "Racine d\u2019un polyn\xF4me", def: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+        "Le nombre ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "a" }),
+        " tel que ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "P(a) = 0" }),
+        "."
+      ] }) },
+      {
+        name: "Expression fractionnaire et son domaine",
+        def: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(import_jsx_runtime61.Fragment, { children: "Une expression dont le num\xE9rateur et le d\xE9nominateur sont des polyn\xF4mes. Elle est d\xE9finie pour toute valeur de l\u2019inconnue qui n\u2019annule pas le d\xE9nominateur." })
+      }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+        "Se tromper de signe avec un nombre n\xE9gatif : l\u2019\xE9l\xE8ve calcule ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "(\u22122)\xB2" }),
+        " et trouve ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "\u22124" }),
+        ", ou oublie de changer les signes dans une soustraction."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+        "Mettez le nombre n\xE9gatif entre parenth\xE8ses : ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "(\u22122)\xB2 = 4" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "\u22122\xB2 = \u22124" }),
+        ". Dans une soustraction, changez le signe de tous les termes qui suivent le signe moins avant d\u2019additionner."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+        "Un polyn\xF4me est une somme de termes de la forme ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "a\xB7x\u207F" }),
+        ". Son degr\xE9 est la plus grande puissance de l\u2019inconnue dont le coefficient n\u2019est pas nul."
+      ] }),
+      "Pour additionner ou soustraire deux polyn\xF4mes, on regroupe les termes semblables : m\xEAme puissance, on additionne les coefficients et on garde la puissance.",
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+        "Pour d\xE9velopper un produit, on distribue chaque terme sur l\u2019autre. On utilise les identit\xE9s remarquables :",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-formula", children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { ltr: true, children: "(a + b)\xB2 = a\xB2 + 2ab + b\xB2" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-formula", children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { ltr: true, children: "(a \u2212 b)\xB2 = a\xB2 \u2212 2ab + b\xB2" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-formula", children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { ltr: true, children: "(a + b)(a \u2212 b) = a\xB2 \u2212 b\xB2" }) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+        "Pour calculer une valeur num\xE9rique, on remplace l\u2019inconnue par le nombre, en surveillant le signe du nombre n\xE9gatif : ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "(\u22122)\xB2" }),
+        " vaut 4, et ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "\u22122\xB2" }),
+        " vaut \u22124."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+        "Le nombre ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "a" }),
+        " est racine du polyn\xF4me ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "P" }),
+        " si et seulement si ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "P(a) = 0" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+        "Une expression fractionnaire est d\xE9finie lorsque son d\xE9nominateur n\u2019est pas nul. L\u2019\xE9quation ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "(ax+b)/(cx+d) = 0" }),
+        " \xE9quivaut \xE0 ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "ax+b = 0" }),
+        " avec ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "cx+d \u2260 0" }),
+        " : on rejette toute solution qui annule le d\xE9nominateur."
+      ] })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+        "Soit ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "A(x) = (x+3)(x\u22122) \u2212 (x\u22121)\xB2" }),
+        ". D\xE9veloppez et r\xE9duisez ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "A(x)" }),
+        ", puis calculez ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "A(0)" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "A(5)" }),
+        ", puis r\xE9solvez ",
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "A(x) = 0" }),
+        "."
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          "On d\xE9veloppe le premier produit : ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "(x+3)(x\u22122) = x\xB2 \u2212 2x + 3x \u2212 6 = x\xB2 + x \u2212 6" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          "On d\xE9veloppe le carr\xE9 : ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "(x\u22121)\xB2 = x\xB2 \u2212 2x + 1" }),
+          ", car ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "(a\u2212b)\xB2 = a\xB2 \u2212 2ab + b\xB2" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          "On soustrait en surveillant les parenth\xE8ses : ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "A(x) = x\xB2 + x \u2212 6 \u2212 x\xB2 + 2x \u2212 1" }),
+          ". Les deux derniers termes changent de signe."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          "On r\xE9duit : ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "A(x) = 3x \u2212 7" }),
+          ". Les termes en ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "x\xB2" }),
+          " disparaissent, donc le degr\xE9 de ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "A" }),
+          " est 1 et non 2."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          "Valeurs num\xE9riques : ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "A(0) = \u22127" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "A(5) = 15 \u2212 7 = 8" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          "On r\xE9sout ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "A(x) = 0" }),
+          " : soit ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "3x \u2212 7 = 0" }),
+          ", d\u2019o\xF9 ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "x = 7/3" }),
+          ". Ce nombre est la racine de ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "A" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          "Expression fractionnaire : ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "B(x) = (2x\u22126)/(x\u22124)" }),
+          " est d\xE9finie pour ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "x \u2260 4" }),
+          ". Et ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "B(x) = 0" }),
+          " \xE9quivaut \xE0 ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "2x \u2212 6 = 0" }),
+          ", soit ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "x = 3" }),
+          ", solution accept\xE9e car ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "3 \u2260 4" }),
+          "."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "P(x) = (x\xB2\u22121)(x+4) \u2212 x\xB3" }),
+          ". Quel est le degr\xE9 de ce polyn\xF4me ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          "D\xE9veloppez d\u2019abord le produit, puis soustrayez. Regardez ce qui arrive au terme ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "x\xB3" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "(x\xB2\u22121)(x+4) = x\xB3 + 4x\xB2 \u2212 x \u2212 4" }),
+          ". Apr\xE8s soustraction : ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "P(x) = 4x\xB2 \u2212 x \u2212 4" }),
+          " ; le terme ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "x\xB3" }),
+          " a disparu et le degr\xE9 de ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "P" }),
+          " est 2."
+        ] }),
+        accept: m2.exercises[0].accept,
+        target: m2.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "P(x) = 2x\xB2 \u2212 3x + 1" }),
+          ". Calculez la valeur num\xE9rique ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "P(\u22122)" }),
+          "."
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          "Remplacez ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "x" }),
+          " par ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "\u22122" }),
+          " entre parenth\xE8ses, car ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "(\u22122)\xB2 = 4" }),
+          " et non ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "\u22124" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "P(\u22122) = 2(4) \u2212 3(\u22122) + 1 = 8 + 6 + 1 = 15" }),
+          " ; la valeur num\xE9rique est 15."
+        ] }),
+        accept: m2.exercises[1].accept,
+        target: m2.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          "Une des racines du polyn\xF4me ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "P(x) = x\xB2 \u2212 5x + 6" }),
+          " est ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "2" }),
+          ". Quelle est l\u2019autre racine ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          "V\xE9rifiez : ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "P(2) = 4 \u2212 10 + 6 = 0" }),
+          ". Cherchez un nombre dont la somme avec ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "2" }),
+          " vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "5" }),
+          " et le produit vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "6" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "P(x) = (x\u22122)(x\u22123)" }),
+          ", donc l\u2019autre racine est ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "3" }),
+          ". V\xE9rification : ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "P(3) = 9 \u2212 15 + 6 = 0" }),
+          ", la racine est bonne."
+        ] }),
+        accept: m2.exercises[2].accept,
+        target: m2.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "(2x\u22128)/(x\u22121) = 0" }),
+          ". R\xE9solvez cette \xE9quation."
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(import_jsx_runtime61.Fragment, { children: "Une fraction est nulle lorsque son num\xE9rateur est nul, \xE0 condition que le d\xE9nominateur ne le soit pas." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "2x \u2212 8 = 0" }),
+          ", donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "x = 4" }),
+          ". On v\xE9rifie le d\xE9nominateur : ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "4 \u2212 1 = 3 \u2260 0" }),
+          ", la solution est accept\xE9e."
+        ] }),
+        accept: m2.exercises[3].accept,
+        target: m2.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "(x+4)\xB2 \u2212 (x\u22121)(x+2)" }),
+          ". D\xE9veloppez cette expression puis r\xE9duisez-la."
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          "Utilisez ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "(a+b)\xB2 = a\xB2 + 2ab + b\xB2" }),
+          " pour le premier terme, distribuez dans le second, puis soustrayez en changeant les signes."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "(x+4)\xB2 = x\xB2 + 8x + 16" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "(x\u22121)(x+2) = x\xB2 + x \u2212 2" }),
+          ". En soustrayant : ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "x\xB2 + 8x + 16 \u2212 x\xB2 \u2212 x + 2 = 7x + 18" }),
+          ", une expression du premier degr\xE9."
+        ] }),
+        accept: m2.exercises[4].accept,
+        target: m2.exercises[4].target,
+        closeMessage: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+          "Les termes en ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "x\xB2" }),
+          " disparaissent. Regroupez les termes semblables : ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "8x \u2212 x" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "16 + 2" }),
+          "."
+        ] })
+      }
+    ],
+    examIncluded: m2.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(import_jsx_runtime61.Fragment, { children: "La deuxi\xE8me unit\xE9 figure au programme de l\u2019examen de la classe de 9e selon la derni\xE8re liste officielle publi\xE9e." })
+  };
+
+  // src/units/m2.en.tsx
+  var import_jsx_runtime62 = __toESM(require_jsx_runtime());
+  var m2en = {
+    title: "Algebraic expressions",
+    fact: "Mathematics \xB7 Unit 2 \xB7 Algebraic expressions",
+    intro: "This unit covers polynomials and their parts, operations on polynomials, numerical value and roots, then fractional expressions and the equation (ax+b)/(cx+d)=0. It ends with five exercises checked instantly.",
+    explain: [
+      "A polynomial is a sum of terms, each term a number multiplied by the unknown raised to a whole-number power.",
+      "Its degree is the highest power whose coefficient is not zero; if the top term disappears after simplifying, the degree drops.",
+      "You add and subtract like terms only, and you expand with the three special identities.",
+      "The numerical value is the result of substituting a number, and a root is a number that makes the polynomial zero.",
+      "A fractional expression is defined when its denominator is not zero, and a fraction is zero when its numerator is zero."
+    ],
+    terms: [
+      { name: "Polynomial", def: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+        "A sum of terms of the form ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "a\xB7x\u207F" }),
+        ", where ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "a" }),
+        " is a real number and ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "n" }),
+        " a natural number."
+      ] }) },
+      { name: "Degree of a polynomial", def: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+        "The highest power of the unknown whose coefficient is not zero. For example, the degree of ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "4x\xB2 \u2212 x \u2212 4" }),
+        " is 2."
+      ] }) },
+      { name: "Coefficient", def: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+        "The number multiplying the unknown in a term. In ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "3x\xB2" }),
+        " the coefficient is 3."
+      ] }) },
+      { name: "Constant term", def: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+        "The term that contains no unknown. In ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "2x\xB2 \u2212 3x + 1" }),
+        " the constant term is 1."
+      ] }) },
+      { name: "Numerical value", def: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+        "The result you get when you replace the unknown with a given number. We write ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "P(2)" }),
+        " for the value of ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "P" }),
+        " at ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "x = 2" }),
+        "."
+      ] }) },
+      { name: "Root of a polynomial", def: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+        "The number ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "a" }),
+        " for which ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "P(a) = 0" }),
+        "."
+      ] }) },
+      {
+        name: "Fractional expression and its domain",
+        def: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(import_jsx_runtime62.Fragment, { children: "An expression whose numerator and denominator are polynomials. It is defined for every value of the unknown that does not make the denominator zero." })
+      }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+        "Getting the sign wrong with a negative number: a student works out ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "(\u22122)\xB2" }),
+        " as ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "\u22124" }),
+        ", or forgets to flip the signs in a subtraction."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+        "Put the negative number in brackets: ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "(\u22122)\xB2 = 4" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "\u22122\xB2 = \u22124" }),
+        ". In a subtraction, flip the sign of every term after the minus sign before you add."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+        "A polynomial is a sum of terms of the form ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "a\xB7x\u207F" }),
+        ". Its degree is the highest power of the unknown whose coefficient is not zero."
+      ] }),
+      "To add or subtract two polynomials, group like terms only: same power, add the coefficients and keep the power.",
+      /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+        "To expand a product, multiply each term by every term of the other factor. Use the special identities:",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)("span", { className: "app-formula", children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { ltr: true, children: "(a + b)\xB2 = a\xB2 + 2ab + b\xB2" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)("span", { className: "app-formula", children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { ltr: true, children: "(a \u2212 b)\xB2 = a\xB2 \u2212 2ab + b\xB2" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)("span", { className: "app-formula", children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { ltr: true, children: "(a + b)(a \u2212 b) = a\xB2 \u2212 b\xB2" }) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+        "To find a numerical value, replace the unknown with the number, watching the sign of a negative number: ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "(\u22122)\xB2" }),
+        " is 4, while ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "\u22122\xB2" }),
+        " is \u22124."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+        "The number ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "a" }),
+        " is a root of the polynomial ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "P" }),
+        " if and only if ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "P(a) = 0" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+        "A fractional expression is defined when its denominator is not zero. The equation ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "(ax+b)/(cx+d) = 0" }),
+        " is equivalent to ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "ax+b = 0" }),
+        " provided ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "cx+d \u2260 0" }),
+        ", so any solution that makes the denominator zero is rejected."
+      ] })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+        "Let ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "A(x) = (x+3)(x\u22122) \u2212 (x\u22121)\xB2" }),
+        ". Expand and simplify ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "A(x)" }),
+        ", then work out ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "A(0)" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "A(5)" }),
+        ", then solve ",
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "A(x) = 0" }),
+        "."
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          "Expand the first product: ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "(x+3)(x\u22122) = x\xB2 \u2212 2x + 3x \u2212 6 = x\xB2 + x \u2212 6" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          "Expand the square: ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "(x\u22121)\xB2 = x\xB2 \u2212 2x + 1" }),
+          ", because ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "(a\u2212b)\xB2 = a\xB2 \u2212 2ab + b\xB2" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          "Subtract, watching the brackets: ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "A(x) = x\xB2 + x \u2212 6 \u2212 x\xB2 + 2x \u2212 1" }),
+          ". The last two terms change sign."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          "Simplify: ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "A(x) = 3x \u2212 7" }),
+          ". The ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "x\xB2" }),
+          " terms cancel, so the degree of ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "A" }),
+          " is 1, not 2."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          "Numerical values: ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "A(0) = \u22127" }),
+          ", and ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "A(5) = 15 \u2212 7 = 8" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          "Solve ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "A(x) = 0" }),
+          ": that is ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "3x \u2212 7 = 0" }),
+          ", so ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "x = 7/3" }),
+          ". This number is the root of ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "A" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          "Fractional expression: ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "B(x) = (2x\u22126)/(x\u22124)" }),
+          " is defined for ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "x \u2260 4" }),
+          ". And ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "B(x) = 0" }),
+          " means ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "2x \u2212 6 = 0" }),
+          ", so ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "x = 3" }),
+          ", which is accepted because ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "3 \u2260 4" }),
+          "."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "P(x) = (x\xB2\u22121)(x+4) \u2212 x\xB3" }),
+          ". What is the degree of this polynomial?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          "Expand the product first, then subtract. Watch what happens to the ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "x\xB3" }),
+          " term."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "(x\xB2\u22121)(x+4) = x\xB3 + 4x\xB2 \u2212 x \u2212 4" }),
+          ". Subtracting gives ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "P(x) = 4x\xB2 \u2212 x \u2212 4" }),
+          ", so the ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "x\xB3" }),
+          " term is gone and the degree of ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "P" }),
+          " is 2."
+        ] }),
+        accept: m2.exercises[0].accept,
+        target: m2.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "P(x) = 2x\xB2 \u2212 3x + 1" }),
+          ". Work out the numerical value ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "P(\u22122)" }),
+          "."
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          "Put ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "\u22122" }),
+          " in brackets when you substitute, because ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "(\u22122)\xB2 = 4" }),
+          " and not ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "\u22124" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "P(\u22122) = 2(4) \u2212 3(\u22122) + 1 = 8 + 6 + 1 = 15" }),
+          ", so the numerical value is 15."
+        ] }),
+        accept: m2.exercises[1].accept,
+        target: m2.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          "One root of the polynomial ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "P(x) = x\xB2 \u2212 5x + 6" }),
+          " is ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "2" }),
+          ". What is the other root?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          "Check: ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "P(2) = 4 \u2212 10 + 6 = 0" }),
+          ". Look for a number whose sum with ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "2" }),
+          " is ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "5" }),
+          " and whose product is ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "6" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "P(x) = (x\u22122)(x\u22123)" }),
+          ", so the other root is ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "3" }),
+          ". Check: ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "P(3) = 9 \u2212 15 + 6 = 0" }),
+          ", so the root is right."
+        ] }),
+        accept: m2.exercises[2].accept,
+        target: m2.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "(2x\u22128)/(x\u22121) = 0" }),
+          ". Solve this equation."
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(import_jsx_runtime62.Fragment, { children: "A fraction is zero when its numerator is zero, as long as the denominator is not zero." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "2x \u2212 8 = 0" }),
+          ", so ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "x = 4" }),
+          ". Check the denominator: ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "4 \u2212 1 = 3 \u2260 0" }),
+          ", so the solution is accepted."
+        ] }),
+        accept: m2.exercises[3].accept,
+        target: m2.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "(x+4)\xB2 \u2212 (x\u22121)(x+2)" }),
+          ". Expand this expression, then simplify it."
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          "Use ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "(a+b)\xB2 = a\xB2 + 2ab + b\xB2" }),
+          " for the first term, expand the second, then subtract and flip the signs."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "(x+4)\xB2 = x\xB2 + 8x + 16" }),
+          ", and ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "(x\u22121)(x+2) = x\xB2 + x \u2212 2" }),
+          ". Subtracting gives ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "x\xB2 + 8x + 16 \u2212 x\xB2 \u2212 x + 2 = 7x + 18" }),
+          ", a first-degree expression."
+        ] }),
+        accept: m2.exercises[4].accept,
+        target: m2.exercises[4].target,
+        closeMessage: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(import_jsx_runtime62.Fragment, { children: [
+          "The ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "x\xB2" }),
+          " terms cancel. Collect the like terms: ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "8x \u2212 x" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(F2, { children: "16 + 2" }),
+          "."
+        ] })
+      }
+    ],
+    examIncluded: m2.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(import_jsx_runtime62.Fragment, { children: "Unit two is on the grade 9 official exam list according to the last published official list." })
+  };
+
   // src/units/maths-translations.ts
   var mathsTranslations = {
-    "1": { fr: m1fr, en: m1en }
+    "1": { fr: m1fr, en: m1en },
+    "2": { fr: m2fr, en: m2en }
   };
 
   // src/App.tsx
-  var import_jsx_runtime61 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime63 = __toESM(require_jsx_runtime());
   function localize(ar3, translated) {
     return { ar: ar3, fr: translated?.fr, en: translated?.en };
   }
@@ -21121,32 +21795,32 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function UnitRow({ unit, onOpen, solved, subjectId }) {
     const { t, lang } = useI18n();
-    const body = /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-unit-number", children: unit.number }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("div", { className: "app-unit-body", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("div", { className: "app-unit-name", children: unitTitle(subjectId, unit, lang) }),
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("bdi", { children: unit.original }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("div", { className: "app-unit-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("span", { className: "app-hours", children: [
+    const body = /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-unit-number", children: unit.number }),
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-unit-body", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-unit-name", children: unitTitle(subjectId, unit, lang) }),
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("bdi", { children: unit.original }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-unit-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-hours", children: [
             t("hours"),
             " ",
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("bdi", { dir: "ltr", children: unit.hours })
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("bdi", { dir: "ltr", children: unit.hours })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
-          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: solved }),
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
+          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: solved }),
             " / ",
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "5" })
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "5" })
           ] })
         ] }),
-        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("p", { className: "app-unit-note", children: unit.note })
+        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("p", { className: "app-unit-note", children: unit.note })
       ] })
     ] });
     if (!unit.ready) {
-      return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("div", { className: "app-unit is-todo", children: body });
+      return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-unit is-todo", children: body });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
+    return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
   }
   function SubjectCard({
     subject,
@@ -21157,34 +21831,34 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const { t, lang } = useI18n();
     const id2 = subject.id;
     const ready = subject.units.filter((unit) => unit.ready).length;
-    return /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("section", { className: "app-subject-card", "data-subject": id2, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("button", { type: "button", className: "app-subject-card-head", onClick: onOpenSubject, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("span", { className: "app-subject-text", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("span", { className: "app-subject-meta", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: subject.units.length }),
+    return /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("section", { className: "app-subject-card", "data-subject": id2, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("button", { type: "button", className: "app-subject-card-head", onClick: onOpenSubject, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-subject-text", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-subject-meta", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: subject.units.length }),
             " ",
             t("units"),
             " \xB7 ",
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: ready }),
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: ready }),
             " ",
             t("ready")
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-subject-go", children: t("subjectAll") })
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-subject-go", children: t("subjectAll") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("div", { className: "app-subject-lessons", children: subject.units.filter((unit) => unit.ready).map((unit) => {
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-subject-lessons", children: subject.units.filter((unit) => unit.ready).map((unit) => {
         const progress = student?.units[unitKey(subject.id, unit.number)];
         const solved = progress?.solved.length ?? 0;
         const total = lessonsBySubject[id2][unit.number]?.ar.exercises.length ?? 5;
-        return /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("button", { type: "button", className: "app-lesson", onClick: () => onOpenUnit(unit), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-lesson-n", children: unit.number }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-lesson-name", children: unitTitle(id2, unit, lang) }),
-          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("span", { className: solved >= total ? "app-lesson-score is-full" : "app-lesson-score", dir: "ltr", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: solved }),
+        return /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("button", { type: "button", className: "app-lesson", onClick: () => onOpenUnit(unit), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-lesson-n", children: unit.number }),
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-lesson-name", children: unitTitle(id2, unit, lang) }),
+          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: solved >= total ? "app-lesson-score is-full" : "app-lesson-score", dir: "ltr", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: solved }),
             " / ",
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: total })
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: total })
           ] })
         ] }, unit.number);
       }) })
@@ -21203,34 +21877,34 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const physicsReady = subjects[1].units.filter((unit) => unit.ready).length;
     const chemistryReady = subjects[2].units.filter((unit) => unit.ready).length;
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("div", { className: "app-shell", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("header", { className: "app-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("p", { className: "app-hero-sub", children: t("heroSub") }),
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("p", { className: "app-hero-intro", children: t("heroIntro") }),
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("div", { className: "app-hero-stats", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("span", { className: "app-hero-stat", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: unitCount }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { children: t("units") })
+    return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-shell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("header", { className: "app-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("p", { className: "app-hero-sub", children: t("heroSub") }),
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("p", { className: "app-hero-intro", children: t("heroIntro") }),
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-hero-stats", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-hero-stat", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: unitCount }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { children: t("units") })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("span", { className: "app-hero-stat", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: subjects.length }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { children: t("subjects") })
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-hero-stat", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: subjects.length }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { children: t("subjects") })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("span", { className: "app-hero-stat", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: exerciseCount }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { children: t("statExercises") })
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-hero-stat", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: exerciseCount }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { children: t("statExercises") })
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("div", { className: "app-progress is-student", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("div", { className: "app-progress-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-progress-label", children: t("yourProgress") }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-progress-count", children: t("unitsComplete", { n: totals.finished, m: unitCount }) })
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-progress is-student", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-progress-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-progress-label", children: t("yourProgress") }),
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-progress-count", children: t("unitsComplete", { n: totals.finished, m: unitCount }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
           "div",
           {
             className: "app-progress-track",
@@ -21239,15 +21913,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             "aria-valuemax": unitCount,
             "aria-valuenow": totals.finished,
             "aria-label": t("unitsComplete", { n: totals.finished, m: unitCount }),
-            children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("div", { className: "app-progress-fill", style: { width: `${Math.round(totals.finished / unitCount * 100)}%` } })
+            children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-progress-fill", style: { width: `${Math.round(totals.finished / unitCount * 100)}%` } })
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("p", { className: "app-progress-note", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("p", { className: "app-progress-note", children: [
           t("progressNote", { opened: totals.opened, solved: totals.solved }),
           storageWorks() ? t("progressNoteSaved") : t("progressNoteSession")
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Vo, { label: t("groupSubjects"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Vo, { label: t("groupSubjects"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
         SubjectCard,
         {
           subject,
@@ -21257,16 +21931,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         subject.id
       )) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Vo, { label: t("groupContent"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("div", { className: "app-progress", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("div", { className: "app-progress-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-progress-label", children: t("unitsReady") }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("span", { className: "app-progress-count", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: readyCount }),
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Vo, { label: t("groupContent"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-progress", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-progress-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-progress-label", children: t("unitsReady") }),
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-progress-count", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: readyCount }),
             " / ",
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: unitCount })
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: unitCount })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
           "div",
           {
             className: "app-progress-track",
@@ -21275,18 +21949,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             "aria-valuemax": unitCount,
             "aria-valuenow": readyCount,
             "aria-label": t("unitsReady"),
-            children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("div", { className: "app-progress-fill", style: { width: `${Math.round(readyCount / unitCount * 100)}%` } })
+            children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-progress-fill", style: { width: `${Math.round(readyCount / unitCount * 100)}%` } })
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("p", { className: "app-progress-note", children: readyCount === unitCount ? t("readyAll") : chemistryReady > 0 ? t("readyThree") : physicsReady > 0 ? t("readyTwo") : t("readyOne") })
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("p", { className: "app-progress-note", children: readyCount === unitCount ? t("readyAll") : chemistryReady > 0 ? t("readyThree") : physicsReady > 0 ? t("readyTwo") : t("readyOne") })
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Vo, { label: t("groupOnPhone"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Go, { title: t("installTitle"), tone: "note", children: t("installBody") }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Vo, { label: t("groupSource"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Go, { title: t("sourceTitle"), tone: "note", children: t("sourceBody", { year, exam: "2025-2026", next: "2027" }) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Go, { title: t("aboutTitle"), tone: "note", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Vo, { label: t("groupOnPhone"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Go, { title: t("installTitle"), tone: "note", children: t("installBody") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Vo, { label: t("groupSource"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Go, { title: t("sourceTitle"), tone: "note", children: t("sourceBody", { year, exam: "2025-2026", next: "2027" }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(Go, { title: t("aboutTitle"), tone: "note", children: [
         t("aboutBody"),
         !storageWorks() && t("storageOffNote")
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Jo, { children: t("homeClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Jo, { children: t("homeClosing", { year }) })
     ] }) });
   }
   function SubjectPage({
@@ -21303,12 +21977,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const ready = subject.units.filter((unit) => unit.ready).length;
     const intro = id2 === "physics" ? t("introPhysics") : id2 === "chemistry" ? t("introChemistry") : t("introMath");
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("div", { className: "app-subject-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-subject-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
           Fo,
           {
             title: subjectTitle(id2, t),
@@ -21317,7 +21991,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Vo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Vo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
         UnitRow,
         {
           subjectId: id2,
@@ -21327,8 +22001,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         unit.number
       )) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Go, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Jo, { children: t("subjectClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Go, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Jo, { children: t("subjectClosing", { year }) })
     ] }) });
   }
   var LANG_KEY = "g9.lang.v1";
@@ -21355,7 +22029,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       document.documentElement.lang = lang;
       document.documentElement.dir = dirOf(lang);
     }, [lang]);
-    return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
   }
   function AppShell({
     student: account,
@@ -21399,7 +22073,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (student) commit(markOpened(store, student.id, unitKey(id2, number)));
     };
     if (!student) {
-      return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
         NameScreen,
         {
           onStart: (name) => {
@@ -21411,7 +22085,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     const bar = { onMarks: () => setView({ kind: "marks" }), onSwitch: () => setView({ kind: "students" }), onLogout };
     if (view.kind === "students") {
-      return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
         StudentsScreen,
         {
           store,
@@ -21430,7 +22104,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       );
     }
     if (view.kind === "marks") {
-      return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
         MarksScreen,
         {
           student,
@@ -21448,7 +22122,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const nextNumber = position >= 0 && position + 1 < order.length ? order[position + 1] : void 0;
       const nextLocalized = nextNumber ? lessonsBySubject[view.id][nextNumber] : void 0;
       const key = unitKey(view.id, view.number);
-      return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
         LessonPage,
         {
           lesson: picked.lesson,
@@ -21457,7 +22131,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           solved: student.units[key]?.solved ?? [],
           onSolve: (n) => commit(markSolved(store, student.id, key, n)),
           saved: storageWorks(),
-          studentBar: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
+          studentBar: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
           onBack: () => setView({ kind: "subject", id: view.id }),
           onNext: nextNumber ? () => openUnit(view.id, nextNumber) : void 0,
           nextLabel: nextLocalized ? pickLesson(nextLocalized, lang).lesson.title : void 0
@@ -21467,7 +22141,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     if (view.kind === "subject") {
       const subject = subjects.find((entry) => entry.id === view.id) ?? subjects[0];
-      return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
         SubjectPage,
         {
           subject,
@@ -21482,7 +22156,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
       );
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
       Home,
       {
         student,
@@ -21498,8 +22172,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/main.tsx
-  var import_jsx_runtime62 = __toESM(require_jsx_runtime());
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime62.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(App, {}) }));
+  var import_jsx_runtime64 = __toESM(require_jsx_runtime());
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime64.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(App, {}) }));
 })();
 /*! Bundled license information:
 
