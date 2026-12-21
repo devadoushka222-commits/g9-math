@@ -12503,6 +12503,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     errInvalidLogin: "\u0627\u0644\u0627\u0633\u0645 \u0623\u0648 \u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631 \u063A\u064A\u0631 \u0635\u062D\u064A\u062D\u0629.",
     errRateLimited: "\u0645\u062D\u0627\u0648\u0644\u0627\u062A \u0643\u062B\u064A\u0631\u0629. \u062C\u0631\u0651\u0628 \u0628\u0639\u062F \u0631\u0628\u0639 \u0633\u0627\u0639\u0629.",
     errNetwork: "\u062A\u0639\u0630\u0651\u0631 \u0627\u0644\u0648\u0635\u0648\u0644 \u0625\u0644\u0649 \u0627\u0644\u062E\u0627\u062F\u0645. \u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u0627\u062A\u0635\u0627\u0644.",
+    errDeviceLocked: "\u0647\u0630\u0627 \u0627\u0644\u062D\u0633\u0627\u0628 \u0645\u0641\u062A\u0648\u062D \u0639\u0644\u0649 \u062C\u0647\u0627\u0632 \u0622\u062E\u0631. \u0627\u0637\u0644\u0628 \u0645\u0646 \u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u062A\u062D\u0631\u064A\u0631 \u0627\u0644\u062C\u0647\u0627\u0632.",
     errSessionEnded: "\u0627\u0646\u062A\u0647\u062A \u0627\u0644\u062C\u0644\u0633\u0629. \u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643 \u0648\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631 \u0645\u0646 \u062C\u062F\u064A\u062F.",
     groupYourData: "\u0628\u064A\u0627\u0646\u0627\u062A\u0643",
     groupNoAccount: "\u0644\u064A\u0633 \u0639\u0646\u062F\u0643 \u0627\u0634\u062A\u0631\u0627\u0643",
@@ -12512,11 +12513,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     blockedSuspended: "\u062D\u0633\u0627\u0628\u0643 \u0645\u0648\u0642\u0648\u0641",
     blockedExpired: "\u0627\u0646\u062A\u0647\u0649 \u0627\u0634\u062A\u0631\u0627\u0643\u0643",
     blockedStale: "\u0644\u0627 \u064A\u0645\u0643\u0646 \u0627\u0644\u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643",
+    blockedDevice: "\u0627\u0644\u062D\u0633\u0627\u0628 \u0645\u0641\u062A\u0648\u062D \u0639\u0644\u0649 \u062C\u0647\u0627\u0632 \u0622\u062E\u0631",
     blockedUnauthorized: "\u0633\u062C\u0651\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0645\u0646 \u062C\u062F\u064A\u062F",
     bodySuspended: "\u0623\u0648\u0642\u0641 \u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0647\u0630\u0627 \u0627\u0644\u062D\u0633\u0627\u0628. \u0631\u0627\u062C\u0639\u0647 \u0644\u064A\u0639\u064A\u062F \u062A\u0641\u0639\u064A\u0644\u0647\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u064A\u0641\u062A\u062D \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0645\u0646 \u062C\u062F\u064A\u062F.",
     bodyExpired: "\u0627\u0646\u062A\u0647\u0649 \u0627\u0634\u062A\u0631\u0627\u0643\u0643 \u0641\u064A {date}. \u0631\u0627\u062C\u0639 \u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0644\u0644\u062A\u062C\u062F\u064A\u062F\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u064A\u0641\u062A\u062D \u0627\u0644\u062A\u0637\u0628\u064A\u0642.",
     bodyExpiredNoDate: "\u0627\u0646\u062A\u0647\u0649 \u0627\u0634\u062A\u0631\u0627\u0643\u0643. \u0631\u0627\u062C\u0639 \u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0644\u0644\u062A\u062C\u062F\u064A\u062F\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u064A\u0641\u062A\u062D \u0627\u0644\u062A\u0637\u0628\u064A\u0642.",
     bodyStale: "\u0645\u0631\u0651 \u0648\u0642\u062A \u0637\u0648\u064A\u0644 \u0639\u0644\u0649 \u0622\u062E\u0631 \u0645\u0631\u0629 \u0641\u062A\u062D\u062A \u0641\u064A\u0647\u0627 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0639\u0644\u0649 \u0627\u0644\u0634\u0628\u0643\u0629\u060C \u0648\u0644\u0645 \u0646\u0633\u062A\u0637\u0639 \u0627\u0644\u062A\u0623\u0643\u062F \u0645\u0646 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643. \u0627\u062A\u0635\u0644 \u0628\u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629 \u0644\u064A\u0641\u062A\u062D.",
+    bodyDevice: "\u0633\u064F\u062C\u0651\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0628\u0647\u0630\u0627 \u0627\u0644\u062D\u0633\u0627\u0628 \u0645\u0646 \u062C\u0647\u0627\u0632 \u0622\u062E\u0631\u060C \u0641\u0623\u064F\u0642\u0641\u0644 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632. \u0625\u0646 \u0643\u0627\u0646 \u0627\u0644\u062D\u0633\u0627\u0628 \u062D\u0633\u0627\u0628\u0643\u060C \u0627\u0637\u0644\u0628 \u0645\u0646 \u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u062A\u062D\u0631\u064A\u0631 \u0627\u0644\u062C\u0647\u0627\u0632.",
     bodyUnauthorized: "\u0627\u0646\u062A\u0647\u062A \u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0644\u062C\u0644\u0633\u0629 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632. \u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643 \u0648\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649.",
     groupWhatToDo: "\u0645\u0627 \u0627\u0644\u0639\u0645\u0644",
     retry: "\u062D\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649",
@@ -12695,6 +12698,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     errInvalidLogin: "Nom ou mot de passe incorrect.",
     errRateLimited: "Trop de tentatives. R\xE9essayez dans un quart d\u2019heure.",
     errNetwork: "Serveur injoignable. V\xE9rifiez la connexion.",
+    errDeviceLocked: "Ce compte est ouvert sur un autre appareil. Demandez au professeur de lib\xE9rer l\u2019appareil.",
     errSessionEnded: "Session termin\xE9e. \xC9crivez de nouveau votre nom et votre mot de passe.",
     groupYourData: "Vos donn\xE9es",
     groupNoAccount: "Pas encore d\u2019abonnement",
@@ -12704,11 +12708,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     blockedSuspended: "Votre compte est suspendu",
     blockedExpired: "Votre abonnement est termin\xE9",
     blockedStale: "Impossible de v\xE9rifier l\u2019abonnement",
+    blockedDevice: "Compte ouvert sur un autre appareil",
     blockedUnauthorized: "Reconnectez-vous",
     bodySuspended: "Le professeur a suspendu ce compte. Voyez-le pour le r\xE9activer ; l\u2019application se rouvrira ensuite.",
     bodyExpired: "Votre abonnement a pris fin le {date}. Voyez le professeur pour le renouveler ; l\u2019application se rouvrira ensuite.",
     bodyExpiredNoDate: "Votre abonnement a pris fin. Voyez le professeur pour le renouveler ; l\u2019application se rouvrira ensuite.",
     bodyStale: "Trop de temps s\u2019est \xE9coul\xE9 depuis la derni\xE8re v\xE9rification en ligne. Connectez-vous une fois \xE0 Internet pour ouvrir l\u2019application.",
+    bodyDevice: "Ce compte a \xE9t\xE9 ouvert sur un autre appareil, il est donc verrouill\xE9 sur celui-ci. Si le compte est le v\xF4tre, demandez au professeur de lib\xE9rer l\u2019appareil.",
     bodyUnauthorized: "La session a expir\xE9 sur cet appareil. \xC9crivez de nouveau votre nom et votre mot de passe.",
     groupWhatToDo: "Que faire",
     retry: "R\xE9essayer",
@@ -12884,6 +12890,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     errInvalidLogin: "Wrong name or password.",
     errRateLimited: "Too many attempts. Try again in a quarter of an hour.",
     errNetwork: "Cannot reach the server. Check your connection.",
+    errDeviceLocked: "This account is open on another device. Ask your teacher to release it.",
     errSessionEnded: "Session ended. Type your name and password again.",
     groupYourData: "Your details",
     groupNoAccount: "No subscription yet",
@@ -12893,11 +12900,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     blockedSuspended: "Your account is suspended",
     blockedExpired: "Your subscription has ended",
     blockedStale: "Cannot verify the subscription",
+    blockedDevice: "Account open on another device",
     blockedUnauthorized: "Sign in again",
     bodySuspended: "Your teacher suspended this account. See them to reactivate it; the app opens again afterwards.",
     bodyExpired: "Your subscription ended on {date}. See your teacher to renew it; the app opens again afterwards.",
     bodyExpiredNoDate: "Your subscription has ended. See your teacher to renew it; the app opens again afterwards.",
     bodyStale: "It has been too long since the app last checked online, so we could not confirm the subscription. Connect to the internet once to open it.",
+    bodyDevice: "This account was signed in on another device, so it is locked on this one. If the account is yours, ask your teacher to release the device.",
     bodyUnauthorized: "The session on this device has expired. Type your name and password again.",
     groupWhatToDo: "What to do",
     retry: "Try again",
@@ -13379,6 +13388,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var import_react32 = __toESM(require_react());
   var import_jsx_runtime29 = __toESM(require_jsx_runtime());
   var SESSION_KEY = "g9.session.v1";
+  var DEVICE_KEY = "g9.device.v1";
   var STATUS_KEY = "g9.status.v1";
   var GRACE_DAYS = 7;
   var TIMEOUT_MS = 6e3;
@@ -13404,6 +13414,21 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       window.localStorage.removeItem(key);
     } catch (error) {
     }
+  }
+  var deviceMemory = "";
+  function deviceId() {
+    if (deviceMemory) return deviceMemory;
+    const kept = storageGet(DEVICE_KEY);
+    if (kept && /^[a-f0-9]{32}$/.test(kept)) {
+      deviceMemory = kept;
+      return kept;
+    }
+    const bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+    const made = Array.from(bytes).map((byte) => byte.toString(16).padStart(2, "0")).join("");
+    storageSet(DEVICE_KEY, made);
+    deviceMemory = made;
+    return made;
   }
   function normName(value) {
     return String(value || "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآٱ]/g, "\u0627").replace(/ى/g, "\u064A").replace(/ة/g, "\u0647").replace(/\s+/g, " ").trim().toLowerCase();
@@ -13437,11 +13462,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
     try {
       const response = await fetch(`${apiBase()}/api/status`, {
-        headers: { authorization: `Bearer ${token}` },
+        headers: { authorization: `Bearer ${token}`, "x-g9-device": deviceId() },
         signal: controller.signal,
         cache: "no-store"
       });
       if (response.status === 401) return { kind: "unauthorized" };
+      if (response.status === 403) return { kind: "device" };
       if (!response.ok) return { kind: "offline" };
       const data2 = await response.json();
       if (!data2 || !data2.student) return { kind: "offline" };
@@ -13527,8 +13553,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     onLangChange
   }) {
     const { t, dir } = useI18n();
-    const title = reason === "suspended" ? t("blockedSuspended") : reason === "expired" ? t("blockedExpired") : reason === "stale" ? t("blockedStale") : t("blockedUnauthorized");
-    const body = reason === "suspended" ? t("bodySuspended") : reason === "expired" ? student ? t("bodyExpired", { date: student.paidUntil }) : t("bodyExpiredNoDate") : reason === "stale" ? t("bodyStale") : t("bodyUnauthorized");
+    const title = reason === "suspended" ? t("blockedSuspended") : reason === "expired" ? t("blockedExpired") : reason === "device" ? t("blockedDevice") : reason === "stale" ? t("blockedStale") : t("blockedUnauthorized");
+    const body = reason === "suspended" ? t("bodySuspended") : reason === "expired" ? student ? t("bodyExpired", { date: student.paidUntil }) : t("bodyExpiredNoDate") : reason === "device" ? t("bodyDevice") : reason === "stale" ? t("bodyStale") : t("bodyUnauthorized");
     const statusWord = student ? student.status === "active" ? t("statusActive") : student.status === "suspended" ? t("statusSuspended") : t("statusExpired") : "";
     return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "app-shell", children: [
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "app-topline", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(LangSwitch, { lang, onChange: onLangChange }) }),
@@ -13596,6 +13622,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
         return;
       }
+      if (result.kind === "device") {
+        setState({ phase: "blocked", reason: "device" });
+        return;
+      }
       if (result.kind === "unauthorized") {
         storageDrop(SESSION_KEY);
         storageDrop(STATUS_KEY);
@@ -13626,7 +13656,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           try {
             response = await fetch(`${base}/api/login`, {
               method: "POST",
-              headers: { "content-type": "application/json" },
+              headers: { "content-type": "application/json", "x-g9-device": deviceId() },
               body: JSON.stringify({ name, hash }),
               signal: controller.signal
             });
@@ -13635,6 +13665,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
           if (response.status === 401) {
             setState({ phase: "login", error: "invalid" });
+            return;
+          }
+          if (response.status === 403) {
+            setState({ phase: "login", error: "device" });
             return;
           }
           if (response.status === 429) {
@@ -13671,7 +13705,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     if (state.phase === "checking") return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(CheckingScreen, {});
     if (state.phase === "login") {
-      const message = state.error === "invalid" ? "errInvalidLogin" : state.error === "limited" ? "errRateLimited" : state.error === "network" ? "errNetwork" : "";
+      const message = state.error === "invalid" ? "errInvalidLogin" : state.error === "limited" ? "errRateLimited" : state.error === "device" ? "errDeviceLocked" : state.error === "network" ? "errNetwork" : "";
       return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(LoginScreen, { error: message, busy, onLogin: login, lang, onLangChange });
     }
     if (state.phase === "blocked") {
