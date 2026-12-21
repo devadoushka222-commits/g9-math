@@ -12800,7 +12800,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     subjectNoteBody: "Toutes les unit\xE9s de cette mati\xE8re sont \xE9crites. La mention \xAB hors derni\xE8re liste \xBB signifie que l\u2019unit\xE9 ne figure pas dans la liste d\u2019examen {exam} et peut changer dans la liste {next}.",
     subjectClosing: "Ordre et nombre de s\xE9ances tir\xE9s des contenus \xE9ducatifs de l\u2019ann\xE9e scolaire {year}. Les unit\xE9s demandent la relecture d\u2019un professeur avant qu\u2019un \xE9l\xE8ve s\u2019y fie.",
     progressLabel: "Votre progression",
-    exercisesCount: "{n} exercices sur {m}",
+    exercisesCount: "Exercices faits : {n} sur {m}",
     lessonComplete: "Vous avez termin\xE9 les exercices de cette unit\xE9 ; la note est enregistr\xE9e dans votre dossier.",
     lessonSaved: "Votre progression est enregistr\xE9e sur cet appareil ; vous reprenez d\u2019ici.",
     lessonSession: "La progression ne dure que cette s\xE9ance dans ce navigateur.",
@@ -12988,7 +12988,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     subjectNoteBody: "Every unit of this subject is written. The \u201Coff the last list\u201D badge means the unit is not in the {exam} exam list and may change in the {next} list.",
     subjectClosing: "Order and lesson counts from the educational content for the school year {year}. The units need a teacher\u2019s review before a student relies on them.",
     progressLabel: "Your progress",
-    exercisesCount: "{n} of {m} exercises",
+    exercisesCount: "Exercises done: {n} of {m}",
     lessonComplete: "You finished the exercises of this unit; the mark is saved in your file.",
     lessonSaved: "Your progress is saved on this device; you carry on from here.",
     lessonSession: "Progress lasts only for this session in this browser.",
@@ -20419,11 +20419,613 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     caveat: /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(import_jsx_runtime58.Fragment, { children: "\u0648\u0623\u0642\u0633\u0627\u0645 \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0645\u0623\u062E\u0648\u0630\u0629 \u0645\u0646 \u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0645\u0639 \u0627\u0633\u062A\u062B\u0646\u0627\u0621 \u0627\u0644\u0645\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u0648\u0642\u0648\u0641\u0629 \u0641\u064A\u0647\u0627." })
   };
 
+  // src/units/m1.fr.tsx
+  var import_jsx_runtime59 = __toESM(require_jsx_runtime());
+  var m1fr = {
+    title: "Les nombres r\xE9els",
+    fact: "Math\xE9matiques \xB7 Unit\xE9 1 \xB7 Les nombres r\xE9els",
+    intro: "Cette unit\xE9 pr\xE9sente les ensembles de nombres, la diff\xE9rence entre un nombre rationnel et un nombre irrationnel, la valeur absolue et la place des nombres sur une droite gradu\xE9e. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "Tout nombre utilis\xE9 cette ann\xE9e est un nombre r\xE9el : il correspond \xE0 un seul point de la droite gradu\xE9e.",
+      "Les quatre ensembles s\u2019embo\xEEtent : tout entier naturel est un entier relatif, tout entier relatif est rationnel, et tout rationnel est r\xE9el.",
+      /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+        "Un nombre est rationnel s\u2019il s\u2019\xE9crit sous forme de fraction de deux entiers ; sinon il est irrationnel, comme ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u221A2" }),
+        "."
+      ] }),
+      "La valeur absolue mesure la distance \xE0 z\xE9ro : elle n\u2019est jamais n\xE9gative.",
+      "Chaque nombre a un oppos\xE9, qui change son signe, et un inverse, qui renverse la fraction lorsque le nombre n\u2019est pas nul."
+    ],
+    terms: [
+      { name: "Entier naturel", sym: "\u2115", def: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+        "Les nombres qui servent \xE0 compter : ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { ltr: true, children: "0, 1, 2, 3, \u2026" })
+      ] }) },
+      { name: "Entier relatif", sym: "\u2124", def: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+        "Les entiers naturels et leurs oppos\xE9s : ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { ltr: true, children: "\u2026, \u22122, \u22121, 0, 1, 2, \u2026" })
+      ] }) },
+      {
+        name: "Nombre rationnel",
+        sym: "\u211A",
+        def: "Tout nombre qui s\u2019\xE9crit sous la forme d\u2019une fraction dont le num\xE9rateur et le d\xE9nominateur sont des entiers, le d\xE9nominateur \xE9tant non nul."
+      },
+      {
+        name: "Nombre irrationnel",
+        def: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "Un nombre qui n\u2019est pas rationnel. Il ne s\u2019\xE9crit pas sous forme de fraction, et son \xE9criture d\xE9cimale est illimit\xE9e et non p\xE9riodique, comme ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u221A2" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u03C0" }),
+          "."
+        ] })
+      },
+      { name: "Nombre r\xE9el", sym: "\u211D", def: "Tous les nombres rationnels et irrationnels. \xC0 chaque nombre r\xE9el correspond un seul point de la droite." },
+      { name: "Valeur absolue", sym: "|x|", def: "La distance du nombre \xE0 z\xE9ro sur la droite. Elle n\u2019est jamais n\xE9gative." },
+      {
+        name: "Oppos\xE9 et inverse",
+        def: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "L\u2019oppos\xE9 du nombre ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "x" }),
+          " est ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u2212x" }),
+          ", et leur somme est nulle. Son inverse est ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "1/x" }),
+          ", et leur produit vaut un lorsque le nombre n\u2019est pas nul."
+        ] })
+      }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+        "Confondre l\u2019oppos\xE9 et l\u2019inverse : l\u2019\xE9l\xE8ve prend ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "4/3" }),
+        " pour l\u2019oppos\xE9 de ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "3/4" }),
+        "."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+        "L\u2019oppos\xE9 change seulement le signe, la fraction reste la m\xEAme : l\u2019oppos\xE9 de ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "3/4" }),
+        " est ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u22123/4" }),
+        ". L\u2019inverse renverse le num\xE9rateur et le d\xE9nominateur : l\u2019inverse de ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "3/4" }),
+        " est ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "4/3" }),
+        "."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+        "Tout entier naturel est un entier relatif, tout entier relatif est un nombre rationnel, et tout nombre rationnel est un nombre r\xE9el. Les ensembles sont embo\xEEt\xE9s.",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { className: "app-formula", children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { ltr: true, children: "\u2115 \u2282 \u2124 \u2282 \u211A \u2282 \u211D" }) })
+      ] }),
+      "Un nombre est rationnel s\u2019il s\u2019\xE9crit sous la forme d\u2019une fraction dont le num\xE9rateur et le d\xE9nominateur sont des entiers et le d\xE9nominateur non nul. Son \xE9criture d\xE9cimale est finie ou p\xE9riodique.",
+      "Un nombre irrationnel ne s\u2019\xE9crit pas sous forme de fraction, et son \xE9criture d\xE9cimale est illimit\xE9e et non p\xE9riodique.",
+      "\xC0 chaque nombre r\xE9el correspond un seul point de la droite, et \xE0 chaque point un seul nombre r\xE9el. L\u2019ordre des points suit l\u2019ordre des nombres.",
+      "La valeur absolue d\u2019un nombre positif ou de z\xE9ro est ce nombre lui-m\xEAme ; celle d\u2019un nombre n\xE9gatif est son oppos\xE9. Elle n\u2019est jamais n\xE9gative.",
+      /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+        "La racine carr\xE9e ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u221Aa" }),
+        " est d\xE9finie pour ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "a \u2265 0" }),
+        ", et son carr\xE9 redonne le nombre : ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "(\u221Aa)\xB2 = a" }),
+        ". Attention,",
+        " ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u221A(a\xB2)" }),
+        " vaut ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "|a|" }),
+        " et non ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "a" }),
+        " lorsque le nombre est n\xE9gatif."
+      ] })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+        "Classez les nombres suivants, puis rangez-les dans l\u2019ordre croissant : ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u22123" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "7/4" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u221A9" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u221A5" }),
+        ",",
+        " ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { ltr: true, children: "0,121212\u2026" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u03C0" })
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "Le nombre ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u22123" }),
+          " est un entier n\xE9gatif : il est rationnel et r\xE9el."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "Le nombre ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "7/4" }),
+          " est une fraction de deux entiers : il est rationnel. Sa valeur est ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "1,75" }),
+          " et son \xE9criture d\xE9cimale est finie."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "Le nombre ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u221A9" }),
+          " vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "3" }),
+          " : il est naturel, donc entier relatif et rationnel."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "Le nombre ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u221A5" }),
+          " est irrationnel, car son \xE9criture d\xE9cimale est illimit\xE9e et non p\xE9riodique. Sa valeur est environ ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "2,2360679" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "Le nombre ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { ltr: true, children: "0,121212\u2026" }),
+          " est p\xE9riodique : il est rationnel et vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "4/33" }),
+          " apr\xE8s simplification."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "Le nombre ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u03C0" }),
+          " est irrationnel, car son \xE9criture d\xE9cimale est illimit\xE9e et non p\xE9riodique. Sa valeur est environ ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "3,14159265" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "Ordre croissant des six nombres :",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { className: "app-formula", children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { ltr: true, children: "\u22123 < 0,121212\u2026 < 7/4 < \u221A5 < \u03C0" }) })
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "Le nombre ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u22127" }),
+          " est un entier n\xE9gatif. \xC0 quel plus petit ensemble des trois appartient-il ? \xC9crivez : naturel, relatif ou rationnel."
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "Les entiers naturels commencent \xE0 z\xE9ro et augmentent ; ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u22127" }),
+          " en fait-il partie ?"
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "Le plus petit ensemble auquel il appartient est celui des entiers relatifs. Le nombre ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u22127" }),
+          " est relatif, mais il n\u2019est pas naturel car il est n\xE9gatif. Il est aussi rationnel et r\xE9el, car tout entier relatif est rationnel."
+        ] }),
+        accept: m1.exercises[0].accept
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "Le nombre ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { ltr: true, children: "0,454545\u2026" }),
+          " a une \xE9criture d\xE9cimale p\xE9riodique. \xC9crivez-le sous forme de fraction irr\xE9ductible."
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "Appelez le nombre ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "x" }),
+          ", multipliez les deux membres par ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "100" }),
+          ", puis retranchez ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "x" }),
+          " du r\xE9sultat."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "Posons ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "x = 0,454545\u2026" }),
+          ", donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "100x = 45,454545\u2026" }),
+          ". Par soustraction : ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "99x = 45" }),
+          ", d\u2019o\xF9 ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "x = 45/99" }),
+          ", et en divisant par ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "9" }),
+          " on obtient ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "5/11" }),
+          ", la forme irr\xE9ductible de la fraction."
+        ] }),
+        accept: m1.exercises[1].accept,
+        target: m1.exercises[1].target,
+        closeMessage: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "La valeur est juste, mais la fraction n\u2019est pas irr\xE9ductible. Divisez le num\xE9rateur et le d\xE9nominateur par ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "9" }),
+          "."
+        ] })
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "Lequel des deux nombres est le plus grand : ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u221A50" }),
+          " ou ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "7" }),
+          " ? \xC9crivez le plus grand."
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "Comparez ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "50" }),
+          " avec ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "49" }),
+          ", et rappelez-vous que ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u221A49 = 7" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u221A50" }),
+          " est le plus grand. Comme ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "50 > 49" }),
+          ", on a ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u221A50 > \u221A49 = 7" }),
+          ". La valeur de ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u221A50" }),
+          " est environ",
+          " ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "7,07" }),
+          ", donc sup\xE9rieure \xE0 sept."
+        ] }),
+        accept: m1.exercises[2].accept
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "Calculez ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "|2 \u2212 9|" })
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(import_jsx_runtime59.Fragment, { children: "Calculez d\u2019abord l\u2019expression entre les deux barres, puis prenez sa distance \xE0 z\xE9ro." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "2 \u2212 9 = \u22127" }),
+          ", et ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "|\u22127| = 7" }),
+          ", car la valeur absolue est la distance \xE0 z\xE9ro."
+        ] }),
+        accept: m1.exercises[3].accept,
+        target: m1.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "Calculez ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "(\u221A5)\xB2 \u2212 \u221A36" })
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          "Le carr\xE9 de la racine annule la racine, et la racine de ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "36" }),
+          " est un entier."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "(\u221A5)\xB2 = 5" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "\u221A36 = 6" }),
+          ", donc le r\xE9sultat est ",
+          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "5 \u2212 6 = \u22121" }),
+          "."
+        ] }),
+        accept: m1.exercises[4].accept,
+        target: m1.exercises[4].target
+      }
+    ],
+    examIncluded: m1.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(import_jsx_runtime59.Fragment, { children: "La premi\xE8re unit\xE9 figure au programme de l\u2019examen de la classe de 9e selon la derni\xE8re liste officielle publi\xE9e." })
+  };
+
+  // src/units/m1.en.tsx
+  var import_jsx_runtime60 = __toESM(require_jsx_runtime());
+  var m1en = {
+    title: "Real numbers",
+    fact: "Mathematics \xB7 Unit 1 \xB7 Real numbers",
+    intro: "This unit covers the sets of numbers, the difference between a rational and an irrational number, absolute value, and where numbers sit on the number line. It ends with five exercises checked instantly.",
+    explain: [
+      "Every number you use this year is a real number: it sits at exactly one point on the number line.",
+      "The four sets fit inside one another: every natural number is an integer, every integer is rational, and every rational number is real.",
+      /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+        "A number is rational if it can be written as a fraction of two integers; if it cannot, it is irrational, like ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u221A2" }),
+        "."
+      ] }),
+      "Absolute value measures the distance from zero, so it is never negative.",
+      "Every number has an opposite, which flips its sign, and a reciprocal, which turns the fraction over when the number is not zero."
+    ],
+    terms: [
+      { name: "Natural number", sym: "\u2115", def: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+        "The numbers we count with: ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { ltr: true, children: "0, 1, 2, 3, \u2026" })
+      ] }) },
+      { name: "Integer", sym: "\u2124", def: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+        "The natural numbers and their opposites: ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { ltr: true, children: "\u2026, \u22122, \u22121, 0, 1, 2, \u2026" })
+      ] }) },
+      {
+        name: "Rational number",
+        sym: "\u211A",
+        def: "Any number that can be written as a fraction whose numerator and denominator are integers, with a non-zero denominator."
+      },
+      {
+        name: "Irrational number",
+        def: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "A number that is not rational. It cannot be written as a fraction, and its decimal expansion is infinite and non-repeating, like ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u221A2" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u03C0" }),
+          "."
+        ] })
+      },
+      { name: "Real number", sym: "\u211D", def: "All rational and irrational numbers. Every real number is one point on the line, and every point is one real number." },
+      { name: "Absolute value", sym: "|x|", def: "The distance of the number from zero on the line. It is never negative." },
+      {
+        name: "Opposite and reciprocal",
+        def: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "The opposite of ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "x" }),
+          " is ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u2212x" }),
+          ", and their sum is zero. Its reciprocal is ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "1/x" }),
+          ", and their product is one when the number is not zero."
+        ] })
+      }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+        "Mixing up the opposite and the reciprocal: a student takes ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "4/3" }),
+        " as the opposite of ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "3/4" }),
+        "."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+        "The opposite changes only the sign, so the fraction stays as it is: the opposite of ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "3/4" }),
+        " is ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u22123/4" }),
+        ". The reciprocal turns the numerator and denominator over: the reciprocal of ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "3/4" }),
+        " is ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "4/3" }),
+        "."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+        "Every natural number is an integer, every integer is rational, and every rational number is real. The sets sit inside one another.",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("span", { className: "app-formula", children: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { ltr: true, children: "\u2115 \u2282 \u2124 \u2282 \u211A \u2282 \u211D" }) })
+      ] }),
+      "A number is rational if it can be written as a fraction with integer numerator and denominator, the denominator not zero. Its decimal expansion is either finite or repeating.",
+      "An irrational number cannot be written as a fraction, and its decimal expansion is infinite and non-repeating.",
+      "Every real number is one point on the line, and every point is one real number. The order of the points matches the order of the numbers.",
+      "The absolute value of a positive number or of zero is the number itself; the absolute value of a negative number is its opposite. It is never negative.",
+      /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+        "The square root ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u221Aa" }),
+        " is defined for ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "a \u2265 0" }),
+        ", and its square gives the number back: ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "(\u221Aa)\xB2 = a" }),
+        ". Be careful:",
+        " ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u221A(a\xB2)" }),
+        " equals ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "|a|" }),
+        ", not ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "a" }),
+        ", when the number is negative."
+      ] })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+        "Classify these numbers, then put them in increasing order: ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u22123" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "7/4" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u221A9" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u221A5" }),
+        ",",
+        " ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { ltr: true, children: "0.121212\u2026" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u03C0" })
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "The number ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u22123" }),
+          " is a negative integer, so it is rational and real."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "The number ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "7/4" }),
+          " is a fraction of two integers, so it is rational. Its value is ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "1.75" }),
+          ", and its decimal expansion is finite."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "The number ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u221A9" }),
+          " equals ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "3" }),
+          ", so it is natural, and therefore an integer and rational."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "The number ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u221A5" }),
+          " is irrational, because its decimal expansion is infinite and non-repeating. Its value is about ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "2.2360679" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "The number ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { ltr: true, children: "0.121212\u2026" }),
+          " repeats, so it is rational, and it equals ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "4/33" }),
+          " once simplified."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "The number ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u03C0" }),
+          " is irrational, because its decimal expansion is infinite and non-repeating. Its value is about ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "3.14159265" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "The six numbers in increasing order:",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("span", { className: "app-formula", children: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { ltr: true, children: "\u22123 < 0.121212\u2026 < 7/4 < \u221A5 < \u03C0" }) })
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "The number ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u22127" }),
+          " is a negative integer. What is the smallest of the three sets it belongs to? Write: natural, integer, or rational."
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "The natural numbers start at zero and go up; is ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u22127" }),
+          " one of them?"
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "The smallest set it belongs to is the integers. The number ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u22127" }),
+          " is an integer, but not a natural number because it is negative. It is also rational and real, because every integer is rational."
+        ] }),
+        accept: m1.exercises[0].accept
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "The number ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { ltr: true, children: "0.454545\u2026" }),
+          " has a repeating decimal expansion. Write it as a fraction in its simplest form."
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "Call the number ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "x" }),
+          ", multiply both sides by ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "100" }),
+          ", then subtract ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "x" }),
+          " from the result."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "Let ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "x = 0.454545\u2026" }),
+          ", so ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "100x = 45.454545\u2026" }),
+          ". Subtracting gives ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "99x = 45" }),
+          ", so ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "x = 45/99" }),
+          ", and dividing by ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "9" }),
+          " gives ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "5/11" }),
+          ", the simplest form of the fraction."
+        ] }),
+        accept: m1.exercises[1].accept,
+        target: m1.exercises[1].target,
+        closeMessage: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "The value is right, but the fraction is not in its simplest form. Divide the numerator and the denominator by ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "9" }),
+          "."
+        ] })
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "Which is greater: ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u221A50" }),
+          " or ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "7" }),
+          "? Write the greater one."
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "Compare ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "50" }),
+          " with ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "49" }),
+          ", and remember that ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u221A49 = 7" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u221A50" }),
+          " is greater. Since ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "50 > 49" }),
+          ", we get ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u221A50 > \u221A49 = 7" }),
+          ". The value of ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u221A50" }),
+          " is about",
+          " ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "7.07" }),
+          ", which is more than seven."
+        ] }),
+        accept: m1.exercises[2].accept
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "Work out ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "|2 \u2212 9|" })
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(import_jsx_runtime60.Fragment, { children: "Work out what is between the bars first, then take its distance from zero." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "2 \u2212 9 = \u22127" }),
+          ", and ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "|\u22127| = 7" }),
+          ", because absolute value is the distance from zero."
+        ] }),
+        accept: m1.exercises[3].accept,
+        target: m1.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "Work out ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "(\u221A5)\xB2 \u2212 \u221A36" })
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          "Squaring a root undoes the root, and the root of ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "36" }),
+          " is a whole number."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "(\u221A5)\xB2 = 5" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "\u221A36 = 6" }),
+          ", so the result is ",
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(F2, { children: "5 \u2212 6 = \u22121" }),
+          "."
+        ] }),
+        accept: m1.exercises[4].accept,
+        target: m1.exercises[4].target
+      }
+    ],
+    examIncluded: m1.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(import_jsx_runtime60.Fragment, { children: "Unit one is on the grade 9 official exam list according to the last published official list." })
+  };
+
   // src/units/maths-translations.ts
-  var mathsTranslations = {};
+  var mathsTranslations = {
+    "1": { fr: m1fr, en: m1en }
+  };
 
   // src/App.tsx
-  var import_jsx_runtime59 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime61 = __toESM(require_jsx_runtime());
   function localize(ar3, translated) {
     return { ar: ar3, fr: translated?.fr, en: translated?.en };
   }
@@ -20519,32 +21121,32 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function UnitRow({ unit, onOpen, solved, subjectId }) {
     const { t, lang } = useI18n();
-    const body = /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(import_jsx_runtime59.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { className: "app-unit-number", children: unit.number }),
-      /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("div", { className: "app-unit-body", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("div", { className: "app-unit-name", children: unitTitle(subjectId, unit, lang) }),
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("bdi", { children: unit.original }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("div", { className: "app-unit-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("span", { className: "app-hours", children: [
+    const body = /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(import_jsx_runtime61.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-unit-number", children: unit.number }),
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("div", { className: "app-unit-body", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("div", { className: "app-unit-name", children: unitTitle(subjectId, unit, lang) }),
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("bdi", { children: unit.original }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("div", { className: "app-unit-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("span", { className: "app-hours", children: [
             t("hours"),
             " ",
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("bdi", { dir: "ltr", children: unit.hours })
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("bdi", { dir: "ltr", children: unit.hours })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
-          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: solved }),
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
+          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: solved }),
             " / ",
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "5" })
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: "5" })
           ] })
         ] }),
-        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("p", { className: "app-unit-note", children: unit.note })
+        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("p", { className: "app-unit-note", children: unit.note })
       ] })
     ] });
     if (!unit.ready) {
-      return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("div", { className: "app-unit is-todo", children: body });
+      return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("div", { className: "app-unit is-todo", children: body });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
+    return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
   }
   function SubjectCard({
     subject,
@@ -20555,34 +21157,34 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const { t, lang } = useI18n();
     const id2 = subject.id;
     const ready = subject.units.filter((unit) => unit.ready).length;
-    return /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("section", { className: "app-subject-card", "data-subject": id2, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("button", { type: "button", className: "app-subject-card-head", onClick: onOpenSubject, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("span", { className: "app-subject-text", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("span", { className: "app-subject-meta", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: subject.units.length }),
+    return /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("section", { className: "app-subject-card", "data-subject": id2, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("button", { type: "button", className: "app-subject-card-head", onClick: onOpenSubject, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("span", { className: "app-subject-text", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("span", { className: "app-subject-meta", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: subject.units.length }),
             " ",
             t("units"),
             " \xB7 ",
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: ready }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: ready }),
             " ",
             t("ready")
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { className: "app-subject-go", children: t("subjectAll") })
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-subject-go", children: t("subjectAll") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("div", { className: "app-subject-lessons", children: subject.units.filter((unit) => unit.ready).map((unit) => {
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("div", { className: "app-subject-lessons", children: subject.units.filter((unit) => unit.ready).map((unit) => {
         const progress = student?.units[unitKey(subject.id, unit.number)];
         const solved = progress?.solved.length ?? 0;
         const total = lessonsBySubject[id2][unit.number]?.ar.exercises.length ?? 5;
-        return /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("button", { type: "button", className: "app-lesson", onClick: () => onOpenUnit(unit), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { className: "app-lesson-n", children: unit.number }),
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { className: "app-lesson-name", children: unitTitle(id2, unit, lang) }),
-          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("span", { className: solved >= total ? "app-lesson-score is-full" : "app-lesson-score", dir: "ltr", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: solved }),
+        return /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("button", { type: "button", className: "app-lesson", onClick: () => onOpenUnit(unit), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-lesson-n", children: unit.number }),
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-lesson-name", children: unitTitle(id2, unit, lang) }),
+          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("span", { className: solved >= total ? "app-lesson-score is-full" : "app-lesson-score", dir: "ltr", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: solved }),
             " / ",
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: total })
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: total })
           ] })
         ] }, unit.number);
       }) })
@@ -20601,34 +21203,34 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const physicsReady = subjects[1].units.filter((unit) => unit.ready).length;
     const chemistryReady = subjects[2].units.filter((unit) => unit.ready).length;
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("div", { className: "app-shell", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("header", { className: "app-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("p", { className: "app-hero-sub", children: t("heroSub") }),
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("p", { className: "app-hero-intro", children: t("heroIntro") }),
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("div", { className: "app-hero-stats", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("span", { className: "app-hero-stat", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: unitCount }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { children: t("units") })
+    return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("div", { className: "app-shell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("header", { className: "app-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("p", { className: "app-hero-sub", children: t("heroSub") }),
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("p", { className: "app-hero-intro", children: t("heroIntro") }),
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("div", { className: "app-hero-stats", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("span", { className: "app-hero-stat", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: unitCount }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { children: t("units") })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("span", { className: "app-hero-stat", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: subjects.length }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { children: t("subjects") })
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("span", { className: "app-hero-stat", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: subjects.length }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { children: t("subjects") })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("span", { className: "app-hero-stat", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: exerciseCount }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { children: t("statExercises") })
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("span", { className: "app-hero-stat", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: exerciseCount }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { children: t("statExercises") })
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("div", { className: "app-progress is-student", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("div", { className: "app-progress-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { className: "app-progress-label", children: t("yourProgress") }),
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { className: "app-progress-count", children: t("unitsComplete", { n: totals.finished, m: unitCount }) })
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("div", { className: "app-progress is-student", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("div", { className: "app-progress-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-progress-label", children: t("yourProgress") }),
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-progress-count", children: t("unitsComplete", { n: totals.finished, m: unitCount }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
           "div",
           {
             className: "app-progress-track",
@@ -20637,15 +21239,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             "aria-valuemax": unitCount,
             "aria-valuenow": totals.finished,
             "aria-label": t("unitsComplete", { n: totals.finished, m: unitCount }),
-            children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("div", { className: "app-progress-fill", style: { width: `${Math.round(totals.finished / unitCount * 100)}%` } })
+            children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("div", { className: "app-progress-fill", style: { width: `${Math.round(totals.finished / unitCount * 100)}%` } })
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("p", { className: "app-progress-note", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("p", { className: "app-progress-note", children: [
           t("progressNote", { opened: totals.opened, solved: totals.solved }),
           storageWorks() ? t("progressNoteSaved") : t("progressNoteSession")
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Vo, { label: t("groupSubjects"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Vo, { label: t("groupSubjects"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
         SubjectCard,
         {
           subject,
@@ -20655,16 +21257,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         subject.id
       )) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Vo, { label: t("groupContent"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("div", { className: "app-progress", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("div", { className: "app-progress-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { className: "app-progress-label", children: t("unitsReady") }),
-          /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("span", { className: "app-progress-count", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: readyCount }),
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Vo, { label: t("groupContent"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("div", { className: "app-progress", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("div", { className: "app-progress-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-progress-label", children: t("unitsReady") }),
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("span", { className: "app-progress-count", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: readyCount }),
             " / ",
-            /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: unitCount })
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(F2, { children: unitCount })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
           "div",
           {
             className: "app-progress-track",
@@ -20673,18 +21275,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             "aria-valuemax": unitCount,
             "aria-valuenow": readyCount,
             "aria-label": t("unitsReady"),
-            children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("div", { className: "app-progress-fill", style: { width: `${Math.round(readyCount / unitCount * 100)}%` } })
+            children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("div", { className: "app-progress-fill", style: { width: `${Math.round(readyCount / unitCount * 100)}%` } })
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("p", { className: "app-progress-note", children: readyCount === unitCount ? t("readyAll") : chemistryReady > 0 ? t("readyThree") : physicsReady > 0 ? t("readyTwo") : t("readyOne") })
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("p", { className: "app-progress-note", children: readyCount === unitCount ? t("readyAll") : chemistryReady > 0 ? t("readyThree") : physicsReady > 0 ? t("readyTwo") : t("readyOne") })
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Vo, { label: t("groupOnPhone"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Go, { title: t("installTitle"), tone: "note", children: t("installBody") }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Vo, { label: t("groupSource"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Go, { title: t("sourceTitle"), tone: "note", children: t("sourceBody", { year, exam: "2025-2026", next: "2027" }) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(Go, { title: t("aboutTitle"), tone: "note", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Vo, { label: t("groupOnPhone"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Go, { title: t("installTitle"), tone: "note", children: t("installBody") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Vo, { label: t("groupSource"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Go, { title: t("sourceTitle"), tone: "note", children: t("sourceBody", { year, exam: "2025-2026", next: "2027" }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Go, { title: t("aboutTitle"), tone: "note", children: [
         t("aboutBody"),
         !storageWorks() && t("storageOffNote")
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Jo, { children: t("homeClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Jo, { children: t("homeClosing", { year }) })
     ] }) });
   }
   function SubjectPage({
@@ -20701,12 +21303,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const ready = subject.units.filter((unit) => unit.ready).length;
     const intro = id2 === "physics" ? t("introPhysics") : id2 === "chemistry" ? t("introChemistry") : t("introMath");
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("div", { className: "app-subject-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-        /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("div", { className: "app-subject-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
           Fo,
           {
             title: subjectTitle(id2, t),
@@ -20715,7 +21317,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Vo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Vo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
         UnitRow,
         {
           subjectId: id2,
@@ -20725,8 +21327,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         unit.number
       )) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Go, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Jo, { children: t("subjectClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Go, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Jo, { children: t("subjectClosing", { year }) })
     ] }) });
   }
   var LANG_KEY = "g9.lang.v1";
@@ -20753,7 +21355,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       document.documentElement.lang = lang;
       document.documentElement.dir = dirOf(lang);
     }, [lang]);
-    return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
   }
   function AppShell({
     student: account,
@@ -20797,7 +21399,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (student) commit(markOpened(store, student.id, unitKey(id2, number)));
     };
     if (!student) {
-      return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
         NameScreen,
         {
           onStart: (name) => {
@@ -20809,7 +21411,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     const bar = { onMarks: () => setView({ kind: "marks" }), onSwitch: () => setView({ kind: "students" }), onLogout };
     if (view.kind === "students") {
-      return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
         StudentsScreen,
         {
           store,
@@ -20828,7 +21430,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       );
     }
     if (view.kind === "marks") {
-      return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
         MarksScreen,
         {
           student,
@@ -20846,7 +21448,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const nextNumber = position >= 0 && position + 1 < order.length ? order[position + 1] : void 0;
       const nextLocalized = nextNumber ? lessonsBySubject[view.id][nextNumber] : void 0;
       const key = unitKey(view.id, view.number);
-      return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
         LessonPage,
         {
           lesson: picked.lesson,
@@ -20855,7 +21457,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           solved: student.units[key]?.solved ?? [],
           onSolve: (n) => commit(markSolved(store, student.id, key, n)),
           saved: storageWorks(),
-          studentBar: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
+          studentBar: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
           onBack: () => setView({ kind: "subject", id: view.id }),
           onNext: nextNumber ? () => openUnit(view.id, nextNumber) : void 0,
           nextLabel: nextLocalized ? pickLesson(nextLocalized, lang).lesson.title : void 0
@@ -20865,7 +21467,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     if (view.kind === "subject") {
       const subject = subjects.find((entry) => entry.id === view.id) ?? subjects[0];
-      return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
         SubjectPage,
         {
           subject,
@@ -20880,7 +21482,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
       );
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
       Home,
       {
         student,
@@ -20896,8 +21498,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/main.tsx
-  var import_jsx_runtime60 = __toESM(require_jsx_runtime());
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime60.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(App, {}) }));
+  var import_jsx_runtime62 = __toESM(require_jsx_runtime());
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime62.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(App, {}) }));
 })();
 /*! Bundled license information:
 
