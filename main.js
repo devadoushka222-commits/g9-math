@@ -14712,6 +14712,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     title: "\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u0627\u062A \u0648\u0627\u0644\u062F\u0648\u0627\u0626\u0631",
     fact: "\u0631\u064A\u0627\u0636\u064A\u0627\u062A \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 3 \xB7 Droites et cercles",
     intro: "\u062A\u062A\u0639\u0631\u0641 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0648\u0636\u0627\u0639 \u0627\u0644\u0646\u0633\u0628\u064A\u0629 \u0628\u064A\u0646 \u0645\u0633\u062A\u0642\u064A\u0645 \u0648\u062F\u0627\u0626\u0631\u0629\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0645\u0646 \u0646\u0642\u0637\u0629 \u0625\u0644\u0649 \u0645\u0633\u062A\u0642\u064A\u0645\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u0645\u0645\u0627\u0633\u0627\u062A \u0627\u0644\u0645\u0631\u0633\u0648\u0645\u0629 \u0645\u0646 \u0646\u0642\u0637\u0629 \u0625\u0644\u0649 \u062F\u0627\u0626\u0631\u0629. \u0648\u062A\u0646\u062A\u0647\u064A \u0628\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
+    explain: [
+      "\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0648\u0627\u0644\u062F\u0627\u0626\u0631\u0629 \u0642\u062F \u064A\u062A\u0642\u0627\u0628\u0644\u0627\u0646 \u0641\u064A \u0646\u0642\u0637\u062A\u064A\u0646\u060C \u0623\u0648 \u0641\u064A \u0646\u0642\u0637\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0623\u0648 \u0623\u0644\u0627 \u064A\u062A\u0642\u0627\u0628\u0644\u0627. \u0648\u0627\u0644\u0641\u064A\u0635\u0644 \u0628\u064A\u0646 \u0647\u0630\u0647 \u0627\u0644\u062D\u0627\u0644\u0627\u062A \u0647\u0648 \u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0645\u0646 \u0645\u0631\u0643\u0632 \u0627\u0644\u062F\u0627\u0626\u0631\u0629 \u0625\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645.",
+      "\u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0645\u0646 \u0646\u0642\u0637\u0629 \u0625\u0644\u0649 \u0645\u0633\u062A\u0642\u064A\u0645 \u0647\u064A \u0637\u0648\u0644 \u0627\u0644\u0639\u0645\u0648\u062F \u0627\u0644\u0646\u0627\u0632\u0644 \u0645\u0646 \u0627\u0644\u0646\u0642\u0637\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u060C \u0648\u0647\u064A \u0623\u0642\u0635\u0631 \u0645\u0633\u0627\u0641\u0629 \u0628\u064A\u0646 \u0627\u0644\u0646\u0642\u0637\u0629 \u0648\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645.",
+      "\u0646\u0642\u0627\u0631\u0646 \u0647\u0630\u0647 \u0627\u0644\u0645\u0633\u0627\u0641\u0629 d \u0628\u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631 r: \u0625\u0630\u0627 \u0643\u0627\u0646\u062A \u0623\u0643\u0628\u0631 \u0641\u0644\u0627 \u0644\u0642\u0627\u0621\u060C \u0648\u0625\u0630\u0627 \u062A\u0633\u0627\u0648\u062A \u0641\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0645\u0645\u0627\u0633 \u0641\u064A \u0646\u0642\u0637\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0648\u0625\u0630\u0627 \u0643\u0627\u0646\u062A \u0623\u0635\u063A\u0631 \u0641\u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0642\u0627\u0637\u0639 \u0641\u064A \u0646\u0642\u0637\u062A\u064A\u0646.",
+      "\u0627\u0644\u0645\u0645\u0627\u0633 \u0639\u0645\u0648\u062F\u064A \u0639\u0644\u0649 \u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631 \u0639\u0646\u062F \u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u0645\u0627\u0633\u060C \u0648\u0647\u0630\u0627 \u064A\u0633\u0645\u062D \u0628\u062D\u0633\u0627\u0628 \u0623\u0637\u0648\u0627\u0644 \u0627\u0644\u0645\u0645\u0627\u0633\u0627\u062A \u0628\u0641\u064A\u062B\u0627\u063A\u0648\u0631\u0633.",
+      "\u0627\u0644\u0645\u0645\u0627\u0633\u0627\u0646 \u0627\u0644\u0645\u0631\u0633\u0648\u0645\u0627\u0646 \u0645\u0646 \u0646\u0642\u0637\u0629 \u062E\u0627\u0631\u062C \u0627\u0644\u062F\u0627\u0626\u0631\u0629 \u0645\u062A\u0633\u0627\u0648\u064A\u0627\u0646\u060C \u0648\u0627\u0644\u0639\u0645\u0648\u062F \u0627\u0644\u0646\u0627\u0632\u0644 \u0645\u0646 \u0627\u0644\u0645\u0631\u0643\u0632 \u0639\u0644\u0649 \u0648\u062A\u0631 \u064A\u0645\u0631 \u0628\u0645\u0646\u062A\u0635\u0641 \u0627\u0644\u0648\u062A\u0631."
+    ],
     terms: [
       { name: "\u0627\u0644\u062F\u0627\u0626\u0631\u0629", def: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
         "\u0645\u062C\u0645\u0648\u0639\u0629 \u0627\u0644\u0646\u0642\u0627\u0637 \u0627\u0644\u062A\u064A \u062A\u0628\u0639\u062F \u0639\u0646 \u0646\u0642\u0637\u0629 \u062B\u0627\u0628\u062A\u0629 ",
@@ -14735,6 +14742,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0627\u0644\u0645\u0645\u0627\u0633", def: "\u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0644\u062A\u0642\u064A \u0627\u0644\u062F\u0627\u0626\u0631\u0629 \u0641\u064A \u0646\u0642\u0637\u0629 \u0648\u0627\u062D\u062F\u0629 \u0641\u0642\u0637. \u062A\u0644\u0643 \u0627\u0644\u0646\u0642\u0637\u0629 \u0647\u064A \u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u0645\u0627\u0633." },
       { name: "\u0627\u0644\u0642\u0627\u0637\u0639", def: "\u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0644\u062A\u0642\u064A \u0627\u0644\u062F\u0627\u0626\u0631\u0629 \u0641\u064A \u0646\u0642\u0637\u062A\u064A\u0646." }
     ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(import_jsx_runtime33.Fragment, { children: "\u064A\u0642\u0627\u0631\u0646 \u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0645\u0646 \u0627\u0644\u0645\u0631\u0643\u0632 \u0625\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0628\u0627\u0644\u0642\u0637\u0631 \u0628\u062F\u0644 \u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631\u060C \u0623\u0648 \u064A\u062D\u0633\u0628 \u0639\u062F\u062F \u0627\u0644\u0646\u0642\u0627\u0637 \u0627\u0644\u0645\u0634\u062A\u0631\u0643\u0629 \u0645\u0646 \u062F\u0648\u0646 \u0645\u0642\u0627\u0631\u0646\u0629\u060C \u0641\u064A\u0639\u062A\u0628\u0631 \u0627\u0644\u0645\u0645\u0627\u0633 \u0642\u0627\u0637\u0639\u0627\u064B \u0641\u064A \u0646\u0642\u0637\u062A\u064A\u0646." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+        "\u0642\u0627\u0631\u0646 \u062F\u0627\u0626\u0645\u0627\u064B \u0628\u0646\u0635\u0641 \u0627\u0644\u0642\u0637\u0631 ",
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "r" }),
+        ": ",
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "d > r" }),
+        " \u062E\u0627\u0631\u062C\u060C ",
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "d = r" }),
+        " \u0645\u0645\u0627\u0633 \u0641\u064A \u0646\u0642\u0637\u0629 \u0648\u0627\u062D\u062F\u0629\u060C ",
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "d < r" }),
+        " \u0642\u0627\u0637\u0639 \u0641\u064A \u0646\u0642\u0637\u062A\u064A\u0646. \u0648\u0627\u0644\u0642\u0637\u0631 \u064A\u0633\u0627\u0648\u064A ",
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(F2, { children: "2r" }),
+        " \u0648\u0644\u0627 \u064A\u062F\u062E\u0644 \u0641\u064A \u0627\u0644\u0645\u0642\u0627\u0631\u0646\u0629."
+      ] })
+    },
     rules: [
       /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
         "\u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0645\u0646 \u0646\u0642\u0637\u0629 ",
@@ -21705,14 +21728,673 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     examLead: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(import_jsx_runtime62.Fragment, { children: "Unit two is on the grade 9 official exam list according to the last published official list." })
   };
 
+  // src/units/m3.fr.tsx
+  var import_jsx_runtime63 = __toESM(require_jsx_runtime());
+  var m3fr = {
+    title: "Droites et cercles",
+    fact: "Math\xE9matiques \xB7 Unit\xE9 3 \xB7 Droites et cercles",
+    intro: "Cette unit\xE9 pr\xE9sente les positions relatives d\u2019une droite et d\u2019un cercle, la distance d\u2019un point \xE0 une droite et les tangentes men\xE9es d\u2019un point \xE0 un cercle. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "Une droite et un cercle peuvent se rencontrer en deux points, en un seul point, ou pas du tout. Ce qui d\xE9cide, c\u2019est la distance du centre du cercle \xE0 la droite.",
+      "La distance d\u2019un point \xE0 une droite est la longueur du segment perpendiculaire abaiss\xE9 du point sur la droite : c\u2019est la plus courte distance entre les deux.",
+      "On compare cette distance d au rayon r : si d est plus grande, aucun point commun ; si elle est \xE9gale, la droite est tangente en un point ; si elle est plus petite, la droite est s\xE9cante en deux points.",
+      "La tangente est perpendiculaire au rayon au point de contact, ce qui permet de calculer des longueurs avec Pythagore.",
+      "Les deux tangentes men\xE9es d\u2019un point ext\xE9rieur ont la m\xEAme longueur, et la perpendiculaire abaiss\xE9e du centre sur une corde passe par le milieu de cette corde."
+    ],
+    terms: [
+      { name: "Cercle", def: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+        "L\u2019ensemble des points situ\xE9s \xE0 la m\xEAme distance d\u2019un point fixe ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "O" }),
+        ". Ce point ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "O" }),
+        " est le centre."
+      ] }) },
+      { name: "Rayon", sym: "r", def: "La distance du centre \xE0 un point quelconque du cercle." },
+      { name: "Corde", def: "Un segment qui joint deux points du cercle." },
+      { name: "Diam\xE8tre", def: "Une corde qui passe par le centre ; sa longueur est le double du rayon." },
+      {
+        name: "Distance d\u2019un point \xE0 une droite",
+        def: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+          "La longueur du segment ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "[OH]" }),
+          ", o\xF9 ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "H" }),
+          " est le pied de la perpendiculaire abaiss\xE9e de ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "O" }),
+          " sur la droite. C\u2019est la plus courte distance entre les deux."
+        ] })
+      },
+      { name: "Tangente", def: "Une droite qui rencontre le cercle en un seul point. Ce point est le point de contact." },
+      { name: "S\xE9cante", def: "Une droite qui rencontre le cercle en deux points." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(import_jsx_runtime63.Fragment, { children: "Comparer la distance du centre \xE0 la droite avec le diam\xE8tre au lieu du rayon, ou compter les points communs sans comparer, et prendre une tangente pour une s\xE9cante en deux points." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+        "Comparez toujours au rayon ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "r" }),
+        " : ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "d > r" }),
+        " la droite est ext\xE9rieure, ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "d = r" }),
+        " elle est tangente en un point,",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "d < r" }),
+        " elle est s\xE9cante en deux points. Le diam\xE8tre vaut ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "2r" }),
+        " et n\u2019entre pas dans la comparaison."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+        "La distance d\u2019un point ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "O" }),
+        " \xE0 une droite est la longueur de la perpendiculaire abaiss\xE9e de ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "O" }),
+        " sur la droite ; c\u2019est la plus courte distance entre le point et la droite."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+        "Soit ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "d" }),
+        " la distance du centre du cercle \xE0 une droite, et ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "r" }),
+        " le rayon :",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-case", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-case-code", children: "d > r" }),
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-case-text", children: "Aucun point commun, la droite est ext\xE9rieure au cercle." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-case", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-case-code", children: "d = r" }),
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-case-text", children: "Un seul point commun, la droite est tangente." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-case", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-case-code", children: "d < r" }),
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-case-text", children: "Deux points communs, la droite est s\xE9cante." })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(import_jsx_runtime63.Fragment, { children: "La tangente \xE0 un cercle est perpendiculaire au rayon au point de contact. R\xE9ciproquement, si une droite est perpendiculaire \xE0 un rayon en son extr\xE9mit\xE9, elle est tangente au cercle." }),
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+        "D\u2019un point ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "M" }),
+        " ext\xE9rieur au cercle on m\xE8ne deux tangentes ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "[MA]" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "[MB]" }),
+        ", et elles ont la m\xEAme longueur : ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "MA = MB" }),
+          "."
+        ] }),
+        " La droite ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "(MO)" }),
+        " partage l\u2019angle ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-end", children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "AMB" }) }),
+        " en deux angles \xE9gaux."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+        "Le triangle ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "OMA" }),
+        " est rectangle en ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "A" }),
+        ", donc Pythagore s\u2019y applique : ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "OM\xB2 = OA\xB2 + MA\xB2" }),
+          "."
+        ] }),
+        " On en d\xE9duit la longueur de la tangente si l\u2019on conna\xEEt ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "OM" }),
+        " et le rayon."
+      ] }),
+      "La perpendiculaire abaiss\xE9e du centre sur une corde passe par le milieu de cette corde. La moiti\xE9 de la corde vaut donc la racine carr\xE9e du carr\xE9 du rayon moins le carr\xE9 de la distance du centre \xE0 la corde."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+        "Un cercle de centre ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "O" }),
+        " et de rayon ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "5" }),
+        ", et une droite ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "(\u0394)" }),
+        " situ\xE9e \xE0 la distance ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-end", children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "3" }) }),
+        " de ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "O" }),
+        ". Quelle est la position de ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "(\u0394)" }),
+        " par rapport au cercle, et quelle est la longueur de la corde obtenue ? Puis, d\u2019un point ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "M" }),
+        " tel que ",
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "OM = 13" }),
+        ", quelle est la longueur de la tangente ?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+          "La distance vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "d = 3" }),
+          " et le rayon ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "r = 5" }),
+            "."
+          ] }),
+          " Comme ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "3 < 5" }),
+          ", la droite est s\xE9cante : elle coupe le cercle en deux points."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+          "Soit ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "H" }),
+          " le pied de la perpendiculaire abaiss\xE9e du centre sur la droite, et ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "A" }),
+          " l\u2019un des points d\u2019intersection. Le triangle ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "OHA" }),
+          " est rectangle en ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "H" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+          "D\u2019apr\xE8s Pythagore : ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "OA\xB2 = OH\xB2 + AH\xB2" }),
+          ", soit ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "25 = 9 + AH\xB2" }),
+          ", donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "AH\xB2 = 16" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "AH = 4" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+          "La perpendiculaire abaiss\xE9e du centre sur la corde passe par son milieu, donc la corde mesure ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "2 \xD7 4 = 8" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+          "Pour la tangente men\xE9e de ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "M" }),
+          " : soit ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "A" }),
+          " le point de contact. Le triangle ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "OMA" }),
+          " est rectangle en ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "A" }),
+          ", car la tangente est perpendiculaire au rayon."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+          "D\u2019apr\xE8s Pythagore : ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "OM\xB2 = OA\xB2 + MA\xB2" }),
+          ", soit ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "169 = 25 + MA\xB2" }),
+          ", donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "MA\xB2 = 144" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "MA = 12" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+          "La deuxi\xE8me tangente men\xE9e de ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "M" }),
+          " a la m\xEAme longueur, ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "12" }),
+          ", car les deux tangentes men\xE9es d\u2019un point ext\xE9rieur sont \xE9gales."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+          "Un cercle de rayon ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "4" }),
+          ", et une droite situ\xE9e \xE0 la distance ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-end", children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "6" }) }),
+          " du centre. Combien de points communs ont-ils ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+          "Comparez la distance ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "d" }),
+          " au rayon ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "r" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+          "Comme ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "6 > 4" }),
+          ", c\u2019est-\xE0-dire ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "d > r" }),
+          ", la droite est ext\xE9rieure au cercle. Le nombre de points communs est z\xE9ro."
+        ] }),
+        accept: m3.exercises[0].accept,
+        target: m3.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+          "Un cercle de rayon ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "5" }),
+          ", et une droite situ\xE9e \xE0 la distance ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-end", children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "5" }) }),
+          " du centre. Combien de points communs ont-ils ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(import_jsx_runtime63.Fragment, { children: "Attention au cas o\xF9 la distance et le rayon sont \xE9gaux." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+          "Comme ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "d = r = 5" }),
+          ", la droite est tangente au cercle. Il y a un seul point commun."
+        ] }),
+        accept: m3.exercises[1].accept,
+        target: m3.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+          "Une corde d\u2019un cercle de rayon ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "10" }),
+          " est situ\xE9e \xE0 la distance ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-end", children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "6" }) }),
+          " du centre. Quelle est la longueur de cette corde ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(import_jsx_runtime63.Fragment, { children: "Utilisez le triangle rectangle : le rayon est son hypot\xE9nuse et la distance du centre \xE0 la corde est un c\xF4t\xE9 de l\u2019angle droit. Puis doublez le r\xE9sultat." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+          "La moiti\xE9 de la corde vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "\u221A(100 \u2212 36) = \u221A64 = 8" }),
+          ", donc la corde mesure ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "16" }),
+            "."
+          ] })
+        ] }),
+        accept: m3.exercises[2].accept,
+        target: m3.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+          "D\u2019un point ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "M" }),
+          " ext\xE9rieur \xE0 un cercle de rayon ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "5" }),
+          ", on sait que ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "OM = 13" }),
+            "."
+          ] }),
+          " Quelle est la longueur de la tangente men\xE9e de ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "M" }),
+          " au cercle ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+          "Le triangle ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "OMA" }),
+          " est rectangle au point de contact : utilisez Pythagore."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "MA\xB2 = OM\xB2 \u2212 OA\xB2 = 169 \u2212 25 = 144" }),
+          ", donc la tangente mesure ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "MA = 12" }),
+          "."
+        ] }),
+        accept: m3.exercises[3].accept,
+        target: m3.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
+          "Un cercle de centre ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "O" }),
+          ", et une droite tangente en un point ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "A" }),
+            "."
+          ] }),
+          " Quelle est la mesure de l\u2019angle entre le rayon ",
+          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "[OA]" }),
+          " et cette droite ? Donnez la mesure en degr\xE9s."
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(import_jsx_runtime63.Fragment, { children: "Propri\xE9t\xE9 de la tangente au point de contact." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(import_jsx_runtime63.Fragment, { children: "La tangente est perpendiculaire au rayon au point de contact : l\u2019angle est droit, il mesure 90 degr\xE9s." }),
+        accept: m3.exercises[4].accept,
+        target: m3.exercises[4].target
+      }
+    ],
+    examIncluded: m3.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(import_jsx_runtime63.Fragment, { children: "La troisi\xE8me unit\xE9 figure au programme de l\u2019examen de la classe de 9e selon la derni\xE8re liste officielle publi\xE9e." })
+  };
+
+  // src/units/m3.en.tsx
+  var import_jsx_runtime64 = __toESM(require_jsx_runtime());
+  var m3en = {
+    title: "Lines and circles",
+    fact: "Mathematics \xB7 Unit 3 \xB7 Lines and circles",
+    intro: "This unit covers how a line and a circle can meet, the distance from a point to a line, and the tangents drawn from a point to a circle. It ends with five exercises checked instantly.",
+    explain: [
+      "A line and a circle can meet at two points, at one point, or not at all. What decides it is the distance from the centre of the circle to the line.",
+      "The distance from a point to a line is the length of the perpendicular dropped from the point onto the line: it is the shortest distance between the two.",
+      "We compare that distance d with the radius r: if d is larger there is no common point; if they are equal the line is tangent at one point; if d is smaller the line cuts the circle at two points.",
+      "A tangent is perpendicular to the radius at the point of contact, which lets us work out lengths with Pythagoras.",
+      "The two tangents drawn from an outside point have the same length, and the perpendicular from the centre to a chord passes through the midpoint of the chord."
+    ],
+    terms: [
+      { name: "Circle", def: /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+        "The set of points at the same distance from a fixed point ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "O" }),
+        ". That point ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "O" }),
+        " is the centre."
+      ] }) },
+      { name: "Radius", sym: "r", def: "The distance from the centre to any point on the circle." },
+      { name: "Chord", def: "A segment joining two points of the circle." },
+      { name: "Diameter", def: "A chord that passes through the centre; its length is twice the radius." },
+      {
+        name: "Distance from a point to a line",
+        def: /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+          "The length of the segment ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "[OH]" }),
+          ", where ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "H" }),
+          " is the foot of the perpendicular from ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "O" }),
+          " to the line. It is the shortest distance between the two."
+        ] })
+      },
+      { name: "Tangent", def: "A line that meets the circle at exactly one point. That point is the point of contact." },
+      { name: "Secant", def: "A line that meets the circle at two points." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(import_jsx_runtime64.Fragment, { children: "Comparing the distance from the centre to the line with the diameter instead of the radius, or counting common points without comparing at all, and taking a tangent for a secant with two points." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+        "Always compare with the radius ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "r" }),
+        ": ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "d > r" }),
+        " the line is outside, ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "d = r" }),
+        " it is tangent at one point,",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "d < r" }),
+        " it cuts the circle at two points. The diameter is ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "2r" }),
+        " and plays no part in the comparison."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+        "The distance from a point ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "O" }),
+        " to a line is the length of the perpendicular dropped from ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "O" }),
+        " onto the line; it is the shortest distance between the point and the line."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+        "Let ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "d" }),
+        " be the distance from the centre of the circle to a line, and ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "r" }),
+        " the radius:",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)("span", { className: "app-case", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)("span", { className: "app-case-code", children: "d > r" }),
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)("span", { className: "app-case-text", children: "No common point, the line is outside the circle." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)("span", { className: "app-case", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)("span", { className: "app-case-code", children: "d = r" }),
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)("span", { className: "app-case-text", children: "One common point, the line is tangent." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)("span", { className: "app-case", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)("span", { className: "app-case-code", children: "d < r" }),
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)("span", { className: "app-case-text", children: "Two common points, the line is secant." })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(import_jsx_runtime64.Fragment, { children: "A tangent to a circle is perpendicular to the radius at the point of contact. Conversely, if a line is perpendicular to a radius at its endpoint, it is tangent to the circle." }),
+      /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+        "From a point ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "M" }),
+        " outside the circle we draw two tangents ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "[MA]" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "[MB]" }),
+        ", and they have the same length: ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "MA = MB" }),
+          "."
+        ] }),
+        " The line ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "(MO)" }),
+        " splits the angle ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)("span", { className: "app-end", children: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "AMB" }) }),
+        " into two equal angles."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+        "The triangle ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "OMA" }),
+        " is right-angled at ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "A" }),
+        ", so Pythagoras applies: ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "OM\xB2 = OA\xB2 + MA\xB2" }),
+          "."
+        ] }),
+        " From it we get the length of the tangent once we know ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "OM" }),
+        " and the radius."
+      ] }),
+      "The perpendicular dropped from the centre onto a chord passes through the midpoint of that chord. So half the chord is the square root of the radius squared minus the distance from the centre to the chord squared."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+        "A circle with centre ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "O" }),
+        " and radius ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "5" }),
+        ", and a line ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "(\u0394)" }),
+        " at distance ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)("span", { className: "app-end", children: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "3" }) }),
+        " from ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "O" }),
+        ". Where is ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "(\u0394)" }),
+        " in relation to the circle, and how long is the chord it cuts? Then, from a point ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "M" }),
+        " with ",
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "OM = 13" }),
+        ", how long is the tangent?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+          "The distance is ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "d = 3" }),
+          " and the radius is ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "r = 5" }),
+            "."
+          ] }),
+          " Since ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "3 < 5" }),
+          " the line is secant: it cuts the circle at two points."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+          "Let ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "H" }),
+          " be the foot of the perpendicular from the centre to the line, and ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "A" }),
+          " one of the points of intersection. The triangle ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "OHA" }),
+          " is right-angled at ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "H" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+          "By Pythagoras: ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "OA\xB2 = OH\xB2 + AH\xB2" }),
+          ", that is ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "25 = 9 + AH\xB2" }),
+          ", so ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "AH\xB2 = 16" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "AH = 4" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+          "The perpendicular from the centre to the chord passes through its midpoint, so the chord is ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "2 \xD7 4 = 8" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+          "For the tangent from ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "M" }),
+          ": let ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "A" }),
+          " be the point of contact. The triangle ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "OMA" }),
+          " is right-angled at ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "A" }),
+          ", because the tangent is perpendicular to the radius."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+          "By Pythagoras: ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "OM\xB2 = OA\xB2 + MA\xB2" }),
+          ", that is ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "169 = 25 + MA\xB2" }),
+          ", so ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "MA\xB2 = 144" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "MA = 12" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+          "The second tangent from ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "M" }),
+          " has the same length, ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "12" }),
+          ", because the two tangents drawn from an outside point are equal."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+          "A circle of radius ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "4" }),
+          ", and a line at distance ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)("span", { className: "app-end", children: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "6" }) }),
+          " from the centre. How many common points are there?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+          "Compare the distance ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "d" }),
+          " with the radius ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "r" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+          "Since ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "6 > 4" }),
+          ", that is ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "d > r" }),
+          ", the line is outside the circle. There are no common points."
+        ] }),
+        accept: m3.exercises[0].accept,
+        target: m3.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+          "A circle of radius ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "5" }),
+          ", and a line at distance ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)("span", { className: "app-end", children: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "5" }) }),
+          " from the centre. How many common points are there?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(import_jsx_runtime64.Fragment, { children: "Watch the case where the distance and the radius are equal." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+          "Since ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "d = r = 5" }),
+          " the line is tangent to the circle. There is one common point."
+        ] }),
+        accept: m3.exercises[1].accept,
+        target: m3.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+          "A chord of a circle of radius ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "10" }),
+          " lies at distance ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)("span", { className: "app-end", children: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "6" }) }),
+          " from the centre. How long is the chord?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(import_jsx_runtime64.Fragment, { children: "Use the right triangle: the radius is its hypotenuse and the distance from the centre to the chord is one of the legs. Then double the result." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+          "Half the chord is ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "\u221A(100 \u2212 36) = \u221A64 = 8" }),
+          ", so the chord is ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "16" }),
+            "."
+          ] })
+        ] }),
+        accept: m3.exercises[2].accept,
+        target: m3.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+          "From a point ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "M" }),
+          " outside a circle of radius ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "5" }),
+          ", we know that ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "OM = 13" }),
+            "."
+          ] }),
+          " How long is the tangent drawn from ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "M" }),
+          " to the circle?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+          "The triangle ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "OMA" }),
+          " is right-angled at the point of contact: use Pythagoras."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "MA\xB2 = OM\xB2 \u2212 OA\xB2 = 169 \u2212 25 = 144" }),
+          ", so the tangent is ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "MA = 12" }),
+          "."
+        ] }),
+        accept: m3.exercises[3].accept,
+        target: m3.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(import_jsx_runtime64.Fragment, { children: [
+          "A circle with centre ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "O" }),
+          ", and a line tangent at a point ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "A" }),
+            "."
+          ] }),
+          " What is the angle between the radius ",
+          /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(F2, { children: "[OA]" }),
+          " and that line? Give the measure in degrees."
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(import_jsx_runtime64.Fragment, { children: "The property of the tangent at the point of contact." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(import_jsx_runtime64.Fragment, { children: "The tangent is perpendicular to the radius at the point of contact, so the angle is a right angle: 90 degrees." }),
+        accept: m3.exercises[4].accept,
+        target: m3.exercises[4].target
+      }
+    ],
+    examIncluded: m3.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(import_jsx_runtime64.Fragment, { children: "The third unit is on the Grade 9 exam list according to the last published official list." })
+  };
+
   // src/units/maths-translations.ts
   var mathsTranslations = {
     "1": { fr: m1fr, en: m1en },
-    "2": { fr: m2fr, en: m2en }
+    "2": { fr: m2fr, en: m2en },
+    "3": { fr: m3fr, en: m3en }
   };
 
   // src/App.tsx
-  var import_jsx_runtime63 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime65 = __toESM(require_jsx_runtime());
   function localize(ar3, translated) {
     return { ar: ar3, fr: translated?.fr, en: translated?.en };
   }
@@ -21810,52 +22492,52 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const { t, lang } = useI18n();
     const name = unitTitle(subjectId, unit, lang);
     const showOriginal = unit.original.trim() !== name.trim();
-    const body = /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-unit-number", children: unit.number }),
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-unit-body", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-unit-name", children: name }),
-        showOriginal && /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("bdi", { children: unit.original }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-unit-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-hours", children: [
+    const body = /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(import_jsx_runtime65.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("span", { className: "app-unit-number", children: unit.number }),
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("div", { className: "app-unit-body", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("div", { className: "app-unit-name", children: name }),
+        showOriginal && /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("bdi", { children: unit.original }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("div", { className: "app-unit-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("span", { className: "app-hours", children: [
             t("hours"),
             " ",
-            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("bdi", { dir: "ltr", children: unit.hours })
+            /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("bdi", { dir: "ltr", children: unit.hours })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
-          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
-          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: solved }),
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
+          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: solved }),
             " / ",
-            /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: "5" })
+            /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: "5" })
           ] })
         ] }),
-        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("p", { className: "app-unit-note", children: unit.note })
+        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("p", { className: "app-unit-note", children: unit.note })
       ] })
     ] });
     if (!unit.ready) {
-      return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-unit is-todo", children: body });
+      return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("div", { className: "app-unit is-todo", children: body });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
+    return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
   }
   function SubjectCard({ subject, onOpen }) {
     const { t, lang } = useI18n();
     const id2 = subject.id;
     const ready = subject.units.filter((unit) => unit.ready).length;
-    return /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("button", { type: "button", className: "app-subject-card", "data-subject": id2, onClick: onOpen, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-subject-text", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-subject-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: subject.units.length }),
+    return /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("button", { type: "button", className: "app-subject-card", "data-subject": id2, onClick: onOpen, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("span", { className: "app-subject-text", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("span", { className: "app-subject-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: subject.units.length }),
           " ",
           t("units"),
           " \xB7 ",
-          /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(F2, { children: ready }),
+          /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(F2, { children: ready }),
           " ",
           t("ready")
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-subject-chevron", "aria-hidden": "true" })
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("span", { className: "app-subject-chevron", "aria-hidden": "true" })
     ] });
   }
   function Home({
@@ -21867,15 +22549,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }) {
     const { t, lang, dir } = useI18n();
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-shell", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("header", { className: "app-hero is-compact", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("p", { className: "app-hero-sub", children: t("heroSub") })
+    return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("div", { className: "app-shell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("header", { className: "app-hero is-compact", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("p", { className: "app-hero-sub", children: t("heroSub") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("p", { className: "app-choose", children: t("chooseSubject") }),
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("p", { className: "app-choose", children: t("chooseSubject") }),
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(
         SubjectCard,
         {
           subject,
@@ -21883,7 +22565,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         subject.id
       )) }),
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Jo, { children: t("homeClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Jo, { children: t("homeClosing", { year }) })
     ] }) });
   }
   function SubjectPage({
@@ -21900,12 +22582,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const ready = subject.units.filter((unit) => unit.ready).length;
     const intro = id2 === "physics" ? t("introPhysics") : id2 === "chemistry" ? t("introChemistry") : t("introMath");
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-subject-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)("div", { className: "app-subject-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(
           Fo,
           {
             title: subjectTitle(id2, t),
@@ -21914,7 +22596,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Vo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Vo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(
         UnitRow,
         {
           subjectId: id2,
@@ -21924,8 +22606,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         unit.number
       )) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Go, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Jo, { children: t("subjectClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Go, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Jo, { children: t("subjectClosing", { year }) })
     ] }) });
   }
   var LANG_KEY = "g9.lang.v1";
@@ -21952,7 +22634,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       document.documentElement.lang = lang;
       document.documentElement.dir = dirOf(lang);
     }, [lang]);
-    return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
   }
   function AppShell({
     student: account,
@@ -21996,7 +22678,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (student) commit(markOpened(store, student.id, unitKey(id2, number)));
     };
     if (!student) {
-      return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(
         NameScreen,
         {
           onStart: (name) => {
@@ -22008,7 +22690,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     const bar = { onMarks: () => setView({ kind: "marks" }), onSwitch: () => setView({ kind: "students" }), onLogout };
     if (view.kind === "students") {
-      return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(
         StudentsScreen,
         {
           store,
@@ -22027,7 +22709,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       );
     }
     if (view.kind === "marks") {
-      return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(
         MarksScreen,
         {
           student,
@@ -22045,7 +22727,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const nextNumber = position >= 0 && position + 1 < order.length ? order[position + 1] : void 0;
       const nextLocalized = nextNumber ? lessonsBySubject[view.id][nextNumber] : void 0;
       const key = unitKey(view.id, view.number);
-      return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(
         LessonPage,
         {
           lesson: picked.lesson,
@@ -22054,7 +22736,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           solved: student.units[key]?.solved ?? [],
           onSolve: (n) => commit(markSolved(store, student.id, key, n)),
           saved: storageWorks(),
-          studentBar: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
+          studentBar: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
           onBack: () => setView({ kind: "subject", id: view.id }),
           onNext: nextNumber ? () => openUnit(view.id, nextNumber) : void 0,
           nextLabel: nextLocalized ? pickLesson(nextLocalized, lang).lesson.title : void 0
@@ -22064,7 +22746,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     if (view.kind === "subject") {
       const subject = subjects.find((entry) => entry.id === view.id) ?? subjects[0];
-      return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(
         SubjectPage,
         {
           subject,
@@ -22079,7 +22761,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
       );
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(
       Home,
       {
         student,
@@ -22092,8 +22774,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/main.tsx
-  var import_jsx_runtime64 = __toESM(require_jsx_runtime());
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime64.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(App, {}) }));
+  var import_jsx_runtime66 = __toESM(require_jsx_runtime());
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime66.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(App, {}) }));
 })();
 /*! Bundled license information:
 
