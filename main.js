@@ -20532,7 +20532,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
           /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
-          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("span", { className: "app-badge is-score", children: [
+          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
             /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: solved }),
             " / ",
             /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: "5" })
@@ -20579,7 +20579,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         return /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("button", { type: "button", className: "app-lesson", onClick: () => onOpenUnit(unit), children: [
           /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { className: "app-lesson-n", children: unit.number }),
           /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("span", { className: "app-lesson-name", children: unitTitle(id2, unit, lang) }),
-          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("span", { className: solved >= total ? "app-lesson-score is-full" : "app-lesson-score", children: [
+          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)("span", { className: solved >= total ? "app-lesson-score is-full" : "app-lesson-score", dir: "ltr", children: [
             /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: solved }),
             " / ",
             /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(F2, { children: total })

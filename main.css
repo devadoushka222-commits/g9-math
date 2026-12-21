@@ -6000,4 +6000,9 @@ body {
   line-height: 24px;
   color: var(--ds-ink);
 }
+.app-lesson-score,
+.app-badge.is-score {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
