@@ -17610,6 +17610,23 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     subjectName: "\u0627\u0644\u0631\u064A\u0627\u0636\u064A\u0627\u062A",
     examDuration: "\u0633\u0627\u0639\u062A\u0627\u0646",
     intro: "\u062A\u062A\u0639\u0631\u0641 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u062B\u0644\u062B\u064A\u0646 \u0627\u0644\u0645\u062A\u0634\u0627\u0628\u0647\u064A\u0646 \u0648\u0639\u0644\u0649 \u062D\u0627\u0644\u0627\u062A \u0627\u0644\u062A\u0634\u0627\u0628\u0647\u060C \u0648\u0639\u0644\u0649 \u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647 \u0628\u064A\u0646 \u0627\u0644\u0645\u062D\u064A\u0637\u064A\u0646 \u0648\u0627\u0644\u0645\u0633\u0627\u062D\u062A\u064A\u0646\u060C \u0648\u0639\u0644\u0649 \u0635\u0644\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647 \u0628\u062E\u0627\u0635\u064A\u0629 \u0637\u0627\u0644\u064A\u0633. \u0648\u062A\u0646\u062A\u0647\u064A \u0628\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
+    explain: [
+      "\u0645\u062B\u0644\u062B\u0627\u0646 \u0645\u062A\u0634\u0627\u0628\u0647\u0627\u0646 \u0644\u0647\u0645\u0627 \u0627\u0644\u0634\u0643\u0644 \u0646\u0641\u0633\u0647 \u0648\u0642\u064A\u0627\u0633\u0627\u0646 \u0645\u062E\u062A\u0644\u0641\u0627\u0646: \u0632\u0648\u0627\u064A\u0627\u0647\u0645\u0627 \u0627\u0644\u0645\u062A\u0646\u0627\u0638\u0631\u0629 \u0645\u062A\u0633\u0627\u0648\u064A\u0629\u060C \u0648\u0623\u0636\u0644\u0627\u0639\u0647\u0645\u0627 \u0627\u0644\u0645\u062A\u0646\u0627\u0638\u0631\u0629 \u0645\u062A\u0646\u0627\u0633\u0628\u0629.",
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
+        "\u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647 ",
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "k" }),
+        " \u0647\u064A \u062E\u0627\u0631\u062C \u0642\u0633\u0645\u0629 \u0636\u0644\u0639 \u0641\u064A \u0627\u0644\u0645\u062B\u0644\u062B \u0627\u0644\u062B\u0627\u0646\u064A \u0639\u0644\u0649 \u0646\u0638\u064A\u0631\u0647 \u0641\u064A \u0627\u0644\u0623\u0648\u0644\u060C \u0648\u0647\u064A \u0627\u0644\u0646\u0633\u0628\u0629 \u0646\u0641\u0633\u0647\u0627 \u0644\u0643\u0644 \u0627\u0644\u0623\u0636\u0644\u0627\u0639 \u0627\u0644\u0645\u062A\u0646\u0627\u0638\u0631\u0629."
+      ] }),
+      "\u064A\u0643\u0641\u064A \u0644\u062A\u0634\u0627\u0628\u0647 \u0645\u062B\u0644\u062B\u064A\u0646 \u0623\u0646 \u062A\u062A\u0633\u0627\u0648\u0649 \u0632\u0627\u0648\u064A\u062A\u0627\u0646\u060C \u0623\u0648 \u0623\u0646 \u062A\u062A\u0646\u0627\u0633\u0628 \u0627\u0644\u0623\u0636\u0644\u0627\u0639 \u0627\u0644\u062B\u0644\u0627\u062B\u0629\u060C \u0623\u0648 \u0623\u0646 \u062A\u062A\u0633\u0627\u0648\u0649 \u0632\u0627\u0648\u064A\u0629 \u0648\u062A\u062A\u0646\u0627\u0633\u0628 \u0627\u0644\u0636\u0644\u0639\u0627\u0646 \u0627\u0644\u0645\u062D\u064A\u0637\u0627\u0646 \u0628\u0647\u0627.",
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
+        "\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u062D\u064A\u0637\u064A\u0646 \u062A\u0633\u0627\u0648\u064A \u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647 ",
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "k" }),
+        "\u060C \u0623\u0645\u0627 \u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u0633\u0627\u062D\u062A\u064A\u0646 \u0641\u062A\u0633\u0627\u0648\u064A \u0645\u0631\u0628\u0639\u0647\u0627 ",
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "k\xB2" }),
+        "."
+      ] }),
+      "\u062E\u0627\u0635\u064A\u0629 \u0637\u0627\u0644\u064A\u0633 \u062D\u0627\u0644\u0629 \u062E\u0627\u0635\u0629 \u0645\u0646 \u0627\u0644\u062A\u0634\u0627\u0628\u0647: \u0645\u0633\u062A\u0642\u064A\u0645 \u064A\u0648\u0627\u0632\u064A \u0636\u0644\u0639\u0627\u064B \u064A\u0642\u0637\u0639 \u0627\u0644\u0636\u0644\u0639\u064A\u0646 \u0627\u0644\u0622\u062E\u0631\u064A\u0646 \u0641\u064A\u0643\u0648\u0651\u0646 \u0645\u062B\u0644\u062B\u0627\u064B \u0645\u0634\u0627\u0628\u0647\u0627\u064B \u0644\u0644\u0645\u062B\u0644\u062B \u0627\u0644\u0623\u0635\u0644\u064A."
+    ],
     terms: [
       { name: "\u0645\u062B\u0644\u062B\u0627\u0646 \u0645\u062A\u0634\u0627\u0628\u0647\u0627\u0646", def: "\u0645\u062B\u0644\u062B\u0627\u0646 \u0632\u0648\u0627\u064A\u0627\u0647\u0645\u0627 \u0627\u0644\u0645\u062A\u0646\u0627\u0638\u0631\u0629 \u0645\u062A\u0633\u0627\u0648\u064A\u0629\u060C \u0648\u0623\u0636\u0644\u0627\u0639\u0647\u0645\u0627 \u0627\u0644\u0645\u062A\u0646\u0627\u0638\u0631\u0629 \u0645\u062A\u0646\u0627\u0633\u0628\u0629." },
       { name: "\u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647", sym: "k", def: "\u062E\u0627\u0631\u062C \u0642\u0633\u0645\u0629 \u0637\u0648\u0644 \u0636\u0644\u0639 \u0641\u064A \u0627\u0644\u0645\u062B\u0644\u062B \u0627\u0644\u062B\u0627\u0646\u064A \u0639\u0644\u0649 \u0637\u0648\u0644 \u0627\u0644\u0636\u0644\u0639 \u0627\u0644\u0645\u062A\u0646\u0627\u0638\u0631 \u0641\u064A \u0627\u0644\u0623\u0648\u0644." },
@@ -17629,6 +17646,20 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         "\u060C \u0623\u064A \u0645\u0631\u0628\u0639 \u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647."
       ] }) }
     ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u064A\u0638\u0646 \u0623\u0646 \u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u0633\u0627\u062D\u062A\u064A\u0646 \u062A\u0633\u0627\u0648\u064A \u0646\u0633\u0628\u0629 \u0627\u0644\u062A\u0634\u0627\u0628\u0647 \u0646\u0641\u0633\u0647\u0627 \u0628\u062F\u0644 \u0645\u0631\u0628\u0639\u0647\u0627\u060C \u0623\u0648 \u064A\u062E\u0644\u0637 \u062A\u0631\u062A\u064A\u0628 \u0627\u0644\u062A\u0646\u0627\u0633\u0628 \u0641\u064A\u0636\u0639 \u0636\u0644\u0639 \u0627\u0644\u0645\u062B\u0644\u062B \u0627\u0644\u0623\u0648\u0644 \u0641\u064A \u0627\u0644\u0628\u0633\u0637 \u0645\u0631\u0629 \u0648\u0627\u0644\u062B\u0627\u0646\u064A \u0645\u0631\u0629 \u0623\u062E\u0631\u0649\u060C \u0623\u0648 \u064A\u0633\u062A\u0639\u0645\u0644 \u0623\u0636\u0644\u0627\u0639\u0627\u064B \u063A\u064A\u0631 \u0645\u062A\u0646\u0627\u0638\u0631\u0629." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
+        "\u0646\u0643\u062A\u0628 \u0627\u0644\u062A\u0646\u0627\u0633\u0628 \u062F\u0627\u0626\u0645\u0627\u064B \u0628\u0627\u0644\u0623\u0636\u0644\u0627\u0639 \u0627\u0644\u0645\u062A\u0646\u0627\u0638\u0631\u0629 \u0648\u0628\u0627\u0644\u062A\u0631\u062A\u064A\u0628 \u0646\u0641\u0633\u0647\u060C \u0648\u0646\u062A\u0630\u0643\u0651\u0631 \u0623\u0646 \u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u062D\u064A\u0637\u064A\u0646 ",
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "k" }),
+        " \u0648\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u0633\u0627\u062D\u062A\u064A\u0646 ",
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "k\xB2" }),
+        ". \u0648\u0625\u0630\u0627 \u0643\u0627\u0646 \u0627\u0644\u0645\u062B\u0644\u062B \u0627\u0644\u062B\u0627\u0646\u064A \u0623\u0643\u0628\u0631 \u0643\u0627\u0646\u062A ",
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "k > 1" }),
+        "\u060C \u0648\u0625\u0630\u0627 \u0643\u0627\u0646 \u0623\u0635\u063A\u0631 \u0643\u0627\u0646\u062A ",
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(F2, { children: "k < 1" }),
+        "."
+      ] })
+    },
     rules: [
       /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_jsx_runtime42.Fragment, { children: "\u064A\u0643\u0641\u064A \u062A\u0633\u0627\u0648\u064A \u0632\u0627\u0648\u064A\u062A\u064A\u0646 \u0644\u062A\u0634\u0627\u0628\u0647 \u0627\u0644\u0645\u062B\u0644\u062B\u064A\u0646\u060C \u0644\u0623\u0646 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u0627\u0644\u062B\u0627\u0644\u062B\u0629 \u062A\u0643\u0648\u0646 \u0645\u062A\u0633\u0627\u0648\u064A\u0629 \u0628\u0627\u0644\u0636\u0631\u0648\u0631\u0629." }),
       /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
@@ -27730,6 +27761,562 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     examLead: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(import_jsx_runtime80.Fragment, { children: "The eleventh unit is not in the intermediate certificate exam list, according to the last official published list." })
   };
 
+  // src/units/m12.fr.tsx
+  var import_jsx_runtime81 = __toESM(require_jsx_runtime());
+  var m12fr = {
+    title: "Triangles semblables",
+    fact: "Math\xE9matiques \xB7 Unit\xE9 12 \xB7 Triangles semblables",
+    intro: "Cette unit\xE9 pr\xE9sente les triangles semblables et les cas de similitude, le rapport entre les p\xE9rim\xE8tres et entre les aires, et le lien avec la propri\xE9t\xE9 de Thal\xE8s. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "Deux triangles semblables ont la m\xEAme forme \xE0 des tailles diff\xE9rentes : leurs angles correspondants sont \xE9gaux et leurs c\xF4t\xE9s correspondants sont proportionnels.",
+      "Le rapport de similitude k est un c\xF4t\xE9 du second triangle divis\xE9 par le c\xF4t\xE9 correspondant du premier, et c\u2019est le m\xEAme rapport pour tous les c\xF4t\xE9s correspondants.",
+      "Deux triangles sont semblables d\xE8s que deux angles sont \xE9gaux, ou que les trois c\xF4t\xE9s sont proportionnels, ou qu\u2019un angle est \xE9gal et que les deux c\xF4t\xE9s qui l\u2019entourent sont proportionnels.",
+      "Le rapport des p\xE9rim\xE8tres vaut le rapport de similitude k, tandis que le rapport des aires vaut son carr\xE9, k\xB2.",
+      "La propri\xE9t\xE9 de Thal\xE8s est un cas particulier de la similitude : une droite parall\xE8le \xE0 un c\xF4t\xE9 coupe les deux autres c\xF4t\xE9s et forme un triangle semblable au triangle de d\xE9part."
+    ],
+    terms: [
+      { name: "Triangles semblables", def: "Deux triangles dont les angles correspondants sont \xE9gaux et les c\xF4t\xE9s correspondants proportionnels." },
+      { name: "Rapport de similitude", sym: "k", def: "Un c\xF4t\xE9 du second triangle divis\xE9 par le c\xF4t\xE9 correspondant du premier." },
+      { name: "Cas de similitude AAA", def: "Si deux angles d\u2019un triangle sont \xE9gaux \xE0 deux angles d\u2019un autre, les deux triangles sont semblables." },
+      { name: "Cas de similitude SAS", def: "Si un angle est \xE9gal et que les deux c\xF4t\xE9s qui l\u2019entourent sont proportionnels, les triangles sont semblables." },
+      { name: "Cas de similitude SSS", def: "Si les trois c\xF4t\xE9s d\u2019un triangle sont proportionnels aux c\xF4t\xE9s correspondants d\u2019un autre, les triangles sont semblables." },
+      { name: "Rapport des p\xE9rim\xE8tres", def: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+        "Le rapport des p\xE9rim\xE8tres de deux triangles semblables vaut le rapport de similitude ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "k" }),
+          "."
+        ] })
+      ] }) },
+      { name: "Rapport des aires", def: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+        "Le rapport des aires de deux triangles semblables vaut ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "k\xB2" }),
+        ", le carr\xE9 du rapport de similitude."
+      ] }) }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(import_jsx_runtime81.Fragment, { children: "Croire que le rapport des aires est le rapport de similitude lui-m\xEAme au lieu de son carr\xE9, m\xE9langer l\u2019ordre de la proportion en mettant le c\xF4t\xE9 du premier triangle au num\xE9rateur une fois et celui du second une autre fois, ou utiliser des c\xF4t\xE9s qui ne se correspondent pas." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+        "On \xE9crit toujours la proportion avec les c\xF4t\xE9s correspondants et dans le m\xEAme ordre, et on retient que le rapport des p\xE9rim\xE8tres est ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "k" }),
+        " et celui des aires ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "k\xB2" }),
+        ". Si le triangle grandit, ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "k > 1" }),
+        " ; s\u2019il rapetisse, ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "k < 1" }),
+        "."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(import_jsx_runtime81.Fragment, { children: "Deux angles \xE9gaux suffisent pour que les triangles soient semblables, car le troisi\xE8me angle est alors \xE9gal lui aussi." }),
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+        "Dans deux triangles semblables, les angles correspondants sont \xE9gaux et les c\xF4t\xE9s correspondants sont proportionnels avec le m\xEAme rapport ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "k" }),
+          "."
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+        "Si ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "k < 1" }),
+        ", le second triangle est une r\xE9duction du premier ; si ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "k > 1" }),
+        ", c\u2019est un agrandissement."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+        "Le rapport des p\xE9rim\xE8tres vaut ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "k" }),
+        ", et le rapport des aires vaut ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "k\xB2" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(import_jsx_runtime81.Fragment, { children: "Propri\xE9t\xE9 de Thal\xE8s : une droite parall\xE8le \xE0 un c\xF4t\xE9 d\u2019un triangle coupe les deux autres c\xF4t\xE9s et forme un triangle semblable au triangle de d\xE9part." }),
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(import_jsx_runtime81.Fragment, { children: "Dans la configuration de Thal\xE8s, le rapport des deux c\xF4t\xE9s coup\xE9s est \xE9gal au rapport des deux c\xF4t\xE9s entiers." }),
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(import_jsx_runtime81.Fragment, { children: "Pour \xE9crire une proportion correctement, on met les c\xF4t\xE9s correspondants au num\xE9rateur et au d\xE9nominateur dans le m\xEAme ordre." })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+        "Le triangle ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "ABC" }),
+        " a ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "AB = 6" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "AC = 9" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "BC = 12" }),
+          "."
+        ] }),
+        " Le triangle ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "DEF" }),
+        " lui est semblable ; le c\xF4t\xE9 ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "DE" }),
+        " correspond \xE0 ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "AB" }),
+        " et mesure ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "4" }),
+          "."
+        ] }),
+        " Quel est le rapport de similitude ? Quelles sont les longueurs ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "EF" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "DF" }),
+        " ? Et les rapports des p\xE9rim\xE8tres et des aires ?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+          "Le rapport de similitude est le c\xF4t\xE9 du second divis\xE9 par le c\xF4t\xE9 correspondant du premier : ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "k = DE \xF7 AB = 4 \xF7 6 = 2/3" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+          "Le c\xF4t\xE9 ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "EF" }),
+          " correspond \xE0 ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "BC" }),
+          ", donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "EF = 12 \xD7 2/3 = 8" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+          "Le c\xF4t\xE9 ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "DF" }),
+          " correspond \xE0 ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "AC" }),
+          ", donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "DF = 9 \xD7 2/3 = 6" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+          "P\xE9rim\xE8tre du premier : ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "6 + 9 + 12 = 27" }),
+          " ; p\xE9rim\xE8tre du second : ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "4 + 6 + 8 = 18" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+          "V\xE9rification du rapport des p\xE9rim\xE8tres : ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "18 \xF7 27 = 2/3" }),
+          ", qui vaut bien ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "k" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+          "Le rapport des aires vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "k\xB2 = (2/3)\xB2 = 4/9" }),
+          " : l\u2019aire du second est plus petite que celle du premier."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+          "Et comme ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "k < 1" }),
+          ", le triangle ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "DEF" }),
+          " est une r\xE9duction du triangle ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "ABC" }),
+          " au rapport ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "2/3" })
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+          "Deux triangles semblables ont un rapport de similitude de ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "2/3" }),
+            "."
+          ] }),
+          " Un c\xF4t\xE9 du premier triangle mesure ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "12" }),
+          " : quelle est la longueur du c\xF4t\xE9 correspondant du second ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(import_jsx_runtime81.Fragment, { children: "Multipliez la longueur par le rapport de similitude." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(import_jsx_runtime81.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "12 \xD7 2/3 = 8" }) }),
+        accept: m12.exercises[0].accept,
+        target: m12.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+          "Deux triangles semblables ont un rapport de similitude de ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "3" }),
+            "."
+          ] }),
+          " Le p\xE9rim\xE8tre du premier est ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "10" }),
+          " : quel est le p\xE9rim\xE8tre du second ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(import_jsx_runtime81.Fragment, { children: "Le rapport des p\xE9rim\xE8tres vaut le rapport de similitude." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(import_jsx_runtime81.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "10 \xD7 3 = 30" }) }),
+        accept: m12.exercises[1].accept,
+        target: m12.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+          "Deux triangles semblables ont un rapport de similitude de ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "2" }),
+            "."
+          ] }),
+          " Quel est le rapport de leurs aires ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(import_jsx_runtime81.Fragment, { children: "Le rapport des aires est le carr\xE9 du rapport de similitude." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "k\xB2 = 2\xB2 = 4" }),
+          " : l\u2019aire du second est quatre fois celle du premier."
+        ] }),
+        accept: m12.exercises[2].accept,
+        target: m12.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+          "Dans le triangle ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "ABC" }),
+          ", le point ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "M" }),
+          " est sur ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "[AB]" }),
+          " et le point ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "N" }),
+          " sur ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "[AC]" }),
+          ", et la droite ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "(MN)" }),
+          " est parall\xE8le \xE0 ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "(BC)" }),
+            "."
+          ] }),
+          " Si ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "AM = 3" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "AB = 9" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "AN = 2" }),
+          ", quelle est la longueur ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "AC" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+          "Par Thal\xE8s : ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "AM/AB = AN/AC" })
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "3/9 = 2/AC" }),
+          ", donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "AC = 2 \xD7 3 = 6" })
+        ] }),
+        accept: m12.exercises[3].accept,
+        target: m12.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+          "Deux triangles semblables ont une aire de ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "9" }),
+          " pour le premier et de ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "36" }),
+            "."
+          ] }),
+          " pour le second. Quel est le rapport de similitude du premier au second ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+          "Le rapport des aires est ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "9/36" }),
+          ", et le rapport de similitude en est la racine carr\xE9e."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "k\xB2 = 9/36 = 1/4" }),
+          ", donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "k = 1/2" })
+        ] }),
+        accept: m12.exercises[4].accept,
+        target: m12.exercises[4].target
+      }
+    ],
+    examIncluded: m12.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(import_jsx_runtime81.Fragment, { children: "La douzi\xE8me unit\xE9 ne figure pas dans la liste de l\u2019examen du brevet, d\u2019apr\xE8s la derni\xE8re liste officielle publi\xE9e." })
+  };
+
+  // src/units/m12.en.tsx
+  var import_jsx_runtime82 = __toESM(require_jsx_runtime());
+  var m12en = {
+    title: "Similar triangles",
+    fact: "Mathematics \xB7 Unit 12 \xB7 Similar triangles",
+    intro: "This unit covers similar triangles and the conditions for similarity, the ratio between perimeters and between areas, and the link to Thales\u2019 property. It ends with five exercises checked instantly.",
+    explain: [
+      "Two similar triangles have the same shape at different sizes: their corresponding angles are equal and their corresponding sides are in proportion.",
+      "The similarity ratio k is a side of the second triangle divided by the corresponding side of the first, and it is the same ratio for every pair of corresponding sides.",
+      "Two triangles are similar as soon as two angles are equal, or the three sides are in proportion, or one angle is equal and the two sides around it are in proportion.",
+      "The ratio of the perimeters is the similarity ratio k, while the ratio of the areas is its square, k\xB2.",
+      "Thales\u2019 property is a special case of similarity: a line parallel to one side cuts the other two sides and forms a triangle similar to the original one."
+    ],
+    terms: [
+      { name: "Similar triangles", def: "Two triangles whose corresponding angles are equal and whose corresponding sides are in proportion." },
+      { name: "Similarity ratio", sym: "k", def: "A side of the second triangle divided by the corresponding side of the first." },
+      { name: "AAA condition", def: "If two angles of one triangle equal two angles of another, the two triangles are similar." },
+      { name: "SAS condition", def: "If one angle is equal and the two sides around it are in proportion, the triangles are similar." },
+      { name: "SSS condition", def: "If the three sides of one triangle are in proportion to the corresponding sides of another, the triangles are similar." },
+      { name: "Ratio of perimeters", def: /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+        "The ratio of the perimeters of two similar triangles is the similarity ratio ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "k" }),
+          "."
+        ] })
+      ] }) },
+      { name: "Ratio of areas", def: /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+        "The ratio of the areas of two similar triangles is ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "k\xB2" }),
+        ", the square of the similarity ratio."
+      ] }) }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(import_jsx_runtime82.Fragment, { children: "Thinking the ratio of the areas is the similarity ratio itself instead of its square, mixing up the order of the proportion by putting the side of the first triangle on top one time and the second another, or using sides that do not correspond." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+        "Always write the proportion with corresponding sides and in the same order, and remember that the ratio of perimeters is ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "k" }),
+        " and the ratio of areas is ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "k\xB2" }),
+        ". If the triangle grows, ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "k > 1" }),
+        "; if it shrinks, ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "k < 1" }),
+        "."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(import_jsx_runtime82.Fragment, { children: "Two equal angles are enough for the triangles to be similar, because the third angle is then equal as well." }),
+      /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+        "In two similar triangles, the corresponding angles are equal and the corresponding sides are in proportion with the same ratio ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "k" }),
+          "."
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+        "If ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "k < 1" }),
+        " the second triangle is a reduction of the first; if ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "k > 1" }),
+        " it is an enlargement."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+        "The ratio of the perimeters is ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "k" }),
+        ", and the ratio of the areas is ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "k\xB2" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(import_jsx_runtime82.Fragment, { children: "Thales\u2019 property: a line parallel to one side of a triangle cuts the other two sides and forms a triangle similar to the original one." }),
+      /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(import_jsx_runtime82.Fragment, { children: "In the Thales configuration, the ratio of the two cut sides equals the ratio of the two whole sides." }),
+      /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(import_jsx_runtime82.Fragment, { children: "To write a proportion correctly, put corresponding sides on top and underneath in the same order." })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+        "Triangle ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "ABC" }),
+        " has ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "AB = 6" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "AC = 9" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "BC = 12" }),
+          "."
+        ] }),
+        " Triangle ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "DEF" }),
+        " is similar to it; side ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "DE" }),
+        " corresponds to ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "AB" }),
+        " and measures ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "4" }),
+          "."
+        ] }),
+        " What is the similarity ratio? What are the lengths ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "EF" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "DF" }),
+        "? And the ratios of the perimeters and the areas?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+          "The similarity ratio is the side of the second over the corresponding side of the first: ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "k = DE \xF7 AB = 4 \xF7 6 = 2/3" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+          "Side ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "EF" }),
+          " corresponds to ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "BC" }),
+          ", so ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "EF = 12 \xD7 2/3 = 8" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+          "Side ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "DF" }),
+          " corresponds to ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "AC" }),
+          ", so ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "DF = 9 \xD7 2/3 = 6" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+          "Perimeter of the first: ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "6 + 9 + 12 = 27" }),
+          "; perimeter of the second: ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "4 + 6 + 8 = 18" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+          "Check the ratio of the perimeters: ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "18 \xF7 27 = 2/3" }),
+          ", which is indeed ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "k" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+          "The ratio of the areas is ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "k\xB2 = (2/3)\xB2 = 4/9" }),
+          ", so the area of the second is smaller than that of the first."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+          "And since ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "k < 1" }),
+          ", triangle ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "DEF" }),
+          " is a reduction of triangle ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "ABC" }),
+          " at ratio ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "2/3" })
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+          "Two similar triangles have a similarity ratio of ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "2/3" }),
+            "."
+          ] }),
+          " A side of the first triangle measures ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "12" }),
+          ": what is the length of the corresponding side of the second?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(import_jsx_runtime82.Fragment, { children: "Multiply the length by the similarity ratio." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(import_jsx_runtime82.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "12 \xD7 2/3 = 8" }) }),
+        accept: m12.exercises[0].accept,
+        target: m12.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+          "Two similar triangles have a similarity ratio of ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "3" }),
+            "."
+          ] }),
+          " The perimeter of the first is ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "10" }),
+          ": what is the perimeter of the second?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(import_jsx_runtime82.Fragment, { children: "The ratio of the perimeters is the similarity ratio." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(import_jsx_runtime82.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "10 \xD7 3 = 30" }) }),
+        accept: m12.exercises[1].accept,
+        target: m12.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+          "Two similar triangles have a similarity ratio of ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "2" }),
+            "."
+          ] }),
+          " What is the ratio of their areas?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(import_jsx_runtime82.Fragment, { children: "The ratio of the areas is the square of the similarity ratio." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "k\xB2 = 2\xB2 = 4" }),
+          ", so the area of the second is four times that of the first."
+        ] }),
+        accept: m12.exercises[2].accept,
+        target: m12.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+          "In triangle ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "ABC" }),
+          ", point ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "M" }),
+          " is on ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "[AB]" }),
+          " and point ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "N" }),
+          " on ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "[AC]" }),
+          ", and the line ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "(MN)" }),
+          " is parallel to ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "(BC)" }),
+            "."
+          ] }),
+          " If ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "AM = 3" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "AB = 9" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "AN = 2" }),
+          ", what is the length ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "AC" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+          "By Thales: ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "AM/AB = AN/AC" })
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "3/9 = 2/AC" }),
+          ", so ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "AC = 2 \xD7 3 = 6" })
+        ] }),
+        accept: m12.exercises[3].accept,
+        target: m12.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+          "Two similar triangles have an area of ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "9" }),
+          " for the first and ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "36" }),
+            "."
+          ] }),
+          " for the second. What is the similarity ratio from the first to the second?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+          "The ratio of the areas is ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "9/36" }),
+          ", and the similarity ratio is its square root."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(import_jsx_runtime82.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "k\xB2 = 9/36 = 1/4" }),
+          ", so ",
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(F2, { children: "k = 1/2" })
+        ] }),
+        accept: m12.exercises[4].accept,
+        target: m12.exercises[4].target
+      }
+    ],
+    examIncluded: m12.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(import_jsx_runtime82.Fragment, { children: "The twelfth unit is not in the intermediate certificate exam list, according to the last official published list." })
+  };
+
   // src/units/maths-translations.ts
   var mathsTranslations = {
     "1": { fr: m1fr, en: m1en },
@@ -27742,11 +28329,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     "8": { fr: m8fr, en: m8en },
     "9": { fr: m9fr, en: m9en },
     "10": { fr: m10fr, en: m10en },
-    "11": { fr: m11fr, en: m11en }
+    "11": { fr: m11fr, en: m11en },
+    "12": { fr: m12fr, en: m12en }
   };
 
   // src/App.tsx
-  var import_jsx_runtime81 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime83 = __toESM(require_jsx_runtime());
   function localize(ar3, translated) {
     return { ar: ar3, fr: translated?.fr, en: translated?.en };
   }
@@ -27844,52 +28432,52 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const { t, lang } = useI18n();
     const name = unitTitle(subjectId, unit, lang);
     const showOriginal = unit.original.trim() !== name.trim();
-    const body = /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("span", { className: "app-unit-number", children: unit.number }),
-      /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("div", { className: "app-unit-body", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("div", { className: "app-unit-name", children: name }),
-        showOriginal && /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("bdi", { children: unit.original }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("div", { className: "app-unit-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("span", { className: "app-hours", children: [
+    const body = /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { className: "app-unit-number", children: unit.number }),
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { className: "app-unit-body", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { className: "app-unit-name", children: name }),
+        showOriginal && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("bdi", { children: unit.original }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { className: "app-unit-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("span", { className: "app-hours", children: [
             t("hours"),
             " ",
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("bdi", { dir: "ltr", children: unit.hours })
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("bdi", { dir: "ltr", children: unit.hours })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
-          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: solved }),
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
+          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: solved }),
             " / ",
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "5" })
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "5" })
           ] })
         ] }),
-        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("p", { className: "app-unit-note", children: unit.note })
+        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("p", { className: "app-unit-note", children: unit.note })
       ] })
     ] });
     if (!unit.ready) {
-      return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("div", { className: "app-unit is-todo", children: body });
+      return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { className: "app-unit is-todo", children: body });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
+    return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
   }
   function SubjectCard({ subject, onOpen }) {
     const { t, lang } = useI18n();
     const id2 = subject.id;
     const ready = subject.units.filter((unit) => unit.ready).length;
-    return /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("button", { type: "button", className: "app-subject-card", "data-subject": id2, onClick: onOpen, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-      /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("span", { className: "app-subject-text", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
-        /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("span", { className: "app-subject-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: subject.units.length }),
+    return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("button", { type: "button", className: "app-subject-card", "data-subject": id2, onClick: onOpen, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("span", { className: "app-subject-text", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("span", { className: "app-subject-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: subject.units.length }),
           " ",
           t("units"),
           " \xB7 ",
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: ready }),
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: ready }),
           " ",
           t("ready")
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("span", { className: "app-subject-chevron", "aria-hidden": "true" })
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { className: "app-subject-chevron", "aria-hidden": "true" })
     ] });
   }
   function Home({
@@ -27901,15 +28489,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }) {
     const { t, lang, dir } = useI18n();
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("div", { className: "app-shell", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("header", { className: "app-hero is-compact", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
-        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
-        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("p", { className: "app-hero-sub", children: t("heroSub") })
+    return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { className: "app-shell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("header", { className: "app-hero is-compact", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("p", { className: "app-hero-sub", children: t("heroSub") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("p", { className: "app-choose", children: t("chooseSubject") }),
-      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("p", { className: "app-choose", children: t("chooseSubject") }),
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
         SubjectCard,
         {
           subject,
@@ -27917,7 +28505,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         subject.id
       )) }),
-      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Jo, { children: t("homeClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Jo, { children: t("homeClosing", { year }) })
     ] }) });
   }
   function SubjectPage({
@@ -27934,12 +28522,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const ready = subject.units.filter((unit) => unit.ready).length;
     const intro = id2 === "physics" ? t("introPhysics") : id2 === "chemistry" ? t("introChemistry") : t("introMath");
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("div", { className: "app-subject-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { className: "app-subject-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
           Fo,
           {
             title: subjectTitle(id2, t),
@@ -27948,7 +28536,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Vo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Vo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
         UnitRow,
         {
           subjectId: id2,
@@ -27958,8 +28546,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         unit.number
       )) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Go, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Jo, { children: t("subjectClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Go, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Jo, { children: t("subjectClosing", { year }) })
     ] }) });
   }
   var LANG_KEY = "g9.lang.v1";
@@ -27986,7 +28574,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       document.documentElement.lang = lang;
       document.documentElement.dir = dirOf(lang);
     }, [lang]);
-    return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
   }
   function AppShell({
     student: account,
@@ -28030,7 +28618,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (student) commit(markOpened(store, student.id, unitKey(id2, number)));
     };
     if (!student) {
-      return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
         NameScreen,
         {
           onStart: (name) => {
@@ -28042,7 +28630,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     const bar = { onMarks: () => setView({ kind: "marks" }), onSwitch: () => setView({ kind: "students" }), onLogout };
     if (view.kind === "students") {
-      return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
         StudentsScreen,
         {
           store,
@@ -28061,7 +28649,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       );
     }
     if (view.kind === "marks") {
-      return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
         MarksScreen,
         {
           student,
@@ -28079,7 +28667,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const nextNumber = position >= 0 && position + 1 < order.length ? order[position + 1] : void 0;
       const nextLocalized = nextNumber ? lessonsBySubject[view.id][nextNumber] : void 0;
       const key = unitKey(view.id, view.number);
-      return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
         LessonPage,
         {
           lesson: picked.lesson,
@@ -28088,7 +28676,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           solved: student.units[key]?.solved ?? [],
           onSolve: (n) => commit(markSolved(store, student.id, key, n)),
           saved: storageWorks(),
-          studentBar: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
+          studentBar: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
           onBack: () => setView({ kind: "subject", id: view.id }),
           onNext: nextNumber ? () => openUnit(view.id, nextNumber) : void 0,
           nextLabel: nextLocalized ? pickLesson(nextLocalized, lang).lesson.title : void 0
@@ -28098,7 +28686,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     if (view.kind === "subject") {
       const subject = subjects.find((entry) => entry.id === view.id) ?? subjects[0];
-      return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
         SubjectPage,
         {
           subject,
@@ -28113,7 +28701,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
       );
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
       Home,
       {
         student,
@@ -28126,8 +28714,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/main.tsx
-  var import_jsx_runtime82 = __toESM(require_jsx_runtime());
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime82.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(App, {}) }));
+  var import_jsx_runtime84 = __toESM(require_jsx_runtime());
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime84.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(App, {}) }));
 })();
 /*! Bundled license information:
 
