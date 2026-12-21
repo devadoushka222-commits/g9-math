@@ -21808,11 +21808,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function UnitRow({ unit, onOpen, solved, subjectId }) {
     const { t, lang } = useI18n();
+    const name = unitTitle(subjectId, unit, lang);
+    const showOriginal = unit.original.trim() !== name.trim();
     const body = /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)(import_jsx_runtime63.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("span", { className: "app-unit-number", children: unit.number }),
       /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-unit-body", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-unit-name", children: unitTitle(subjectId, unit, lang) }),
-        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("bdi", { children: unit.original }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-unit-name", children: name }),
+        showOriginal && /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("bdi", { children: unit.original }) }),
         /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("div", { className: "app-unit-meta", children: [
           /* @__PURE__ */ (0, import_jsx_runtime63.jsxs)("span", { className: "app-hours", children: [
             t("hours"),

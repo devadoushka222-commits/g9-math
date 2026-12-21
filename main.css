@@ -6116,4 +6116,15 @@ body {
 .app-unit.is-open:hover {
   border-color: var(--subj-ink, var(--ds-ink-2));
 }
+.app-subject-head,
+.app-subject-head * {
+  text-align: start;
+}
+.app-subject-head h1 {
+  margin-bottom: 2px;
+}
+.app-subject-head p {
+  margin-inline: 0;
+  max-width: 46ch;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
