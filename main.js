@@ -16443,6 +16443,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     title: "\u0627\u0644\u0646\u0633\u0628 \u0627\u0644\u0645\u062B\u0644\u062B\u064A\u0629",
     fact: "\u0631\u064A\u0627\u0636\u064A\u0627\u062A \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 8 \xB7 Relations trigonom\xE9triques",
     intro: "\u062A\u062A\u0639\u0631\u0641 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0639\u0644\u0649 \u062C\u064A\u0628 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u0627\u0644\u062D\u0627\u062F\u0629 \u0648\u062C\u064A\u0628 \u062A\u0645\u0627\u0645\u0647\u0627 \u0648\u0638\u0644\u0647\u0627\u060C \u0648\u0639\u0644\u0649 \u062E\u0635\u0627\u0626\u0635 \u0647\u0630\u0647 \u0627\u0644\u0646\u0633\u0628\u060C \u0648\u0639\u0644\u0649 \u0639\u0644\u0627\u0642\u0629 \u0627\u0644\u0638\u0644 \u0628\u0645\u064A\u0644 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0641\u064A \u0645\u0639\u0644\u0645. \u0648\u062A\u0646\u062A\u0647\u064A \u0628\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
+    explain: [
+      "\u0627\u0644\u0646\u0633\u0628 \u0627\u0644\u0645\u062B\u0644\u062B\u064A\u0629 \u0623\u0639\u062F\u0627\u062F \u062A\u0631\u0628\u0637 \u0632\u0627\u0648\u064A\u0629 \u062D\u0627\u062F\u0629 \u0641\u064A \u0645\u062B\u0644\u062B \u0642\u0627\u0626\u0645 \u0628\u0623\u0637\u0648\u0627\u0644 \u0623\u0636\u0644\u0627\u0639\u0647\u060C \u0641\u062A\u0643\u0641\u064A \u0645\u0639\u0631\u0641\u0629 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u0644\u0645\u0639\u0631\u0641\u0629 \u0627\u0644\u0646\u0633\u0628.",
+      "\u0627\u0644\u0648\u062A\u0631 \u0647\u0648 \u0623\u0637\u0648\u0644 \u0636\u0644\u0639\u060C \u0648\u0647\u0648 \u0627\u0644\u0645\u0642\u0627\u0628\u0644 \u0644\u0644\u0632\u0627\u0648\u064A\u0629 \u0627\u0644\u0642\u0627\u0626\u0645\u0629\u061B \u0648\u0628\u0627\u0644\u0646\u0633\u0628\u0629 \u0625\u0644\u0649 \u0632\u0627\u0648\u064A\u0629 \u062D\u0627\u062F\u0629\u060C \u0627\u0644\u0636\u0644\u0639 \u0627\u0644\u0645\u0642\u0627\u0628\u0644 \u0644\u0647\u0627 \u0647\u0648 \u0627\u0644\u0630\u064A \u0644\u0627 \u064A\u0645\u0631 \u0628\u0631\u0623\u0633\u0647\u0627\u060C \u0648\u0627\u0644\u0645\u062C\u0627\u0648\u0631 \u0647\u0648 \u0627\u0644\u0636\u0644\u0639 \u0627\u0644\u0622\u062E\u0631 \u063A\u064A\u0631 \u0627\u0644\u0648\u062A\u0631.",
+      "\u062C\u064A\u0628 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u0647\u0648 \u0627\u0644\u0645\u0642\u0627\u0628\u0644 \u0639\u0644\u0649 \u0627\u0644\u0648\u062A\u0631\u060C \u0648\u062C\u064A\u0628 \u062A\u0645\u0627\u0645\u0647\u0627 \u0647\u0648 \u0627\u0644\u0645\u062C\u0627\u0648\u0631 \u0639\u0644\u0649 \u0627\u0644\u0648\u062A\u0631\u060C \u0648\u0638\u0644\u0647\u0627 \u0647\u0648 \u0627\u0644\u0645\u0642\u0627\u0628\u0644 \u0639\u0644\u0649 \u0627\u0644\u0645\u062C\u0627\u0648\u0631\u060C \u0648\u0647\u0648 \u0623\u064A\u0636\u0627\u064B \u062C\u064A\u0628\u0647\u0627 \u0639\u0644\u0649 \u062C\u064A\u0628 \u062A\u0645\u0627\u0645\u0647\u0627.",
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+        "\u0648\u0645\u0646 \u0623\u0647\u0645 \u062E\u0635\u0627\u0626\u0635\u0647\u0627 \u0623\u0646 ",
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "sin\xB2\u03B1 + cos\xB2\u03B1 = 1" }),
+        " \u0644\u0643\u0644 \u0632\u0627\u0648\u064A\u0629 \u062D\u0627\u062F\u0629\u060C \u0648\u0623\u0646 \u0627\u0644\u0646\u0633\u0628 \u0644\u0627 \u062A\u062A\u063A\u064A\u0631 \u0625\u0630\u0627 \u0643\u0628\u0631 \u0627\u0644\u0645\u062B\u0644\u062B \u0623\u0648 \u0635\u063A\u0631 \u0644\u0623\u0646\u0647\u0627 \u062A\u0639\u062A\u0645\u062F \u0639\u0644\u0649 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u0648\u062D\u062F\u0647\u0627."
+      ] }),
+      "\u0648\u0641\u064A \u0627\u0644\u0645\u0639\u0644\u0645\u060C \u0638\u0644 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u0627\u0644\u062A\u064A \u064A\u0635\u0646\u0639\u0647\u0627 \u0645\u0633\u062A\u0642\u064A\u0645 \u0645\u0639 \u0645\u062D\u0648\u0631 \u0627\u0644\u0641\u0648\u0627\u0635\u0644 \u064A\u0633\u0627\u0648\u064A \u0645\u064A\u0644 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0646\u0641\u0633\u0647."
+    ],
     terms: [
       { name: "\u0627\u0644\u0645\u062B\u0644\u062B \u0627\u0644\u0642\u0627\u0626\u0645", def: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
         "\u0645\u062B\u0644\u062B \u0641\u064A\u0647 \u0632\u0627\u0648\u064A\u0629 \u0642\u0627\u0626\u0645\u0629\u060C \u0623\u064A \u0642\u064A\u0627\u0633\u0647\u0627 ",
@@ -16455,6 +16466,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u062C\u064A\u0628 \u062A\u0645\u0627\u0645 \u0627\u0644\u0632\u0627\u0648\u064A\u0629", sym: "cos", def: "\u062E\u0627\u0631\u062C \u0642\u0633\u0645\u0629 \u0627\u0644\u0636\u0644\u0639 \u0627\u0644\u0645\u062C\u0627\u0648\u0631 \u0644\u0644\u0632\u0627\u0648\u064A\u0629 \u0639\u0644\u0649 \u0627\u0644\u0648\u062A\u0631." },
       { name: "\u0638\u0644 \u0627\u0644\u0632\u0627\u0648\u064A\u0629", sym: "tan", def: "\u062E\u0627\u0631\u062C \u0642\u0633\u0645\u0629 \u0627\u0644\u0636\u0644\u0639 \u0627\u0644\u0645\u0642\u0627\u0628\u0644 \u0644\u0644\u0632\u0627\u0648\u064A\u0629 \u0639\u0644\u0649 \u0627\u0644\u0636\u0644\u0639 \u0627\u0644\u0645\u062C\u0627\u0648\u0631 \u0644\u0647\u0627." }
     ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(import_jsx_runtime38.Fragment, { children: "\u064A\u062E\u0644\u0637 \u0628\u064A\u0646 \u0627\u0644\u0636\u0644\u0639 \u0627\u0644\u0645\u0642\u0627\u0628\u0644 \u0648\u0627\u0644\u0636\u0644\u0639 \u0627\u0644\u0645\u062C\u0627\u0648\u0631\u060C \u0623\u0648 \u064A\u0636\u0639 \u0627\u0644\u0648\u062A\u0631 \u0641\u064A \u0627\u0644\u0645\u0642\u0627\u0645 \u0645\u0631\u0629 \u0648\u0641\u064A \u0627\u0644\u0628\u0633\u0637 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649\u060C \u0623\u0648 \u064A\u0638\u0646 \u0623\u0646 \u0627\u0644\u0646\u0633\u0628 \u062A\u062A\u063A\u064A\u0631 \u0628\u062A\u063A\u064A\u0631 \u062D\u062C\u0645 \u0627\u0644\u0645\u062B\u0644\u062B." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+        "\u062D\u062F\u0651\u062F \u0623\u0648\u0644\u0627\u064B \u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0648\u0627\u0644\u0648\u062A\u0631\u060C \u062B\u0645 \u062D\u062F\u0651\u062F \u0627\u0644\u0636\u0644\u0639\u064A\u0646 \u0628\u0627\u0644\u0646\u0633\u0628\u0629 \u0625\u0644\u0649 \u0627\u0644\u0632\u0627\u0648\u064A\u0629 \u0627\u0644\u0645\u0637\u0644\u0648\u0628\u0629: \u0627\u0644\u0645\u0642\u0627\u0628\u0644 \u0644\u0627 \u064A\u0645\u0631 \u0628\u0631\u0623\u0633\u0647\u0627\u060C \u0648\u0627\u0644\u0645\u062C\u0627\u0648\u0631 \u064A\u0645\u0631 \u0628\u0647. \u0648\u062A\u0630\u0643\u0651\u0631 \u0623\u0646 ",
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(F2, { children: "sin\xB2\u03B1 + cos\xB2\u03B1 = 1" }),
+        " \u062A\u062A\u062D\u0642\u0642 \u062F\u0627\u0626\u0645\u0627\u064B\u060C \u0648\u064A\u0645\u0643\u0646 \u0623\u0646 \u062A\u0643\u0634\u0641 \u0627\u0644\u062E\u0637\u0623."
+      ] })
+    },
     rules: [
       /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
         "\u0641\u064A \u0645\u062B\u0644\u062B \u0642\u0627\u0626\u0645\u060C \u0648\u0644\u0632\u0627\u0648\u064A\u0629 \u062D\u0627\u062F\u0629 ",
@@ -25310,6 +25329,654 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     examLead: /* @__PURE__ */ (0, import_jsx_runtime72.jsx)(import_jsx_runtime72.Fragment, { children: "The seventh unit is on the grade 9 exam syllabus according to the last published official list." })
   };
 
+  // src/units/m8.fr.tsx
+  var import_jsx_runtime73 = __toESM(require_jsx_runtime());
+  var m8fr = {
+    title: "Relations trigonom\xE9triques",
+    fact: "Math\xE9matiques \xB7 Unit\xE9 8 \xB7 Relations trigonom\xE9triques",
+    intro: "Cette unit\xE9 pr\xE9sente le sinus, le cosinus et la tangente d\u2019un angle aigu, leurs propri\xE9t\xE9s, et le lien entre la tangente et le coefficient directeur d\u2019une droite dans un rep\xE8re. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "Les rapports trigonom\xE9triques sont des nombres qui relient un angle aigu d\u2019un triangle rectangle aux longueurs de ses c\xF4t\xE9s : conna\xEEtre l\u2019angle suffit \xE0 conna\xEEtre les rapports.",
+      "L\u2019hypot\xE9nuse est le plus long c\xF4t\xE9, celui qui fait face \xE0 l\u2019angle droit. Pour un angle aigu donn\xE9, le c\xF4t\xE9 oppos\xE9 est celui qui ne passe pas par son sommet, et le c\xF4t\xE9 adjacent est l\u2019autre c\xF4t\xE9, qui n\u2019est pas l\u2019hypot\xE9nuse.",
+      "Le sinus d\u2019un angle est l\u2019oppos\xE9 divis\xE9 par l\u2019hypot\xE9nuse, le cosinus est l\u2019adjacent divis\xE9 par l\u2019hypot\xE9nuse, et la tangente est l\u2019oppos\xE9 divis\xE9 par l\u2019adjacent, ce qui est aussi le sinus divis\xE9 par le cosinus.",
+      "Deux propri\xE9t\xE9s essentielles : sin\xB2\u03B1 + cos\xB2\u03B1 = 1 pour tout angle aigu, et les rapports ne changent pas quand le triangle grandit ou rapetisse, car ils ne d\xE9pendent que de l\u2019angle.",
+      "Dans un rep\xE8re, la tangente de l\u2019angle qu\u2019une droite fait avec l\u2019axe des abscisses est \xE9gale au coefficient directeur de cette droite."
+    ],
+    terms: [
+      { name: "Triangle rectangle", def: /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+        "Un triangle qui a un angle droit, c\u2019est-\xE0-dire un angle de ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "90\xB0" }),
+        "."
+      ] }) },
+      { name: "Hypot\xE9nuse", def: "Le c\xF4t\xE9 oppos\xE9 \xE0 l\u2019angle droit ; c\u2019est le plus long c\xF4t\xE9 du triangle rectangle." },
+      { name: "C\xF4t\xE9 oppos\xE9 \xE0 un angle", def: "Le c\xF4t\xE9 qui ne passe pas par le sommet de cet angle." },
+      { name: "C\xF4t\xE9 adjacent \xE0 un angle", def: "L\u2019un des deux c\xF4t\xE9s de l\u2019angle, autre que l\u2019hypot\xE9nuse." },
+      { name: "Sinus d\u2019un angle", sym: "sin", def: "Le c\xF4t\xE9 oppos\xE9 \xE0 l\u2019angle divis\xE9 par l\u2019hypot\xE9nuse." },
+      { name: "Cosinus d\u2019un angle", sym: "cos", def: "Le c\xF4t\xE9 adjacent \xE0 l\u2019angle divis\xE9 par l\u2019hypot\xE9nuse." },
+      { name: "Tangente d\u2019un angle", sym: "tan", def: "Le c\xF4t\xE9 oppos\xE9 \xE0 l\u2019angle divis\xE9 par le c\xF4t\xE9 adjacent." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(import_jsx_runtime73.Fragment, { children: "Confondre le c\xF4t\xE9 oppos\xE9 et le c\xF4t\xE9 adjacent, mettre l\u2019hypot\xE9nuse au d\xE9nominateur puis au num\xE9rateur, ou croire que les rapports changent avec la taille du triangle." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+        "Rep\xE9rez d\u2019abord l\u2019angle droit et l\u2019hypot\xE9nuse, puis les deux c\xF4t\xE9s par rapport \xE0 l\u2019angle demand\xE9 : l\u2019oppos\xE9 ne passe pas par son sommet, l\u2019adjacent y passe. Et rappelez-vous que ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "sin\xB2\u03B1 + cos\xB2\u03B1 = 1" }),
+        " est toujours vrai, ce qui permet de rep\xE9rer une erreur."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+        "Dans un triangle rectangle, pour un angle aigu ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "\u03B1" }),
+        " : ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "sin \u03B1 = oppos\xE9/hypot\xE9nuse" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "cos \u03B1 = adjacent/hypot\xE9nuse" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "tan \u03B1 = oppos\xE9/adjacent" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+        "La tangente d\u2019un angle est le sinus divis\xE9 par le cosinus : ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "tan \u03B1 = sin \u03B1 / cos \u03B1" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+        "Pour tout angle aigu : ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "sin\xB2\u03B1 + cos\xB2\u03B1 = 1" }),
+        ", ce qui permet de trouver l\u2019un des deux rapports quand on conna\xEEt l\u2019autre."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(import_jsx_runtime73.Fragment, { children: "Les rapports trigonom\xE9triques ne d\xE9pendent que de l\u2019angle, pas de la taille du triangle : deux triangles semblables ont les m\xEAmes rapports pour leurs angles \xE9gaux." }),
+      /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+        "Pour un angle aigu ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "\u03B1" }),
+        " : ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "0 < sin \u03B1 < 1" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "0 < cos \u03B1 < 1" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "tan \u03B1 > 0" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+        "Dans un rep\xE8re orthonorm\xE9, si ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "A(x ; y)" }),
+        " est un point de la droite ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "(OA)" }),
+        " autre que ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "O" }),
+        ", la tangente de l\u2019angle que ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "(OA)" }),
+        " fait avec l\u2019axe des abscisses vaut ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "y/x" }),
+        ", c\u2019est-\xE0-dire le coefficient directeur de la droite."
+      ] })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+        "Le triangle ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "ABC" }),
+        " est rectangle en ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "B" }),
+        ", avec ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "AB = 3" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "BC = 4" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "AC = 5" }),
+          "."
+        ] }),
+        " Calculez ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "sin A" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "cos A" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "tan A" }),
+        ", puis ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "tan C" }),
+        ", et v\xE9rifiez la relation ",
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "sin\xB2A + cos\xB2A = 1" }),
+          "."
+        ] })
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          "L\u2019angle droit est en ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "B" }),
+          ", donc l\u2019hypot\xE9nuse est ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "[AC]" }),
+          ", de longueur ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "5" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          "Pour l\u2019angle ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "A" }),
+          " : le c\xF4t\xE9 oppos\xE9 est ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "[BC]" }),
+          ", de longueur ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "4" }),
+          ", et le c\xF4t\xE9 adjacent est ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "[AB]" }),
+          ", de longueur ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "3" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          "Donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "sin A = 4/5 = 0.8" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "cos A = 3/5 = 0.6" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          "Et ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "tan A = 4/3 \u2248 1.33" }),
+          ", ce qui est aussi ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "0.8/0.6" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          "V\xE9rification : ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "0.8\xB2 + 0.6\xB2 = 0.64 + 0.36 = 1" }),
+          ", la relation est bien v\xE9rifi\xE9e."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          "Pour l\u2019angle ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "C" }),
+          " : le c\xF4t\xE9 oppos\xE9 est ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "[AB]" }),
+          ", de longueur ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "3" }),
+          ", et le c\xF4t\xE9 adjacent est ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "[BC]" }),
+          ", de longueur ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "4" }),
+          ", donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "tan C = 3/4 = 0.75" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          "Et si l\u2019on trace dans un rep\xE8re orthonorm\xE9 la droite qui passe par ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "O" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "A(2 ; 6)" }),
+          ", la tangente de son angle avec l\u2019axe des abscisses vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "6/2 = 3" }),
+          ", qui est son coefficient directeur."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          "Le triangle ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "ABC" }),
+          " est rectangle en ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "B" }),
+          ", avec ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "AB = 3" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "BC = 4" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "AC = 5" }),
+            "."
+          ] }),
+          " Combien vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "sin A" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          "Le c\xF4t\xE9 oppos\xE9 \xE0 l\u2019angle ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "A" }),
+          " est ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "[BC]" }),
+          ", et l\u2019hypot\xE9nuse est ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "[AC]" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "sin A = BC/AC = 4/5 = 0.8" }),
+          "."
+        ] }),
+        accept: m8.exercises[0].accept,
+        target: m8.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          "Dans le m\xEAme triangle, combien vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "cos A" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          "Le c\xF4t\xE9 adjacent \xE0 l\u2019angle ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "A" }),
+          " est ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "[AB]" }),
+          ", et l\u2019hypot\xE9nuse est ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "[AC]" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "cos A = AB/AC = 3/5 = 0.6" }),
+          "."
+        ] }),
+        accept: m8.exercises[1].accept,
+        target: m8.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          "Dans le m\xEAme triangle, combien vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "tan C" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          "Pour l\u2019angle ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "C" }),
+          " : le c\xF4t\xE9 oppos\xE9 est ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "[AB]" }),
+          " et le c\xF4t\xE9 adjacent ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "[BC]" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "tan C = AB/BC = 3/4 = 0.75" }),
+          "."
+        ] }),
+        accept: m8.exercises[2].accept,
+        target: m8.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          "Si ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "sin \u03B1 = 0.6" }),
+          " et que ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "\u03B1" }),
+          " est un angle aigu, combien vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "cos \u03B1" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          "Utilisez ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "sin\xB2\u03B1 + cos\xB2\u03B1 = 1" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "cos\xB2\u03B1 = 1 \u2212 0.36 = 0.64" }),
+          ", et comme ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "\u03B1" }),
+          " est aigu son cosinus est positif, donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "cos \u03B1 = 0.8" }),
+          "."
+        ] }),
+        accept: m8.exercises[3].accept,
+        target: m8.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          "Dans un rep\xE8re orthonorm\xE9, la droite ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "(OA)" }),
+          " passe par l\u2019origine ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "O" }),
+          " et par le point ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "A(1 ; 2)" }),
+            "."
+          ] }),
+          " Quelle est la tangente de l\u2019angle qu\u2019elle fait avec l\u2019axe des abscisses ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          "La tangente de l\u2019angle vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "y/x" }),
+          ", c\u2019est le coefficient directeur."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "tan \u03B1 = y/x = 2/1 = 2" }),
+          ", qui est le coefficient directeur de la droite ",
+          /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "(OA)" }),
+            "."
+          ] })
+        ] }),
+        accept: m8.exercises[4].accept,
+        target: m8.exercises[4].target
+      }
+    ],
+    examIncluded: m8.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(import_jsx_runtime73.Fragment, { children: "La huiti\xE8me unit\xE9 figure dans la derni\xE8re liste publi\xE9e, mais seulement sa premi\xE8re partie, celle des angles aigus, sans le reste de ses parties." })
+  };
+
+  // src/units/m8.en.tsx
+  var import_jsx_runtime74 = __toESM(require_jsx_runtime());
+  var m8en = {
+    title: "Trigonometric ratios",
+    fact: "Mathematics \xB7 Unit 8 \xB7 Trigonometric ratios",
+    intro: "This unit covers the sine, cosine and tangent of an acute angle, their properties, and the link between the tangent and the gradient of a line in a coordinate plane. It ends with five exercises checked instantly.",
+    explain: [
+      "Trigonometric ratios are numbers that link an acute angle in a right-angled triangle to the lengths of its sides, so knowing the angle is enough to know the ratios.",
+      "The hypotenuse is the longest side, the one facing the right angle. For a given acute angle, the opposite side is the one that does not pass through its vertex, and the adjacent side is the other side, which is not the hypotenuse.",
+      "The sine of an angle is the opposite side over the hypotenuse, the cosine is the adjacent side over the hypotenuse, and the tangent is the opposite side over the adjacent side, which is also the sine divided by the cosine.",
+      "Two key properties: sin\xB2\u03B1 + cos\xB2\u03B1 = 1 for every acute angle, and the ratios do not change when the triangle grows or shrinks, because they depend only on the angle.",
+      "In a coordinate plane, the tangent of the angle a line makes with the x-axis equals the gradient of that line."
+    ],
+    terms: [
+      { name: "Right-angled triangle", def: /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+        "A triangle with a right angle, that is an angle of ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "90\xB0" }),
+        "."
+      ] }) },
+      { name: "Hypotenuse", def: "The side opposite the right angle; it is the longest side of a right-angled triangle." },
+      { name: "Side opposite an angle", def: "The side that does not pass through the vertex of that angle." },
+      { name: "Side adjacent to an angle", def: "One of the two sides of the angle, other than the hypotenuse." },
+      { name: "Sine of an angle", sym: "sin", def: "The side opposite the angle divided by the hypotenuse." },
+      { name: "Cosine of an angle", sym: "cos", def: "The side adjacent to the angle divided by the hypotenuse." },
+      { name: "Tangent of an angle", sym: "tan", def: "The side opposite the angle divided by the side adjacent to it." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(import_jsx_runtime74.Fragment, { children: "Mixing up the opposite side and the adjacent side, putting the hypotenuse underneath and then on top, or thinking that the ratios change with the size of the triangle." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+        "Find the right angle and the hypotenuse first, then the two sides for the angle you need: the opposite side does not pass through its vertex, the adjacent side does. And remember that ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "sin\xB2\u03B1 + cos\xB2\u03B1 = 1" }),
+        " always holds, which helps you spot a mistake."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+        "In a right-angled triangle, for an acute angle ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "\u03B1" }),
+        ": ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "sin \u03B1 = opposite/hypotenuse" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "cos \u03B1 = adjacent/hypotenuse" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "tan \u03B1 = opposite/adjacent" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+        "The tangent of an angle is its sine divided by its cosine: ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "tan \u03B1 = sin \u03B1 / cos \u03B1" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+        "For every acute angle: ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "sin\xB2\u03B1 + cos\xB2\u03B1 = 1" }),
+        ", which gives one ratio when the other is known."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(import_jsx_runtime74.Fragment, { children: "The ratios depend only on the angle, not on the size of the triangle: two similar triangles have the same ratios for their equal angles." }),
+      /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+        "For an acute angle ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "\u03B1" }),
+        ": ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "0 < sin \u03B1 < 1" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "0 < cos \u03B1 < 1" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "tan \u03B1 > 0" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+        "In a coordinate plane, if ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "A(x ; y)" }),
+        " is a point of the line ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "(OA)" }),
+        " other than ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "O" }),
+        ", the tangent of the angle ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "(OA)" }),
+        " makes with the x-axis is ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "y/x" }),
+        ", which is the gradient of the line."
+      ] })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+        "Triangle ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "ABC" }),
+        " is right-angled at ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "B" }),
+        ", with ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "AB = 3" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "BC = 4" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "AC = 5" }),
+          "."
+        ] }),
+        " Work out ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "sin A" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "cos A" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "tan A" }),
+        ", then ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "tan C" }),
+        ", and check the relation ",
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "sin\xB2A + cos\xB2A = 1" }),
+          "."
+        ] })
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          "The right angle is at ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "B" }),
+          ", so the hypotenuse is ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "[AC]" }),
+          ", of length ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "5" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          "For angle ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "A" }),
+          ": the opposite side is ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "[BC]" }),
+          ", of length ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "4" }),
+          ", and the adjacent side is ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "[AB]" }),
+          ", of length ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "3" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          "So ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "sin A = 4/5 = 0.8" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "cos A = 3/5 = 0.6" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          "And ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "tan A = 4/3 \u2248 1.33" }),
+          ", which is also ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "0.8/0.6" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          "Check: ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "0.8\xB2 + 0.6\xB2 = 0.64 + 0.36 = 1" }),
+          ", so the relation holds."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          "For angle ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "C" }),
+          ": the opposite side is ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "[AB]" }),
+          ", of length ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "3" }),
+          ", and the adjacent side is ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "[BC]" }),
+          ", of length ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "4" }),
+          ", so ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "tan C = 3/4 = 0.75" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          "And if we draw in a coordinate plane the line through ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "O" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "A(2 ; 6)" }),
+          ", the tangent of its angle with the x-axis is ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "6/2 = 3" }),
+          ", which is its gradient."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          "Triangle ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "ABC" }),
+          " is right-angled at ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "B" }),
+          ", with ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "AB = 3" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "BC = 4" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "AC = 5" }),
+            "."
+          ] }),
+          " What is ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "sin A" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          "The side opposite angle ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "A" }),
+          " is ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "[BC]" }),
+          ", and the hypotenuse is ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "[AC]" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "sin A = BC/AC = 4/5 = 0.8" }),
+          "."
+        ] }),
+        accept: m8.exercises[0].accept,
+        target: m8.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          "In the same triangle, what is ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "cos A" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          "The side adjacent to angle ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "A" }),
+          " is ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "[AB]" }),
+          ", and the hypotenuse is ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "[AC]" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "cos A = AB/AC = 3/5 = 0.6" }),
+          "."
+        ] }),
+        accept: m8.exercises[1].accept,
+        target: m8.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          "In the same triangle, what is ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "tan C" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          "For angle ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "C" }),
+          ": the opposite side is ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "[AB]" }),
+          " and the adjacent side is ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "[BC]" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "tan C = AB/BC = 3/4 = 0.75" }),
+          "."
+        ] }),
+        accept: m8.exercises[2].accept,
+        target: m8.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          "If ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "sin \u03B1 = 0.6" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "\u03B1" }),
+          " is an acute angle, what is ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "cos \u03B1" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          "Use ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "sin\xB2\u03B1 + cos\xB2\u03B1 = 1" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "cos\xB2\u03B1 = 1 \u2212 0.36 = 0.64" }),
+          ", and since ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "\u03B1" }),
+          " is acute its cosine is positive, so ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "cos \u03B1 = 0.8" }),
+          "."
+        ] }),
+        accept: m8.exercises[3].accept,
+        target: m8.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          "In a coordinate plane, the line ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "(OA)" }),
+          " passes through the origin ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "O" }),
+          " and through the point ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "A(1 ; 2)" }),
+            "."
+          ] }),
+          " What is the tangent of the angle it makes with the x-axis?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          "The tangent of the angle is ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "y/x" }),
+          ", which is the gradient."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(import_jsx_runtime74.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "tan \u03B1 = y/x = 2/1 = 2" }),
+          ", which is the gradient of the line ",
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(F2, { children: "(OA)" }),
+            "."
+          ] })
+        ] }),
+        accept: m8.exercises[4].accept,
+        target: m8.exercises[4].target
+      }
+    ],
+    examIncluded: m8.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(import_jsx_runtime74.Fragment, { children: "The eighth unit appears in the last published list, but only its first part, the acute angles, not the rest of its parts." })
+  };
+
   // src/units/maths-translations.ts
   var mathsTranslations = {
     "1": { fr: m1fr, en: m1en },
@@ -25318,11 +25985,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     "4": { fr: m4fr, en: m4en },
     "5": { fr: m5fr, en: m5en },
     "6": { fr: m6fr, en: m6en },
-    "7": { fr: m7fr, en: m7en }
+    "7": { fr: m7fr, en: m7en },
+    "8": { fr: m8fr, en: m8en }
   };
 
   // src/App.tsx
-  var import_jsx_runtime73 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime75 = __toESM(require_jsx_runtime());
   function localize(ar3, translated) {
     return { ar: ar3, fr: translated?.fr, en: translated?.en };
   }
@@ -25420,52 +26088,52 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const { t, lang } = useI18n();
     const name = unitTitle(subjectId, unit, lang);
     const showOriginal = unit.original.trim() !== name.trim();
-    const body = /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(import_jsx_runtime73.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("span", { className: "app-unit-number", children: unit.number }),
-      /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)("div", { className: "app-unit-body", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("div", { className: "app-unit-name", children: name }),
-        showOriginal && /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("bdi", { children: unit.original }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)("div", { className: "app-unit-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)("span", { className: "app-hours", children: [
+    const body = /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("span", { className: "app-unit-number", children: unit.number }),
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("div", { className: "app-unit-body", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("div", { className: "app-unit-name", children: name }),
+        showOriginal && /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("bdi", { children: unit.original }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("div", { className: "app-unit-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("span", { className: "app-hours", children: [
             t("hours"),
             " ",
-            /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("bdi", { dir: "ltr", children: unit.hours })
+            /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("bdi", { dir: "ltr", children: unit.hours })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
-          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
-          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: solved }),
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
+          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: solved }),
             " / ",
-            /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: "5" })
+            /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "5" })
           ] })
         ] }),
-        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("p", { className: "app-unit-note", children: unit.note })
+        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("p", { className: "app-unit-note", children: unit.note })
       ] })
     ] });
     if (!unit.ready) {
-      return /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("div", { className: "app-unit is-todo", children: body });
+      return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("div", { className: "app-unit is-todo", children: body });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
+    return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
   }
   function SubjectCard({ subject, onOpen }) {
     const { t, lang } = useI18n();
     const id2 = subject.id;
     const ready = subject.units.filter((unit) => unit.ready).length;
-    return /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)("button", { type: "button", className: "app-subject-card", "data-subject": id2, onClick: onOpen, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-      /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)("span", { className: "app-subject-text", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
-        /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)("span", { className: "app-subject-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: subject.units.length }),
+    return /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("button", { type: "button", className: "app-subject-card", "data-subject": id2, onClick: onOpen, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("span", { className: "app-subject-text", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("span", { className: "app-subject-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: subject.units.length }),
           " ",
           t("units"),
           " \xB7 ",
-          /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(F2, { children: ready }),
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: ready }),
           " ",
           t("ready")
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("span", { className: "app-subject-chevron", "aria-hidden": "true" })
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("span", { className: "app-subject-chevron", "aria-hidden": "true" })
     ] });
   }
   function Home({
@@ -25477,15 +26145,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }) {
     const { t, lang, dir } = useI18n();
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)("div", { className: "app-shell", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)("header", { className: "app-hero is-compact", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
-        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
-        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("p", { className: "app-hero-sub", children: t("heroSub") })
+    return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("div", { className: "app-shell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("header", { className: "app-hero is-compact", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("p", { className: "app-hero-sub", children: t("heroSub") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("p", { className: "app-choose", children: t("chooseSubject") }),
-      /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("p", { className: "app-choose", children: t("chooseSubject") }),
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
         SubjectCard,
         {
           subject,
@@ -25493,7 +26161,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         subject.id
       )) }),
-      /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Jo, { children: t("homeClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Jo, { children: t("homeClosing", { year }) })
     ] }) });
   }
   function SubjectPage({
@@ -25510,12 +26178,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const ready = subject.units.filter((unit) => unit.ready).length;
     const intro = id2 === "physics" ? t("introPhysics") : id2 === "chemistry" ? t("introChemistry") : t("introMath");
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)("div", { className: "app-subject-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("div", { className: "app-subject-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
           Fo,
           {
             title: subjectTitle(id2, t),
@@ -25524,7 +26192,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Vo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Vo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
         UnitRow,
         {
           subjectId: id2,
@@ -25534,8 +26202,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         unit.number
       )) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Go, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Jo, { children: t("subjectClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Go, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Jo, { children: t("subjectClosing", { year }) })
     ] }) });
   }
   var LANG_KEY = "g9.lang.v1";
@@ -25562,7 +26230,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       document.documentElement.lang = lang;
       document.documentElement.dir = dirOf(lang);
     }, [lang]);
-    return /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
   }
   function AppShell({
     student: account,
@@ -25606,7 +26274,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (student) commit(markOpened(store, student.id, unitKey(id2, number)));
     };
     if (!student) {
-      return /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
         NameScreen,
         {
           onStart: (name) => {
@@ -25618,7 +26286,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     const bar = { onMarks: () => setView({ kind: "marks" }), onSwitch: () => setView({ kind: "students" }), onLogout };
     if (view.kind === "students") {
-      return /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
         StudentsScreen,
         {
           store,
@@ -25637,7 +26305,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       );
     }
     if (view.kind === "marks") {
-      return /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
         MarksScreen,
         {
           student,
@@ -25655,7 +26323,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const nextNumber = position >= 0 && position + 1 < order.length ? order[position + 1] : void 0;
       const nextLocalized = nextNumber ? lessonsBySubject[view.id][nextNumber] : void 0;
       const key = unitKey(view.id, view.number);
-      return /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
         LessonPage,
         {
           lesson: picked.lesson,
@@ -25664,7 +26332,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           solved: student.units[key]?.solved ?? [],
           onSolve: (n) => commit(markSolved(store, student.id, key, n)),
           saved: storageWorks(),
-          studentBar: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
+          studentBar: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
           onBack: () => setView({ kind: "subject", id: view.id }),
           onNext: nextNumber ? () => openUnit(view.id, nextNumber) : void 0,
           nextLabel: nextLocalized ? pickLesson(nextLocalized, lang).lesson.title : void 0
@@ -25674,7 +26342,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     if (view.kind === "subject") {
       const subject = subjects.find((entry) => entry.id === view.id) ?? subjects[0];
-      return /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
         SubjectPage,
         {
           subject,
@@ -25689,7 +26357,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
       );
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
       Home,
       {
         student,
@@ -25702,8 +26370,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/main.tsx
-  var import_jsx_runtime74 = __toESM(require_jsx_runtime());
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime74.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(App, {}) }));
+  var import_jsx_runtime76 = __toESM(require_jsx_runtime());
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime76.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(App, {}) }));
 })();
 /*! Bundled license information:
 
