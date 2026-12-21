@@ -17368,6 +17368,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     subjectName: "\u0627\u0644\u0631\u064A\u0627\u0636\u064A\u0627\u062A",
     examDuration: "\u0633\u0627\u0639\u062A\u0627\u0646",
     intro: "\u062A\u062A\u0639\u0631\u0641 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0639\u0644\u0649 \u0627\u0644\u0633\u0644\u0633\u0644\u0629 \u0627\u0644\u0625\u062D\u0635\u0627\u0626\u064A\u0629 \u0648\u0639\u0644\u0649 \u0627\u0644\u062A\u0643\u0631\u0627\u0631\u0627\u062A \u0648\u0627\u0644\u0646\u0633\u0628 \u0627\u0644\u0645\u0626\u0648\u064A\u0629\u060C \u0648\u0639\u0644\u0649 \u0627\u0644\u0645\u062A\u0648\u0633\u0637 \u0648\u0627\u0644\u0648\u0633\u064A\u0637 \u0648\u0627\u0644\u0645\u062F\u0649. \u0648\u062A\u0646\u062A\u0647\u064A \u0628\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
+    explain: [
+      "\u0627\u0644\u0633\u0644\u0633\u0644\u0629 \u0627\u0644\u0625\u062D\u0635\u0627\u0626\u064A\u0629 \u0645\u062C\u0645\u0648\u0639\u0629 \u0646\u062A\u0627\u0626\u062C \u062F\u0631\u0627\u0633\u0629 \u0623\u064F\u062C\u0631\u064A\u062A \u0639\u0644\u0649 \u0645\u062C\u0645\u0648\u0639\u0629 \u0623\u0641\u0631\u0627\u062F \u0628\u062E\u0635\u0648\u0635 \u0645\u064A\u0632\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0643\u0639\u0644\u0627\u0645\u0627\u062A \u0635\u0641 \u0623\u0648 \u0623\u0637\u0648\u0627\u0644 \u0645\u062C\u0645\u0648\u0639\u0629.",
+      "\u0646\u0644\u062E\u0651\u0635 \u0627\u0644\u0633\u0644\u0633\u0644\u0629 \u0641\u064A \u062C\u062F\u0648\u0644: \u0643\u0644 \u0642\u064A\u0645\u0629 \u0648\u0628\u062C\u0627\u0646\u0628\u0647\u0627 \u062A\u0643\u0631\u0627\u0631\u0647\u0627\u060C \u0623\u064A \u0639\u062F\u062F \u0627\u0644\u0623\u0641\u0631\u0627\u062F \u0627\u0644\u0630\u064A\u0646 \u064A\u062D\u0645\u0644\u0648\u0646\u0647\u0627\u060C \u0648\u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u062A\u0643\u0631\u0627\u0631\u0627\u062A \u0647\u0648 \u0639\u062F\u062F \u0627\u0644\u0623\u0641\u0631\u0627\u062F.",
+      "\u0627\u0644\u062A\u0643\u0631\u0627\u0631 \u0627\u0644\u0646\u0633\u0628\u064A \u0647\u0648 \u062A\u0643\u0631\u0627\u0631 \u0627\u0644\u0642\u064A\u0645\u0629 \u0645\u0642\u0633\u0648\u0645\u0627\u064B \u0639\u0644\u0649 \u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u062A\u0643\u0631\u0627\u0631\u0627\u062A\u060C \u0648\u0646\u0636\u0631\u0628\u0647 \u0641\u064A \u0645\u0626\u0629 \u0641\u0646\u062D\u0635\u0644 \u0639\u0644\u0649 \u0627\u0644\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u0626\u0648\u064A\u0629.",
+      "\u0627\u0644\u0645\u062A\u0648\u0633\u0637 \u064A\u0642\u064A\u0633 \u0645\u0631\u0643\u0632 \u0627\u0644\u0633\u0644\u0633\u0644\u0629\u060C \u0648\u0627\u0644\u0648\u0633\u064A\u0637 \u064A\u0642\u0633\u0645 \u0627\u0644\u0633\u0644\u0633\u0644\u0629 \u0627\u0644\u0645\u0631\u062A\u0628\u0629 \u0625\u0644\u0649 \u0642\u0633\u0645\u064A\u0646 \u0645\u062A\u0633\u0627\u0648\u064A\u064A\u0646\u060C \u0648\u0627\u0644\u0645\u062F\u0649 \u064A\u0642\u064A\u0633 \u0627\u0646\u062A\u0634\u0627\u0631\u0647\u0627.",
+      "\u0627\u0644\u0645\u062A\u0648\u0633\u0637 \u0642\u062F \u0644\u0627 \u064A\u0643\u0648\u0646 \u0642\u064A\u0645\u0629 \u0645\u0646 \u0642\u064A\u0645 \u0627\u0644\u0633\u0644\u0633\u0644\u0629\u060C \u0628\u062E\u0644\u0627\u0641 \u0627\u0644\u0648\u0633\u064A\u0637 \u0641\u0647\u0648 \u0642\u064A\u0645\u0629 \u0645\u0646\u0647\u0627 \u0623\u0648 \u0645\u0639\u062F\u0651\u0644 \u0627\u0644\u0642\u064A\u0645\u062A\u064A\u0646 \u0627\u0644\u0648\u0633\u0637\u064A\u062A\u064A\u0646."
+    ],
     terms: [
       { name: "\u0627\u0644\u0633\u0644\u0633\u0644\u0629 \u0627\u0644\u0625\u062D\u0635\u0627\u0626\u064A\u0629", def: "\u0645\u062C\u0645\u0648\u0639\u0629 \u0646\u062A\u0627\u0626\u062C \u062F\u0631\u0627\u0633\u0629 \u0623\u062C\u0631\u064A\u062A \u0639\u0644\u0649 \u0645\u062C\u0645\u0648\u0639\u0629 \u0623\u0641\u0631\u0627\u062F \u0628\u062E\u0635\u0648\u0635 \u0645\u064A\u0632\u0629 \u0645\u0639\u064A\u0651\u0646\u0629." },
       { name: "\u0627\u0644\u0645\u062C\u062A\u0645\u0639", def: "\u0645\u062C\u0645\u0648\u0639\u0629 \u0627\u0644\u0623\u0641\u0631\u0627\u062F \u0627\u0644\u0630\u064A\u0646 \u0646\u062F\u0631\u0633 \u0645\u064A\u0632\u062A\u0647\u0645\u060C \u0648\u064A\u0643\u0648\u0646 \u0639\u062F\u062F\u0647\u0645 \u0647\u0648 \u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u062A\u0643\u0631\u0627\u0631\u0627\u062A." },
@@ -17385,6 +17392,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u0627\u0644\u0648\u0633\u064A\u0637", def: "\u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u062A\u064A \u062A\u0642\u0633\u0645 \u0627\u0644\u0633\u0644\u0633\u0644\u0629 \u0627\u0644\u0645\u0631\u062A\u0628\u0629 \u062A\u0635\u0627\u0639\u062F\u064A\u0627\u064B \u0625\u0644\u0649 \u0642\u0633\u0645\u064A\u0646 \u0645\u062A\u0633\u0627\u0648\u064A\u064A\u0646." },
       { name: "\u0627\u0644\u0645\u062F\u0649", def: "\u0627\u0644\u0641\u0631\u0642 \u0628\u064A\u0646 \u0623\u0643\u0628\u0631 \u0642\u064A\u0645\u0629 \u0641\u064A \u0627\u0644\u0633\u0644\u0633\u0644\u0629 \u0648\u0623\u0635\u063A\u0631 \u0642\u064A\u0645\u0629 \u0641\u064A\u0647\u0627." }
     ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: "\u064A\u0642\u0633\u0645 \u0639\u0644\u0649 \u0639\u062F\u062F \u0627\u0644\u0642\u064A\u0645 \u0627\u0644\u0645\u062E\u062A\u0644\u0641\u0629 \u0628\u062F\u0644 \u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u062A\u0643\u0631\u0627\u0631\u0627\u062A\u060C \u0623\u0648 \u064A\u0628\u062D\u062B \u0639\u0646 \u0627\u0644\u0648\u0633\u064A\u0637 \u0642\u0628\u0644 \u062A\u0631\u062A\u064A\u0628 \u0627\u0644\u0642\u064A\u0645 \u062A\u0635\u0627\u0639\u062F\u064A\u0627\u064B\u060C \u0623\u0648 \u064A\u0638\u0646 \u0623\u0646 \u0627\u0644\u0645\u062F\u0649 \u0647\u0648 \u0623\u0643\u0628\u0631 \u0642\u064A\u0645\u0629 \u0648\u062D\u062F\u0647\u0627." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+        "\u0646\u0642\u0633\u0645 \u062F\u0627\u0626\u0645\u0627\u064B \u0639\u0644\u0649 \u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u062A\u0643\u0631\u0627\u0631\u0627\u062A ",
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(F2, { children: "N" }),
+        "\u060C \u0648\u0646\u0631\u062A\u0651\u0628 \u0627\u0644\u0642\u064A\u0645 \u062A\u0635\u0627\u0639\u062F\u064A\u0627\u064B \u0642\u0628\u0644 \u0627\u0644\u0628\u062D\u062B \u0639\u0646 \u0627\u0644\u0648\u0633\u064A\u0637\u060C \u0648\u0627\u0644\u0645\u062F\u0649 \u0647\u0648 \u0627\u0644\u0641\u0631\u0642 \u0628\u064A\u0646 \u0623\u0643\u0628\u0631 \u0642\u064A\u0645\u0629 \u0648\u0623\u0635\u063A\u0631 \u0642\u064A\u0645\u0629."
+      ] })
+    },
     rules: [
       /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_jsx_runtime41.Fragment, { children: "\u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u062A\u0643\u0631\u0627\u0631\u0627\u062A \u064A\u0633\u0627\u0648\u064A \u0639\u062F\u062F \u0623\u0641\u0631\u0627\u062F \u0627\u0644\u0645\u062C\u062A\u0645\u0639 \u0623\u0648 \u0627\u0644\u0639\u064A\u0646\u0629 \u0627\u0644\u0645\u062F\u0631\u0648\u0633\u0629." }),
       /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
@@ -27231,6 +27246,490 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     examLead: /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(import_jsx_runtime78.Fragment, { children: "The tenth unit is not in the intermediate certificate exam list, according to the last official published list." })
   };
 
+  // src/units/m11.fr.tsx
+  var import_jsx_runtime79 = __toESM(require_jsx_runtime());
+  var m11fr = {
+    title: "Relev\xE9s statistiques",
+    fact: "Math\xE9matiques \xB7 Unit\xE9 11 \xB7 Relev\xE9s statistiques",
+    intro: "Cette unit\xE9 pr\xE9sente la s\xE9rie statistique, les effectifs et les pourcentages, puis la moyenne, la m\xE9diane et l\u2019\xE9tendue. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "Une s\xE9rie statistique, c\u2019est l\u2019ensemble des r\xE9sultats d\u2019une \xE9tude men\xE9e sur un groupe de personnes \xE0 propos d\u2019un caract\xE8re, par exemple les notes d\u2019une classe.",
+      "On r\xE9sume la s\xE9rie dans un tableau : chaque valeur avec son effectif, c\u2019est-\xE0-dire le nombre de personnes qui la portent ; la somme des effectifs est le nombre total de personnes.",
+      "L\u2019effectif relatif d\u2019une valeur est son effectif divis\xE9 par l\u2019effectif total ; multipli\xE9 par 100, il donne le pourcentage.",
+      "La moyenne situe le centre de la s\xE9rie, la m\xE9diane la coupe en deux parties \xE9gales une fois les valeurs rang\xE9es, et l\u2019\xE9tendue mesure sa dispersion.",
+      "La moyenne peut ne pas \xEAtre une valeur de la s\xE9rie, alors que la m\xE9diane est une valeur de la s\xE9rie ou la demi-somme des deux valeurs centrales."
+    ],
+    terms: [
+      { name: "S\xE9rie statistique", def: "L\u2019ensemble des r\xE9sultats d\u2019une \xE9tude men\xE9e sur un groupe \xE0 propos d\u2019un caract\xE8re." },
+      { name: "Population", def: "L\u2019ensemble des personnes dont on \xE9tudie le caract\xE8re ; son effectif est la somme des effectifs." },
+      { name: "Caract\xE8re", def: "La propri\xE9t\xE9 \xE9tudi\xE9e, quantitative (un nombre, une taille, une note) ou qualitative (une couleur, un sport)." },
+      { name: "Effectif", def: "Le nombre de personnes qui portent une valeur donn\xE9e du caract\xE8re." },
+      { name: "Effectif relatif", def: "L\u2019effectif d\u2019une valeur divis\xE9 par l\u2019effectif total ; multipli\xE9 par 100, il donne un pourcentage." },
+      { name: "Effectif cumul\xE9 croissant", def: "La somme des effectifs des valeurs inf\xE9rieures ou \xE9gales \xE0 une valeur donn\xE9e." },
+      { name: "Moyenne", def: /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+        "La somme des produits de chaque valeur par son effectif, divis\xE9e par l\u2019effectif total ",
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "N" }),
+          "."
+        ] })
+      ] }) },
+      { name: "M\xE9diane", def: "La valeur qui partage la s\xE9rie rang\xE9e en ordre croissant en deux parties \xE9gales." },
+      { name: "\xC9tendue", def: "La diff\xE9rence entre la plus grande et la plus petite valeur de la s\xE9rie." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(import_jsx_runtime79.Fragment, { children: "Diviser par le nombre de valeurs diff\xE9rentes au lieu de l\u2019effectif total, chercher la m\xE9diane avant de ranger les valeurs en ordre croissant, ou croire que l\u2019\xE9tendue est seulement la plus grande valeur." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+        "On divise toujours par l\u2019effectif total ",
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "N" }),
+        ", on range les valeurs en ordre croissant avant de chercher la m\xE9diane, et l\u2019\xE9tendue est la diff\xE9rence entre la plus grande et la plus petite valeur."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(import_jsx_runtime79.Fragment, { children: "La somme des effectifs est \xE9gale au nombre de personnes de la population ou de l\u2019\xE9chantillon \xE9tudi\xE9." }),
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+        "La somme des effectifs relatifs vaut ",
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "1" }),
+        ", et celle des pourcentages vaut ",
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "100" }),
+          "."
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(import_jsx_runtime79.Fragment, { children: "L\u2019effectif cumul\xE9 de la derni\xE8re valeur est \xE9gal \xE0 l\u2019effectif total." }),
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+        "La moyenne vaut la somme des (valeur \xD7 effectif) divis\xE9e par ",
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "N" }),
+        ", et ce n\u2019est pas forc\xE9ment un nombre entier."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+        "M\xE9diane : on range les valeurs en ordre croissant ; si ",
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "N" }),
+        " est impair, c\u2019est la valeur du milieu, si ",
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "N" }),
+        " est pair, c\u2019est la moyenne des deux valeurs centrales."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(import_jsx_runtime79.Fragment, { children: "L\u2019\xE9tendue vaut la plus grande valeur moins la plus petite, et elle mesure la dispersion de la s\xE9rie." }),
+      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+        "Le pourcentage d\u2019une valeur est son effectif relatif multipli\xE9 par ",
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "100" }),
+          "."
+        ] })
+      ] })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+        "Notes de dix \xE9l\xE8ves : ",
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "8" }),
+        " deux fois, ",
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "10" }),
+        " cinq fois, ",
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "12" }),
+        " trois fois. Calculez les effectifs relatifs et les pourcentages, puis la moyenne, la m\xE9diane et l\u2019\xE9tendue."
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+          "Effectif total : ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "2 + 5 + 3 = 10" }),
+          " \xE9l\xE8ves."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+          "Effectifs relatifs : ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "2/10 = 0,2" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "5/10 = 0,5" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "3/10 = 0,3" }),
+          ", et leur somme vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "1" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+          "Pourcentages : ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "20%" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "50%" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "30%" }),
+          ", dont la somme vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "100%" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+          "Produits des valeurs par leurs effectifs : ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "8 \xD7 2 = 16" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "10 \xD7 5 = 50" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "12 \xD7 3 = 36" }),
+          ", dont la somme est ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "102" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+          "Moyenne : ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "102 \xF7 10 = 10,2" }),
+          ", la note moyenne."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+          "On range les valeurs : ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "8 8 10 10 10 10 10 12 12 12" }),
+            "."
+          ] }),
+          " L\u2019effectif est pair, les deux valeurs centrales sont ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "10" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "10" }),
+          ", donc la m\xE9diane est ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "10" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+          "\xC9tendue : ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "12 \u2212 8 = 4" }),
+          " : la s\xE9rie est resserr\xE9e autour de la moyenne."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+          "Une s\xE9rie : la valeur ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "5" }),
+          " trois fois et la valeur ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "8" }),
+          " deux fois. Quelle est sa moyenne ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+          "Additionnez les produits ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "5 \xD7 3" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "8 \xD7 2" }),
+          ", puis divisez par ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "5" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(import_jsx_runtime79.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "(5 \xD7 3 + 8 \xD7 2) \xF7 5 = (15 + 16) \xF7 5 = 31 \xF7 5 = 6,2" }) }),
+        accept: m11.exercises[0].accept,
+        target: m11.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(import_jsx_runtime79.Fragment, { children: "Dans la m\xEAme s\xE9rie, quelle est l\u2019\xE9tendue ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(import_jsx_runtime79.Fragment, { children: "L\u2019\xE9tendue est la diff\xE9rence entre la plus grande et la plus petite valeur." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(import_jsx_runtime79.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "8 \u2212 5 = 3" }) }),
+        accept: m11.exercises[1].accept,
+        target: m11.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+          "Une s\xE9rie rang\xE9e : ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "3 7 9 12 15" }),
+            "."
+          ] }),
+          " Quelle est sa m\xE9diane ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(import_jsx_runtime79.Fragment, { children: "L\u2019effectif est impair, la m\xE9diane est la valeur du milieu." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+          "Il y a ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "5" }),
+          " valeurs, la valeur du milieu est la troisi\xE8me : ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "9" })
+        ] }),
+        accept: m11.exercises[2].accept,
+        target: m11.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+          "Dans une s\xE9rie, la valeur ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "14" }),
+          " appara\xEEt six fois sur ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "10" }),
+          " personnes. Quel est le pourcentage de cette valeur ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+          "L\u2019effectif relatif est ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "6/10" }),
+          ", puis multipliez par ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "100" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "6/10 = 0,6" }),
+          ", soit ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "60%" })
+        ] }),
+        accept: m11.exercises[3].accept,
+        target: m11.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+          "La valeur ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "10" }),
+          " quatre fois et la valeur ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "14" }),
+          " six fois. Quelle est la moyenne de la s\xE9rie ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
+          "La somme est ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "40 + 84" }),
+          " sur ",
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "10" }),
+          " personnes."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(import_jsx_runtime79.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "(10 \xD7 4 + 14 \xD7 6) \xF7 10 = (40 + 84) \xF7 10 = 124 \xF7 10 = 12,4" }) }),
+        accept: m11.exercises[4].accept,
+        target: m11.exercises[4].target
+      }
+    ],
+    examIncluded: m11.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(import_jsx_runtime79.Fragment, { children: "La onzi\xE8me unit\xE9 ne figure pas dans la liste de l\u2019examen du brevet, d\u2019apr\xE8s la derni\xE8re liste officielle publi\xE9e." })
+  };
+
+  // src/units/m11.en.tsx
+  var import_jsx_runtime80 = __toESM(require_jsx_runtime());
+  var m11en = {
+    title: "Statistical series",
+    fact: "Mathematics \xB7 Unit 11 \xB7 Statistical series",
+    intro: "This unit covers the statistical series, frequencies and percentages, then the mean, the median and the range. It ends with five exercises checked instantly.",
+    explain: [
+      "A statistical series is the set of results of a study made on a group of people about one feature, for example the marks of a class.",
+      "We summarise the series in a table: each value with its frequency, the number of people who have that value; the frequencies add up to the number of people.",
+      "The relative frequency of a value is its frequency divided by the total, and multiplied by 100 it gives the percentage.",
+      "The mean locates the centre of the series, the median cuts it into two equal halves once the values are in order, and the range measures how spread out it is.",
+      "The mean need not be a value of the series, while the median is a value of the series or the average of the two middle values."
+    ],
+    terms: [
+      { name: "Statistical series", def: "The set of results of a study made on a group about one feature." },
+      { name: "Population", def: "The group whose feature is studied; its size is the sum of the frequencies." },
+      { name: "Feature", def: "The property studied, quantitative (a number, a height, a mark) or qualitative (a colour, a sport)." },
+      { name: "Frequency", def: "The number of people who have a given value of the feature." },
+      { name: "Relative frequency", def: "A value\u2019s frequency divided by the total; multiplied by 100 it gives a percentage." },
+      { name: "Cumulative frequency", def: "The sum of the frequencies of the values less than or equal to a given value." },
+      { name: "Mean", def: /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+        "The sum of each value times its frequency, divided by the total number ",
+        /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "N" }),
+          "."
+        ] })
+      ] }) },
+      { name: "Median", def: "The value that splits the series, once put in increasing order, into two equal parts." },
+      { name: "Range", def: "The largest value in the series minus the smallest." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(import_jsx_runtime80.Fragment, { children: "Dividing by the number of different values instead of the total frequency, looking for the median before putting the values in increasing order, or thinking the range is just the largest value." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+        "Always divide by the total frequency ",
+        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "N" }),
+        ", put the values in increasing order before finding the median, and remember that the range is the largest value minus the smallest."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(import_jsx_runtime80.Fragment, { children: "The frequencies add up to the number of people in the population or the sample studied." }),
+      /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+        "The relative frequencies add up to ",
+        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "1" }),
+        ", and the percentages add up to ",
+        /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "100" }),
+          "."
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(import_jsx_runtime80.Fragment, { children: "The cumulative frequency of the last value equals the total frequency." }),
+      /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+        "The mean is the sum of (value \xD7 frequency) divided by ",
+        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "N" }),
+        ", and it need not be a whole number."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+        "Median: put the values in increasing order; if ",
+        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "N" }),
+        " is odd it is the middle value, if ",
+        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "N" }),
+        " is even it is the average of the two middle values."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(import_jsx_runtime80.Fragment, { children: "The range is the largest value minus the smallest, and it measures how spread out the series is." }),
+      /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+        "The percentage of a value is its relative frequency multiplied by ",
+        /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)("span", { className: "app-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "100" }),
+          "."
+        ] })
+      ] })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+        "Marks of ten students: ",
+        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "8" }),
+        " twice, ",
+        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "10" }),
+        " five times, ",
+        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "12" }),
+        " three times. Work out the relative frequencies and percentages, then the mean, the median and the range."
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+          "Total frequency: ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "2 + 5 + 3 = 10" }),
+          " students."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+          "Relative frequencies: ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "2/10 = 0.2" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "5/10 = 0.5" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "3/10 = 0.3" }),
+          ", and they add up to ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "1" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+          "Percentages: ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "20%" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "50%" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "30%" }),
+          ", adding up to ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "100%" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+          "Value times frequency: ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "8 \xD7 2 = 16" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "10 \xD7 5 = 50" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "12 \xD7 3 = 36" }),
+          ", and the sum is ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "102" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+          "Mean: ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "102 \xF7 10 = 10.2" }),
+          ", the average mark."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+          "Put the values in order: ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "8 8 10 10 10 10 10 12 12 12" }),
+            "."
+          ] }),
+          " There is an even number of values, and the two middle ones are ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "10" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "10" }),
+          ", so the median is ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "10" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+          "Range: ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "12 \u2212 8 = 4" }),
+          ", so the series is tight around the mean."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+          "A series: the value ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "5" }),
+          " three times and the value ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "8" }),
+          " twice. What is its mean?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+          "Add the products ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "5 \xD7 3" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "8 \xD7 2" }),
+          ", then divide by ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "5" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(import_jsx_runtime80.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "(5 \xD7 3 + 8 \xD7 2) \xF7 5 = (15 + 16) \xF7 5 = 31 \xF7 5 = 6.2" }) }),
+        accept: m11.exercises[0].accept,
+        target: m11.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(import_jsx_runtime80.Fragment, { children: "In the same series, what is the range?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(import_jsx_runtime80.Fragment, { children: "The range is the largest value minus the smallest value." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(import_jsx_runtime80.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "8 \u2212 5 = 3" }) }),
+        accept: m11.exercises[1].accept,
+        target: m11.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+          "A series in order: ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "3 7 9 12 15" }),
+            "."
+          ] }),
+          " What is its median?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(import_jsx_runtime80.Fragment, { children: "There is an odd number of values, so the median is the middle one." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+          "There are ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "5" }),
+          " values, so the middle one is the third: ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "9" })
+        ] }),
+        accept: m11.exercises[2].accept,
+        target: m11.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+          "In a series, the value ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "14" }),
+          " appears six times out of ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "10" }),
+          " people. What percentage is that value?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+          "The relative frequency is ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "6/10" }),
+          ", then multiply by ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "100" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "6/10 = 0.6" }),
+          ", that is ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "60%" })
+        ] }),
+        accept: m11.exercises[3].accept,
+        target: m11.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+          "The value ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "10" }),
+          " four times and the value ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "14" }),
+          " six times. What is the mean of the series?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
+          "The sum is ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "40 + 84" }),
+          " over ",
+          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "10" }),
+          " people."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(import_jsx_runtime80.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(F2, { children: "(10 \xD7 4 + 14 \xD7 6) \xF7 10 = (40 + 84) \xF7 10 = 124 \xF7 10 = 12.4" }) }),
+        accept: m11.exercises[4].accept,
+        target: m11.exercises[4].target
+      }
+    ],
+    examIncluded: m11.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(import_jsx_runtime80.Fragment, { children: "The eleventh unit is not in the intermediate certificate exam list, according to the last official published list." })
+  };
+
   // src/units/maths-translations.ts
   var mathsTranslations = {
     "1": { fr: m1fr, en: m1en },
@@ -27242,11 +27741,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     "7": { fr: m7fr, en: m7en },
     "8": { fr: m8fr, en: m8en },
     "9": { fr: m9fr, en: m9en },
-    "10": { fr: m10fr, en: m10en }
+    "10": { fr: m10fr, en: m10en },
+    "11": { fr: m11fr, en: m11en }
   };
 
   // src/App.tsx
-  var import_jsx_runtime79 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime81 = __toESM(require_jsx_runtime());
   function localize(ar3, translated) {
     return { ar: ar3, fr: translated?.fr, en: translated?.en };
   }
@@ -27344,52 +27844,52 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const { t, lang } = useI18n();
     const name = unitTitle(subjectId, unit, lang);
     const showOriginal = unit.original.trim() !== name.trim();
-    const body = /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(import_jsx_runtime79.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("span", { className: "app-unit-number", children: unit.number }),
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { className: "app-unit-body", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("div", { className: "app-unit-name", children: name }),
-        showOriginal && /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("bdi", { children: unit.original }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { className: "app-unit-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("span", { className: "app-hours", children: [
+    const body = /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("span", { className: "app-unit-number", children: unit.number }),
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("div", { className: "app-unit-body", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("div", { className: "app-unit-name", children: name }),
+        showOriginal && /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("bdi", { children: unit.original }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("div", { className: "app-unit-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("span", { className: "app-hours", children: [
             t("hours"),
             " ",
-            /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("bdi", { dir: "ltr", children: unit.hours })
+            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("bdi", { dir: "ltr", children: unit.hours })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
-          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: solved }),
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
+          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: solved }),
             " / ",
-            /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: "5" })
+            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: "5" })
           ] })
         ] }),
-        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("p", { className: "app-unit-note", children: unit.note })
+        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("p", { className: "app-unit-note", children: unit.note })
       ] })
     ] });
     if (!unit.ready) {
-      return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("div", { className: "app-unit is-todo", children: body });
+      return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("div", { className: "app-unit is-todo", children: body });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
+    return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
   }
   function SubjectCard({ subject, onOpen }) {
     const { t, lang } = useI18n();
     const id2 = subject.id;
     const ready = subject.units.filter((unit) => unit.ready).length;
-    return /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("button", { type: "button", className: "app-subject-card", "data-subject": id2, onClick: onOpen, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("span", { className: "app-subject-text", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
-        /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("span", { className: "app-subject-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: subject.units.length }),
+    return /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("button", { type: "button", className: "app-subject-card", "data-subject": id2, onClick: onOpen, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("span", { className: "app-subject-text", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("span", { className: "app-subject-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: subject.units.length }),
           " ",
           t("units"),
           " \xB7 ",
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(F2, { children: ready }),
+          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(F2, { children: ready }),
           " ",
           t("ready")
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("span", { className: "app-subject-chevron", "aria-hidden": "true" })
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("span", { className: "app-subject-chevron", "aria-hidden": "true" })
     ] });
   }
   function Home({
@@ -27401,15 +27901,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }) {
     const { t, lang, dir } = useI18n();
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { className: "app-shell", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("header", { className: "app-hero is-compact", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
-        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
-        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("p", { className: "app-hero-sub", children: t("heroSub") })
+    return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("div", { className: "app-shell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("header", { className: "app-hero is-compact", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("p", { className: "app-hero-sub", children: t("heroSub") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("p", { className: "app-choose", children: t("chooseSubject") }),
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("p", { className: "app-choose", children: t("chooseSubject") }),
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
         SubjectCard,
         {
           subject,
@@ -27417,7 +27917,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         subject.id
       )) }),
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Jo, { children: t("homeClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Jo, { children: t("homeClosing", { year }) })
     ] }) });
   }
   function SubjectPage({
@@ -27434,12 +27934,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const ready = subject.units.filter((unit) => unit.ready).length;
     const intro = id2 === "physics" ? t("introPhysics") : id2 === "chemistry" ? t("introChemistry") : t("introMath");
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { className: "app-subject-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("div", { className: "app-subject-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
           Fo,
           {
             title: subjectTitle(id2, t),
@@ -27448,7 +27948,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Vo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Vo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
         UnitRow,
         {
           subjectId: id2,
@@ -27458,8 +27958,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         unit.number
       )) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Go, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Jo, { children: t("subjectClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Go, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Jo, { children: t("subjectClosing", { year }) })
     ] }) });
   }
   var LANG_KEY = "g9.lang.v1";
@@ -27486,7 +27986,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       document.documentElement.lang = lang;
       document.documentElement.dir = dirOf(lang);
     }, [lang]);
-    return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
   }
   function AppShell({
     student: account,
@@ -27530,7 +28030,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (student) commit(markOpened(store, student.id, unitKey(id2, number)));
     };
     if (!student) {
-      return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
         NameScreen,
         {
           onStart: (name) => {
@@ -27542,7 +28042,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     const bar = { onMarks: () => setView({ kind: "marks" }), onSwitch: () => setView({ kind: "students" }), onLogout };
     if (view.kind === "students") {
-      return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
         StudentsScreen,
         {
           store,
@@ -27561,7 +28061,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       );
     }
     if (view.kind === "marks") {
-      return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
         MarksScreen,
         {
           student,
@@ -27579,7 +28079,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const nextNumber = position >= 0 && position + 1 < order.length ? order[position + 1] : void 0;
       const nextLocalized = nextNumber ? lessonsBySubject[view.id][nextNumber] : void 0;
       const key = unitKey(view.id, view.number);
-      return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
         LessonPage,
         {
           lesson: picked.lesson,
@@ -27588,7 +28088,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           solved: student.units[key]?.solved ?? [],
           onSolve: (n) => commit(markSolved(store, student.id, key, n)),
           saved: storageWorks(),
-          studentBar: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
+          studentBar: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
           onBack: () => setView({ kind: "subject", id: view.id }),
           onNext: nextNumber ? () => openUnit(view.id, nextNumber) : void 0,
           nextLabel: nextLocalized ? pickLesson(nextLocalized, lang).lesson.title : void 0
@@ -27598,7 +28098,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     if (view.kind === "subject") {
       const subject = subjects.find((entry) => entry.id === view.id) ?? subjects[0];
-      return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
         SubjectPage,
         {
           subject,
@@ -27613,7 +28113,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
       );
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
       Home,
       {
         student,
@@ -27626,8 +28126,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/main.tsx
-  var import_jsx_runtime80 = __toESM(require_jsx_runtime());
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime80.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(App, {}) }));
+  var import_jsx_runtime82 = __toESM(require_jsx_runtime());
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime82.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(App, {}) }));
 })();
 /*! Bundled license information:
 
