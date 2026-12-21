@@ -16750,6 +16750,23 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     subjectName: "\u0627\u0644\u0631\u064A\u0627\u0636\u064A\u0627\u062A",
     examDuration: "\u0633\u0627\u0639\u062A\u0627\u0646",
     intro: "\u062A\u062A\u0639\u0631\u0641 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0648\u062D\u062F\u0629 \u0639\u0644\u0649 \u062C\u0645\u0644\u0629 \u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646 \u0645\u0646 \u0627\u0644\u062F\u0631\u062C\u0629 \u0627\u0644\u0623\u0648\u0644\u0649 \u0628\u0645\u062C\u0647\u0648\u0644\u064A\u0646\u060C \u0648\u0639\u0644\u0649 \u062D\u0644\u0647\u0627 \u0628\u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u062A\u0639\u0648\u064A\u0636 \u0648\u0628\u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u062C\u0645\u0639\u060C \u0648\u0639\u0644\u0649 \u062A\u0641\u0633\u064A\u0631 \u0627\u0644\u062D\u0644 \u0628\u064A\u0627\u0646\u064A\u0627\u064B. \u0648\u062A\u0646\u062A\u0647\u064A \u0628\u062E\u0645\u0633\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u064A\u062A\u062D\u0642\u0642 \u062C\u0648\u0627\u0628\u0647\u0627 \u0641\u0648\u0631\u0627\u064B.",
+    explain: [
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+        "\u062C\u0645\u0644\u0629 \u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646 \u0647\u064A \u0645\u0639\u0627\u062F\u0644\u062A\u0627\u0646 \u0645\u0646 \u0627\u0644\u062F\u0631\u062C\u0629 \u0627\u0644\u0623\u0648\u0644\u0649 \u0628\u0645\u062C\u0647\u0648\u0644\u064A\u0646\u060C \u0645\u062B\u0644 ",
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "x" }),
+        " \u0648 ",
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "y" }),
+        "\u060C \u0646\u0628\u062D\u062B \u0639\u0646 \u0642\u064A\u0645\u062A\u0647\u0645\u0627 \u0645\u0639\u0627\u064B \u0644\u0627 \u0643\u0644 \u0648\u0627\u062D\u062F\u0629 \u0639\u0644\u0649 \u062D\u062F\u0629."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+        "\u062D\u0644 \u0627\u0644\u062C\u0645\u0644\u0629 \u0632\u0648\u062C \u0645\u0631\u062A\u0628 ",
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(F2, { children: "(x ; y)" }),
+        " \u064A\u062D\u0642\u0642 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646 \u0641\u064A \u0627\u0644\u0648\u0642\u062A \u0646\u0641\u0633\u0647\u060C \u0648\u0644\u0627 \u064A\u0643\u0641\u064A \u0623\u0646 \u064A\u062D\u0642\u0642 \u0648\u0627\u062D\u062F\u0629 \u0645\u0646\u0647\u0645\u0627."
+      ] }),
+      "\u0628\u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u062A\u0639\u0648\u064A\u0636 \u0646\u0633\u062A\u062E\u0631\u062C \u0623\u062D\u062F \u0627\u0644\u0645\u062C\u0647\u0648\u0644\u064A\u0646 \u0628\u062F\u0644\u0627\u0644\u0629 \u0627\u0644\u0622\u062E\u0631 \u0645\u0646 \u0625\u062D\u062F\u0649 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646\u060C \u062B\u0645 \u0646\u0639\u0648\u0651\u0636\u0647 \u0641\u064A \u0627\u0644\u062B\u0627\u0646\u064A\u0629 \u0641\u0646\u0628\u0642\u0649 \u0628\u0645\u062C\u0647\u0648\u0644 \u0648\u0627\u062D\u062F.",
+      "\u0628\u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u062C\u0645\u0639 \u0646\u0636\u0631\u0628 \u0625\u062D\u062F\u0649 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646 \u0623\u0648 \u0643\u0644\u062A\u064A\u0647\u0645\u0627 \u0628\u0639\u062F\u062F \u0645\u0646\u0627\u0633\u0628 \u062D\u062A\u0649 \u064A\u062A\u0639\u0627\u0643\u0633 \u0645\u0639\u0627\u0645\u0644\u0627 \u0623\u062D\u062F \u0627\u0644\u0645\u062C\u0647\u0648\u0644\u064A\u0646\u060C \u062B\u0645 \u0646\u062C\u0645\u0639 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646 \u0641\u064A\u064F\u062D\u0630\u0641 \u0630\u0644\u0643 \u0627\u0644\u0645\u062C\u0647\u0648\u0644.",
+      "\u0628\u064A\u0627\u0646\u064A\u0627\u064B \u0643\u0644 \u0645\u0639\u0627\u062F\u0644\u0629 \u0645\u0633\u062A\u0642\u064A\u0645\u060C \u0648\u0627\u0644\u062D\u0644 \u0646\u0642\u0637\u0629 \u062A\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645\u064A\u0646: \u0646\u0642\u0637\u0629 \u0648\u0627\u062D\u062F\u0629 \u0641\u062D\u0644 \u0648\u062D\u064A\u062F\u060C \u0648\u062A\u0648\u0627\u0632\u064D \u0641\u0644\u0627 \u062D\u0644\u060C \u0648\u0627\u0646\u0637\u0628\u0627\u0642 \u0641\u062D\u0644\u0648\u0644 \u063A\u064A\u0631 \u0645\u0646\u062A\u0647\u064A\u0629."
+    ],
     terms: [
       { name: "\u062C\u0645\u0644\u0629 \u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646", def: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
         "\u0645\u0639\u0627\u062F\u0644\u062A\u0627\u0646 \u0645\u0646 \u0627\u0644\u062F\u0631\u062C\u0629 \u0627\u0644\u0623\u0648\u0644\u0649 \u0628\u0627\u0644\u0645\u062C\u0647\u0648\u0644\u064A\u0646 ",
@@ -16769,6 +16786,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "\u062C\u0645\u0644\u0629 \u0628\u0644\u0627 \u062D\u0644", def: "\u0627\u0644\u062C\u0645\u0644\u0629 \u0627\u0644\u062A\u064A \u0644\u0627 \u064A\u062D\u0642\u0642\u0647\u0627 \u0623\u064A \u0632\u0648\u062C\u060C \u0648\u0645\u0633\u062A\u0642\u064A\u0645\u0647\u0627 \u0645\u062A\u0648\u0627\u0632\u064A\u0627\u0646 \u0644\u0627 \u064A\u062A\u0642\u0627\u0637\u0639\u0627\u0646." },
       { name: "\u062C\u0645\u0644\u0629 \u0628\u0639\u062F\u062F \u063A\u064A\u0631 \u0645\u0646\u062A\u0647\u064D \u0645\u0646 \u0627\u0644\u062D\u0644\u0648\u0644", def: "\u0627\u0644\u062C\u0645\u0644\u0629 \u0627\u0644\u062A\u064A \u062A\u0646\u0637\u0628\u0642 \u0645\u0639\u0627\u062F\u0644\u062A\u0627\u0647\u0627\u060C \u0641\u064A\u062D\u0642\u0642\u0647\u0627 \u0643\u0644 \u0632\u0648\u062C \u064A\u0642\u0639 \u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0642\u064A\u0645 \u0646\u0641\u0633\u0647." }
     ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: "\u064A\u062D\u0644 \u0643\u0644 \u0645\u0639\u0627\u062F\u0644\u0629 \u0639\u0644\u0649 \u062D\u062F\u0629 \u0641\u064A\u062C\u062F \u0642\u064A\u0645\u062A\u064A\u0646 \u0645\u062E\u062A\u0644\u0641\u062A\u064A\u0646 \u0644\u0644\u0645\u062C\u0647\u0648\u0644 \u0646\u0641\u0633\u0647\u060C \u0623\u0648 \u064A\u062C\u062F \u0627\u0644\u0632\u0648\u062C \u0641\u064A\u062A\u062D\u0642\u0642 \u0645\u0646 \u0645\u0639\u0627\u062F\u0644\u0629 \u0648\u0627\u062D\u062F\u0629 \u0641\u0642\u0637\u060C \u0623\u0648 \u064A\u062E\u0637\u0626 \u0641\u064A \u0627\u0644\u0625\u0634\u0627\u0631\u0629 \u0639\u0646\u062F \u0627\u0644\u062A\u0639\u0648\u064A\u0636 \u0623\u0648 \u0639\u0646\u062F \u0636\u0631\u0628 \u0625\u062D\u062F\u0649 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(import_jsx_runtime39.Fragment, { children: "\u0627\u0644\u062D\u0644 \u0632\u0648\u062C \u0648\u0627\u062D\u062F \u064A\u062D\u0642\u0642 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u062A\u064A\u0646 \u0645\u0639\u0627\u064B\u060C \u0641\u062A\u062D\u0642\u0642 \u062F\u0627\u0626\u0645\u0627\u064B \u0628\u0627\u0644\u062A\u0639\u0648\u064A\u0636 \u0641\u064A \u0627\u0644\u0627\u062B\u0646\u062A\u064A\u0646. \u0648\u0641\u064A \u0627\u0644\u062C\u0645\u0639 \u0627\u062E\u062A\u0631 \u0627\u0644\u0636\u0631\u0628 \u0627\u0644\u0630\u064A \u064A\u062C\u0639\u0644 \u0645\u0639\u0627\u0645\u0644\u064A \u0623\u062D\u062F \u0627\u0644\u0645\u062C\u0647\u0648\u0644\u064A\u0646 \u0645\u062A\u0639\u0627\u0643\u0633\u064A\u0646\u060C \u0648\u0627\u0646\u062A\u0628\u0647 \u0625\u0644\u0649 \u0627\u0644\u0625\u0634\u0627\u0631\u0627\u062A \u0639\u0646\u062F \u0627\u0644\u0636\u0631\u0628 \u0628\u0639\u062F\u062F \u0633\u0627\u0644\u0628." })
+    },
     rules: [
       /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
         "\u062D\u0644 \u0627\u0644\u062C\u0645\u0644\u0629 \u0632\u0648\u062C \u0645\u0631\u062A\u0628 ",
@@ -25977,6 +25998,538 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     examLead: /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(import_jsx_runtime74.Fragment, { children: "The eighth unit appears in the last published list, but only its first part, the acute angles, not the rest of its parts." })
   };
 
+  // src/units/m9.fr.tsx
+  var import_jsx_runtime75 = __toESM(require_jsx_runtime());
+  var m9fr = {
+    title: "Syst\xE8me de deux \xE9quations",
+    fact: "Math\xE9matiques \xB7 Unit\xE9 9 \xB7 Syst\xE8me de deux \xE9quations",
+    intro: "Cette unit\xE9 pr\xE9sente le syst\xE8me de deux \xE9quations du premier degr\xE9 \xE0 deux inconnues, sa r\xE9solution par substitution et par combinaison, et l\u2019interpr\xE9tation graphique de la solution. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "Un syst\xE8me de deux \xE9quations, ce sont deux \xE9quations du premier degr\xE9 \xE0 deux inconnues, x et y, dont on cherche les valeurs en m\xEAme temps, et non l\u2019une apr\xE8s l\u2019autre.",
+      "La solution du syst\xE8me est un couple (x ; y) qui v\xE9rifie les deux \xE9quations \xE0 la fois ; v\xE9rifier une seule \xE9quation ne suffit pas.",
+      "Par substitution, on exprime une inconnue en fonction de l\u2019autre dans une \xE9quation, puis on remplace dans la seconde : il ne reste qu\u2019une inconnue.",
+      "Par combinaison, on multiplie l\u2019une des \xE9quations, ou les deux, par un nombre choisi pour que les coefficients d\u2019une inconnue deviennent oppos\xE9s, puis on additionne : cette inconnue dispara\xEEt.",
+      "Graphiquement, chaque \xE9quation est une droite et la solution est leur point d\u2019intersection : un seul point, pas de point (droites parall\xE8les), ou une infinit\xE9 (droites confondues)."
+    ],
+    terms: [
+      { name: "Syst\xE8me de deux \xE9quations", def: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+        "Deux \xE9quations du premier degr\xE9 \xE0 deux inconnues ",
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "x" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "y" }),
+        ", \xE0 r\xE9soudre ensemble."
+      ] }) },
+      { name: "Solution du syst\xE8me", def: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+        "Tout couple ",
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "(x ; y)" }),
+        " qui v\xE9rifie les deux \xE9quations en m\xEAme temps."
+      ] }) },
+      { name: "M\xE9thode de substitution", def: "On exprime une inconnue en fonction de l\u2019autre dans une \xE9quation, puis on remplace dans la seconde." },
+      { name: "M\xE9thode de combinaison", def: "On multiplie les \xE9quations par des nombres choisis puis on les additionne, ce qui \xE9limine une inconnue." },
+      { name: "Syst\xE8me \xE0 solution unique", def: "Le syst\xE8me v\xE9rifi\xE9 par un seul couple, point d\u2019intersection des deux droites." },
+      { name: "Syst\xE8me sans solution", def: "Le syst\xE8me qu\u2019aucun couple ne v\xE9rifie ; ses deux droites sont parall\xE8les et ne se coupent pas." },
+      { name: "Syst\xE8me \xE0 une infinit\xE9 de solutions", def: "Le syst\xE8me dont les deux \xE9quations sont \xE9quivalentes ; tout couple d\u2019une m\xEAme droite le v\xE9rifie." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(import_jsx_runtime75.Fragment, { children: "R\xE9soudre chaque \xE9quation s\xE9par\xE9ment et trouver deux valeurs diff\xE9rentes pour la m\xEAme inconnue, v\xE9rifier le couple dans une seule \xE9quation, ou se tromper de signe en substituant ou en multipliant une \xE9quation." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(import_jsx_runtime75.Fragment, { children: "La solution est un seul couple qui v\xE9rifie les deux \xE9quations : v\xE9rifiez toujours dans les deux. Par combinaison, choisissez la multiplication qui rend les coefficients oppos\xE9s, et surveillez les signes quand vous multipliez par un nombre n\xE9gatif." })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+        "La solution est un couple ",
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "(x ; y)" }),
+        " qui v\xE9rifie les deux \xE9quations, et pas une seule."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+        "Par substitution : on exprime ",
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "x" }),
+        " en fonction de ",
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "y" }),
+        " dans une \xE9quation, puis on remplace dans l\u2019autre pour obtenir une \xE9quation \xE0 une inconnue."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(import_jsx_runtime75.Fragment, { children: "Par combinaison : on multiplie chaque \xE9quation par un nombre pour que les coefficients d\u2019une inconnue soient oppos\xE9s, puis on additionne pour l\u2019\xE9liminer." }),
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(import_jsx_runtime75.Fragment, { children: "Si les deux droites se coupent en un point, le syst\xE8me a une solution unique : les coordonn\xE9es de ce point." }),
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(import_jsx_runtime75.Fragment, { children: "Si les droites ont le m\xEAme coefficient directeur, elles sont parall\xE8les et le syst\xE8me n\u2019a pas de solution." }),
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(import_jsx_runtime75.Fragment, { children: "Si les droites sont confondues, le syst\xE8me a une infinit\xE9 de solutions." }),
+      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(import_jsx_runtime75.Fragment, { children: "On v\xE9rifie toujours en rempla\xE7ant le couple trouv\xE9 dans les deux \xE9quations." })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+        "R\xE9solvez le syst\xE8me : ",
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "2x + 3y = 12" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "x \u2212 y = 1" }),
+        ", puis v\xE9rifiez la solution."
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+          "On exprime ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "x" }),
+          " dans la deuxi\xE8me \xE9quation : ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "x = y + 1" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+          "On remplace dans la premi\xE8re : ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "2(y + 1) + 3y = 12" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+          "On d\xE9veloppe : ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "2y + 2 + 3y = 12" }),
+          ", soit ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "5y + 2 = 12" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+          "On r\xE9sout : ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "5y = 10" }),
+          ", donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "y = 2" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+          "On revient \xE0 la substitution : ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "x = 2 + 1 = 3" }),
+          ", donc la solution est le couple ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "(3 ; 2)" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+          "V\xE9rification dans la premi\xE8re : ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "2 \xD7 3 + 3 \xD7 2 = 6 + 6 = 12" }),
+          ", et dans la seconde : ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "3 \u2212 2 = 1" }),
+          " : la solution est juste."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+          "Graphiquement, les deux \xE9quations sont deux droites qui se coupent au point ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "(3 ; 2)" }),
+          ", solution unique du syst\xE8me."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+          "R\xE9solvez par substitution le syst\xE8me : ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "x + y = 7" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "x \u2212 y = 1" }),
+            "."
+          ] }),
+          " Combien vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "x" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+          "Exprimez ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "x = 7 \u2212 y" }),
+          " et remplacez dans la deuxi\xE8me \xE9quation."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "x = 7 \u2212 y" }),
+          ", puis ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "7 \u2212 y \u2212 y = 1" }),
+          ", soit ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "2y = 6" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "y = 3" }),
+          ", donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "x = 4" }),
+          "."
+        ] }),
+        accept: m9.exercises[0].accept,
+        target: m9.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+          "R\xE9solvez par combinaison le syst\xE8me : ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "2x + y = 11" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "3x \u2212 y = 9" }),
+            "."
+          ] }),
+          " Combien vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "y" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(import_jsx_runtime75.Fragment, { children: "Les coefficients sont oppos\xE9s : additionnez directement les deux \xE9quations." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+          "En additionnant : ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "5x = 20" }),
+          ", donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "x = 4" }),
+          ", et dans la premi\xE8re ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "y = 11 \u2212 8 = 3" }),
+          "."
+        ] }),
+        accept: m9.exercises[1].accept,
+        target: m9.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+          "R\xE9solvez le syst\xE8me : ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "y = 2x" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "x + y = 9" }),
+            "."
+          ] }),
+          " Combien vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "y" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+          "Remplacez ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "y" }),
+          " par ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "2x" }),
+          " dans la deuxi\xE8me \xE9quation."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "x + 2x = 9" }),
+          ", soit ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "3x = 9" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "x = 3" }),
+          ", donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "y = 6" }),
+          "."
+        ] }),
+        accept: m9.exercises[2].accept,
+        target: m9.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+          "Un syst\xE8me a pour \xE9quations ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "y = 2x + 1" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "y = 2x \u2212 3" }),
+            "."
+          ] }),
+          " Combien a-t-il de solutions ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(import_jsx_runtime75.Fragment, { children: "Les deux droites ont le m\xEAme coefficient directeur : quelle est leur position ?" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+          "Les droites sont parall\xE8les car le coefficient directeur est le m\xEAme, ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "2" }),
+          " : elles ne se coupent pas, donc le syst\xE8me a ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "0" }),
+          " solution."
+        ] }),
+        accept: m9.exercises[3].accept,
+        target: m9.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+          "Quatre stylos et trois cahiers co\xFBtent ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "26" }),
+          " dollars, et un stylo avec un cahier co\xFBtent ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "7" }),
+          " dollars. Combien co\xFBte un stylo, en dollars ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+          "\xC9crivez le syst\xE8me : ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "4p + 3c = 26" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "p + c = 7" }),
+          ", puis exprimez ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "c" }),
+          " et remplacez."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "c = 7 \u2212 p" }),
+          ", donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "4p + 21 \u2212 3p = 26" }),
+          ", d\u2019o\xF9 ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "p = 5" }),
+          " dollars, et le cahier ",
+          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "2" }),
+          " dollars."
+        ] }),
+        accept: m9.exercises[4].accept,
+        target: m9.exercises[4].target
+      }
+    ],
+    examIncluded: m9.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(import_jsx_runtime75.Fragment, { children: "La neuvi\xE8me unit\xE9 ne figure pas dans la liste de l\u2019examen du brevet, d\u2019apr\xE8s la derni\xE8re liste officielle publi\xE9e." })
+  };
+
+  // src/units/m9.en.tsx
+  var import_jsx_runtime76 = __toESM(require_jsx_runtime());
+  var m9en = {
+    title: "System of two equations",
+    fact: "Mathematics \xB7 Unit 9 \xB7 System of two equations",
+    intro: "This unit covers a system of two first-degree equations in two unknowns, solving it by substitution and by elimination, and reading the solution on a graph. It ends with five exercises checked instantly.",
+    explain: [
+      "A system of two equations is two first-degree equations in two unknowns, x and y, whose values we look for together, not one after the other.",
+      "The solution of the system is a pair (x ; y) that satisfies both equations at the same time; satisfying only one of them is not enough.",
+      "By substitution, we express one unknown in terms of the other in one equation, then put it into the second, which leaves a single unknown.",
+      "By elimination, we multiply one or both equations by a chosen number so that the coefficients of one unknown become opposite, then add them, and that unknown drops out.",
+      "On a graph each equation is a line and the solution is where the lines meet: one point, no point (parallel lines), or infinitely many (the same line)."
+    ],
+    terms: [
+      { name: "System of two equations", def: /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+        "Two first-degree equations in two unknowns ",
+        /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "x" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "y" }),
+        ", solved together."
+      ] }) },
+      { name: "Solution of the system", def: /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+        "Any pair ",
+        /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "(x ; y)" }),
+        " that satisfies both equations at the same time."
+      ] }) },
+      { name: "Substitution method", def: "Express one unknown in terms of the other in one equation, then put it into the second." },
+      { name: "Elimination method", def: "Multiply the equations by chosen numbers and add them, which removes one unknown." },
+      { name: "System with a unique solution", def: "The system satisfied by one pair only, the point where the two lines meet." },
+      { name: "System with no solution", def: "The system no pair satisfies; its two lines are parallel and never meet." },
+      { name: "System with infinitely many solutions", def: "The system whose two equations match; every pair on that one line satisfies it." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(import_jsx_runtime76.Fragment, { children: "Solving each equation on its own and getting two different values for the same unknown, checking the pair in only one equation, or slipping on signs when substituting or when multiplying an equation." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(import_jsx_runtime76.Fragment, { children: "The solution is a single pair that satisfies both equations, so always check in both. For elimination, choose the multiplication that makes the coefficients opposite, and watch the signs when you multiply by a negative number." })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+        "The solution is a pair ",
+        /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "(x ; y)" }),
+        " that satisfies both equations, not just one of them."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+        "By substitution: express ",
+        /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "x" }),
+        " in terms of ",
+        /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "y" }),
+        " in one equation, then put it into the other to get an equation in one unknown."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(import_jsx_runtime76.Fragment, { children: "By elimination: multiply each equation by a number so that the coefficients of one unknown are opposite, then add them to remove it." }),
+      /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(import_jsx_runtime76.Fragment, { children: "If the two lines meet at one point, the system has a unique solution: the coordinates of that point." }),
+      /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(import_jsx_runtime76.Fragment, { children: "If the lines have the same gradient, they are parallel and the system has no solution." }),
+      /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(import_jsx_runtime76.Fragment, { children: "If the lines are the same line, the system has infinitely many solutions." }),
+      /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(import_jsx_runtime76.Fragment, { children: "Always check by putting the pair you found into both equations." })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+        "Solve the system: ",
+        /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "2x + 3y = 12" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "x \u2212 y = 1" }),
+        ", then check the solution."
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+          "Express ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "x" }),
+          " from the second equation: ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "x = y + 1" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+          "Put it into the first equation: ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "2(y + 1) + 3y = 12" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+          "Expand: ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "2y + 2 + 3y = 12" }),
+          ", that is ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "5y + 2 = 12" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+          "Solve: ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "5y = 10" }),
+          ", so ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "y = 2" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+          "Go back to the substitution: ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "x = 2 + 1 = 3" }),
+          ", so the solution is the pair ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "(3 ; 2)" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+          "Check in the first: ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "2 \xD7 3 + 3 \xD7 2 = 6 + 6 = 12" }),
+          ", and in the second: ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "3 \u2212 2 = 1" }),
+          ", so the solution is right."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+          "On a graph the two equations are two lines that meet at ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "(3 ; 2)" }),
+          ", the only solution of the system."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+          "Solve by substitution the system: ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "x + y = 7" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "x \u2212 y = 1" }),
+            "."
+          ] }),
+          " What is ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "x" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+          "Express ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "x = 7 \u2212 y" }),
+          " and put it into the second equation."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "x = 7 \u2212 y" }),
+          ", then ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "7 \u2212 y \u2212 y = 1" }),
+          ", so ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "2y = 6" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "y = 3" }),
+          ", which gives ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "x = 4" }),
+          "."
+        ] }),
+        accept: m9.exercises[0].accept,
+        target: m9.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+          "Solve by elimination the system: ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "2x + y = 11" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "3x \u2212 y = 9" }),
+            "."
+          ] }),
+          " What is ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "y" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(import_jsx_runtime76.Fragment, { children: "The coefficients are opposite, so add the two equations straight away." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+          "Adding: ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "5x = 20" }),
+          ", so ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "x = 4" }),
+          ", and from the first equation ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "y = 11 \u2212 8 = 3" }),
+          "."
+        ] }),
+        accept: m9.exercises[1].accept,
+        target: m9.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+          "Solve the system: ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "y = 2x" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "x + y = 9" }),
+            "."
+          ] }),
+          " What is ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "y" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+          "Replace ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "y" }),
+          " with ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "2x" }),
+          " in the second equation."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "x + 2x = 9" }),
+          ", so ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "3x = 9" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "x = 3" }),
+          ", which gives ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "y = 6" }),
+          "."
+        ] }),
+        accept: m9.exercises[2].accept,
+        target: m9.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+          "A system has the equations ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "y = 2x + 1" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)("span", { className: "app-end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "y = 2x \u2212 3" }),
+            "."
+          ] }),
+          " How many solutions does it have?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(import_jsx_runtime76.Fragment, { children: "The two lines have the same gradient, so how are they placed?" }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+          "The lines are parallel because the gradient is the same, ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "2" }),
+          ", so they never meet and the system has ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "0" }),
+          " solution."
+        ] }),
+        accept: m9.exercises[3].accept,
+        target: m9.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+          "Four pens and three notebooks cost ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "26" }),
+          " dollars, and one pen with one notebook costs ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "7" }),
+          " dollars. What does one pen cost, in dollars?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+          "Write the system: ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "4p + 3c = 26" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "p + c = 7" }),
+          ", then express ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "c" }),
+          " and substitute."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "c = 7 \u2212 p" }),
+          ", so ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "4p + 21 \u2212 3p = 26" }),
+          ", which gives ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "p = 5" }),
+          " dollars, and the notebook ",
+          /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(F2, { children: "2" }),
+          " dollars."
+        ] }),
+        accept: m9.exercises[4].accept,
+        target: m9.exercises[4].target
+      }
+    ],
+    examIncluded: m9.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(import_jsx_runtime76.Fragment, { children: "The ninth unit is not in the intermediate certificate exam list, according to the last official published list." })
+  };
+
   // src/units/maths-translations.ts
   var mathsTranslations = {
     "1": { fr: m1fr, en: m1en },
@@ -25986,11 +26539,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     "5": { fr: m5fr, en: m5en },
     "6": { fr: m6fr, en: m6en },
     "7": { fr: m7fr, en: m7en },
-    "8": { fr: m8fr, en: m8en }
+    "8": { fr: m8fr, en: m8en },
+    "9": { fr: m9fr, en: m9en }
   };
 
   // src/App.tsx
-  var import_jsx_runtime75 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime77 = __toESM(require_jsx_runtime());
   function localize(ar3, translated) {
     return { ar: ar3, fr: translated?.fr, en: translated?.en };
   }
@@ -26088,52 +26642,52 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const { t, lang } = useI18n();
     const name = unitTitle(subjectId, unit, lang);
     const showOriginal = unit.original.trim() !== name.trim();
-    const body = /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("span", { className: "app-unit-number", children: unit.number }),
-      /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("div", { className: "app-unit-body", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("div", { className: "app-unit-name", children: name }),
-        showOriginal && /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("bdi", { children: unit.original }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("div", { className: "app-unit-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("span", { className: "app-hours", children: [
+    const body = /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("span", { className: "app-unit-number", children: unit.number }),
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("div", { className: "app-unit-body", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("div", { className: "app-unit-name", children: name }),
+        showOriginal && /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("bdi", { children: unit.original }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("div", { className: "app-unit-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("span", { className: "app-hours", children: [
             t("hours"),
             " ",
-            /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("bdi", { dir: "ltr", children: unit.hours })
+            /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("bdi", { dir: "ltr", children: unit.hours })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
-          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
-          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: solved }),
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
+          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: solved }),
             " / ",
-            /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: "5" })
+            /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: "5" })
           ] })
         ] }),
-        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("p", { className: "app-unit-note", children: unit.note })
+        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("p", { className: "app-unit-note", children: unit.note })
       ] })
     ] });
     if (!unit.ready) {
-      return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("div", { className: "app-unit is-todo", children: body });
+      return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("div", { className: "app-unit is-todo", children: body });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
+    return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
   }
   function SubjectCard({ subject, onOpen }) {
     const { t, lang } = useI18n();
     const id2 = subject.id;
     const ready = subject.units.filter((unit) => unit.ready).length;
-    return /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("button", { type: "button", className: "app-subject-card", "data-subject": id2, onClick: onOpen, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-      /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("span", { className: "app-subject-text", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
-        /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("span", { className: "app-subject-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: subject.units.length }),
+    return /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("button", { type: "button", className: "app-subject-card", "data-subject": id2, onClick: onOpen, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("span", { className: "app-subject-text", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("span", { className: "app-subject-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: subject.units.length }),
           " ",
           t("units"),
           " \xB7 ",
-          /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(F2, { children: ready }),
+          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(F2, { children: ready }),
           " ",
           t("ready")
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("span", { className: "app-subject-chevron", "aria-hidden": "true" })
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("span", { className: "app-subject-chevron", "aria-hidden": "true" })
     ] });
   }
   function Home({
@@ -26145,15 +26699,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }) {
     const { t, lang, dir } = useI18n();
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("div", { className: "app-shell", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("header", { className: "app-hero is-compact", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
-        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
-        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("p", { className: "app-hero-sub", children: t("heroSub") })
+    return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("div", { className: "app-shell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("header", { className: "app-hero is-compact", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("p", { className: "app-hero-sub", children: t("heroSub") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("p", { className: "app-choose", children: t("chooseSubject") }),
-      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("p", { className: "app-choose", children: t("chooseSubject") }),
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
         SubjectCard,
         {
           subject,
@@ -26161,7 +26715,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         subject.id
       )) }),
-      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Jo, { children: t("homeClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(Jo, { children: t("homeClosing", { year }) })
     ] }) });
   }
   function SubjectPage({
@@ -26178,12 +26732,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const ready = subject.units.filter((unit) => unit.ready).length;
     const intro = id2 === "physics" ? t("introPhysics") : id2 === "chemistry" ? t("introChemistry") : t("introMath");
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("div", { className: "app-subject-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("div", { className: "app-subject-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
           Fo,
           {
             title: subjectTitle(id2, t),
@@ -26192,7 +26746,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Vo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(Vo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
         UnitRow,
         {
           subjectId: id2,
@@ -26202,8 +26756,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         unit.number
       )) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Go, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Jo, { children: t("subjectClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(Vo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(Go, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(Jo, { children: t("subjectClosing", { year }) })
     ] }) });
   }
   var LANG_KEY = "g9.lang.v1";
@@ -26230,7 +26784,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       document.documentElement.lang = lang;
       document.documentElement.dir = dirOf(lang);
     }, [lang]);
-    return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
   }
   function AppShell({
     student: account,
@@ -26274,7 +26828,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (student) commit(markOpened(store, student.id, unitKey(id2, number)));
     };
     if (!student) {
-      return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
         NameScreen,
         {
           onStart: (name) => {
@@ -26286,7 +26840,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     const bar = { onMarks: () => setView({ kind: "marks" }), onSwitch: () => setView({ kind: "students" }), onLogout };
     if (view.kind === "students") {
-      return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
         StudentsScreen,
         {
           store,
@@ -26305,7 +26859,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       );
     }
     if (view.kind === "marks") {
-      return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
         MarksScreen,
         {
           student,
@@ -26323,7 +26877,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const nextNumber = position >= 0 && position + 1 < order.length ? order[position + 1] : void 0;
       const nextLocalized = nextNumber ? lessonsBySubject[view.id][nextNumber] : void 0;
       const key = unitKey(view.id, view.number);
-      return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
         LessonPage,
         {
           lesson: picked.lesson,
@@ -26332,7 +26886,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           solved: student.units[key]?.solved ?? [],
           onSolve: (n) => commit(markSolved(store, student.id, key, n)),
           saved: storageWorks(),
-          studentBar: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
+          studentBar: /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
           onBack: () => setView({ kind: "subject", id: view.id }),
           onNext: nextNumber ? () => openUnit(view.id, nextNumber) : void 0,
           nextLabel: nextLocalized ? pickLesson(nextLocalized, lang).lesson.title : void 0
@@ -26342,7 +26896,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     if (view.kind === "subject") {
       const subject = subjects.find((entry) => entry.id === view.id) ?? subjects[0];
-      return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
         SubjectPage,
         {
           subject,
@@ -26357,7 +26911,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
       );
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
       Home,
       {
         student,
@@ -26370,8 +26924,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/main.tsx
-  var import_jsx_runtime76 = __toESM(require_jsx_runtime());
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime76.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(App, {}) }));
+  var import_jsx_runtime78 = __toESM(require_jsx_runtime());
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime78.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(App, {}) }));
 })();
 /*! Bundled license information:
 
