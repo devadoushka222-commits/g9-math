@@ -28885,8 +28885,6497 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     "12": { fr: m12fr, en: m12en }
   };
 
-  // src/App.tsx
+  // src/units/p1.fr.tsx
   var import_jsx_runtime83 = __toESM(require_jsx_runtime());
+  var p1fr = {
+    title: "La tension continue",
+    fact: "Physique \xB7 Chapitre 1 \xB7 Tension continue",
+    intro: "Cette unit\xE9 pr\xE9sente la tension \xE9lectrique continue, son unit\xE9 de mesure et son appareil, ainsi que l\u2019addition des tensions dans un montage en s\xE9rie et leur \xE9galit\xE9 en d\xE9rivation. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+        "La tension \xE9lectrique est la grandeur qui caract\xE9rise un g\xE9n\xE9rateur, ou la diff\xE9rence \xE9lectrique entre les bornes d\u2019un dip\xF4le du circuit ; son symbole est ",
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "U" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+        "Son unit\xE9 est le volt ",
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "(V)" }),
+        ", et elle se mesure avec un voltm\xE8tre que l\u2019on branche en d\xE9rivation aux bornes du dip\xF4le dont on veut mesurer la tension."
+      ] }),
+      "La tension continue garde la m\xEAme valeur et le m\xEAme sens au cours du temps ; sa source est une pile ou un g\xE9n\xE9rateur de courant continu, et non le secteur.",
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+        "Lorsque des dip\xF4les ou des g\xE9n\xE9rateurs sont mont\xE9s en s\xE9rie, la tension aux bornes de l\u2019ensemble est la somme des tensions : ",
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "U = U1 + U2" })
+      ] }),
+      "Lorsque des branches sont mont\xE9es en d\xE9rivation, la tension aux bornes de chaque branche est \xE9gale \xE0 la tension aux bornes de l\u2019ensemble."
+    ],
+    terms: [
+      { name: "Tension \xE9lectrique", sym: "U", def: "Grandeur qui caract\xE9rise un g\xE9n\xE9rateur, ou la diff\xE9rence \xE9lectrique entre les bornes d\u2019un dip\xF4le du circuit." },
+      { name: "Le volt", sym: "V", def: "Unit\xE9 de mesure de la tension \xE9lectrique." },
+      { name: "Le voltm\xE8tre", def: "Appareil qui mesure la tension ; il se branche en d\xE9rivation aux bornes du dip\xF4le dont on mesure la tension." },
+      { name: "Tension continue", def: "Tension dont la valeur et le sens ne changent pas au cours du temps ; sa source est une pile ou un g\xE9n\xE9rateur de courant continu." },
+      { name: "Le g\xE9n\xE9rateur", def: "Source qui fournit la tension au circuit ; elle a une borne positive et une borne n\xE9gative." },
+      { name: "Les bornes", def: "Les deux bornes du g\xE9n\xE9rateur : la positive et la n\xE9gative. On relie la borne positive du voltm\xE8tre \xE0 la borne positive du g\xE9n\xE9rateur." },
+      { name: "Montage en s\xE9rie", def: "Branchement des dip\xF4les l\u2019un apr\xE8s l\u2019autre, de sorte que le m\xEAme courant les traverse." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(import_jsx_runtime83.Fragment, { children: "Brancher le voltm\xE8tre en s\xE9rie avec le dip\xF4le, additionner les tensions en d\xE9rivation comme on le fait en s\xE9rie, ou n\xE9gliger les bornes du voltm\xE8tre." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(import_jsx_runtime83.Fragment, { children: "Le voltm\xE8tre se branche toujours en d\xE9rivation, sa borne positive tourn\xE9e vers la borne positive. Les tensions s\u2019additionnent seulement en s\xE9rie ; en d\xE9rivation, la tension est la m\xEAme aux bornes de chaque branche." })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+        "La tension \xE9lectrique se note ",
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "U" }),
+        ", son unit\xE9 est le volt ",
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "(V)" }),
+        ", et elle se mesure avec un voltm\xE8tre."
+      ] }),
+      "Le voltm\xE8tre se branche en d\xE9rivation aux bornes du dip\xF4le, jamais en s\xE9rie, sinon l\u2019intensit\xE9 du courant dans le circuit change.",
+      "La tension continue garde la m\xEAme valeur et le m\xEAme sens au cours du temps ; son sens ne s\u2019inverse pas comme celui d\u2019une tension alternative.",
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+        "Si deux g\xE9n\xE9rateurs sont mont\xE9s en s\xE9rie, la tension aux bornes de l\u2019ensemble est la somme de leurs tensions : ",
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "U = U1 + U2" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+        "Dans un montage en s\xE9rie, la tension aux bornes de l\u2019ensemble est la somme des tensions aux bornes des dip\xF4les : ",
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "U = U1 + U2 + \u2026" })
+      ] }),
+      "Dans un montage en d\xE9rivation, la tension aux bornes de chaque branche est \xE9gale \xE0 la tension aux bornes de l\u2019ensemble."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+        "Une pile de ",
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "9 V" }),
+        " est branch\xE9e \xE0 deux dip\xF4les en s\xE9rie, et la tension aux bornes du premier dip\xF4le est de ",
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "4 V" }),
+        ". Quelle est la tension aux bornes du second dip\xF4le ? Et quelle est la tension de deux ensembles de deux piles de ",
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "1,5 V" }),
+        " mont\xE9s en s\xE9rie ?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+          "Les deux dip\xF4les sont en s\xE9rie avec la pile, donc la tension aux bornes de l\u2019ensemble est celle de la pile : ",
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "U = 9 V" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+          "Loi d\u2019additivit\xE9 : ",
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "U = U1 + U2" }),
+          ", soit ",
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "9 = 4 + U2" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+          "D\u2019o\xF9 ",
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "U2 = 5 V" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+          "V\xE9rification : ",
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "4 + 5 = 9 V" }),
+          ", la tension de la pile."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+          "Deux g\xE9n\xE9rateurs de ",
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "1,5 V" }),
+          " en s\xE9rie : ",
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "1,5 + 1,5 = 3 V" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+          "Et si deux branches sont mont\xE9es en d\xE9rivation sur cet ensemble, la tension aux bornes de chaque branche est de ",
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "3 V" }),
+          ", car la tension ne se partage pas en d\xE9rivation."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(import_jsx_runtime83.Fragment, { children: "Pour mesurer la tension de la pile, on place le voltm\xE8tre en d\xE9rivation \xE0 ses bornes, sa borne positive vers la borne positive." })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+          "Deux piles de ",
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "1,5 V" }),
+          " sont mont\xE9es en s\xE9rie. Quelle est la tension aux bornes de l\u2019ensemble, en volts ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(import_jsx_runtime83.Fragment, { children: "En s\xE9rie, on additionne les tensions." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(import_jsx_runtime83.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "U = 1,5 + 1,5 = 3 V" }) }),
+        accept: p1.exercises[0].accept,
+        target: p1.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+          "Un ensemble a une tension de ",
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "12 V" }),
+          " et comprend deux dip\xF4les en s\xE9rie ; la tension du premier est de ",
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "5 V" }),
+          ". Quelle est la tension du second, en volts ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+          "Utilisez ",
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "U = U1 + U2" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "12 = 5 + U2" }),
+          ", d\u2019o\xF9 ",
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "U2 = 7 V" })
+        ] }),
+        accept: p1.exercises[1].accept,
+        target: p1.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(import_jsx_runtime83.Fragment, { children: "Quelle est l\u2019unit\xE9 de mesure de la tension \xE9lectrique ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(import_jsx_runtime83.Fragment, { children: "L\u2019unit\xE9 porte le nom du savant Volta." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+          "L\u2019unit\xE9 de la tension est le volt, de symbole ",
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "V" }),
+          "."
+        ] }),
+        accept: [...p1.exercises[2].accept, "le volt", "un volt"]
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(import_jsx_runtime83.Fragment, { children: "Comment branche-t-on le voltm\xE8tre dans le circuit pour mesurer la tension d\u2019un dip\xF4le : en s\xE9rie ou en d\xE9rivation ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(import_jsx_runtime83.Fragment, { children: "Si tout le courant passait dans le voltm\xE8tre, le circuit serait modifi\xE9." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(import_jsx_runtime83.Fragment, { children: "On branche le voltm\xE8tre en d\xE9rivation aux bornes du dip\xF4le, sa borne positive vers la borne positive du g\xE9n\xE9rateur." }),
+        accept: [...p1.exercises[3].accept, "d\xE9rivation", "en d\xE9rivation", "la d\xE9rivation", "parall\xE8le", "en parall\xE8le", "le parall\xE8le", "montage en d\xE9rivation"]
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+          "Trois piles de ",
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "1,5 V" }),
+          " sont mont\xE9es en s\xE9rie. Quelle est la tension totale, en volts ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(import_jsx_runtime83.Fragment, { children: "Additionnez les trois tensions." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(import_jsx_runtime83.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "1,5 + 1,5 + 1,5 = 4,5 V" }) }),
+        accept: p1.exercises[4].accept,
+        target: p1.exercises[4].target
+      }
+    ],
+    examIncluded: p1.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(import_jsx_runtime83.Fragment, { children: "Le premier chapitre figure dans la liste de l\u2019examen de la classe de 9e selon la derni\xE8re liste officielle publi\xE9e." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(import_jsx_runtime83.Fragment, { children: "Les sections de ce chapitre ne sont pas encore \xE9tablies sur le document du Centre de recherche et de d\xE9veloppement p\xE9dagogiques, qui ne pr\xE9sente que les titres des chapitres : elles demandent une relecture par un professeur." })
+  };
+
+  // src/units/p1.en.tsx
+  var import_jsx_runtime84 = __toESM(require_jsx_runtime());
+  var p1en = {
+    title: "Direct voltage",
+    fact: "Physics \xB7 Chapter 1 \xB7 Direct voltage",
+    intro: "This unit presents direct voltage, its unit and the instrument that measures it, and how voltages add up in a series circuit and stay equal in a parallel one. It ends with five exercises checked instantly.",
+    explain: [
+      /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+        "Voltage is the quantity that characterises a source, or the electrical difference between the terminals of a component in a circuit; its symbol is ",
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "U" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+        "Its unit is the volt ",
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "(V)" }),
+        ", and it is measured with a voltmeter connected in parallel with the component whose voltage we want."
+      ] }),
+      "Direct voltage keeps the same value and the same direction over time; its source is a battery or a direct-current generator, not the mains supply.",
+      /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+        "When components or sources are connected in series, the voltage across the whole set is the sum of the voltages: ",
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "U = U1 + U2" })
+      ] }),
+      "When branches are connected in parallel, the voltage across each branch equals the voltage across the whole set."
+    ],
+    terms: [
+      { name: "Voltage", sym: "U", def: "The quantity that characterises a source, or the electrical difference between the terminals of a component in a circuit." },
+      { name: "The volt", sym: "V", def: "The unit of voltage." },
+      { name: "The voltmeter", def: "The instrument that measures voltage; it is connected in parallel with the component whose voltage is being measured." },
+      { name: "Direct voltage", def: "A voltage whose value and direction do not change over time; its source is a battery or a direct-current generator." },
+      { name: "The source", def: "The part that supplies the circuit with voltage; it has a positive terminal and a negative terminal." },
+      { name: "The terminals", def: "The two terminals of the source: positive and negative. The positive terminal of the voltmeter is connected to the positive terminal of the source." },
+      { name: "Series connection", def: "Joining components one after another, so that the same current flows through them." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(import_jsx_runtime84.Fragment, { children: "Connecting the voltmeter in series with the component, adding voltages in parallel the way they are added in series, or ignoring the terminals of the voltmeter." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(import_jsx_runtime84.Fragment, { children: "The voltmeter is always connected in parallel, its positive terminal towards the positive terminal. Voltages add only in series; in parallel the voltage is the same across every branch." })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+        "Voltage is written ",
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "U" }),
+        ", its unit is the volt ",
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "(V)" }),
+        ", and it is measured with a voltmeter."
+      ] }),
+      "The voltmeter is connected in parallel with the component, never in series, otherwise the current in the circuit changes.",
+      "Direct voltage keeps the same value and direction over time; unlike alternating voltage, it does not reverse.",
+      /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+        "If two sources are connected in series, the voltage across the whole set is the sum of their voltages: ",
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "U = U1 + U2" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+        "In a series circuit, the voltage across the whole set is the sum of the voltages across the components: ",
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "U = U1 + U2 + \u2026" })
+      ] }),
+      "In a parallel circuit, the voltage across each branch equals the voltage across the whole set."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+        "A ",
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "9 V" }),
+        " battery is connected to two components in series, and the voltage across the first is ",
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "4 V" }),
+        ". What is the voltage across the second? And what is the voltage of two sets of two ",
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "1.5 V" }),
+        " batteries connected in series?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+          "The two components are in series with the battery, so the voltage across the set is the battery voltage: ",
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "U = 9 V" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+          "The addition rule: ",
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "U = U1 + U2" }),
+          ", that is ",
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "9 = 4 + U2" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+          "So ",
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "U2 = 5 V" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+          "Check: ",
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "4 + 5 = 9 V" }),
+          ", the battery voltage."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+          "Two ",
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "1.5 V" }),
+          " sources in series: ",
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "1.5 + 1.5 = 3 V" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+          "If two branches are connected in parallel with this set, the voltage across each branch is ",
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "3 V" }),
+          ", because voltage is not shared in parallel."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(import_jsx_runtime84.Fragment, { children: "To measure the battery voltage, place the voltmeter in parallel with it, its positive terminal towards the positive terminal." })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+          "Two ",
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "1.5 V" }),
+          " batteries are connected in series. What is the voltage across the set, in volts?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(import_jsx_runtime84.Fragment, { children: "In series, the voltages are added." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(import_jsx_runtime84.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "U = 1.5 + 1.5 = 3 V" }) }),
+        accept: p1.exercises[0].accept,
+        target: p1.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+          "A set has a voltage of ",
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "12 V" }),
+          " and contains two components in series; the voltage across the first is ",
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "5 V" }),
+          ". What is the voltage across the second, in volts?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+          "Use ",
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "U = U1 + U2" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "12 = 5 + U2" }),
+          ", so ",
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "U2 = 7 V" })
+        ] }),
+        accept: p1.exercises[1].accept,
+        target: p1.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(import_jsx_runtime84.Fragment, { children: "What is the unit of voltage?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(import_jsx_runtime84.Fragment, { children: "The unit is named after the scientist Volta." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+          "The unit of voltage is the volt, written ",
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "V" }),
+          "."
+        ] }),
+        accept: [...p1.exercises[2].accept, "the volt", "a volt"]
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(import_jsx_runtime84.Fragment, { children: "How is the voltmeter connected in a circuit to measure the voltage across a component: in series or in parallel?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(import_jsx_runtime84.Fragment, { children: "If all the current passed through the voltmeter, the circuit would change." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(import_jsx_runtime84.Fragment, { children: "The voltmeter is connected in parallel with the component, its positive terminal towards the positive terminal of the source." }),
+        accept: [...p1.exercises[3].accept, "parallel", "in parallel", "the parallel", "parallel connection"]
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+          "Three ",
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "1.5 V" }),
+          " batteries are connected in series. What is the total voltage, in volts?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(import_jsx_runtime84.Fragment, { children: "Add the three voltages." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(import_jsx_runtime84.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(F2, { children: "1.5 + 1.5 + 1.5 = 4.5 V" }) }),
+        accept: p1.exercises[4].accept,
+        target: p1.exercises[4].target
+      }
+    ],
+    examIncluded: p1.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(import_jsx_runtime84.Fragment, { children: "The first chapter is on the grade 9 examination list according to the last published official list." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(import_jsx_runtime84.Fragment, { children: "The sections of this chapter are not yet set out in the document of the Educational Research and Development Centre, which lists chapter titles only, so they need a teacher\u2019s review." })
+  };
+
+  // src/units/p2.fr.tsx
+  var import_jsx_runtime85 = __toESM(require_jsx_runtime());
+  var p2fr = {
+    title: "Les tensions alternatives",
+    fact: "Physique \xB7 Chapitre 2 \xB7 Tensions alternatives",
+    intro: "Cette unit\xE9 pr\xE9sente la tension alternative, la p\xE9riode, la fr\xE9quence, la valeur maximale et la valeur efficace, ainsi que la lecture d\u2019un oscilloscope. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "Une tension alternative est une tension dont le sens et la valeur changent p\xE9riodiquement au cours du temps ; sa source est un g\xE9n\xE9rateur alternatif, et la tension du secteur en fait partie.",
+      /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+        "La p\xE9riode ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "T" }),
+        " est la dur\xE9e d\u2019un cycle complet et son unit\xE9 est la seconde ; la fr\xE9quence ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "f" }),
+        " est le nombre de p\xE9riodes par seconde et son unit\xE9 est le hertz. On a ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "f = 1/T" }),
+        "."
+      ] }),
+      "La valeur maximale est la plus grande valeur atteinte par la tension pendant la p\xE9riode ; la valeur efficace est celle que donne le voltm\xE8tre, et elle est plus petite.",
+      /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+        "Au Liban, la fr\xE9quence du secteur est de ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "50 Hz" }),
+        ", donc la p\xE9riode vaut ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "0,02 s" }),
+        ", la valeur efficace est de ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "220 V" }),
+        " et la valeur maximale d\u2019environ ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "311 V" }),
+        "."
+      ] }),
+      "Sur l\u2019oscilloscope, on lit la valeur maximale \xE0 partir de la d\xE9viation verticale et la p\xE9riode \xE0 partir de la d\xE9viation horizontale, chacune selon la sensibilit\xE9 r\xE9gl\xE9e."
+    ],
+    terms: [
+      { name: "Tension alternative", def: "Tension dont le sens et la valeur changent p\xE9riodiquement au cours du temps." },
+      { name: "La p\xE9riode", sym: "T", def: "La dur\xE9e d\u2019un cycle complet de la tension alternative ; son unit\xE9 est la seconde." },
+      { name: "La fr\xE9quence", sym: "f", def: "Le nombre de p\xE9riodes compl\xE8tes par seconde ; son unit\xE9 est le hertz." },
+      { name: "Le hertz", sym: "Hz", def: "Unit\xE9 de fr\xE9quence : une p\xE9riode par seconde." },
+      { name: "Valeur maximale", sym: "Umax", def: "La plus grande valeur atteinte par la tension alternative pendant la p\xE9riode." },
+      { name: "Valeur efficace", sym: "Ueff", def: "La valeur que donne le voltm\xE8tre pour une tension alternative ; elle est plus petite que la valeur maximale." },
+      { name: "L\u2019oscilloscope", def: "Appareil qui trace la variation de la tension au cours du temps sur un \xE9cran \xE0 quadrillage gradu\xE9." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(import_jsx_runtime85.Fragment, { children: "Croire que le voltm\xE8tre donne la valeur maximale, confondre p\xE9riode et fr\xE9quence en divisant l\xE0 o\xF9 il faut multiplier, ou lire la d\xE9viation sur l\u2019\xE9cran sans la multiplier par la sensibilit\xE9 verticale ou par la vitesse de balayage." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+        "Le voltm\xE8tre donne la valeur efficace, pas la valeur maximale, qui est ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "1,41" }),
+        " fois plus grande. Retenez ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "f = 1/T" }),
+        ", et que la lecture de l\u2019\xE9cran se multiplie par la sensibilit\xE9 verticale pour la tension et par la vitesse de balayage pour le temps."
+      ] })
+    },
+    rules: [
+      "Une tension alternative change de sens et de valeur p\xE9riodiquement ; sa source est un g\xE9n\xE9rateur alternatif, pas une pile.",
+      /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+        "La p\xE9riode ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "T" }),
+        " est la dur\xE9e d\u2019un cycle complet, en secondes, et la fr\xE9quence ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "f" }),
+        " le nombre de p\xE9riodes par seconde, en hertz."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+        "La relation entre p\xE9riode et fr\xE9quence : ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "f = 1/T" }),
+        ", d\u2019o\xF9 ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "T = 1/f" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+        "Au Liban : la fr\xE9quence est de ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "50 Hz" }),
+        ", donc la p\xE9riode ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "T = 0,02 s" }),
+        ", et la valeur efficace de la tension ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "220 V" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+        "La valeur maximale est plus grande que la valeur efficace : ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "Umax = Ueff \xD7 \u221A2 \u2248 1,41 \xD7 Ueff" }),
+        ", d\u2019o\xF9 ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "Ueff \u2248 Umax / 1,41" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+        "Sur l\u2019oscilloscope : ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "Umax" }),
+        " est la d\xE9viation verticale multipli\xE9e par la sensibilit\xE9 verticale, et ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "T" }),
+        " la d\xE9viation horizontale multipli\xE9e par la vitesse de balayage."
+      ] })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+        "La tension du secteur a une valeur efficace de ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "220 V" }),
+        " et une fr\xE9quence de ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "50 Hz" }),
+        ". Quelle est sa valeur maximale ? Quelle est sa p\xE9riode ? Puis on observe sur l\u2019oscilloscope une tension dont la d\xE9viation verticale est de ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "4" }),
+        " divisions avec une sensibilit\xE9 de ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "2 V/div" }),
+        ", et la d\xE9viation horizontale de ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "4" }),
+        " divisions avec une vitesse de balayage de ",
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "5 ms/div" }),
+        ". Quelle est sa valeur maximale, sa valeur efficace et sa fr\xE9quence ?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+          "Valeur maximale : ",
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "Umax = 1,41 \xD7 220 = 310,2 V" }),
+          ", soit environ ",
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "311 V" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+          "P\xE9riode : ",
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "T = 1/f = 1/50 = 0,02 s" }),
+          ", soit ",
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "20 ms" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+          "V\xE9rification : ",
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "1/0,02 = 50 Hz" }),
+          ", la fr\xE9quence donn\xE9e."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+          "Sur l\u2019oscilloscope : ",
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "Umax = 4 \xD7 2 = 8 V" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+          "Valeur efficace : ",
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "Ueff = 8 / 1,41 \u2248 5,7 V" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+          "P\xE9riode donn\xE9e par la d\xE9viation horizontale : ",
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "T = 4 \xD7 5 ms = 20 ms = 0,02 s" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+          "Donc la fr\xE9quence ",
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "f = 1/0,02 = 50 Hz" }),
+          ", celle du secteur."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+          "Une tension alternative a une p\xE9riode de ",
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "0,02 s" }),
+          ". Quelle est sa fr\xE9quence en hertz ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+          "Utilisez ",
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "f = 1/T" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(import_jsx_runtime85.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "f = 1/0,02 = 50 Hz" }) }),
+        accept: p2.exercises[0].accept,
+        target: p2.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+          "Une tension alternative a une fr\xE9quence de ",
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "50 Hz" }),
+          ". Quelle est sa p\xE9riode, en secondes ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(import_jsx_runtime85.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "T = 1/f" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(import_jsx_runtime85.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "T = 1/50 = 0,02 s" }) }),
+        accept: p2.exercises[1].accept,
+        target: p2.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+          "La valeur efficace de la tension du secteur est de ",
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "220 V" }),
+          ". Quelle est sa valeur maximale en volts, arrondie au volt ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+          "Multipliez par ",
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "1,41" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "Umax = 1,41 \xD7 220 = 310,2 V" }),
+          ", soit environ ",
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "311 V" })
+        ] }),
+        accept: p2.exercises[2].accept,
+        target: p2.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+          "Une tension alternative a une valeur maximale de ",
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "12 V" }),
+          ". Quelle est sa valeur efficace en volts, arrondie au dixi\xE8me ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+          "Divisez par ",
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "1,41" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(import_jsx_runtime85.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "Ueff = 12 / 1,41 \u2248 8,5 V" }) }),
+        accept: p2.exercises[3].accept,
+        target: p2.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(import_jsx_runtime85.Fragment, { children: "Quelle est l\u2019unit\xE9 de mesure de la fr\xE9quence ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(import_jsx_runtime85.Fragment, { children: "Une p\xE9riode par seconde." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+          "L\u2019unit\xE9 de fr\xE9quence est le hertz, de symbole ",
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(F2, { children: "Hz" }),
+          " : une p\xE9riode par seconde."
+        ] }),
+        accept: [...p2.exercises[4].accept, "hertz", "le hertz", "un hertz"]
+      }
+    ],
+    examIncluded: p2.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(import_jsx_runtime85.Fragment, { children: "Le deuxi\xE8me chapitre figure dans la liste de l\u2019examen de la classe de 9e selon la derni\xE8re liste officielle publi\xE9e." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(import_jsx_runtime85.Fragment, { children: "Les sections de ce chapitre ne sont pas encore \xE9tablies sur le document du Centre de recherche et de d\xE9veloppement p\xE9dagogiques, qui ne pr\xE9sente que les titres des chapitres : elles demandent une relecture par un professeur." })
+  };
+
+  // src/units/p2.en.tsx
+  var import_jsx_runtime86 = __toESM(require_jsx_runtime());
+  var p2en = {
+    title: "Alternating voltages",
+    fact: "Physics \xB7 Chapter 2 \xB7 Alternating voltages",
+    intro: "This unit presents alternating voltage, period, frequency, peak value and effective value, and how to read an oscilloscope. It ends with five exercises checked instantly.",
+    explain: [
+      "An alternating voltage is one whose direction and value change periodically over time; its source is an alternator, and the mains supply is one of them.",
+      /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+        "The period ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "T" }),
+        " is the duration of one complete cycle and is measured in seconds; the frequency ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "f" }),
+        " is the number of periods per second and is measured in hertz, with ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "f = 1/T" }),
+        "."
+      ] }),
+      "The peak value is the largest value the voltage reaches in a period; the effective value is what a voltmeter reads, and it is smaller.",
+      /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+        "In Lebanon the mains frequency is ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "50 Hz" }),
+        ", so the period is ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "0.02 s" }),
+        ", the effective value is ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "220 V" }),
+        " and the peak value about ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "311 V" }),
+        "."
+      ] }),
+      "On an oscilloscope, the peak value is read from the vertical deflection and the period from the horizontal deflection, each multiplied by the sensitivity that is set."
+    ],
+    terms: [
+      { name: "Alternating voltage", def: "A voltage whose direction and value change periodically over time." },
+      { name: "The period", sym: "T", def: "The duration of one complete cycle of an alternating voltage, in seconds." },
+      { name: "The frequency", sym: "f", def: "The number of complete periods per second, in hertz." },
+      { name: "The hertz", sym: "Hz", def: "The unit of frequency: one period per second." },
+      { name: "Peak value", sym: "Umax", def: "The largest value an alternating voltage reaches during a period." },
+      { name: "Effective value", sym: "Ueff", def: "The value a voltmeter gives for an alternating voltage; it is smaller than the peak value." },
+      { name: "The oscilloscope", def: "An instrument that plots how a voltage changes with time on a graduated screen." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(import_jsx_runtime86.Fragment, { children: "Thinking the voltmeter gives the peak value, mixing up period and frequency so that you divide where you should multiply, or reading a deflection on the screen without multiplying it by the vertical sensitivity or the sweep speed." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+        "A voltmeter gives the effective value, not the peak value, which is ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "1.41" }),
+        " times larger. Remember ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "f = 1/T" }),
+        ", and that a screen reading is multiplied by the vertical sensitivity for voltage and by the sweep speed for time."
+      ] })
+    },
+    rules: [
+      "An alternating voltage changes direction and value periodically; its source is an alternator, not a battery.",
+      /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+        "The period ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "T" }),
+        " is the duration of one complete cycle in seconds, and the frequency ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "f" }),
+        " is the number of periods per second in hertz."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+        "The relation between period and frequency: ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "f = 1/T" }),
+        ", so ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "T = 1/f" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+        "In Lebanon the frequency is ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "50 Hz" }),
+        ", so the period is ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "T = 0.02 s" }),
+        ", and the effective voltage is ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "220 V" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+        "The peak value is larger than the effective value: ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "Umax = Ueff \xD7 \u221A2 \u2248 1.41 \xD7 Ueff" }),
+        ", so ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "Ueff \u2248 Umax / 1.41" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+        "On the oscilloscope: ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "Umax" }),
+        " is the vertical deflection multiplied by the vertical sensitivity, and ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "T" }),
+        " is the horizontal deflection multiplied by the sweep speed."
+      ] })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+        "The mains voltage has an effective value of ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "220 V" }),
+        " and a frequency of ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "50 Hz" }),
+        ". What is its peak value? What is its period? Then a voltage is seen on the oscilloscope with a vertical deflection of ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "4" }),
+        " divisions at ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "2 V/div" }),
+        ", and a horizontal deflection of ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "4" }),
+        " divisions at ",
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "5 ms/div" }),
+        ". What is its peak value, its effective value and its frequency?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+          "Peak value: ",
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "Umax = 1.41 \xD7 220 = 310.2 V" }),
+          ", about ",
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "311 V" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+          "Period: ",
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "T = 1/f = 1/50 = 0.02 s" }),
+          ", that is ",
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "20 ms" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+          "Check: ",
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "1/0.02 = 50 Hz" }),
+          ", the given frequency."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+          "From the oscilloscope: ",
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "Umax = 4 \xD7 2 = 8 V" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+          "Effective value: ",
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "Ueff = 8 / 1.41 \u2248 5.7 V" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+          "Period from the horizontal deflection: ",
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "T = 4 \xD7 5 ms = 20 ms = 0.02 s" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+          "So the frequency is ",
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "f = 1/0.02 = 50 Hz" }),
+          ", the mains frequency."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+          "An alternating voltage has a period of ",
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "0.02 s" }),
+          ". What is its frequency in hertz?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+          "Use ",
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "f = 1/T" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(import_jsx_runtime86.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "f = 1/0.02 = 50 Hz" }) }),
+        accept: p2.exercises[0].accept,
+        target: p2.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+          "An alternating voltage has a frequency of ",
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "50 Hz" }),
+          ". What is its period, in seconds?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(import_jsx_runtime86.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "T = 1/f" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(import_jsx_runtime86.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "T = 1/50 = 0.02 s" }) }),
+        accept: p2.exercises[1].accept,
+        target: p2.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+          "The effective value of the mains voltage is ",
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "220 V" }),
+          ". What is its peak value in volts, rounded to the volt?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+          "Multiply by ",
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "1.41" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "Umax = 1.41 \xD7 220 = 310.2 V" }),
+          ", about ",
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "311 V" })
+        ] }),
+        accept: p2.exercises[2].accept,
+        target: p2.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+          "An alternating voltage has a peak value of ",
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "12 V" }),
+          ". What is its effective value in volts, to one decimal place?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+          "Divide by ",
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "1.41" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(import_jsx_runtime86.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "Ueff = 12 / 1.41 \u2248 8.5 V" }) }),
+        accept: p2.exercises[3].accept,
+        target: p2.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(import_jsx_runtime86.Fragment, { children: "What is the unit of frequency?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(import_jsx_runtime86.Fragment, { children: "One period per second." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+          "The unit of frequency is the hertz, written ",
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(F2, { children: "Hz" }),
+          ": one period per second."
+        ] }),
+        accept: [...p2.exercises[4].accept, "hertz", "the hertz"]
+      }
+    ],
+    examIncluded: p2.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(import_jsx_runtime86.Fragment, { children: "The second chapter is on the grade 9 examination list according to the last published official list." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(import_jsx_runtime86.Fragment, { children: "The sections of this chapter are not yet set out in the document of the Educational Research and Development Centre, which lists chapter titles only, so they need a teacher\u2019s review." })
+  };
+
+  // src/units/p3.fr.tsx
+  var import_jsx_runtime87 = __toESM(require_jsx_runtime());
+  var p3fr = {
+    title: "La tension du secteur",
+    fact: "Physique \xB7 Chapitre 3 \xB7 La tension du secteur",
+    intro: "Cette unit\xE9 pr\xE9sente la tension du secteur au Liban, les trois fils d\u2019une prise de courant, et le r\xF4le du disjoncteur, du fusible et du fil de terre dans la protection. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "Le courant arrive dans les logements par le r\xE9seau \xE9lectrique sous forme d\u2019une tension alternative, de valeur efficace <F>220 V</F> et de fr\xE9quence <F>50 Hz</F> au Liban.",
+      /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(import_jsx_runtime87.Fragment, { children: "Une prise de courant a trois fils : la phase qui porte la tension, le neutre qui ram\xE8ne le courant, et le fil de terre qui prot\xE8ge." }),
+      /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(import_jsx_runtime87.Fragment, { children: "Chaque fil a une couleur normalis\xE9e, et les distinguer est indispensable avant toute intervention sur le circuit." }),
+      /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(import_jsx_runtime87.Fragment, { children: "Le disjoncteur diff\xE9rentiel prot\xE8ge la personne, car il coupe le courant en cas de fuite entre la phase et la terre ; le fusible prot\xE8ge les appareils lorsque l\u2019intensit\xE9 d\xE9passe une valeur donn\xE9e." }),
+      "Si une personne touche la carcasse m\xE9tallique d\u2019un appareil mise sous tension par un d\xE9faut, c\u2019est le fil de terre qui conduit le courant de fuite vers la terre et coupe le circuit."
+    ],
+    terms: [
+      { name: "Le r\xE9seau \xE9lectrique", def: "Le r\xE9seau qui transporte l\u2019\xE9lectricit\xE9 jusqu\u2019aux logements ; sa tension est alternative." },
+      { name: "La phase", def: "Le fil qui porte la tension dans une prise de courant." },
+      { name: "Le neutre", def: "Le fil de retour d\u2019une prise de courant ; sa tension est nulle par rapport \xE0 la terre." },
+      { name: "Le fil de terre", def: "Fil qui relie la carcasse m\xE9tallique des appareils \xE0 la terre et prot\xE8ge la personne de l\u2019\xE9lectrocution." },
+      { name: "Le disjoncteur diff\xE9rentiel", def: "Disjoncteur qui coupe le courant en cas de fuite \xE9lectrique entre la phase et la terre." },
+      { name: "Le fusible", def: "Fil fin qui fond et coupe le courant lorsque l\u2019intensit\xE9 d\xE9passe une valeur donn\xE9e." },
+      { name: "La prise de courant", def: "Prise \xE0 trois fils : la phase, le neutre et le fil de terre." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(import_jsx_runtime87.Fragment, { children: "Croire que le neutre est le fil de terre, que le fusible remplace le disjoncteur diff\xE9rentiel, ou toucher la carcasse m\xE9tallique d\u2019un appareil avant d\u2019avoir v\xE9rifi\xE9 le fil de terre." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(import_jsx_runtime87.Fragment, { children: "Le neutre est un fil de retour dont la tension est nulle par rapport \xE0 la terre, tandis que le fil de terre n\u2019est parcouru par aucun courant en fonctionnement normal. Le fusible prot\xE8ge contre une intensit\xE9 trop grande, le disjoncteur diff\xE9rentiel contre une fuite, et l\u2019un ne remplace pas l\u2019autre." })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(import_jsx_runtime87.Fragment, { children: [
+        "La tension du secteur au Liban est alternative, de valeur efficace ",
+        /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "220 V" }),
+        " et de fr\xE9quence ",
+        /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "50 Hz" }),
+        "."
+      ] }),
+      "Une prise de courant a trois fils : la phase, le neutre et le fil de terre, chacun d\u2019une couleur normalis\xE9e.",
+      "Aucun courant ne passe dans le fil de terre en fonctionnement normal, mais il conduit le courant de fuite vers la terre en cas de d\xE9faut.",
+      "Le disjoncteur diff\xE9rentiel coupe le courant en cas de fuite, le fusible le coupe en cas d\u2019intensit\xE9 trop grande : leurs fonctions sont diff\xE9rentes.",
+      "La carcasse m\xE9tallique d\u2019un appareil en contact avec la phase se trouve sous tension, et la toucher provoque une \xE9lectrocution.",
+      "On coupe le courant au disjoncteur avant toute intervention sur le circuit, et on ne touche jamais de fils d\xE9nud\xE9s."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(import_jsx_runtime87.Fragment, { children: [
+        "Une lampe de r\xE9sistance ",
+        /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "1100 \u03A9" }),
+        " est branch\xE9e entre la phase et le neutre, et la tension du secteur est de ",
+        /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "220 V" }),
+        ". Quelle est l\u2019intensit\xE9 du courant qui la traverse ? Quelle est sa puissance ? Puis que se passe-t-il pour la carcasse m\xE9tallique d\u2019un appareil qui touche la phase si le fil de terre est coup\xE9 ?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(import_jsx_runtime87.Fragment, { children: [
+          "La tension entre la phase et le neutre est celle du secteur : ",
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "U = 220 V" }),
+          ", et la r\xE9sistance ",
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "R = 1100 \u03A9" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(import_jsx_runtime87.Fragment, { children: [
+          "Intensit\xE9 : ",
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "I = U/R = 220/1100 = 0,2 A" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(import_jsx_runtime87.Fragment, { children: [
+          "Puissance de la lampe : ",
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "P = U \xD7 I = 220 \xD7 0,2 = 44 W" }),
+          "."
+        ] }),
+        "Si le fil de terre \xE9tait intact, le courant de fuite passerait de la carcasse vers la terre et le disjoncteur diff\xE9rentiel couperait le circuit.",
+        /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(import_jsx_runtime87.Fragment, { children: [
+          "Si le fil de terre est coup\xE9, la carcasse reste sous ",
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "220 V" }),
+          " sans que rien ne coupe le circuit."
+        ] }),
+        "Toucher alors la carcasse expose la personne \xE0 une \xE9lectrocution : on r\xE9pare le fil de terre avant d\u2019utiliser l\u2019appareil."
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(import_jsx_runtime87.Fragment, { children: "Quelle est la valeur efficace de la tension du secteur au Liban, en volts ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(import_jsx_runtime87.Fragment, { children: "C\u2019est la tension inscrite sur les appareils m\xE9nagers." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(import_jsx_runtime87.Fragment, { children: [
+          "La valeur efficace est de ",
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "220 V" }),
+          ", et la fr\xE9quence de ",
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "50 Hz" }),
+          "."
+        ] }),
+        accept: p3.exercises[0].accept,
+        target: p3.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(import_jsx_runtime87.Fragment, { children: "Quelle est la fr\xE9quence de la tension du secteur au Liban, en hertz ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(import_jsx_runtime87.Fragment, { children: [
+          "La p\xE9riode est de ",
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "0,02 s" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(import_jsx_runtime87.Fragment, { children: [
+          "La fr\xE9quence est de ",
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "50 Hz" }),
+          ", car ",
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "f = 1/0,02 = 50 Hz" }),
+          "."
+        ] }),
+        accept: p3.exercises[1].accept,
+        target: p3.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(import_jsx_runtime87.Fragment, { children: [
+          "Une lampe de r\xE9sistance ",
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "1100 \u03A9" }),
+          " est branch\xE9e sous ",
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "220 V" }),
+          ". Quelle est l\u2019intensit\xE9 du courant qui la traverse, en amp\xE8res ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(import_jsx_runtime87.Fragment, { children: [
+          "Utilisez la loi d\u2019Ohm ",
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "I = U/R" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(import_jsx_runtime87.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "I = 220/1100 = 0,2 A" }) }),
+        accept: p3.exercises[2].accept,
+        target: p3.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(import_jsx_runtime87.Fragment, { children: "Quel fil de la prise de courant prot\xE8ge la personne de l\u2019\xE9lectrocution en cas de d\xE9faut dans un appareil m\xE9tallique ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(import_jsx_runtime87.Fragment, { children: "Il est jaune et vert, et aucun courant n\u2019y passe en fonctionnement normal." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(import_jsx_runtime87.Fragment, { children: "Le fil de terre : il relie la carcasse \xE0 la terre, le courant de fuite s\u2019\xE9coule vers la terre et le disjoncteur coupe le circuit." }),
+        accept: [...p3.exercises[3].accept, "terre", "la terre", "fil de terre", "le fil de terre", "fils de terre"]
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(import_jsx_runtime87.Fragment, { children: [
+          "Un appareil de puissance ",
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "2200 W" }),
+          " est branch\xE9 sous ",
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "220 V" }),
+          ". Quelle est l\u2019intensit\xE9 du courant, en amp\xE8res ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(import_jsx_runtime87.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "I = P/U" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(import_jsx_runtime87.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(F2, { children: "I = 2200/220 = 10 A" }) }),
+        accept: p3.exercises[4].accept,
+        target: p3.exercises[4].target
+      }
+    ],
+    examIncluded: p3.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(import_jsx_runtime87.Fragment, { children: "Le troisi\xE8me chapitre figure dans la liste de l\u2019examen de la classe de 9e selon la derni\xE8re liste officielle publi\xE9e." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(import_jsx_runtime87.Fragment, { children: "Les sections de ce chapitre ne sont pas encore \xE9tablies sur le document du Centre de recherche et de d\xE9veloppement p\xE9dagogiques, qui ne pr\xE9sente que les titres des chapitres : elles demandent une relecture par un professeur." })
+  };
+
+  // src/units/p3.en.tsx
+  var import_jsx_runtime88 = __toESM(require_jsx_runtime());
+  var p3en = {
+    title: "The mains voltage",
+    fact: "Physics \xB7 Chapter 3 \xB7 The mains voltage",
+    intro: "This unit presents the mains voltage in Lebanon, the three wires of a socket, and the job of the circuit breaker, the fuse and the earth wire in protection. It ends with five exercises checked instantly.",
+    explain: [
+      "Electricity reaches homes through the mains as an alternating voltage, with an effective value of <F>220 V</F> and a frequency of <F>50 Hz</F> in Lebanon.",
+      /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(import_jsx_runtime88.Fragment, { children: "A socket has three wires: the live wire that carries the voltage, the neutral that returns the current, and the earth wire that protects." }),
+      /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(import_jsx_runtime88.Fragment, { children: "Each wire has a standard colour, and telling them apart is essential before any work on the circuit." }),
+      /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(import_jsx_runtime88.Fragment, { children: "The residual-current breaker protects the person, because it cuts the current when there is a leak between the live wire and earth; the fuse protects appliances when the current goes above a set value." }),
+      "If a person touches the metal casing of an appliance that a fault has put under voltage, the earth wire is what carries the leaking current to earth and cuts the circuit."
+    ],
+    terms: [
+      { name: "The mains supply", def: "The network that carries electricity to homes; its voltage is alternating." },
+      { name: "The live wire", def: "The wire that carries the voltage in a socket." },
+      { name: "The neutral", def: "The return wire of a socket; its voltage is zero relative to earth." },
+      { name: "The earth wire", def: "The wire that connects the metal casing of appliances to earth and protects the person from electric shock." },
+      { name: "The residual-current breaker", def: "A breaker that cuts the current when electricity leaks between the live wire and earth." },
+      { name: "The fuse", def: "A thin wire that melts and cuts the current when the current goes above a set value." },
+      { name: "The socket", def: "An outlet with three wires: live, neutral and earth." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(import_jsx_runtime88.Fragment, { children: "Thinking the neutral is the earth wire, that a fuse replaces the residual-current breaker, or touching the metal casing of an appliance before checking the earth wire." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(import_jsx_runtime88.Fragment, { children: "The neutral is a return wire whose voltage is zero relative to earth, while no current flows in the earth wire in normal use. The fuse protects against too much current and the residual-current breaker against a leak; one does not replace the other." })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(import_jsx_runtime88.Fragment, { children: [
+        "The mains voltage in Lebanon is alternating, with an effective value of ",
+        /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "220 V" }),
+        " and a frequency of ",
+        /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "50 Hz" }),
+        "."
+      ] }),
+      "A socket has three wires: live, neutral and earth, each with a standard colour.",
+      "No current flows in the earth wire in normal use, but it carries a leaking current to earth when a fault occurs.",
+      "The residual-current breaker cuts the current on a leak, and the fuse cuts it when the current is too large: their jobs are different.",
+      "The metal casing of an appliance in contact with the live wire becomes live, and touching it causes an electric shock.",
+      "Cut the current at the breaker before any work on the circuit, and never touch bare wires."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(import_jsx_runtime88.Fragment, { children: [
+        "A lamp of resistance ",
+        /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "1100 \u03A9" }),
+        " is connected between the live wire and the neutral, and the mains voltage is ",
+        /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "220 V" }),
+        ". What current flows through it? What is its power? Then what happens to the metal casing of an appliance that touches the live wire if the earth wire is cut?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(import_jsx_runtime88.Fragment, { children: [
+          "The voltage between live and neutral is the mains voltage: ",
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "U = 220 V" }),
+          ", and the resistance is ",
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "R = 1100 \u03A9" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(import_jsx_runtime88.Fragment, { children: [
+          "Current: ",
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "I = U/R = 220/1100 = 0.2 A" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(import_jsx_runtime88.Fragment, { children: [
+          "Power of the lamp: ",
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "P = U \xD7 I = 220 \xD7 0.2 = 44 W" }),
+          "."
+        ] }),
+        "If the earth wire were sound, the leaking current would flow from the casing to earth and the residual-current breaker would cut the circuit.",
+        /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(import_jsx_runtime88.Fragment, { children: [
+          "If the earth wire is cut, the casing stays at ",
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "220 V" }),
+          " and nothing cuts the circuit."
+        ] }),
+        "Touching the casing then gives the person an electric shock, so the earth wire is repaired before the appliance is used."
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(import_jsx_runtime88.Fragment, { children: "What is the effective value of the mains voltage in Lebanon, in volts?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(import_jsx_runtime88.Fragment, { children: "It is the voltage printed on household appliances." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(import_jsx_runtime88.Fragment, { children: [
+          "The effective value is ",
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "220 V" }),
+          ", and the frequency is ",
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "50 Hz" }),
+          "."
+        ] }),
+        accept: p3.exercises[0].accept,
+        target: p3.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(import_jsx_runtime88.Fragment, { children: "What is the frequency of the mains voltage in Lebanon, in hertz?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(import_jsx_runtime88.Fragment, { children: [
+          "The period is ",
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "0.02 s" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(import_jsx_runtime88.Fragment, { children: [
+          "The frequency is ",
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "50 Hz" }),
+          ", because ",
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "f = 1/0.02 = 50 Hz" }),
+          "."
+        ] }),
+        accept: p3.exercises[1].accept,
+        target: p3.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(import_jsx_runtime88.Fragment, { children: [
+          "A lamp of resistance ",
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "1100 \u03A9" }),
+          " is connected to ",
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "220 V" }),
+          ". What current flows through it, in amperes?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(import_jsx_runtime88.Fragment, { children: [
+          "Use Ohm\u2019s law ",
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "I = U/R" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(import_jsx_runtime88.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "I = 220/1100 = 0.2 A" }) }),
+        accept: p3.exercises[2].accept,
+        target: p3.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(import_jsx_runtime88.Fragment, { children: "Which wire of the socket protects a person from electric shock when a metal appliance develops a fault?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(import_jsx_runtime88.Fragment, { children: "It is yellow and green, and no current flows in it in normal use." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(import_jsx_runtime88.Fragment, { children: "The earth wire: it connects the casing to earth, the leaking current flows away to earth and the breaker cuts the circuit." }),
+        accept: [...p3.exercises[3].accept, "earth", "the earth", "earth wire", "the earth wire", "ground", "ground wire"]
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(import_jsx_runtime88.Fragment, { children: [
+          "An appliance of power ",
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "2200 W" }),
+          " is connected to ",
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "220 V" }),
+          ". What is the current, in amperes?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(import_jsx_runtime88.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "I = P/U" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(import_jsx_runtime88.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(F2, { children: "I = 2200/220 = 10 A" }) }),
+        accept: p3.exercises[4].accept,
+        target: p3.exercises[4].target
+      }
+    ],
+    examIncluded: p3.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(import_jsx_runtime88.Fragment, { children: "The third chapter is on the grade 9 examination list according to the last published official list." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(import_jsx_runtime88.Fragment, { children: "The sections of this chapter are not yet set out in the document of the Educational Research and Development Centre, which lists chapter titles only, so they need a teacher\u2019s review." })
+  };
+
+  // src/units/p4.fr.tsx
+  var import_jsx_runtime89 = __toESM(require_jsx_runtime());
+  var p4fr = {
+    title: "Les conducteurs ohmiques",
+    fact: "Physique \xB7 Chapitre 4 \xB7 Conducteurs ohmiques",
+    intro: "Cette unit\xE9 pr\xE9sente la loi d\u2019Ohm, la r\xE9sistance et son unit\xE9, la caract\xE9ristique d\u2019un conducteur ohmique, et le calcul de la r\xE9sistance \xE9quivalente en s\xE9rie et en d\xE9rivation. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(import_jsx_runtime89.Fragment, { children: "Un conducteur ohmique est un conducteur dont la r\xE9sistance ob\xE9it \xE0 la loi d\u2019Ohm : elle reste constante quelle que soit la tension \xE0 ses bornes." }),
+      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+        "La loi d\u2019Ohm relie tension, intensit\xE9 et r\xE9sistance : ",
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "U = R \xD7 I" }),
+        ", ce qui permet de calculer l\u2019une des trois grandeurs si l\u2019on conna\xEEt les deux autres."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(import_jsx_runtime89.Fragment, { children: "La caract\xE9ristique d\u2019un conducteur ohmique est une droite qui passe par l\u2019origine, et sa pente est la r\xE9sistance ; toute courbure du graphe signale un conducteur non ohmique." }),
+      /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(import_jsx_runtime89.Fragment, { children: "En s\xE9rie, les r\xE9sistances s\u2019ajoutent ; en d\xE9rivation, on ajoute leurs inverses, et la r\xE9sistance \xE9quivalente en d\xE9rivation est plus petite que la plus petite r\xE9sistance du groupe." }),
+      "La r\xE9sistance d\u2019un conducteur d\xE9pend de sa longueur, de sa section et de sa mati\xE8re : elle augmente avec la longueur et diminue quand la section augmente."
+    ],
+    terms: [
+      { name: "Conducteur ohmique", def: "Conducteur dont la r\xE9sistance ob\xE9it \xE0 la loi d\u2019Ohm et reste donc constante quand la tension change." },
+      { name: "La r\xE9sistance", sym: "R", def: "Grandeur qui exprime l\u2019opposition d\u2019un conducteur au passage du courant \xE9lectrique." },
+      { name: "L\u2019ohm", sym: "\u03A9", def: "Unit\xE9 de r\xE9sistance : un ohm pour un volt par amp\xE8re." },
+      { name: "La loi d\u2019Ohm", def: "La tension aux bornes d\u2019un conducteur ohmique est \xE9gale au produit de sa r\xE9sistance par l\u2019intensit\xE9 du courant qui le traverse." },
+      { name: "La caract\xE9ristique", def: "Le graphe de la tension en fonction de l\u2019intensit\xE9 du courant." },
+      { name: "R\xE9sistance \xE9quivalente", def: "La r\xE9sistance unique qui remplace un ensemble de conducteurs dans le circuit." },
+      { name: "Conducteur non ohmique", def: "Conducteur dont la r\xE9sistance n\u2019ob\xE9it pas \xE0 la loi d\u2019Ohm, comme une lampe \xE0 incandescence dont la r\xE9sistance varie avec la temp\xE9rature." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(import_jsx_runtime89.Fragment, { children: "Additionner les r\xE9sistances en d\xE9rivation comme en s\xE9rie, croire que la r\xE9sistance \xE9quivalente en d\xE9rivation est plus grande que chaque r\xE9sistance, ou calculer la pente \xE0 partir de l\u2019axe des intensit\xE9s au lieu de celui des tensions." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+        "En s\xE9rie ",
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "R = R1 + R2" }),
+        ", en d\xE9rivation ",
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "1/R = 1/R1 + 1/R2" }),
+        ", et la r\xE9sistance \xE9quivalente en d\xE9rivation est plus petite que la plus petite r\xE9sistance. La pente de la caract\xE9ristique vaut ",
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "R = U/I" }),
+        ", soit la mont\xE9e sur l\u2019axe des tensions divis\xE9e par la course sur l\u2019axe des intensit\xE9s."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+        "Loi d\u2019Ohm : ",
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "U = R \xD7 I" }),
+        ", d\u2019o\xF9 ",
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "R = U/I" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "I = U/R" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+        "L\u2019unit\xE9 de r\xE9sistance est l\u2019ohm ",
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "(\u03A9)" }),
+        ", et ",
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "1 \u03A9 = 1 V/A" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+        "La caract\xE9ristique d\u2019un conducteur ohmique est une droite qui passe par l\u2019origine, et sa pente est la r\xE9sistance ",
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "R" }),
+        "."
+      ] }),
+      "La r\xE9sistance d\u2019un conducteur augmente avec sa longueur, diminue quand sa section augmente, et d\xE9pend de sa mati\xE8re.",
+      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+        "En s\xE9rie, la r\xE9sistance \xE9quivalente est la somme des r\xE9sistances : ",
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "R = R1 + R2" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+        "En d\xE9rivation : ",
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "1/R = 1/R1 + 1/R2" }),
+        ", et pour deux conducteurs ",
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "R = (R1 \xD7 R2)/(R1 + R2)" }),
+        "."
+      ] })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+        "Deux conducteurs ont pour r\xE9sistances ",
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "R1 = 6 \u03A9" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "R2 = 3 \u03A9" }),
+        ". Quelle est leur r\xE9sistance \xE9quivalente en s\xE9rie, puis en d\xE9rivation ? Et si le groupe en s\xE9rie est branch\xE9 \xE0 un g\xE9n\xE9rateur de ",
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "9 V" }),
+        ", quelle est l\u2019intensit\xE9 du courant et quelle est la tension aux bornes de chaque conducteur ?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+          "En s\xE9rie : ",
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "R = R1 + R2 = 6 + 3 = 9 \u03A9" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+          "En d\xE9rivation : ",
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "1/R = 1/6 + 1/3 = 1/6 + 2/6 = 3/6" }),
+          ", d\u2019o\xF9 ",
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "R = 2 \u03A9" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+          "V\xE9rification par la seconde formule : ",
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "(6 \xD7 3)/(6 + 3) = 18/9 = 2 \u03A9" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+          "Le groupe en s\xE9rie sous ",
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "9 V" }),
+          " : ",
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "I = U/R = 9/9 = 1 A" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+          "Tension aux bornes du premier conducteur : ",
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "U1 = R1 \xD7 I = 6 \xD7 1 = 6 V" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+          "Tension aux bornes du second : ",
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "U2 = R2 \xD7 I = 3 \xD7 1 = 3 V" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+          "V\xE9rification : ",
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "6 + 3 = 9 V" }),
+          ", la tension du g\xE9n\xE9rateur."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+          "Un conducteur ohmique de r\xE9sistance ",
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "4 \u03A9" }),
+          " est soumis \xE0 une tension de ",
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "12 V" }),
+          ". Quelle est l\u2019intensit\xE9 du courant, en amp\xE8res ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(import_jsx_runtime89.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "I = U/R" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(import_jsx_runtime89.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "I = 12/4 = 3 A" }) }),
+        accept: p4.exercises[0].accept,
+        target: p4.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+          "Un conducteur ohmique est travers\xE9 par un courant de ",
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "0,5 A" }),
+          " sous une tension de ",
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "6 V" }),
+          ". Quelle est sa r\xE9sistance, en ohms ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(import_jsx_runtime89.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "R = U/I" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(import_jsx_runtime89.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "R = 6/0,5 = 12 \u03A9" }) }),
+        accept: p4.exercises[1].accept,
+        target: p4.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+          "Deux conducteurs de ",
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "4 \u03A9" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "6 \u03A9" }),
+          " sont mont\xE9s en s\xE9rie. Quelle est la r\xE9sistance \xE9quivalente, en ohms ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(import_jsx_runtime89.Fragment, { children: "En s\xE9rie, les r\xE9sistances s\u2019ajoutent." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(import_jsx_runtime89.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "R = 4 + 6 = 10 \u03A9" }) }),
+        accept: p4.exercises[2].accept,
+        target: p4.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+          "Deux conducteurs de ",
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "6 \u03A9" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "3 \u03A9" }),
+          " sont mont\xE9s en d\xE9rivation. Quelle est la r\xE9sistance \xE9quivalente, en ohms ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+          "Utilisez ",
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "(R1 \xD7 R2)/(R1 + R2)" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(import_jsx_runtime89.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "(6 \xD7 3)/(6 + 3) = 18/9 = 2 \u03A9" }) }),
+        accept: p4.exercises[3].accept,
+        target: p4.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+          "Un conducteur ohmique de r\xE9sistance ",
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "1100 \u03A9" }),
+          " est branch\xE9 sous ",
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "220 V" }),
+          ". Quelle est l\u2019intensit\xE9 du courant, en amp\xE8res ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(import_jsx_runtime89.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "I = U/R" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(import_jsx_runtime89.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(F2, { children: "I = 220/1100 = 0,2 A" }) }),
+        accept: p4.exercises[4].accept,
+        target: p4.exercises[4].target
+      }
+    ],
+    examIncluded: p4.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(import_jsx_runtime89.Fragment, { children: "Le quatri\xE8me chapitre figure dans la liste de l\u2019examen de la classe de 9e selon la derni\xE8re liste officielle publi\xE9e." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(import_jsx_runtime89.Fragment, { children: "Les sections de ce chapitre ne sont pas encore \xE9tablies sur le document du Centre de recherche et de d\xE9veloppement p\xE9dagogiques, qui ne pr\xE9sente que les titres des chapitres : elles demandent une relecture par un professeur." })
+  };
+
+  // src/units/p4.en.tsx
+  var import_jsx_runtime90 = __toESM(require_jsx_runtime());
+  var p4en = {
+    title: "Ohmic conductors",
+    fact: "Physics \xB7 Chapter 4 \xB7 Ohmic conductors",
+    intro: "This unit presents Ohm\u2019s law, resistance and its unit, the characteristic curve of an ohmic conductor, and how to work out the equivalent resistance in series and in parallel. It ends with five exercises checked instantly.",
+    explain: [
+      /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(import_jsx_runtime90.Fragment, { children: "An ohmic conductor is one whose resistance obeys Ohm\u2019s law: it stays constant however the voltage across it changes." }),
+      /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+        "Ohm\u2019s law links voltage, current and resistance: ",
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "U = R \xD7 I" }),
+        ", which lets you work out any one of the three when you know the other two."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(import_jsx_runtime90.Fragment, { children: "The characteristic of an ohmic conductor is a straight line through the origin, and its slope is the resistance; any curve in the graph means the conductor is not ohmic." }),
+      /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(import_jsx_runtime90.Fragment, { children: "In series the resistances add; in parallel you add their reciprocals, and the equivalent resistance in parallel is smaller than the smallest resistance in the set." }),
+      "The resistance of a conductor depends on its length, its cross-section and its material: it rises with length and falls when the cross-section grows."
+    ],
+    terms: [
+      { name: "Ohmic conductor", def: "A conductor whose resistance obeys Ohm\u2019s law, so it stays constant as the voltage changes." },
+      { name: "Resistance", sym: "R", def: "The quantity that expresses how strongly a conductor opposes the flow of electric current." },
+      { name: "The ohm", sym: "\u03A9", def: "The unit of resistance: one ohm for one volt per ampere." },
+      { name: "Ohm\u2019s law", def: "The voltage across an ohmic conductor equals its resistance multiplied by the current through it." },
+      { name: "The characteristic", def: "The graph of voltage against current." },
+      { name: "Equivalent resistance", def: "The single resistance that can replace a set of conductors in the circuit." },
+      { name: "Non-ohmic conductor", def: "A conductor whose resistance does not obey Ohm\u2019s law, such as a filament lamp whose resistance changes with temperature." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(import_jsx_runtime90.Fragment, { children: "Adding resistances in parallel the way they are added in series, thinking the equivalent resistance in parallel is larger than each resistance, or taking the slope from the current axis instead of the voltage axis." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+        "In series ",
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "R = R1 + R2" }),
+        "; in parallel ",
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "1/R = 1/R1 + 1/R2" }),
+        ", and the equivalent resistance in parallel is smaller than the smallest resistance. The slope of an ohmic characteristic is ",
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "R = U/I" }),
+        ", the rise on the voltage axis divided by the run on the current axis."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+        "Ohm\u2019s law: ",
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "U = R \xD7 I" }),
+        ", so ",
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "R = U/I" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "I = U/R" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+        "The unit of resistance is the ohm ",
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "(\u03A9)" }),
+        ", and ",
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "1 \u03A9 = 1 V/A" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+        "The characteristic of an ohmic conductor is a straight line through the origin, and its slope is the resistance ",
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "R" }),
+        "."
+      ] }),
+      "The resistance of a conductor rises with its length, falls as its cross-section grows, and depends on its material.",
+      /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+        "In series, the equivalent resistance is the sum of the resistances: ",
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "R = R1 + R2" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+        "In parallel: ",
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "1/R = 1/R1 + 1/R2" }),
+        ", and for two conductors ",
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "R = (R1 \xD7 R2)/(R1 + R2)" }),
+        "."
+      ] })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+        "Two conductors have resistances ",
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "R1 = 6 \u03A9" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "R2 = 3 \u03A9" }),
+        ". What is their equivalent resistance in series, then in parallel? And if the series set is connected to a ",
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "9 V" }),
+        " source, what is the current and what is the voltage across each conductor?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+          "In series: ",
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "R = R1 + R2 = 6 + 3 = 9 \u03A9" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+          "In parallel: ",
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "1/R = 1/6 + 1/3 = 1/6 + 2/6 = 3/6" }),
+          ", so ",
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "R = 2 \u03A9" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+          "Check with the second formula: ",
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "(6 \xD7 3)/(6 + 3) = 18/9 = 2 \u03A9" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+          "The series set across ",
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "9 V" }),
+          ": ",
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "I = U/R = 9/9 = 1 A" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+          "Voltage across the first conductor: ",
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "U1 = R1 \xD7 I = 6 \xD7 1 = 6 V" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+          "Voltage across the second: ",
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "U2 = R2 \xD7 I = 3 \xD7 1 = 3 V" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+          "Check: ",
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "6 + 3 = 9 V" }),
+          ", the source voltage."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+          "An ohmic conductor of resistance ",
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "4 \u03A9" }),
+          " has ",
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "12 V" }),
+          " across it. What is the current, in amperes?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(import_jsx_runtime90.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "I = U/R" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(import_jsx_runtime90.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "I = 12/4 = 3 A" }) }),
+        accept: p4.exercises[0].accept,
+        target: p4.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+          "A current of ",
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "0.5 A" }),
+          " flows through an ohmic conductor under ",
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "6 V" }),
+          ". What is its resistance, in ohms?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(import_jsx_runtime90.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "R = U/I" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(import_jsx_runtime90.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "R = 6/0.5 = 12 \u03A9" }) }),
+        accept: p4.exercises[1].accept,
+        target: p4.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+          "Two conductors of ",
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "4 \u03A9" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "6 \u03A9" }),
+          " are connected in series. What is the equivalent resistance, in ohms?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(import_jsx_runtime90.Fragment, { children: "In series the resistances are added." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(import_jsx_runtime90.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "R = 4 + 6 = 10 \u03A9" }) }),
+        accept: p4.exercises[2].accept,
+        target: p4.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+          "Two conductors of ",
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "6 \u03A9" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "3 \u03A9" }),
+          " are connected in parallel. What is the equivalent resistance, in ohms?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+          "Use ",
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "(R1 \xD7 R2)/(R1 + R2)" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(import_jsx_runtime90.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "(6 \xD7 3)/(6 + 3) = 18/9 = 2 \u03A9" }) }),
+        accept: p4.exercises[3].accept,
+        target: p4.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+          "An ohmic conductor of resistance ",
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "1100 \u03A9" }),
+          " is connected to ",
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "220 V" }),
+          ". What is the current, in amperes?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(import_jsx_runtime90.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "I = U/R" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(import_jsx_runtime90.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(F2, { children: "I = 220/1100 = 0.2 A" }) }),
+        accept: p4.exercises[4].accept,
+        target: p4.exercises[4].target
+      }
+    ],
+    examIncluded: p4.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(import_jsx_runtime90.Fragment, { children: "The fourth chapter is on the grade 9 examination list according to the last published official list." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(import_jsx_runtime90.Fragment, { children: "The sections of this chapter are not yet set out in the document of the Educational Research and Development Centre, which lists chapter titles only, so they need a teacher\u2019s review." })
+  };
+
+  // src/units/p5.fr.tsx
+  var import_jsx_runtime91 = __toESM(require_jsx_runtime());
+  var p5fr = {
+    title: "Puissance et \xE9nergie \xE9lectrique",
+    fact: "Physique \xB7 Chapitre 5 \xB7 Puissance et \xE9nergie \xE9lectrique",
+    intro: "Cette unit\xE9 pr\xE9sente la puissance \xE9lectrique et son unit\xE9, l\u2019\xE9nergie \xE9lectrique et le kilowattheure, le calcul du co\xFBt de la consommation et le choix du disjoncteur. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "La puissance \xE9lectrique est ce qu\u2019un appareil consomme chaque seconde, ou ce qu\u2019un g\xE9n\xE9rateur produit ; son unit\xE9 est le watt (W).",
+      /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+        "Elle se calcule \xE0 partir de la tension et de l\u2019intensit\xE9 : ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "P = U \xD7 I" }),
+        " ; un appareil sous ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "220 V" }),
+        " travers\xE9 par ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "5 A" }),
+        " a une puissance de ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "1100 W" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+        "L\u2019\xE9nergie est ce que l\u2019appareil consomme pendant une dur\xE9e : ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "E = P \xD7 t" }),
+        ", mesur\xE9e en joules ou en kilowattheures dans l\u2019usage domestique."
+      ] }),
+      "Un kilowattheure vaut 3,6 \xD7 10\u2076 joules : c\u2019est l\u2019unit\xE9 que lit le compteur et sur laquelle se calcule la facture.",
+      "Le co\xFBt de la consommation est l\u2019\xE9nergie en kilowattheures multipli\xE9e par le prix du kilowattheure ; pour choisir un disjoncteur, on additionne les puissances des appareils et on divise par 220."
+    ],
+    terms: [
+      { name: "Puissance \xE9lectrique", sym: "P", def: "L\u2019\xE9nergie qu\u2019un appareil consomme chaque seconde, ou qu\u2019un g\xE9n\xE9rateur produit." },
+      { name: "Le watt", sym: "W", def: "Unit\xE9 de puissance : un watt pour un joule par seconde." },
+      { name: "\xC9nergie \xE9lectrique", sym: "E", def: "Ce qu\u2019un appareil consomme pendant une dur\xE9e ; elle vaut la puissance multipli\xE9e par la dur\xE9e." },
+      { name: "Le joule", sym: "J", def: "Unit\xE9 d\u2019\xE9nergie du syst\xE8me international." },
+      { name: "Le kilowattheure", sym: "kWh", def: /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+        "Unit\xE9 pratique d\u2019\xE9nergie, \xE9gale \xE0 ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "3,6 \xD7 10\u2076 J" }),
+        ", que mesure le compteur."
+      ] }) },
+      { name: "Le compteur \xE9lectrique", def: "Appareil qui mesure l\u2019\xE9nergie consomm\xE9e dans le logement en kilowattheures." },
+      { name: "Puissance nominale", def: "La puissance inscrite sur la plaque de l\u2019appareil, celle qu\u2019il consomme en usage normal." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(import_jsx_runtime91.Fragment, { children: "Confondre puissance et \xE9nergie en croyant que le watt est une unit\xE9 d\u2019\xE9nergie, multiplier la puissance par une dur\xE9e en minutes au lieu d\u2019heures pour des kilowattheures, ou diviser par 1000 l\xE0 o\xF9 il faut diviser par 3 600 000." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+        "La puissance ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "P = U \xD7 I" }),
+        " s\u2019exprime en watts et repr\xE9sente une consommation chaque seconde ; l\u2019\xE9nergie vaut ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "E = P \xD7 t" }),
+        ". En kilowattheures, ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "P" }),
+        " est en kilowatts et ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "t" }),
+        " en heures ; pour passer aux joules on multiplie par ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "3,6 \xD7 10\u2076" }),
+        "."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+        "Puissance \xE9lectrique : ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "P = U \xD7 I" }),
+        ", son unit\xE9 est le watt ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "(W)" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+        "Pour un conducteur ohmique : ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "P = R \xD7 I\xB2" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "P = U\xB2/R" }),
+        ", formes \xE9quivalentes tir\xE9es de la loi d\u2019Ohm."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+        "\xC9nergie : ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "E = P \xD7 t" }),
+        ", en joules si ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "P" }),
+        " est en watts et ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "t" }),
+        " en secondes."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+        "Un kilowattheure vaut ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "3,6 \xD7 10\u2076 J" }),
+        ", et le compteur mesure l\u2019\xE9nergie consomm\xE9e dans cette unit\xE9."
+      ] }),
+      "Co\xFBt de la consommation = \xE9nergie en kilowattheures \xD7 prix du kilowattheure.",
+      /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+        "Pour choisir un fusible ou un disjoncteur, on calcule l\u2019intensit\xE9 totale ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "I = P/U" }),
+        " apr\xE8s avoir additionn\xE9 les puissances des appareils."
+      ] })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+        "Un chauffe-eau de puissance ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "2000 W" }),
+        " est branch\xE9 sous ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "220 V" }),
+        " et fonctionne ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "3" }),
+        " heures. Quelle est l\u2019intensit\xE9 du courant ? Quelle \xE9nergie consomme-t-il, en kilowattheures et en joules ? Et quel est son co\xFBt si le kilowattheure vaut ",
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "0,1" }),
+        " unit\xE9 mon\xE9taire ?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+          "Intensit\xE9 : ",
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "I = P/U = 2000/220 \u2248 9,1 A" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+          "Puissance en kilowatts : ",
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "2 kW" }),
+          ", et dur\xE9e ",
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "3 h" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+          "\xC9nergie : ",
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "E = 2 \xD7 3 = 6 kWh" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+          "En joules : ",
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "6 \xD7 3,6 \xD7 10\u2076 = 21,6 \xD7 10\u2076 J" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+          "Co\xFBt : ",
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "6 \xD7 0,1 = 0,6" }),
+          " unit\xE9 mon\xE9taire."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+          "Si le chauffe-eau ne fonctionnait qu\u2019une heure : ",
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "E = 2 \xD7 1 = 2 kWh" }),
+          ", et le co\xFBt ",
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "0,2" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+          "Le disjoncteur qui le prot\xE8ge doit supporter au moins ",
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "9,1 A" }),
+          " : on choisit un calibre sup\xE9rieur \xE0 cette intensit\xE9."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+          "Une lampe de puissance ",
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "100 W" }),
+          " est branch\xE9e sous ",
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "220 V" }),
+          ". Quelle est l\u2019intensit\xE9 du courant, en amp\xE8res, au centi\xE8me pr\xE8s ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(import_jsx_runtime91.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "I = P/U" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(import_jsx_runtime91.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "I = 100/220 \u2248 0,45 A" }) }),
+        accept: p5.exercises[0].accept,
+        target: p5.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+          "Un appareil de puissance ",
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "500 W" }),
+          " fonctionne ",
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "4" }),
+          " heures. Quelle \xE9nergie consomme-t-il, en kilowattheures ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(import_jsx_runtime91.Fragment, { children: "Convertissez d\u2019abord la puissance en kilowatts, puis multipliez par la dur\xE9e." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "P = 0,5 kW" }),
+          ", et ",
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "E = 0,5 \xD7 4 = 2 kWh" })
+        ] }),
+        accept: p5.exercises[1].accept,
+        target: p5.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+          "Une \xE9nergie de ",
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "7200000 J" }),
+          ". Combien vaut-elle en kilowattheures ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+          "Divisez par ",
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "3,6 \xD7 10\u2076" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(import_jsx_runtime91.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "7200000 / 3600000 = 2 kWh" }) }),
+        accept: p5.exercises[2].accept,
+        target: p5.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+          "Un appareil fonctionne sous ",
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "220 V" }),
+          " avec un courant de ",
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "5 A" }),
+          ". Quelle est sa puissance, en watts ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(import_jsx_runtime91.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "P = U \xD7 I" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(import_jsx_runtime91.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "P = 220 \xD7 5 = 1100 W" }) }),
+        accept: p5.exercises[3].accept,
+        target: p5.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+          "Un logement a consomm\xE9 ",
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "4 kWh" }),
+          " en un jour, et le kilowattheure vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "0,15" }),
+          " unit\xE9 mon\xE9taire. Quel est le co\xFBt de l\u2019\xE9nergie ce jour-l\xE0 ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(import_jsx_runtime91.Fragment, { children: "Multipliez l\u2019\xE9nergie par le prix." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(F2, { children: "4 \xD7 0,15 = 0,6" }),
+          " unit\xE9 mon\xE9taire."
+        ] }),
+        accept: p5.exercises[4].accept,
+        target: p5.exercises[4].target
+      }
+    ],
+    examIncluded: p5.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(import_jsx_runtime91.Fragment, { children: "Le cinqui\xE8me chapitre figure dans la liste de l\u2019examen de la classe de 9e selon la derni\xE8re liste officielle publi\xE9e." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(import_jsx_runtime91.Fragment, { children: "Les sections de ce chapitre ne sont pas encore \xE9tablies sur le document du Centre de recherche et de d\xE9veloppement p\xE9dagogiques, qui ne pr\xE9sente que les titres des chapitres : elles demandent une relecture par un professeur." })
+  };
+
+  // src/units/p5.en.tsx
+  var import_jsx_runtime92 = __toESM(require_jsx_runtime());
+  var p5en = {
+    title: "Electrical power and energy",
+    fact: "Physics \xB7 Chapter 5 \xB7 Electrical power and energy",
+    intro: "This unit presents electrical power and its unit, electrical energy and the kilowatt-hour, how the cost of consumption is worked out, and how to choose a breaker. It ends with five exercises checked instantly.",
+    explain: [
+      "Electrical power is what an appliance consumes every second, or what a generator produces; its unit is the watt (W).",
+      /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+        "It is worked out from voltage and current: ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "P = U \xD7 I" }),
+        ", so an appliance at ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "220 V" }),
+        " carrying ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "5 A" }),
+        " has a power of ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "1100 W" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+        "Energy is what the appliance consumes over a period of time: ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "E = P \xD7 t" }),
+        ", measured in joules, or in kilowatt-hours for household use."
+      ] }),
+      "One kilowatt-hour equals 3.6 \xD7 10\u2076 joules: it is the unit the meter reads and the one the bill is worked out in.",
+      "The cost of consumption is the energy in kilowatt-hours multiplied by the price of a kilowatt-hour; to choose a breaker, add the powers of the appliances and divide by 220."
+    ],
+    terms: [
+      { name: "Electrical power", sym: "P", def: "The energy an appliance consumes each second, or a generator produces." },
+      { name: "The watt", sym: "W", def: "The unit of power: one watt for one joule per second." },
+      { name: "Electrical energy", sym: "E", def: "What an appliance consumes over a period of time; it equals power multiplied by time." },
+      { name: "The joule", sym: "J", def: "The SI unit of energy." },
+      { name: "The kilowatt-hour", sym: "kWh", def: /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+        "A practical unit of energy, equal to ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "3.6 \xD7 10\u2076 J" }),
+        ", which the meter measures."
+      ] }) },
+      { name: "The electricity meter", def: "The instrument that measures the energy used in a home in kilowatt-hours." },
+      { name: "Rated power", def: "The power printed on the appliance plate, the power it uses in normal operation." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(import_jsx_runtime92.Fragment, { children: "Confusing power and energy by treating the watt as a unit of energy, multiplying power by a time in minutes instead of hours for kilowatt-hours, or dividing by 1000 where you should divide by 3,600,000." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+        "Power ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "P = U \xD7 I" }),
+        " is in watts and is a consumption each second; energy is ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "E = P \xD7 t" }),
+        ". In kilowatt-hours, ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "P" }),
+        " is in kilowatts and ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "t" }),
+        " in hours; to convert to joules, multiply by ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "3.6 \xD7 10\u2076" }),
+        "."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+        "Electrical power: ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "P = U \xD7 I" }),
+        ", and its unit is the watt ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "(W)" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+        "For an ohmic conductor: ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "P = R \xD7 I\xB2" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "P = U\xB2/R" }),
+        ", equivalent forms taken from Ohm\u2019s law."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+        "Energy: ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "E = P \xD7 t" }),
+        ", in joules when ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "P" }),
+        " is in watts and ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "t" }),
+        " in seconds."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+        "One kilowatt-hour equals ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "3.6 \xD7 10\u2076 J" }),
+        ", and the meter measures energy used in that unit."
+      ] }),
+      "Cost of consumption = energy in kilowatt-hours \xD7 price of a kilowatt-hour.",
+      /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+        "To choose a fuse or a breaker, work out the total current ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "I = P/U" }),
+        " after adding the powers of the appliances."
+      ] })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+        "A water heater of power ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "2000 W" }),
+        " is connected to ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "220 V" }),
+        " and runs for ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "3" }),
+        " hours. What is the current? What energy does it use, in kilowatt-hours and in joules? And what does it cost if a kilowatt-hour is ",
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "0.1" }),
+        " currency unit?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+          "Current: ",
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "I = P/U = 2000/220 \u2248 9.1 A" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+          "Power in kilowatts: ",
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "2 kW" }),
+          ", and the time is ",
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "3 h" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+          "Energy: ",
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "E = 2 \xD7 3 = 6 kWh" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+          "In joules: ",
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "6 \xD7 3.6 \xD7 10\u2076 = 21.6 \xD7 10\u2076 J" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+          "Cost: ",
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "6 \xD7 0.1 = 0.6" }),
+          " currency unit."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+          "If the heater ran for only one hour: ",
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "E = 2 \xD7 1 = 2 kWh" }),
+          ", and the cost ",
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "0.2" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+          "The breaker protecting it must carry at least ",
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "9.1 A" }),
+          ", so we choose a rating above that current."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+          "A lamp of power ",
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "100 W" }),
+          " is connected to ",
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "220 V" }),
+          ". What is the current, in amperes, to two decimal places?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(import_jsx_runtime92.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "I = P/U" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(import_jsx_runtime92.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "I = 100/220 \u2248 0.45 A" }) }),
+        accept: p5.exercises[0].accept,
+        target: p5.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+          "An appliance of power ",
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "500 W" }),
+          " runs for ",
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "4" }),
+          " hours. What energy does it use, in kilowatt-hours?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(import_jsx_runtime92.Fragment, { children: "Convert the power to kilowatts first, then multiply by the time." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "P = 0.5 kW" }),
+          ", and ",
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "E = 0.5 \xD7 4 = 2 kWh" })
+        ] }),
+        accept: p5.exercises[1].accept,
+        target: p5.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+          "An energy of ",
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "7200000 J" }),
+          ". How much is that in kilowatt-hours?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+          "Divide by ",
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "3.6 \xD7 10\u2076" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(import_jsx_runtime92.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "7200000 / 3600000 = 2 kWh" }) }),
+        accept: p5.exercises[2].accept,
+        target: p5.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+          "An appliance runs at ",
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "220 V" }),
+          " with a current of ",
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "5 A" }),
+          ". What is its power, in watts?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(import_jsx_runtime92.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "P = U \xD7 I" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(import_jsx_runtime92.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "P = 220 \xD7 5 = 1100 W" }) }),
+        accept: p5.exercises[3].accept,
+        target: p5.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+          "A home used ",
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "4 kWh" }),
+          " in one day, and a kilowatt-hour costs ",
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "0.15" }),
+          " currency unit. What is the cost of the energy that day?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(import_jsx_runtime92.Fragment, { children: "Multiply the energy by the price." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(F2, { children: "4 \xD7 0.15 = 0.6" }),
+          " currency unit."
+        ] }),
+        accept: p5.exercises[4].accept,
+        target: p5.exercises[4].target
+      }
+    ],
+    examIncluded: p5.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(import_jsx_runtime92.Fragment, { children: "The fifth chapter is on the grade 9 examination list according to the last published official list." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(import_jsx_runtime92.Fragment, { children: "The sections of this chapter are not yet set out in the document of the Educational Research and Development Centre, which lists chapter titles only, so they need a teacher\u2019s review." })
+  };
+
+  // src/units/p6.fr.tsx
+  var import_jsx_runtime93 = __toESM(require_jsx_runtime());
+  var p6fr = {
+    title: "Les lentilles",
+    fact: "Physique \xB7 Chapitre 6 \xB7 Les lentilles",
+    intro: "Ce chapitre pr\xE9sente la lentille convergente et la lentille divergente, le centre optique, l\u2019axe optique, le foyer et la distance focale, et la formation de l\u2019image par une lentille convergente. Il se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "Une lentille est un corps transparent limit\xE9 par deux surfaces sph\xE9riques ; elle est soit convergente, plus \xE9paisse au centre, soit divergente, plus mince au centre.",
+      /* @__PURE__ */ (0, import_jsx_runtime93.jsxs)(import_jsx_runtime93.Fragment, { children: [
+        "Le centre optique ",
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "O" }),
+        " est le centre de la lentille, l\u2019axe optique est la droite perpendiculaire \xE0 la lentille qui passe par ce centre, et les rayons qui passent par ",
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "O" }),
+        " ne sont pas d\xE9vi\xE9s."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime93.jsxs)(import_jsx_runtime93.Fragment, { children: [
+        "Le foyer ",
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "F" }),
+        " est le point o\xF9 se rassemblent les rayons incidents parall\xE8les \xE0 l\u2019axe optique d\u2019une lentille convergente, et la distance focale ",
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "f" }),
+        " est la distance entre ",
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "O" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "F" }),
+        "."
+      ] }),
+      "Pour construire l\u2019image avec une lentille convergente, on trace deux rayons : l\u2019un parall\xE8le \xE0 l\u2019axe optique, qui \xE9merge en passant par le foyer, et l\u2019autre passant par le centre optique, qui n\u2019est pas d\xE9vi\xE9 ; ils se croisent au point image.",
+      "Si l\u2019objet est plus loin que le foyer, l\u2019image est r\xE9elle et renvers\xE9e, et peut \xEAtre re\xE7ue sur un \xE9cran ; s\u2019il est au foyer, les rayons \xE9mergent parall\xE8les et aucune image ne se forme."
+    ],
+    terms: [
+      { name: "La lentille", def: "Corps transparent limit\xE9 par au moins deux surfaces sph\xE9riques, qui modifie la marche des rayons lumineux qui la traversent." },
+      { name: "Lentille convergente", def: "Lentille plus \xE9paisse au centre qu\u2019au bord ; elle rassemble les rayons parall\xE8les en un seul point." },
+      { name: "Lentille divergente", def: "Lentille plus mince au centre qu\u2019au bord ; elle \xE9carte les rayons parall\xE8les." },
+      { name: "Le centre optique", sym: "O", def: "Le centre de la lentille ; les rayons qui le traversent ne sont pas d\xE9vi\xE9s." },
+      { name: "L\u2019axe optique", def: /* @__PURE__ */ (0, import_jsx_runtime93.jsxs)(import_jsx_runtime93.Fragment, { children: [
+        "La droite perpendiculaire \xE0 la lentille qui passe par son centre optique ",
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "O" }),
+        "."
+      ] }) },
+      { name: "Le foyer", sym: "F", def: "Le point o\xF9 se rassemblent les rayons incidents parall\xE8les \xE0 l\u2019axe optique d\u2019une lentille convergente." },
+      { name: "La distance focale", sym: "f", def: /* @__PURE__ */ (0, import_jsx_runtime93.jsxs)(import_jsx_runtime93.Fragment, { children: [
+        "La distance entre le centre optique ",
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "O" }),
+        " et le foyer ",
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "F" }),
+        ", en m\xE8tres ou en centim\xE8tres."
+      ] }) },
+      { name: "Image r\xE9elle", def: "Image form\xE9e par la rencontre des rayons eux-m\xEAmes apr\xE8s la lentille ; elle peut \xEAtre re\xE7ue sur un \xE9cran." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(import_jsx_runtime93.Fragment, { children: "Croire que les rayons passant par le centre optique sont d\xE9vi\xE9s, que l\u2019image r\xE9elle ne peut pas \xEAtre re\xE7ue sur un \xE9cran, ou placer le foyer sur le bord de la lentille au lieu de l\u2019axe optique." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime93.jsxs)(import_jsx_runtime93.Fragment, { children: [
+        "Le rayon qui passe par le centre optique ",
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "O" }),
+        " poursuit sa route sans d\xE9viation, et une image r\xE9elle se forme par la rencontre des rayons eux-m\xEAmes et peut \xEAtre re\xE7ue sur un \xE9cran. Le foyer se trouve sur l\u2019axe optique, \xE0 une distance ",
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "f" }),
+        " de ",
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "O" }),
+        ", et non sur le bord de la lentille."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime93.jsxs)(import_jsx_runtime93.Fragment, { children: [
+        "Une lentille convergente est plus \xE9paisse au centre ; elle rassemble les rayons parall\xE8les en son foyer ",
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "F" }),
+        "."
+      ] }),
+      "Une lentille divergente est plus mince au centre ; elle \xE9carte les rayons incidents parall\xE8les.",
+      /* @__PURE__ */ (0, import_jsx_runtime93.jsxs)(import_jsx_runtime93.Fragment, { children: [
+        "Le rayon qui passe par le centre optique ",
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "O" }),
+        " n\u2019est pas d\xE9vi\xE9, et le rayon parall\xE8le \xE0 l\u2019axe optique \xE9merge de la lentille convergente en passant par le foyer."
+      ] }),
+      "La distance focale est la distance entre le centre optique et le foyer ; plus elle est petite, plus la lentille rassemble fortement les rayons.",
+      /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(import_jsx_runtime93.Fragment, { children: "Si l\u2019objet est \xE0 une distance sup\xE9rieure \xE0 la distance focale, la lentille convergente donne une image r\xE9elle et renvers\xE9e, que l\u2019on peut recevoir sur un \xE9cran." }),
+      /* @__PURE__ */ (0, import_jsx_runtime93.jsxs)(import_jsx_runtime93.Fragment, { children: [
+        "Si l\u2019objet est au foyer ",
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "F" }),
+        ", les rayons \xE9mergent parall\xE8les et aucune image ne se forme."
+      ] }),
+      "Plus l\u2019objet s\u2019\xE9loigne de la lentille, plus l\u2019image se rapproche du foyer et devient petite."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime93.jsxs)(import_jsx_runtime93.Fragment, { children: [
+        "Une lentille convergente a une distance focale de ",
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "10 cm" }),
+        ", et une bougie est plac\xE9e sur l\u2019axe optique \xE0 ",
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "30 cm" }),
+        " de son centre optique. Comment construit-on l\u2019image, et quelles sont ses propri\xE9t\xE9s ?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsxs)(import_jsx_runtime93.Fragment, { children: [
+          "On trace l\u2019axe optique et la lentille, et on place le centre optique ",
+          /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "O" }),
+          " et les deux foyers \xE0 ",
+          /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "10 cm" }),
+          " de ",
+          /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "O" }),
+          " sur l\u2019axe."
+        ] }),
+        "On trace un rayon partant du sommet de la bougie et parall\xE8le \xE0 l\u2019axe optique ; apr\xE8s la lentille, il passe par le foyer.",
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsxs)(import_jsx_runtime93.Fragment, { children: [
+          "On trace un second rayon partant du sommet de la bougie et passant par le centre optique ",
+          /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "O" }),
+          " ; ce rayon n\u2019est pas d\xE9vi\xE9."
+        ] }),
+        "Les deux rayons se croisent apr\xE8s la lentille en un point : c\u2019est l\u2019image du sommet de la bougie.",
+        "L\u2019image est r\xE9elle, car les rayons se croisent r\xE9ellement apr\xE8s la lentille, et elle peut \xEAtre re\xE7ue sur un \xE9cran.",
+        "L\u2019image est renvers\xE9e, car les deux rayons se sont crois\xE9s avant de s\u2019\xE9loigner de l\u2019axe optique.",
+        "L\u2019image est plus petite que la bougie, car celle-ci est plac\xE9e \xE0 trois fois la distance focale."
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(import_jsx_runtime93.Fragment, { children: "Une lentille est plus \xE9paisse au centre qu\u2019au bord : est-elle convergente ou divergente ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(import_jsx_runtime93.Fragment, { children: "Le centre \xE9pais rassemble les rayons." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(import_jsx_runtime93.Fragment, { children: "Convergente, car un centre plus \xE9pais rassemble les rayons parall\xE8les au foyer." }),
+        accept: [...p6.exercises[0].accept, "convergente", "la convergente"]
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(import_jsx_runtime93.Fragment, { children: "O\xF9 se rassemblent les rayons incidents parall\xE8les \xE0 l\u2019axe optique d\u2019une lentille convergente ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(import_jsx_runtime93.Fragment, { children: "Le point o\xF9 ces rayons se rassemblent porte un nom particulier." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime93.jsxs)(import_jsx_runtime93.Fragment, { children: [
+          "Au foyer ",
+          /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "F" }),
+          ", situ\xE9 sur l\u2019axe optique \xE0 une distance ",
+          /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "f" }),
+          " du centre optique."
+        ] }),
+        accept: [...p6.exercises[1].accept, "foyer", "au foyer", "le foyer", "foyers"]
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime93.jsxs)(import_jsx_runtime93.Fragment, { children: [
+          "Le rayon qui passe par le centre optique ",
+          /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(F2, { children: "O" }),
+          " de la lentille : est-il d\xE9vi\xE9 ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(import_jsx_runtime93.Fragment, { children: "Le centre optique est un point particulier de la lentille." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(import_jsx_runtime93.Fragment, { children: "Non, il poursuit sa route sans d\xE9viation." }),
+        accept: [...p6.exercises[2].accept, "non", "non il ne devie pas", "pas devie", "il ne devie pas", "no"]
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(import_jsx_runtime93.Fragment, { children: "Un objet est plac\xE9 au foyer d\u2019une lentille convergente. Se forme-t-il une image ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(import_jsx_runtime93.Fragment, { children: "Dans ce cas les rayons \xE9mergent parall\xE8les." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(import_jsx_runtime93.Fragment, { children: "Aucune image ne se forme, car les rayons \xE9mergent parall\xE8les et ne se croisent pas." }),
+        accept: [...p6.exercises[3].accept, "non", "non aucune", "aucune", "aucune image", "no"]
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(import_jsx_runtime93.Fragment, { children: "Une image que l\u2019on peut recevoir sur un \xE9cran : est-elle r\xE9elle ou virtuelle ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(import_jsx_runtime93.Fragment, { children: "L\u2019\xE9cran re\xE7oit les rayons eux-m\xEAmes." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(import_jsx_runtime93.Fragment, { children: "R\xE9elle, car les rayons se croisent r\xE9ellement au point image." }),
+        accept: [...p6.exercises[4].accept, "reelle", "la reelle", "r\xE9elle"]
+      }
+    ],
+    examIncluded: p6.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(import_jsx_runtime93.Fragment, { children: "Le sixi\xE8me chapitre n\u2019est pas dans la liste de l\u2019examen de la classe de 9e selon la derni\xE8re liste officielle publi\xE9e." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(import_jsx_runtime93.Fragment, { children: "Les sections de ce chapitre ne sont pas encore \xE9tablies sur le document du Centre de recherche et de d\xE9veloppement p\xE9dagogiques, qui ne pr\xE9sente que les titres des chapitres : elles demandent une relecture par un professeur. La partie 3 de ce chapitre (divergence de la lentille mince) est exclue." })
+  };
+
+  // src/units/p6.en.tsx
+  var import_jsx_runtime94 = __toESM(require_jsx_runtime());
+  var p6en = {
+    title: "Lenses",
+    fact: "Physics \xB7 Chapter 6 \xB7 Lenses",
+    intro: "This chapter presents the converging and diverging lens, the optical centre, the optical axis, the focus and the focal length, and how a converging lens forms an image. It ends with five exercises checked instantly.",
+    explain: [
+      "A lens is a transparent body bounded by two spherical surfaces; it is either converging, thicker in the middle, or diverging, thinner in the middle.",
+      /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(import_jsx_runtime94.Fragment, { children: [
+        "The optical centre ",
+        /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "O" }),
+        " is the centre of the lens, the optical axis is the line perpendicular to the lens through that centre, and rays passing through ",
+        /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "O" }),
+        " are not deviated."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(import_jsx_runtime94.Fragment, { children: [
+        "The focus ",
+        /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "F" }),
+        " is the point where rays arriving parallel to the optical axis gather in a converging lens, and the focal length ",
+        /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "f" }),
+        " is the distance between ",
+        /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "O" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "F" }),
+        "."
+      ] }),
+      "To construct the image with a converging lens, draw two rays: one parallel to the optical axis, which leaves the lens through the focus, and one through the optical centre, which is not deviated; they meet at the image point.",
+      "If the object is further away than the focus, the image is real and inverted and can be caught on a screen; if it sits at the focus, the rays leave parallel and no image forms."
+    ],
+    terms: [
+      { name: "Lens", def: "A transparent body bounded by at least two spherical surfaces, which changes the path of the light rays passing through it." },
+      { name: "Converging lens", def: "A lens thicker at the centre than at the edge; it gathers parallel rays into a single point." },
+      { name: "Diverging lens", def: "A lens thinner at the centre than at the edge; it spreads parallel rays apart." },
+      { name: "Optical centre", sym: "O", def: "The centre of the lens; rays passing through it are not deviated." },
+      { name: "Optical axis", def: /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(import_jsx_runtime94.Fragment, { children: [
+        "The line perpendicular to the lens passing through its optical centre ",
+        /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "O" }),
+        "."
+      ] }) },
+      { name: "Focus", sym: "F", def: "The point where rays arriving parallel to the optical axis gather in a converging lens." },
+      { name: "Focal length", sym: "f", def: /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(import_jsx_runtime94.Fragment, { children: [
+        "The distance between the optical centre ",
+        /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "O" }),
+        " and the focus ",
+        /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "F" }),
+        ", in metres or centimetres."
+      ] }) },
+      { name: "Real image", def: "An image formed where the rays themselves meet after the lens; it can be caught on a screen." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(import_jsx_runtime94.Fragment, { children: "Thinking rays through the optical centre are deviated, that a real image cannot be caught on a screen, or placing the focus on the edge of the lens instead of on the optical axis." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(import_jsx_runtime94.Fragment, { children: [
+        "A ray through the optical centre ",
+        /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "O" }),
+        " carries straight on, and a real image forms where the rays themselves meet, so it can be caught on a screen. The focus lies on the optical axis at a distance ",
+        /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "f" }),
+        " from ",
+        /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "O" }),
+        ", not on the edge of the lens."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(import_jsx_runtime94.Fragment, { children: [
+        "A converging lens is thicker at the centre; it gathers parallel rays at its focus ",
+        /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "F" }),
+        "."
+      ] }),
+      "A diverging lens is thinner at the centre; it spreads parallel incoming rays apart.",
+      /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(import_jsx_runtime94.Fragment, { children: [
+        "A ray through the optical centre ",
+        /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "O" }),
+        " is not deviated, and a ray parallel to the optical axis leaves a converging lens through the focus."
+      ] }),
+      "The focal length is the distance between the optical centre and the focus; the smaller it is, the more strongly the lens gathers rays.",
+      /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(import_jsx_runtime94.Fragment, { children: "If the object is further away than the focal length, a converging lens gives a real, inverted image that can be caught on a screen." }),
+      /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(import_jsx_runtime94.Fragment, { children: [
+        "If the object is at the focus ",
+        /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "F" }),
+        ", the rays leave parallel and no image forms."
+      ] }),
+      "The further the object moves from the lens, the closer to the focus the image sits and the smaller it becomes."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(import_jsx_runtime94.Fragment, { children: [
+        "A converging lens has a focal length of ",
+        /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "10 cm" }),
+        ", and a candle is placed on the optical axis at ",
+        /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "30 cm" }),
+        " from its optical centre. How is the image constructed, and what are its properties?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(import_jsx_runtime94.Fragment, { children: [
+          "Draw the optical axis and the lens, and mark the optical centre ",
+          /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "O" }),
+          " and the two foci at ",
+          /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "10 cm" }),
+          " from ",
+          /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "O" }),
+          " on the axis."
+        ] }),
+        "Draw a ray leaving the top of the candle parallel to the optical axis; after the lens it passes through the focus.",
+        /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(import_jsx_runtime94.Fragment, { children: [
+          "Draw a second ray from the top of the candle through the optical centre ",
+          /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "O" }),
+          "; this ray is not deviated."
+        ] }),
+        "The two rays cross after the lens at one point: that is the image of the top of the candle.",
+        "The image is real, because the rays really cross after the lens, and it can be caught on a screen.",
+        "The image is inverted, because the two rays crossed before moving away from the optical axis.",
+        "The image is smaller than the candle, because the candle stands at three times the focal length."
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(import_jsx_runtime94.Fragment, { children: "A lens is thicker at the centre than at the edge: is it converging or diverging?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(import_jsx_runtime94.Fragment, { children: "A thick centre gathers the rays." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(import_jsx_runtime94.Fragment, { children: "Converging, because a thicker centre gathers parallel rays at the focus." }),
+        accept: [...p6.exercises[0].accept, "converging", "convergent"]
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(import_jsx_runtime94.Fragment, { children: "Where do rays arriving parallel to the optical axis gather in a converging lens?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(import_jsx_runtime94.Fragment, { children: "The point where these rays gather has a special name." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(import_jsx_runtime94.Fragment, { children: [
+          "At the focus ",
+          /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "F" }),
+          ", on the optical axis at a distance ",
+          /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "f" }),
+          " from the optical centre."
+        ] }),
+        accept: [...p6.exercises[1].accept, "focus", "the focus", "at the focus", "focal point"]
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(import_jsx_runtime94.Fragment, { children: [
+          "The ray that passes through the optical centre ",
+          /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(F2, { children: "O" }),
+          " of the lens: is it deviated?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(import_jsx_runtime94.Fragment, { children: "The optical centre is a special point of the lens." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(import_jsx_runtime94.Fragment, { children: "No, it carries straight on without deviation." }),
+        accept: [...p6.exercises[2].accept, "no", "no it is not", "it is not deviated", "not deviated", "no deviation"]
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(import_jsx_runtime94.Fragment, { children: "An object is placed at the focus of a converging lens. Does an image form?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(import_jsx_runtime94.Fragment, { children: "In this case the rays leave parallel." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(import_jsx_runtime94.Fragment, { children: "No image forms, because the rays leave parallel and do not cross." }),
+        accept: [...p6.exercises[3].accept, "no", "no image", "none", "no image forms"]
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(import_jsx_runtime94.Fragment, { children: "An image that can be caught on a screen: is it real or virtual?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(import_jsx_runtime94.Fragment, { children: "A screen catches the rays themselves." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(import_jsx_runtime94.Fragment, { children: "Real, because the rays really cross at the image point." }),
+        accept: [...p6.exercises[4].accept, "real", "the real"]
+      }
+    ],
+    examIncluded: p6.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(import_jsx_runtime94.Fragment, { children: "The sixth chapter is not on the grade 9 examination list according to the last published official list." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(import_jsx_runtime94.Fragment, { children: "The sections of this chapter are not yet set out in the document of the Educational Research and Development Centre, which lists chapter titles only, so they need a teacher\u2019s review. Part 3 of this chapter (divergence of a thin lens) is excluded." })
+  };
+
+  // src/units/p7.fr.tsx
+  var import_jsx_runtime95 = __toESM(require_jsx_runtime());
+  var p7fr = {
+    title: "Les actions m\xE9caniques",
+    fact: "Physique \xB7 Chapitre 7 \xB7 Les actions m\xE9caniques",
+    intro: "Cette unit\xE9 pr\xE9sente l\u2019action m\xE9canique, le vecteur force et ses \xE9l\xE9ments, la mesure de l\u2019intensit\xE9 d\u2019une force, et le poids comme action \xE0 distance. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "Une action m\xE9canique est l\u2019effet qu\u2019un corps exerce sur un autre ; elle peut \xEAtre de contact, comme pousser, tirer ou frotter, ou \xE0 distance, comme le poids ou l\u2019attraction d\u2019un aimant.",
+      /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(import_jsx_runtime95.Fragment, { children: "On mod\xE9lise cette action par un vecteur force d\xE9fini par quatre \xE9l\xE9ments : le point d\u2019application, la droite d\u2019action, le sens et l\u2019intensit\xE9." }),
+      /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(import_jsx_runtime95.Fragment, { children: [
+        "L\u2019intensit\xE9 d\u2019une force se mesure avec un dynamom\xE8tre, qui est un ressort gradu\xE9, et son unit\xE9 est le newton ",
+        /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "(N)" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(import_jsx_runtime95.Fragment, { children: [
+        "Le poids est une action \xE0 distance exerc\xE9e par la Terre sur le corps, et il se calcule par ",
+        /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "P = m \xD7 g" }),
+        " avec ",
+        /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "g \u2248 9,8 N/kg" }),
+        " ; son sens est toujours vers le bas."
+      ] }),
+      "Le point d\u2019application du poids est le centre de gravit\xE9 du corps ; si le corps est immobile ou en mouvement rectiligne uniforme, les forces qui s\u2019exercent sur lui se compensent."
+    ],
+    terms: [
+      { name: "Action m\xE9canique", def: "Effet qu\u2019un corps exerce sur un autre, mod\xE9lis\xE9 par un vecteur force." },
+      { name: "La force", sym: "F", def: "Le mod\xE8le vectoriel d\u2019une action m\xE9canique." },
+      { name: "Vecteur force", def: "Une fl\xE8che qui repr\xE9sente la force, d\xE9finie par quatre \xE9l\xE9ments : point d\u2019application, droite d\u2019action, sens et intensit\xE9." },
+      { name: "Point d\u2019application", def: "Le point o\xF9 la force est appliqu\xE9e au corps." },
+      { name: "Intensit\xE9 d\u2019une force", def: "La valeur de la force, mesur\xE9e en newtons." },
+      { name: "Le dynamom\xE8tre", def: "Appareil qui mesure l\u2019intensit\xE9 d\u2019une force, fond\xE9 sur l\u2019allongement d\u2019un ressort." },
+      { name: "Action \xE0 distance", def: "Action qu\u2019un corps exerce sur un autre sans contact, comme le poids ou l\u2019attraction d\u2019un aimant." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(import_jsx_runtime95.Fragment, { children: [
+        "Croire que la masse est le poids et \xE9crire qu\u2019un corps de ",
+        /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "2 kg" }),
+        " a un poids de ",
+        /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "2 N" }),
+        ", oublier de convertir les grammes en kilogrammes avant de multiplier par ",
+        /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "g" }),
+        ", ou dessiner un vecteur force sans sens ni droite d\u2019action."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(import_jsx_runtime95.Fragment, { children: [
+        "La masse se mesure en kilogrammes et le poids est une force en newtons : ",
+        /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "P = m \xD7 g" }),
+        ", donc un corps de ",
+        /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "2 kg" }),
+        " p\xE8se ",
+        /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "19,6 N" }),
+        ". On convertit d\u2019abord les grammes en kilogrammes : ",
+        /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "200 g = 0,2 kg" }),
+        ", et un vecteur force se dessine avec ses quatre \xE9l\xE9ments, pas seulement avec son intensit\xE9."
+      ] })
+    },
+    rules: [
+      "Une action m\xE9canique se mod\xE9lise par un vecteur force, d\xE9fini par son point d\u2019application, sa droite d\u2019action, son sens et son intensit\xE9.",
+      /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(import_jsx_runtime95.Fragment, { children: [
+        "L\u2019intensit\xE9 d\u2019une force se mesure avec un dynamom\xE8tre, et son unit\xE9 est le newton ",
+        /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "(N)" }),
+        "."
+      ] }),
+      "Une action m\xE9canique peut \xEAtre de contact (pousser, tirer, frotter) ou \xE0 distance (le poids, un aimant).",
+      /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(import_jsx_runtime95.Fragment, { children: [
+        "Le poids est une action \xE0 distance exerc\xE9e par la Terre sur le corps : ",
+        /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "P = m \xD7 g" }),
+        ", avec ",
+        /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "g \u2248 9,8 N/kg" }),
+        "."
+      ] }),
+      "Le poids est un vecteur toujours dirig\xE9 vers le bas, et son point d\u2019application est le centre de gravit\xE9 du corps.",
+      "Si les forces qui s\u2019exercent sur un corps se compensent, il reste immobile ou en mouvement rectiligne uniforme."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(import_jsx_runtime95.Fragment, { children: [
+        "Un corps de masse ",
+        /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "2 kg" }),
+        " est pos\xE9 sur une table horizontale. Quel est son poids ? Et quelle est la r\xE9action de la table ? Puis quel est le poids d\u2019un corps de masse ",
+        /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "500 g" }),
+        " ?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(import_jsx_runtime95.Fragment, { children: [
+          "Poids : ",
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "P = m \xD7 g" }),
+          ", avec ",
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "m = 2 kg" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "g = 9,8 N/kg" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(import_jsx_runtime95.Fragment, { children: [
+          "Donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "P = 2 \xD7 9,8 = 19,6 N" }),
+          ", dirig\xE9 vers le bas."
+        ] }),
+        "Le corps est immobile sur la table, donc les deux forces qui agissent sur lui se compensent : son poids et la r\xE9action de la table.",
+        /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(import_jsx_runtime95.Fragment, { children: [
+          "La r\xE9action de la table a la m\xEAme intensit\xE9, ",
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "19,6 N" }),
+          ", et le sens oppos\xE9, c\u2019est-\xE0-dire vers le haut."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(import_jsx_runtime95.Fragment, { children: [
+          "Pour un corps de ",
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "500 g" }),
+          " : ",
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "m = 0,5 kg" }),
+          ", et ",
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "P = 0,5 \xD7 9,8 = 4,9 N" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(import_jsx_runtime95.Fragment, { children: [
+          "En prenant ",
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "g = 10 N/kg" }),
+          " pour simplifier, le poids serait de ",
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "20 N" }),
+          " : l\u2019\xE9cart ne vient que de l\u2019arrondi."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(import_jsx_runtime95.Fragment, { children: [
+          "Quel est le poids d\u2019un corps de masse ",
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "5 kg" }),
+          ", en newtons, avec ",
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "g = 9,8 N/kg" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(import_jsx_runtime95.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "P = m \xD7 g" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(import_jsx_runtime95.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "P = 5 \xD7 9,8 = 49 N" }) }),
+        accept: p7.exercises[0].accept,
+        target: p7.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(import_jsx_runtime95.Fragment, { children: [
+          "Un corps a un poids de ",
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "19,6 N" }),
+          ". Quelle est sa masse, en kilogrammes ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(import_jsx_runtime95.Fragment, { children: [
+          "Divisez le poids par ",
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "9,8" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(import_jsx_runtime95.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "m = 19,6/9,8 = 2 kg" }) }),
+        accept: p7.exercises[1].accept,
+        target: p7.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(import_jsx_runtime95.Fragment, { children: "Quelle est l\u2019unit\xE9 de l\u2019intensit\xE9 d\u2019une force ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(import_jsx_runtime95.Fragment, { children: "L\u2019unit\xE9 porte le nom du savant Newton." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(import_jsx_runtime95.Fragment, { children: [
+          "L\u2019unit\xE9 d\u2019intensit\xE9 d\u2019une force est le newton, de symbole ",
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "N" }),
+          "."
+        ] }),
+        accept: [...p7.exercises[2].accept, "le newton", "un newton", "newtons"]
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(import_jsx_runtime95.Fragment, { children: "Quel appareil mesure l\u2019intensit\xE9 d\u2019une force ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(import_jsx_runtime95.Fragment, { children: "Il repose sur l\u2019allongement d\u2019un ressort gradu\xE9." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(import_jsx_runtime95.Fragment, { children: "Le dynamom\xE8tre, un ressort gradu\xE9 sur lequel on lit l\u2019intensit\xE9 de la force en newtons." }),
+        accept: [...p7.exercises[3].accept, "le dynamometre", "un dynamometre", "dynamometre"]
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(import_jsx_runtime95.Fragment, { children: [
+          "Quel est le poids d\u2019un corps de masse ",
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "200 g" }),
+          ", en newtons, avec ",
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "g = 9,8 N/kg" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(import_jsx_runtime95.Fragment, { children: "Convertissez d\u2019abord les grammes en kilogrammes." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(import_jsx_runtime95.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "m = 0,2 kg" }),
+          ", et ",
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(F2, { children: "P = 0,2 \xD7 9,8 = 1,96 N" })
+        ] }),
+        accept: p7.exercises[4].accept,
+        target: p7.exercises[4].target
+      }
+    ],
+    examIncluded: p7.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(import_jsx_runtime95.Fragment, { children: "Le septi\xE8me chapitre figure dans la liste de l\u2019examen de la classe de 9e selon la derni\xE8re liste officielle publi\xE9e." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(import_jsx_runtime95.Fragment, { children: "Les sections de ce chapitre ne sont pas encore \xE9tablies sur le document du Centre de recherche et de d\xE9veloppement p\xE9dagogiques, qui ne pr\xE9sente que les titres des chapitres : elles demandent une relecture par un professeur." })
+  };
+
+  // src/units/p7.en.tsx
+  var import_jsx_runtime96 = __toESM(require_jsx_runtime());
+  var p7en = {
+    title: "Mechanical actions",
+    fact: "Physics \xB7 Chapter 7 \xB7 Mechanical actions",
+    intro: "This unit presents the mechanical action, the force vector and its elements, how the strength of a force is measured, and weight as an action at a distance. It ends with five exercises checked instantly.",
+    explain: [
+      "A mechanical action is an effect one body has on another; it may be by contact, like pushing, pulling or rubbing, or at a distance, like weight or the pull of a magnet.",
+      /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(import_jsx_runtime96.Fragment, { children: "We model that action with a force vector defined by four elements: the point of application, the line of action, the direction and the strength." }),
+      /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(import_jsx_runtime96.Fragment, { children: [
+        "The strength of a force is measured with a dynamometer, which is a graduated spring, and its unit is the newton ",
+        /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "(N)" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(import_jsx_runtime96.Fragment, { children: [
+        "Weight is an action at a distance exerted by the Earth on a body, calculated as ",
+        /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "P = m \xD7 g" }),
+        " with ",
+        /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "g \u2248 9.8 N/kg" }),
+        "; its direction is always downwards."
+      ] }),
+      "The point of application of weight is the centre of gravity of the body; if the body is at rest or moving in a straight line at constant speed, the forces on it balance."
+    ],
+    terms: [
+      { name: "Mechanical action", def: "An effect one body has on another, modelled by a force vector." },
+      { name: "Force", sym: "F", def: "The vector model of a mechanical action." },
+      { name: "Force vector", def: "An arrow that represents a force, defined by four elements: point of application, line of action, direction and strength." },
+      { name: "Point of application", def: "The point at which the force acts on the body." },
+      { name: "Strength of a force", def: "The size of the force, measured in newtons." },
+      { name: "The dynamometer", def: "An instrument that measures the strength of a force, based on the extension of a spring." },
+      { name: "Action at a distance", def: "An action one body has on another without contact, such as weight or the pull of a magnet." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(import_jsx_runtime96.Fragment, { children: [
+        "Treating mass as weight and writing that a ",
+        /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "2 kg" }),
+        " body weighs ",
+        /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "2 N" }),
+        ", forgetting to convert grams to kilograms before multiplying by ",
+        /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "g" }),
+        ", or drawing a force vector with no direction or line of action."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(import_jsx_runtime96.Fragment, { children: [
+        "Mass is measured in kilograms and weight is a force measured in newtons: ",
+        /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "P = m \xD7 g" }),
+        ", so a ",
+        /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "2 kg" }),
+        " body weighs ",
+        /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "19.6 N" }),
+        ". Convert grams to kilograms first: ",
+        /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "200 g = 0.2 kg" }),
+        ". A force vector is drawn with its four elements, not with its strength alone."
+      ] })
+    },
+    rules: [
+      "A mechanical action is modelled by a force vector, defined by its point of application, its line of action, its direction and its strength.",
+      /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(import_jsx_runtime96.Fragment, { children: [
+        "The strength of a force is measured with a dynamometer, and its unit is the newton ",
+        /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "(N)" }),
+        "."
+      ] }),
+      "A mechanical action may be by contact (pushing, pulling, rubbing) or at a distance (weight, a magnet).",
+      /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(import_jsx_runtime96.Fragment, { children: [
+        "Weight is an action at a distance exerted by the Earth on a body: ",
+        /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "P = m \xD7 g" }),
+        ", with ",
+        /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "g \u2248 9.8 N/kg" }),
+        "."
+      ] }),
+      "Weight is a vector always pointing downwards, and its point of application is the centre of gravity of the body.",
+      "If the forces on a body balance, it stays at rest or moves in a straight line at constant speed."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(import_jsx_runtime96.Fragment, { children: [
+        "A body of mass ",
+        /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "2 kg" }),
+        " rests on a horizontal table. What is its weight? And what is the reaction of the table? Then what is the weight of a body of mass ",
+        /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "500 g" }),
+        "?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(import_jsx_runtime96.Fragment, { children: [
+          "Weight: ",
+          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "P = m \xD7 g" }),
+          ", with ",
+          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "m = 2 kg" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "g = 9.8 N/kg" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(import_jsx_runtime96.Fragment, { children: [
+          "So ",
+          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "P = 2 \xD7 9.8 = 19.6 N" }),
+          ", pointing downwards."
+        ] }),
+        "The body is at rest on the table, so the two forces on it balance: its weight and the reaction of the table.",
+        /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(import_jsx_runtime96.Fragment, { children: [
+          "The reaction of the table has the same strength, ",
+          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "19.6 N" }),
+          ", and the opposite direction, that is upwards."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(import_jsx_runtime96.Fragment, { children: [
+          "For a body of ",
+          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "500 g" }),
+          ": ",
+          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "m = 0.5 kg" }),
+          ", and ",
+          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "P = 0.5 \xD7 9.8 = 4.9 N" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(import_jsx_runtime96.Fragment, { children: [
+          "Taking ",
+          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "g = 10 N/kg" }),
+          " for simplicity would give ",
+          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "20 N" }),
+          "; the difference comes only from rounding."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(import_jsx_runtime96.Fragment, { children: [
+          "What is the weight of a body of mass ",
+          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "5 kg" }),
+          ", in newtons, with ",
+          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "g = 9.8 N/kg" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(import_jsx_runtime96.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "P = m \xD7 g" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(import_jsx_runtime96.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "P = 5 \xD7 9.8 = 49 N" }) }),
+        accept: p7.exercises[0].accept,
+        target: p7.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(import_jsx_runtime96.Fragment, { children: [
+          "A body weighs ",
+          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "19.6 N" }),
+          ". What is its mass, in kilograms?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(import_jsx_runtime96.Fragment, { children: [
+          "Divide the weight by ",
+          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "9.8" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(import_jsx_runtime96.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "m = 19.6/9.8 = 2 kg" }) }),
+        accept: p7.exercises[1].accept,
+        target: p7.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(import_jsx_runtime96.Fragment, { children: "What is the unit of the strength of a force?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(import_jsx_runtime96.Fragment, { children: "The unit is named after the scientist Newton." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(import_jsx_runtime96.Fragment, { children: [
+          "The unit of the strength of a force is the newton, written ",
+          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "N" }),
+          "."
+        ] }),
+        accept: [...p7.exercises[2].accept, "the newton", "a newton", "newtons"]
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(import_jsx_runtime96.Fragment, { children: "Which instrument measures the strength of a force?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(import_jsx_runtime96.Fragment, { children: "It works from the extension of a graduated spring." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(import_jsx_runtime96.Fragment, { children: "The dynamometer, a graduated spring on which the strength of the force is read in newtons." }),
+        accept: [...p7.exercises[3].accept, "the dynamometer", "a dynamometer", "spring balance"]
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(import_jsx_runtime96.Fragment, { children: [
+          "What is the weight of a body of mass ",
+          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "200 g" }),
+          ", in newtons, with ",
+          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "g = 9.8 N/kg" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(import_jsx_runtime96.Fragment, { children: "Convert the grams to kilograms first." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(import_jsx_runtime96.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "m = 0.2 kg" }),
+          ", and ",
+          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(F2, { children: "P = 0.2 \xD7 9.8 = 1.96 N" })
+        ] }),
+        accept: p7.exercises[4].accept,
+        target: p7.exercises[4].target
+      }
+    ],
+    examIncluded: p7.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(import_jsx_runtime96.Fragment, { children: "The seventh chapter is on the grade 9 examination list according to the last published official list." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(import_jsx_runtime96.Fragment, { children: "The sections of this chapter are not yet set out in the document of the Educational Research and Development Centre, which lists chapter titles only, so they need a teacher\u2019s review." })
+  };
+
+  // src/units/p8.fr.tsx
+  var import_jsx_runtime97 = __toESM(require_jsx_runtime());
+  var p8fr = {
+    title: "\xC9quilibre d\u2019un corps",
+    fact: "Physique \xB7 Chapitre 8 \xB7 \xC9quilibre d\u2019un corps",
+    intro: "Cette unit\xE9 pr\xE9sente la condition d\u2019\xE9quilibre d\u2019un solide, la r\xE9sultante de deux forces, le centre de gravit\xE9 et l\u2019\xE9quilibre d\u2019un corps suspendu. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "Un solide est en \xE9quilibre si la r\xE9sultante des forces qui s\u2019exercent sur lui est nulle : il reste alors immobile ou en mouvement rectiligne uniforme.",
+      /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(import_jsx_runtime97.Fragment, { children: "Deux forces se compensent si elles ont la m\xEAme droite d\u2019action, la m\xEAme intensit\xE9 et des sens oppos\xE9s." }),
+      /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(import_jsx_runtime97.Fragment, { children: [
+        "Pour calculer la r\xE9sultante : si les deux forces ont la m\xEAme droite d\u2019action et des sens oppos\xE9s, on soustrait ",
+        /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "R = |F1 \u2212 F2|" }),
+        " et la r\xE9sultante est dirig\xE9e comme la plus grande ; si elles ont le m\xEAme sens, on additionne."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(import_jsx_runtime97.Fragment, { children: [
+        "Le centre de gravit\xE9 ",
+        /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "G" }),
+        " est le point d\u2019application du poids ; dans un corps homog\xE8ne, c\u2019est son centre de sym\xE9trie."
+      ] }),
+      "Un corps suspendu par un point est en \xE9quilibre lorsque la verticale passant par le point de suspension traverse son centre de gravit\xE9 : le centre se trouve alors sous le point de suspension."
+    ],
+    terms: [
+      { name: "L\u2019\xE9quilibre", def: "L\u2019\xE9tat d\u2019un corps immobile, ou en mouvement rectiligne uniforme." },
+      { name: "La r\xE9sultante", def: "La force unique qui remplace un ensemble de forces dans son effet sur le corps." },
+      { name: "Deux forces qui se compensent", def: "Deux forces de m\xEAme droite d\u2019action, de m\xEAme intensit\xE9 et de sens oppos\xE9s." },
+      { name: "La droite d\u2019action", def: "La droite qui porte le point d\u2019application de la force." },
+      { name: "Le centre de gravit\xE9", sym: "G", def: "Le point d\u2019application du poids ; dans un corps homog\xE8ne, c\u2019est son centre de sym\xE9trie." },
+      { name: "La r\xE9action", def: "La force qu\u2019un support exerce sur le corps ; \xE0 l\u2019\xE9quilibre, elle s\u2019oppose au poids." },
+      { name: "La suspension", def: "Fixation du corps par un seul point ; \xE0 l\u2019\xE9quilibre, la verticale passant par ce point traverse son centre de gravit\xE9." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(import_jsx_runtime97.Fragment, { children: "Additionner les intensit\xE9s de deux forces oppos\xE9es sur la m\xEAme droite d\u2019action, croire qu\u2019un corps est en \xE9quilibre d\xE8s que deux forces sont oppos\xE9es m\xEAme si leurs intensit\xE9s diff\xE8rent, ou chercher le centre de gravit\xE9 en dehors du corps." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(import_jsx_runtime97.Fragment, { children: [
+        "Deux forces oppos\xE9es sur la m\xEAme droite d\u2019action se soustraient : ",
+        /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "R = |F1 \u2212 F2|" }),
+        ", et il n\u2019y a \xE9quilibre que si les intensit\xE9s sont \xE9gales, car la r\xE9sultante est alors nulle. Le centre de gravit\xE9 est le point d\u2019application du poids ; dans un corps homog\xE8ne, c\u2019est son centre de sym\xE9trie."
+      ] })
+    },
+    rules: [
+      "Un solide est en \xE9quilibre si la r\xE9sultante des forces qui s\u2019exercent sur lui est nulle.",
+      "Deux forces se compensent si elles ont la m\xEAme droite d\u2019action, la m\xEAme intensit\xE9 et des sens oppos\xE9s.",
+      /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(import_jsx_runtime97.Fragment, { children: [
+        "R\xE9sultante de deux forces de m\xEAme droite d\u2019action et de sens oppos\xE9s : ",
+        /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "R = |F1 \u2212 F2|" }),
+        ", dirig\xE9e comme la plus grande."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(import_jsx_runtime97.Fragment, { children: [
+        "R\xE9sultante de deux forces de m\xEAme droite d\u2019action et de m\xEAme sens : ",
+        /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "R = F1 + F2" }),
+        ", de ce m\xEAme sens."
+      ] }),
+      "Le centre de gravit\xE9 est le point d\u2019application du poids ; dans un corps homog\xE8ne, c\u2019est son centre de sym\xE9trie.",
+      "Un corps suspendu est en \xE9quilibre lorsque la verticale passant par le point de suspension traverse son centre de gravit\xE9."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(import_jsx_runtime97.Fragment, { children: [
+        "Un corps de poids ",
+        /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "20 N" }),
+        " est suspendu \xE0 un fil et reste immobile. Quelle est l\u2019intensit\xE9 de la tension du fil ? Puis quelle est la r\xE9sultante de deux forces de ",
+        /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "30 N" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "20 N" }),
+        " sur la m\xEAme droite d\u2019action et de sens oppos\xE9s, et quelle serait-elle si elles avaient le m\xEAme sens ?"
+      ] }),
+      steps: [
+        "Le corps est immobile, donc la r\xE9sultante des deux forces qui agissent sur lui est nulle : le poids et la tension.",
+        /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(import_jsx_runtime97.Fragment, { children: [
+          "La tension a donc l\u2019intensit\xE9 du poids et le sens oppos\xE9 : ",
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "T = 20 N" }),
+          ", dirig\xE9e vers le haut."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(import_jsx_runtime97.Fragment, { children: [
+          "Pour deux forces oppos\xE9es sur la m\xEAme droite d\u2019action : ",
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "R = 30 \u2212 20 = 10 N" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(import_jsx_runtime97.Fragment, { children: [
+          "La r\xE9sultante est dirig\xE9e comme la plus grande, c\u2019est-\xE0-dire comme la force de ",
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "30 N" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(import_jsx_runtime97.Fragment, { children: [
+          "Si elles avaient le m\xEAme sens : ",
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "R = 30 + 20 = 50 N" }),
+          ", de ce m\xEAme sens."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(import_jsx_runtime97.Fragment, { children: [
+          "V\xE9rification : ",
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "30 \u2212 20 = 10" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "30 + 20 = 50" }),
+          ", les deux calculs se recoupent."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(import_jsx_runtime97.Fragment, { children: [
+          "Deux forces de ",
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "30 N" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "20 N" }),
+          " ont la m\xEAme droite d\u2019action et des sens oppos\xE9s. Quelle est l\u2019intensit\xE9 de leur r\xE9sultante, en newtons ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(import_jsx_runtime97.Fragment, { children: "Pour deux forces oppos\xE9es, on soustrait." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(import_jsx_runtime97.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "R = 30 \u2212 20 = 10 N" }),
+          ", dirig\xE9e comme la force de ",
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "30 N" })
+        ] }),
+        accept: p8.exercises[0].accept,
+        target: p8.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(import_jsx_runtime97.Fragment, { children: [
+          "Deux forces de ",
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "15 N" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "25 N" }),
+          " ont la m\xEAme droite d\u2019action et le m\xEAme sens. Quelle est l\u2019intensit\xE9 de leur r\xE9sultante, en newtons ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(import_jsx_runtime97.Fragment, { children: "Pour deux forces de m\xEAme sens, on additionne." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(import_jsx_runtime97.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "R = 15 + 25 = 40 N" }) }),
+        accept: p8.exercises[1].accept,
+        target: p8.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(import_jsx_runtime97.Fragment, { children: [
+          "Un corps de poids ",
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "50 N" }),
+          " est suspendu \xE0 un fil et reste immobile. Quelle est l\u2019intensit\xE9 de la tension du fil, en newtons ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(import_jsx_runtime97.Fragment, { children: "\xC0 l\u2019\xE9quilibre, les deux intensit\xE9s sont \xE9gales." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(import_jsx_runtime97.Fragment, { children: [
+          "Le corps est en \xE9quilibre, donc la tension \xE9gale le poids : ",
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "T = 50 N" })
+        ] }),
+        accept: p8.exercises[2].accept,
+        target: p8.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(import_jsx_runtime97.Fragment, { children: [
+          "Quel est le poids d\u2019un corps de masse ",
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "3 kg" }),
+          ", en newtons, avec ",
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "g = 9,8 N/kg" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(import_jsx_runtime97.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "P = m \xD7 g" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(import_jsx_runtime97.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "P = 3 \xD7 9,8 = 29,4 N" }) }),
+        accept: p8.exercises[3].accept,
+        target: p8.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(import_jsx_runtime97.Fragment, { children: [
+          "Un corps est soumis \xE0 deux forces de ",
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "10 N" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "12 N" }),
+          " sur la m\xEAme droite d\u2019action et de sens oppos\xE9s. Est-il en \xE9quilibre ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(import_jsx_runtime97.Fragment, { children: "L\u2019\xE9quilibre exige deux intensit\xE9s \xE9gales." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(import_jsx_runtime97.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(F2, { children: "R = 12 \u2212 10 = 2 N" }),
+          ", la r\xE9sultante n\u2019est pas nulle : le corps n\u2019est pas en \xE9quilibre."
+        ] }),
+        accept: [...p8.exercises[4].accept, "non", "pas en equilibre"]
+      }
+    ],
+    examIncluded: p8.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(import_jsx_runtime97.Fragment, { children: "Le huiti\xE8me chapitre figure dans la liste de l\u2019examen de la classe de 9e selon la derni\xE8re liste officielle publi\xE9e." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(import_jsx_runtime97.Fragment, { children: "Les sections de ce chapitre ne sont pas encore \xE9tablies sur le document du Centre de recherche et de d\xE9veloppement p\xE9dagogiques, qui ne pr\xE9sente que les titres des chapitres : elles demandent une relecture par un professeur." })
+  };
+
+  // src/units/p8.en.tsx
+  var import_jsx_runtime98 = __toESM(require_jsx_runtime());
+  var p8en = {
+    title: "Equilibrium of a body",
+    fact: "Physics \xB7 Chapter 8 \xB7 Equilibrium of a body",
+    intro: "This unit presents the condition for a solid body to be in equilibrium, the resultant of two forces, the centre of gravity, and the equilibrium of a suspended body. It ends with five exercises checked instantly.",
+    explain: [
+      "A solid body is in equilibrium when the resultant of the forces on it is zero: it then stays at rest or moves in a straight line at constant speed.",
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(import_jsx_runtime98.Fragment, { children: "Two forces balance each other if they share the same line of action, have equal strength and point in opposite directions." }),
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
+        "To find the resultant: if the two forces share a line of action and point opposite ways, subtract, ",
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "R = |F1 \u2212 F2|" }),
+        ", and the resultant points the way the larger force does; if they point the same way, add them."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
+        "The centre of gravity ",
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "G" }),
+        " is the point of application of weight; in a uniform body it is the centre of symmetry."
+      ] }),
+      "A body hanging from a single point is in equilibrium when the vertical line through the suspension point passes through its centre of gravity, so the centre hangs below the point."
+    ],
+    terms: [
+      { name: "Equilibrium", def: "The state of a body that is at rest, or moving in a straight line at constant speed." },
+      { name: "The resultant", def: "The single force that replaces a set of forces in its effect on the body." },
+      { name: "Two balancing forces", def: "Two forces with the same line of action, equal strength and opposite directions." },
+      { name: "The line of action", def: "The line on which the point of application of the force lies." },
+      { name: "The centre of gravity", sym: "G", def: "The point of application of weight; in a uniform body it is the centre of symmetry." },
+      { name: "The reaction", def: "The force a support exerts on the body; in equilibrium it opposes the weight." },
+      { name: "Suspension", def: "Hanging a body from one point; in equilibrium the vertical through that point passes through its centre of gravity." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(import_jsx_runtime98.Fragment, { children: "Adding the strengths of two opposite forces on the same line of action, thinking a body is in equilibrium as soon as two forces are opposite even when their strengths differ, or looking for the centre of gravity outside the body." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
+        "Two opposite forces on the same line of action are subtracted: ",
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "R = |F1 \u2212 F2|" }),
+        ", and there is equilibrium only when the strengths are equal, because the resultant is then zero. The centre of gravity is the point of application of weight; in a uniform body it is the centre of symmetry."
+      ] })
+    },
+    rules: [
+      "A solid body is in equilibrium when the resultant of the forces on it is zero.",
+      "Two forces balance each other if they share a line of action, have equal strength and opposite directions.",
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
+        "Resultant of two forces on the same line of action pointing opposite ways: ",
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "R = |F1 \u2212 F2|" }),
+        ", pointing the way the larger one does."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
+        "Resultant of two forces on the same line of action pointing the same way: ",
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "R = F1 + F2" }),
+        ", in that direction."
+      ] }),
+      "The centre of gravity is the point of application of weight; in a uniform body it is the centre of symmetry.",
+      "A suspended body is in equilibrium when the vertical through the suspension point passes through its centre of gravity."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
+        "A body of weight ",
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "20 N" }),
+        " hangs from a thread and stays still. What is the tension in the thread? Then what is the resultant of two forces of ",
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "30 N" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "20 N" }),
+        " on the same line of action pointing opposite ways, and what would it be if they pointed the same way?"
+      ] }),
+      steps: [
+        "The body is at rest, so the resultant of the two forces on it is zero: the weight and the tension.",
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
+          "So the tension has the strength of the weight and the opposite direction: ",
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "T = 20 N" }),
+          ", upwards."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
+          "For two opposite forces on the same line of action: ",
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "R = 30 \u2212 20 = 10 N" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
+          "The resultant points the way the larger force does, that is the way the ",
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "30 N" }),
+          " force points."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
+          "If they pointed the same way: ",
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "R = 30 + 20 = 50 N" }),
+          ", in that direction."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
+          "Check: ",
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "30 \u2212 20 = 10" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "30 + 20 = 50" }),
+          ", and both calculations agree."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
+          "Two forces of ",
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "30 N" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "20 N" }),
+          " share a line of action and point opposite ways. What is the strength of their resultant, in newtons?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(import_jsx_runtime98.Fragment, { children: "For two opposite forces, subtract." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "R = 30 \u2212 20 = 10 N" }),
+          ", pointing the way the ",
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "30 N" }),
+          " force points"
+        ] }),
+        accept: p8.exercises[0].accept,
+        target: p8.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
+          "Two forces of ",
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "15 N" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "25 N" }),
+          " share a line of action and point the same way. What is the strength of their resultant, in newtons?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(import_jsx_runtime98.Fragment, { children: "For two forces pointing the same way, add." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(import_jsx_runtime98.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "R = 15 + 25 = 40 N" }) }),
+        accept: p8.exercises[1].accept,
+        target: p8.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
+          "A body of weight ",
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "50 N" }),
+          " hangs from a thread and stays still. What is the tension in the thread, in newtons?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(import_jsx_runtime98.Fragment, { children: "In equilibrium, the two strengths are equal." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
+          "The body is in equilibrium, so the tension equals the weight: ",
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "T = 50 N" })
+        ] }),
+        accept: p8.exercises[2].accept,
+        target: p8.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
+          "What is the weight of a body of mass ",
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "3 kg" }),
+          ", in newtons, with ",
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "g = 9.8 N/kg" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(import_jsx_runtime98.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "P = m \xD7 g" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(import_jsx_runtime98.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "P = 3 \xD7 9.8 = 29.4 N" }) }),
+        accept: p8.exercises[3].accept,
+        target: p8.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
+          "A body is under two forces of ",
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "10 N" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "12 N" }),
+          " on the same line of action pointing opposite ways. Is it in equilibrium?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(import_jsx_runtime98.Fragment, { children: "Equilibrium needs two equal strengths." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(F2, { children: "R = 12 \u2212 10 = 2 N" }),
+          ", the resultant is not zero, so the body is not in equilibrium."
+        ] }),
+        accept: [...p8.exercises[4].accept, "no", "not in equilibrium"]
+      }
+    ],
+    examIncluded: p8.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(import_jsx_runtime98.Fragment, { children: "The eighth chapter is on the grade 9 examination list according to the last published official list." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(import_jsx_runtime98.Fragment, { children: "The sections of this chapter are not yet set out in the document of the Educational Research and Development Centre, which lists chapter titles only, so they need a teacher\u2019s review." })
+  };
+
+  // src/units/p9.fr.tsx
+  var import_jsx_runtime99 = __toESM(require_jsx_runtime());
+  var p9fr = {
+    title: "La pouss\xE9e d\u2019Archim\xE8de",
+    fact: "Physique \xB7 Chapitre 9 \xB7 Pouss\xE9e d\u2019Archim\xE8de",
+    intro: "Ce chapitre pr\xE9sente la pouss\xE9e d\u2019Archim\xE8de et les facteurs qui fixent son intensit\xE9, le poids apparent, et les conditions de flottaison et d\u2019immersion. Il se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "Un corps plong\xE9 dans un liquide re\xE7oit de sa part une force verticale vers le haut appel\xE9e pouss\xE9e d\u2019Archim\xE8de : c\u2019est elle qui all\xE8ge son poids dans l\u2019eau.",
+      /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
+        "L\u2019intensit\xE9 de cette pouss\xE9e d\xE9pend de la masse volumique du liquide et du volume de la partie immerg\xE9e : ",
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "F = \u03C1 \xD7 V \xD7 g" }),
+        " ; elle ne d\xE9pend ni de la masse du corps ni de sa profondeur."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(import_jsx_runtime99.Fragment, { children: "Le volume de liquide d\xE9plac\xE9 est \xE9gal au volume de la partie immerg\xE9e du corps, et la pouss\xE9e s\u2019applique au centre de gravit\xE9 de ce volume." }),
+      /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
+        "Le poids apparent dans le liquide est le poids r\xE9el diminu\xE9 de la pouss\xE9e : ",
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "P\u2032 = P \u2212 F" }),
+        " ; c\u2019est pourquoi le corps para\xEEt plus l\xE9ger une fois plong\xE9."
+      ] }),
+      "Si la pouss\xE9e est plus grande que le poids, le corps flotte ; si le poids est plus grand, il coule, c\u2019est-\xE0-dire selon la comparaison de la masse volumique du corps avec celle du liquide."
+    ],
+    terms: [
+      { name: "Pouss\xE9e d\u2019Archim\xE8de", sym: "F", def: "Force verticale vers le haut exerc\xE9e par le liquide sur un corps qui y est plong\xE9." },
+      { name: "Corps immerg\xE9", def: "Corps plac\xE9 enti\xE8rement ou partiellement dans le liquide ; le volume de la partie entr\xE9e est le volume immerg\xE9." },
+      { name: "Volume d\xE9plac\xE9", def: "Le volume de liquide d\xE9plac\xE9 par le corps, \xE9gal au volume de la partie immerg\xE9e." },
+      { name: "Masse volumique du liquide", sym: "\u03C1", def: /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
+        "La masse de l\u2019unit\xE9 de volume du liquide, en kilogrammes par m\xE8tre cube ",
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "(kg/m\xB3)" }),
+        "."
+      ] }) },
+      { name: "Poids apparent", sym: "P\u2032", def: "Le poids mesur\xE9 dans le liquide ; il est plus petit que le poids r\xE9el de la pouss\xE9e d\u2019Archim\xE8de." },
+      { name: "La flottaison", def: "Le fait qu\u2019un corps reste \xE0 la surface du liquide ou dans le liquide sans couler, parce que la pouss\xE9e \xE9quilibre son poids." },
+      { name: "Immersion totale", def: "Le corps enti\xE8rement entr\xE9 dans le liquide ; le volume d\xE9plac\xE9 est alors le plus grand possible." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(import_jsx_runtime99.Fragment, { children: "Croire que la pouss\xE9e d\u2019Archim\xE8de d\xE9pend de la profondeur du corps ou de sa masse, utiliser le volume total du corps alors qu\u2019il n\u2019est que partiellement immerg\xE9, ou oublier de retrancher la pouss\xE9e pour calculer le poids apparent." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
+        "La pouss\xE9e vaut ",
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "F = \u03C1 \xD7 V \xD7 g" }),
+        ", o\xF9 ",
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "V" }),
+        " est le volume de la partie immerg\xE9e seulement, et elle ne change pas avec la profondeur. Le poids apparent vaut ",
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "P\u2032 = P \u2212 F" }),
+        " : on retranche la pouss\xE9e avant de lire la mesure."
+      ] })
+    },
+    rules: [
+      "La pouss\xE9e d\u2019Archim\xE8de est verticale et dirig\xE9e vers le haut ; sa droite d\u2019action passe par le centre de gravit\xE9 du liquide d\xE9plac\xE9.",
+      /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
+        "Son intensit\xE9 se calcule par ",
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "F = \u03C1 \xD7 V \xD7 g" }),
+        ", o\xF9 ",
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "\u03C1" }),
+        " est la masse volumique du liquide, ",
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "V" }),
+        " le volume de la partie immerg\xE9e et ",
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "g = 9,8 N/kg" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(import_jsx_runtime99.Fragment, { children: "La pouss\xE9e ne d\xE9pend ni de la masse du corps ni de sa profondeur dans le liquide, mais du volume immerg\xE9 et de la masse volumique du liquide." }),
+      /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
+        "Le poids apparent vaut le poids r\xE9el diminu\xE9 de la pouss\xE9e d\u2019Archim\xE8de : ",
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "P\u2032 = P \u2212 F" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(import_jsx_runtime99.Fragment, { children: "Un corps flotte si son poids est plus petit que la pouss\xE9e d\u2019Archim\xE8de en immersion totale, c\u2019est-\xE0-dire si sa masse volumique est plus petite que celle du liquide." }),
+      /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(import_jsx_runtime99.Fragment, { children: "Un corps coule si son poids est plus grand que la pouss\xE9e d\u2019Archim\xE8de, c\u2019est-\xE0-dire si sa masse volumique est plus grande que celle du liquide." }),
+      "En flottaison, le poids et la pouss\xE9e se compensent : la partie immerg\xE9e est celle dont le volume rend la pouss\xE9e \xE9gale au poids."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
+        "Un corps de volume ",
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "0,002 m\xB3" }),
+        " et de poids ",
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "24 N" }),
+        " est plong\xE9 enti\xE8rement dans de l\u2019eau de masse volumique ",
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "1000 kg/m\xB3" }),
+        ". Calculez la pouss\xE9e d\u2019Archim\xE8de et le poids apparent, puis dites si le corps flotte ou coule."
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
+          "Les donn\xE9es : ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "V = 0,002 m\xB3" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "\u03C1 = 1000 kg/m\xB3" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "g = 9,8 N/kg" }),
+          " et le poids ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "P = 24 N" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
+          "On calcule la pouss\xE9e : ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "F = \u03C1 \xD7 V \xD7 g = 1000 \xD7 0,002 \xD7 9,8" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
+          "Donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "F = 19,6 N" }),
+          ", la pouss\xE9e exerc\xE9e par l\u2019eau sur le corps enti\xE8rement immerg\xE9."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
+          "Poids apparent : ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "P\u2032 = P \u2212 F = 24 \u2212 19,6 = 4,4 N" }),
+          "."
+        ] }),
+        "Le poids apparent est positif : le corps reste lourd dans l\u2019eau et ne remonte pas de lui-m\xEAme.",
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
+          "Comme le poids ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "24 N" }),
+          " est plus grand que la pouss\xE9e ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "19,6 N" }),
+          ", le corps coule."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
+          "V\xE9rification par la masse volumique du corps : ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "24 \xF7 (0,002 \xD7 9,8) \u2248 1224 kg/m\xB3" }),
+          ", plus grande que celle de l\u2019eau ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "1000 kg/m\xB3" }),
+          ", donc il coule."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
+          "Un corps de volume ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "0,003 m\xB3" }),
+          " est enti\xE8rement plong\xE9 dans de l\u2019eau ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "(\u03C1 = 1000 kg/m\xB3)" }),
+          ". Quelle est l\u2019intensit\xE9 de la pouss\xE9e d\u2019Archim\xE8de, en newtons ? (prendre ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "g = 9,8 N/kg" }),
+          ")"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
+          "Appliquez ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "F = \u03C1 \xD7 V \xD7 g" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(import_jsx_runtime99.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "F = 1000 \xD7 0,003 \xD7 9,8 = 29,4 N" }) }),
+        accept: p9.exercises[0].accept,
+        target: p9.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
+          "Ce m\xEAme corps p\xE8se ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "20 N" }),
+          " et la pouss\xE9e vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "29,4 N" }),
+          ". Flotte-t-il ou coule-t-il ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(import_jsx_runtime99.Fragment, { children: "Comparez le poids et la pouss\xE9e." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(import_jsx_runtime99.Fragment, { children: "La pouss\xE9e est plus grande que le poids : le corps remonte et flotte \xE0 la surface de l\u2019eau." }),
+        accept: [...p9.exercises[1].accept, "il flotte", "flotte", "flotter"]
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
+          "Un corps p\xE8se ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "12 N" }),
+          " et la pouss\xE9e d\u2019Archim\xE8de sur lui vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "4,5 N" }),
+          ". Quel est son poids apparent dans le liquide, en newtons ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(import_jsx_runtime99.Fragment, { children: "Retranchez la pouss\xE9e du poids." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(import_jsx_runtime99.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "P\u2032 = 12 \u2212 4,5 = 7,5 N" }) }),
+        accept: p9.exercises[2].accept,
+        target: p9.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(import_jsx_runtime99.Fragment, { children: "La pouss\xE9e d\u2019Archim\xE8de d\xE9pend-elle de la profondeur du corps dans le liquide ou du volume de sa partie immerg\xE9e ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
+          "La relation ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "F = \u03C1 \xD7 V \xD7 g" }),
+          " ne contient pas la profondeur."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(import_jsx_runtime99.Fragment, { children: "Elle d\xE9pend du volume de la partie immerg\xE9e et de la masse volumique du liquide, et non de la profondeur." }),
+        accept: [...p9.exercises[3].accept, "le volume immerge", "volume immerge", "la partie immergee", "partie immergee"]
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
+          "Un cube de volume ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "0,001 m\xB3" }),
+          " est enti\xE8rement plong\xE9 dans un liquide de masse volumique ",
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "800 kg/m\xB3" }),
+          ". Quelle est la pouss\xE9e d\u2019Archim\xE8de, en newtons ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(import_jsx_runtime99.Fragment, { children: "Utilisez la masse volumique du liquide, pas celle de l\u2019eau." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(import_jsx_runtime99.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "F = 800 \xD7 0,001 \xD7 9,8 = 7,84 N" }) }),
+        accept: p9.exercises[4].accept,
+        target: p9.exercises[4].target
+      }
+    ],
+    examIncluded: p9.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(import_jsx_runtime99.Fragment, { children: "Le neuvi\xE8me chapitre n\u2019est pas dans la liste de l\u2019examen de la classe de 9e selon la derni\xE8re liste officielle publi\xE9e." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(import_jsx_runtime99.Fragment, { children: "Les sections de ce chapitre ne sont pas encore \xE9tablies sur le document du Centre de recherche et de d\xE9veloppement p\xE9dagogiques, qui ne pr\xE9sente que les titres des chapitres : elles demandent une relecture par un professeur." })
+  };
+
+  // src/units/p9.en.tsx
+  var import_jsx_runtime100 = __toESM(require_jsx_runtime());
+  var p9en = {
+    title: "Archimedes\u2019 upthrust",
+    fact: "Physics \xB7 Chapter 9 \xB7 Archimedes\u2019 upthrust",
+    intro: "This chapter presents Archimedes\u2019 upthrust and the factors that set its size, apparent weight, and the conditions for floating and sinking. It ends with five exercises checked instantly.",
+    explain: [
+      "A body placed in a liquid receives from it an upward vertical force called Archimedes\u2019 upthrust: it is what makes the body seem lighter in water.",
+      /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
+        "The size of that upthrust depends on the density of the liquid and the volume of the immersed part: ",
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "F = \u03C1 \xD7 V \xD7 g" }),
+        ". It does not depend on the mass of the body or on its depth."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(import_jsx_runtime100.Fragment, { children: "The volume of liquid displaced equals the volume of the immersed part of the body, and the upthrust acts at the centre of gravity of that volume." }),
+      /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
+        "The apparent weight in the liquid is the real weight minus the upthrust: ",
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "P\u2032 = P \u2212 F" }),
+        ", which is why a body seems lighter once it is in the liquid."
+      ] }),
+      "If the upthrust is larger than the weight the body floats; if the weight is larger it sinks, which comes down to comparing the density of the body with that of the liquid."
+    ],
+    terms: [
+      { name: "Archimedes\u2019 upthrust", sym: "F", def: "An upward vertical force exerted by a liquid on a body placed in it." },
+      { name: "Immersed body", def: "A body wholly or partly in the liquid; the volume of the part that has entered is the immersed volume." },
+      { name: "Displaced volume", def: "The volume of liquid pushed aside by the body, equal to the volume of the immersed part." },
+      { name: "Density of the liquid", sym: "\u03C1", def: /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
+        "The mass of a unit volume of the liquid, in kilograms per cubic metre ",
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "(kg/m\xB3)" }),
+        "."
+      ] }) },
+      { name: "Apparent weight", sym: "P\u2032", def: "The weight measured in the liquid; it is smaller than the real weight by the upthrust." },
+      { name: "Floating", def: "A body staying at the surface of the liquid, or within it, without sinking, because the upthrust balances its weight." },
+      { name: "Total immersion", def: "The body wholly inside the liquid; the displaced volume is then as large as it can be." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(import_jsx_runtime100.Fragment, { children: "Thinking the upthrust depends on the depth of the body or on its mass, using the whole volume of the body when only part of it is immersed, or forgetting to subtract the upthrust when working out apparent weight." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
+        "The upthrust is ",
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "F = \u03C1 \xD7 V \xD7 g" }),
+        ", where ",
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "V" }),
+        " is the volume of the immersed part only, and it does not change with depth. The apparent weight is ",
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "P\u2032 = P \u2212 F" }),
+        ": subtract the upthrust before reading the result."
+      ] })
+    },
+    rules: [
+      "Archimedes\u2019 upthrust is vertical and points upwards; it acts through the centre of gravity of the displaced liquid.",
+      /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
+        "Its size is ",
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "F = \u03C1 \xD7 V \xD7 g" }),
+        ", where ",
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "\u03C1" }),
+        " is the density of the liquid, ",
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "V" }),
+        " the volume of the immersed part and ",
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "g = 9.8 N/kg" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(import_jsx_runtime100.Fragment, { children: "The upthrust depends neither on the mass of the body nor on its depth, but on the immersed volume and the density of the liquid." }),
+      /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
+        "The apparent weight is the real weight minus the upthrust: ",
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "P\u2032 = P \u2212 F" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(import_jsx_runtime100.Fragment, { children: "A body floats if its weight is smaller than the upthrust when fully immersed, that is if its density is smaller than the liquid\u2019s." }),
+      /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(import_jsx_runtime100.Fragment, { children: "A body sinks if its weight is larger than the upthrust, that is if its density is larger than the liquid\u2019s." }),
+      "While floating, weight and upthrust balance: the immersed part is the one whose volume makes the upthrust equal to the weight."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
+        "A body of volume ",
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "0.002 m\xB3" }),
+        " and weight ",
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "24 N" }),
+        " is fully immersed in water of density ",
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "1000 kg/m\xB3" }),
+        ". Work out the upthrust and the apparent weight, then say whether the body floats or sinks."
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
+          "The data: ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "V = 0.002 m\xB3" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "\u03C1 = 1000 kg/m\xB3" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "g = 9.8 N/kg" }),
+          " and the weight ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "P = 24 N" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
+          "Work out the upthrust: ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "F = \u03C1 \xD7 V \xD7 g = 1000 \xD7 0.002 \xD7 9.8" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
+          "So ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "F = 19.6 N" }),
+          ", the upthrust the water exerts on the fully immersed body."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
+          "Apparent weight: ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "P\u2032 = P \u2212 F = 24 \u2212 19.6 = 4.4 N" }),
+          "."
+        ] }),
+        "The apparent weight is positive: the body stays heavy in the water and does not rise by itself.",
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
+          "Since the weight ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "24 N" }),
+          " is larger than the upthrust ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "19.6 N" }),
+          ", the body sinks."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
+          "Check with the density of the body: ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "24 \xF7 (0.002 \xD7 9.8) \u2248 1224 kg/m\xB3" }),
+          ", larger than the density of water ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "1000 kg/m\xB3" }),
+          ", so it sinks."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
+          "A body of volume ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "0.003 m\xB3" }),
+          " is fully immersed in water ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "(\u03C1 = 1000 kg/m\xB3)" }),
+          ". What is the size of the upthrust, in newtons? (take ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "g = 9.8 N/kg" }),
+          ")"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
+          "Apply ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "F = \u03C1 \xD7 V \xD7 g" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(import_jsx_runtime100.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "F = 1000 \xD7 0.003 \xD7 9.8 = 29.4 N" }) }),
+        accept: p9.exercises[0].accept,
+        target: p9.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
+          "The same body weighs ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "20 N" }),
+          " and the upthrust is ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "29.4 N" }),
+          ". Does it float or sink?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(import_jsx_runtime100.Fragment, { children: "Compare the weight with the upthrust." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(import_jsx_runtime100.Fragment, { children: "The upthrust is larger than the weight, so the body rises and floats on the surface of the water." }),
+        accept: [...p9.exercises[1].accept, "it floats", "floats", "float"]
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
+          "A body weighs ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "12 N" }),
+          " and the upthrust on it is ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "4.5 N" }),
+          ". What is its apparent weight in the liquid, in newtons?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(import_jsx_runtime100.Fragment, { children: "Subtract the upthrust from the weight." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(import_jsx_runtime100.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "P\u2032 = 12 \u2212 4.5 = 7.5 N" }) }),
+        accept: p9.exercises[2].accept,
+        target: p9.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(import_jsx_runtime100.Fragment, { children: "Does Archimedes\u2019 upthrust depend on the depth of the body in the liquid or on the volume of its immersed part?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
+          "The relation ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "F = \u03C1 \xD7 V \xD7 g" }),
+          " contains no depth."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(import_jsx_runtime100.Fragment, { children: "It depends on the volume of the immersed part and on the density of the liquid, not on depth." }),
+        accept: [...p9.exercises[3].accept, "the immersed volume", "immersed volume", "the immersed part", "volume of the immersed part"]
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
+          "A cube of volume ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "0.001 m\xB3" }),
+          " is fully immersed in a liquid of density ",
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "800 kg/m\xB3" }),
+          ". What is the upthrust, in newtons?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(import_jsx_runtime100.Fragment, { children: "Use the density of the liquid, not that of water." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(import_jsx_runtime100.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "F = 800 \xD7 0.001 \xD7 9.8 = 7.84 N" }) }),
+        accept: p9.exercises[4].accept,
+        target: p9.exercises[4].target
+      }
+    ],
+    examIncluded: p9.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(import_jsx_runtime100.Fragment, { children: "The ninth chapter is not on the grade 9 examination list according to the last published official list." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(import_jsx_runtime100.Fragment, { children: "The sections of this chapter are not yet set out in the document of the Educational Research and Development Centre, which lists chapter titles only, so they need a teacher\u2019s review." })
+  };
+
+  // src/units/p10.fr.tsx
+  var import_jsx_runtime101 = __toESM(require_jsx_runtime());
+  var p10fr = {
+    title: "La pression dans les liquides",
+    fact: "Physique \xB7 Chapitre 10 \xB7 Pression dans les liquides",
+    intro: "Ce chapitre pr\xE9sente la pression et son unit\xE9, la pression \xE0 l\u2019int\xE9rieur d\u2019un liquide et sa relation avec la profondeur, les vases communicants et le principe de Pascal. Il se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "La pression est la force pressante exerc\xE9e perpendiculairement sur l\u2019unit\xE9 de surface ; son unit\xE9 est le pascal : un newton par m\xE8tre carr\xE9.",
+      /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+        "Elle se calcule par ",
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "P = F \xF7 S" }),
+        " : la m\xEAme force sur une surface plus petite donne une pression plus grande."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+        "Dans un liquide au repos, la pression augmente avec la profondeur et se calcule par ",
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "P = \u03C1 \xD7 g \xD7 h" }),
+        " ; elle ne d\xE9pend ni de la forme du r\xE9cipient ni de la quantit\xE9 de liquide."
+      ] }),
+      "La surface d\u2019un liquide au repos est horizontale, et dans des vases communicants elle se stabilise au m\xEAme niveau horizontal dans tous les vases, quelle que soit leur forme.",
+      /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(import_jsx_runtime101.Fragment, { children: "Selon le principe de Pascal, une pression appliqu\xE9e \xE0 un liquide enferm\xE9 se transmet int\xE9gralement \xE0 tous ses points : c\u2019est le fondement de la presse hydraulique." })
+    ],
+    terms: [
+      { name: "La pression", sym: "P", def: /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+        "La force pressante exerc\xE9e perpendiculairement sur l\u2019unit\xE9 de surface : ",
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "P = F \xF7 S" }),
+        "."
+      ] }) },
+      { name: "Le pascal", sym: "Pa", def: /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+        "Unit\xE9 de pression, avec ",
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "1 Pa = 1 N/m\xB2" }),
+        " ; on emploie aussi le kilopascal et le bar."
+      ] }) },
+      { name: "La force pressante", sym: "F", def: "Une force perpendiculaire \xE0 la surface, r\xE9partie sur son \xE9tendue." },
+      { name: "La surface press\xE9e", sym: "S", def: "L\u2019aire de la surface sur laquelle se r\xE9partit la force pressante, en m\xE8tres carr\xE9s." },
+      { name: "Pression du liquide", def: "Pression due au poids du liquide au-dessus du point ; elle augmente avec la profondeur." },
+      { name: "Les vases communicants", def: "Des r\xE9cipients de formes diff\xE9rentes reli\xE9s par un liquide, dont la surface se stabilise au m\xEAme niveau horizontal." },
+      { name: "Le principe de Pascal", def: "Une pression appliqu\xE9e \xE0 un liquide enferm\xE9 se transmet int\xE9gralement \xE0 tous les points du liquide." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(import_jsx_runtime101.Fragment, { children: "Diviser la surface par la force au lieu de diviser la force par la surface, croire que la pression dans un liquide d\xE9pend de la quantit\xE9 de liquide ou de la forme du r\xE9cipient, ou confondre pression relative et pression totale." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+        "La pression vaut ",
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "P = F \xF7 S" }),
+        " en pascals, et dans un liquide ",
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "P = \u03C1 \xD7 g \xD7 h" }),
+        " d\xE9pend de la profondeur et de la masse volumique, pas de la forme du r\xE9cipient. La pression totale est la pression atmosph\xE9rique plus la pression relative ",
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "\u03C1 \xD7 g \xD7 h" }),
+        "."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+        "La pression est la force pressante divis\xE9e par la surface : ",
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "P = F \xF7 S" }),
+        ", en pascals."
+      ] }),
+      "\xC0 force \xE9gale, plus la surface est grande, plus la pression est petite ; plus la surface est petite, plus la pression est grande.",
+      /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+        "Dans un liquide au repos, la pression relative \xE0 la profondeur ",
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "h" }),
+        " se calcule par ",
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "P = \u03C1 \xD7 g \xD7 h" }),
+        "."
+      ] }),
+      "La pression dans un liquide ne d\xE9pend ni de la forme du r\xE9cipient ni de la quantit\xE9 de liquide, mais de la profondeur et de la masse volumique du liquide.",
+      "La surface d\u2019un liquide au repos est horizontale, et dans des vases communicants elle se stabilise au m\xEAme niveau horizontal dans tous les vases.",
+      "Selon le principe de Pascal, une augmentation de pression en un point d\u2019un liquide enferm\xE9 se transmet int\xE9gralement \xE0 tous ses points : c\u2019est le fondement de la presse hydraulique.",
+      /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+        "La pression totale \xE0 la profondeur ",
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "h" }),
+        " est la pression atmosph\xE9rique plus ",
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "\u03C1 \xD7 g \xD7 h" }),
+        "."
+      ] })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+        "Un r\xE9servoir d\u2019eau a une profondeur de ",
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "3 m" }),
+        " et la masse volumique de l\u2019eau est ",
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "1000 kg/m\xB3" }),
+        ". Calculez la pression relative au fond du r\xE9servoir, puis la force pressante sur une plaque de surface ",
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "0,02 m\xB2" }),
+        " pos\xE9e au fond. (prendre ",
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "g = 9,8 N/kg" }),
+        ")"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+          "Les donn\xE9es : ",
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "h = 3 m" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "\u03C1 = 1000 kg/m\xB3" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "g = 9,8 N/kg" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "S = 0,02 m\xB2" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+          "Pression relative : ",
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "P = \u03C1 \xD7 g \xD7 h = 1000 \xD7 9,8 \xD7 3" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+          "Donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "P = 29400 Pa" }),
+          ", soit environ ",
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "29,4 kPa" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+          "Force pressante : de ",
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "P = F \xF7 S" }),
+          " on tire ",
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "F = P \xD7 S" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+          "Donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "F = 29400 \xD7 0,02 = 588 N" }),
+          ", une force importante sur une petite plaque."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+          "La pression totale au fond vaut la pression atmosph\xE9rique plus la pression relative, soit environ ",
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "130 kPa" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+          "Si la profondeur \xE9tait de ",
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "6 m" }),
+          ", la pression relative doublerait, car elle est proportionnelle \xE0 la profondeur."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+          "Une force pressante de ",
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "60 N" }),
+          " s\u2019exerce sur une surface de ",
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "0,03 m\xB2" }),
+          ". Quelle est la pression, en pascals ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(import_jsx_runtime101.Fragment, { children: "Divisez la force par la surface." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(import_jsx_runtime101.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "P = 60 \xF7 0,03 = 2000 Pa" }) }),
+        accept: p10.exercises[0].accept,
+        target: p10.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+          "De l\u2019eau \xE0 une profondeur de ",
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "2 m" }),
+          " ",
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "(\u03C1 = 1000 kg/m\xB3)" }),
+          ". Quelle est la pression relative \xE0 cette profondeur, en pascals ? (prendre ",
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "g = 9,8 N/kg" }),
+          ")"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+          "Utilisez ",
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "P = \u03C1 \xD7 g \xD7 h" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(import_jsx_runtime101.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "P = 1000 \xD7 9,8 \xD7 2 = 19600 Pa" }) }),
+        accept: p10.exercises[1].accept,
+        target: p10.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(import_jsx_runtime101.Fragment, { children: "Si la surface double et que la force pressante reste la m\xEAme, que devient la pression ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(import_jsx_runtime101.Fragment, { children: "La pression est inversement proportionnelle \xE0 la surface." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(import_jsx_runtime101.Fragment, { children: "La pression diminue de moiti\xE9, car la surface a doubl\xE9 et la force n\u2019a pas chang\xE9." }),
+        accept: [...p10.exercises[2].accept, "elle diminue de moitie", "divisee par deux", "diminue de moitie", "elle est divisee par deux"]
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(import_jsx_runtime101.Fragment, { children: "Dans des vases communicants contenant un liquide au repos, comment se situe la surface du liquide dans tous les vases ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(import_jsx_runtime101.Fragment, { children: "La surface libre d\u2019un liquide au repos est horizontale." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(import_jsx_runtime101.Fragment, { children: "Au m\xEAme niveau horizontal, quelle que soit la forme des vases." }),
+        accept: [...p10.exercises[3].accept, "meme niveau", "au meme niveau", "meme niveau horizontal", "horizontal"]
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+          "Une force pressante de ",
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "200 N" }),
+          " sur une surface de ",
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "0,5 m\xB2" }),
+          ". Quelle est la pression, en pascals ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(import_jsx_runtime101.Fragment, { children: "Divisez la force par la surface." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(import_jsx_runtime101.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "P = 200 \xF7 0,5 = 400 Pa" }) }),
+        accept: p10.exercises[4].accept,
+        target: p10.exercises[4].target
+      }
+    ],
+    examIncluded: p10.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(import_jsx_runtime101.Fragment, { children: "Le dixi\xE8me chapitre n\u2019est pas dans la liste de l\u2019examen de la classe de 9e selon la derni\xE8re liste officielle publi\xE9e." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(import_jsx_runtime101.Fragment, { children: "Les sections de ce chapitre ne sont pas encore \xE9tablies sur le document du Centre de recherche et de d\xE9veloppement p\xE9dagogiques, qui ne pr\xE9sente que les titres des chapitres : elles demandent une relecture par un professeur." })
+  };
+
+  // src/units/p10.en.tsx
+  var import_jsx_runtime102 = __toESM(require_jsx_runtime());
+  var p10en = {
+    title: "Pressure in liquids",
+    fact: "Physics \xB7 Chapter 10 \xB7 Pressure in liquids",
+    intro: "This chapter presents pressure and its unit, the pressure inside a liquid and how it grows with depth, communicating vessels and Pascal\u2019s principle. It ends with five exercises checked instantly.",
+    explain: [
+      "Pressure is the force pressing perpendicularly on unit area; its unit is the pascal: one newton per square metre.",
+      /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
+        "It is worked out as ",
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "P = F \xF7 S" }),
+        ": the same force on a smaller area gives a larger pressure."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
+        "Inside a liquid at rest, pressure increases with depth and is worked out as ",
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "P = \u03C1 \xD7 g \xD7 h" }),
+        "; it depends neither on the shape of the container nor on the amount of liquid."
+      ] }),
+      "The surface of a liquid at rest is horizontal, and in communicating vessels it settles at the same horizontal level in every vessel, whatever their shapes.",
+      /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(import_jsx_runtime102.Fragment, { children: "By Pascal\u2019s principle, a pressure applied to an enclosed liquid is transmitted undiminished to every point of it: that is the basis of the hydraulic press." })
+    ],
+    terms: [
+      { name: "Pressure", sym: "P", def: /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
+        "The force pressing perpendicularly on unit area: ",
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "P = F \xF7 S" }),
+        "."
+      ] }) },
+      { name: "The pascal", sym: "Pa", def: /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
+        "The unit of pressure, with ",
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "1 Pa = 1 N/m\xB2" }),
+        "; the kilopascal and the bar are also used."
+      ] }) },
+      { name: "The pressing force", sym: "F", def: "A force perpendicular to a surface, spread over its area." },
+      { name: "The pressed area", sym: "S", def: "The area of the surface over which the pressing force is spread, in square metres." },
+      { name: "Pressure of the liquid", def: "Pressure caused by the weight of liquid above the point; it grows with depth." },
+      { name: "Communicating vessels", def: "Containers of different shapes joined by a liquid, whose surface settles at the same horizontal level." },
+      { name: "Pascal\u2019s principle", def: "A pressure applied to an enclosed liquid is transmitted undiminished to every point of the liquid." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(import_jsx_runtime102.Fragment, { children: "Dividing the area by the force instead of the force by the area, thinking the pressure in a liquid depends on the amount of liquid or on the shape of the container, or confusing relative pressure with total pressure." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
+        "Pressure is ",
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "P = F \xF7 S" }),
+        " in pascals, and inside a liquid ",
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "P = \u03C1 \xD7 g \xD7 h" }),
+        " depends on depth and density, not on the shape of the container. Total pressure is atmospheric pressure plus the relative pressure ",
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "\u03C1 \xD7 g \xD7 h" }),
+        "."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
+        "Pressure is the pressing force divided by the area: ",
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "P = F \xF7 S" }),
+        ", in pascals."
+      ] }),
+      "For the same force, a larger area gives a smaller pressure, and a smaller area gives a larger pressure.",
+      /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
+        "In a liquid at rest, the relative pressure at depth ",
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "h" }),
+        " is ",
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "P = \u03C1 \xD7 g \xD7 h" }),
+        "."
+      ] }),
+      "The pressure in a liquid depends neither on the shape of the container nor on the amount of liquid, but on the depth and the density of the liquid.",
+      "The surface of a liquid at rest is horizontal, and in communicating vessels it settles at the same horizontal level in every vessel.",
+      "By Pascal\u2019s principle, an increase in pressure at one point of an enclosed liquid is transmitted undiminished to every point: that is the basis of the hydraulic press.",
+      /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
+        "The total pressure at depth ",
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "h" }),
+        " is atmospheric pressure plus ",
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "\u03C1 \xD7 g \xD7 h" }),
+        "."
+      ] })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
+        "A water tank is ",
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "3 m" }),
+        " deep and the density of water is ",
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "1000 kg/m\xB3" }),
+        ". Work out the relative pressure at the bottom of the tank, then the pressing force on a plate of area ",
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "0.02 m\xB2" }),
+        " lying at the bottom. (take ",
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "g = 9.8 N/kg" }),
+        ")"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
+          "The data: ",
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "h = 3 m" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "\u03C1 = 1000 kg/m\xB3" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "g = 9.8 N/kg" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "S = 0.02 m\xB2" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
+          "Relative pressure: ",
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "P = \u03C1 \xD7 g \xD7 h = 1000 \xD7 9.8 \xD7 3" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
+          "So ",
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "P = 29400 Pa" }),
+          ", about ",
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "29.4 kPa" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
+          "Pressing force: from ",
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "P = F \xF7 S" }),
+          " we get ",
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "F = P \xD7 S" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
+          "So ",
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "F = 29400 \xD7 0.02 = 588 N" }),
+          ", a large force on a small plate."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
+          "The total pressure at the bottom is atmospheric pressure plus the relative pressure, about ",
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "130 kPa" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
+          "At a depth of ",
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "6 m" }),
+          " the relative pressure would double, because it is proportional to depth."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
+          "A pressing force of ",
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "60 N" }),
+          " acts on an area of ",
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "0.03 m\xB2" }),
+          ". What is the pressure, in pascals?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(import_jsx_runtime102.Fragment, { children: "Divide the force by the area." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(import_jsx_runtime102.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "P = 60 \xF7 0.03 = 2000 Pa" }) }),
+        accept: p10.exercises[0].accept,
+        target: p10.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
+          "Water at a depth of ",
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "2 m" }),
+          " ",
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "(\u03C1 = 1000 kg/m\xB3)" }),
+          ". What is the relative pressure at that depth, in pascals? (take ",
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "g = 9.8 N/kg" }),
+          ")"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
+          "Use ",
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "P = \u03C1 \xD7 g \xD7 h" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(import_jsx_runtime102.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "P = 1000 \xD7 9.8 \xD7 2 = 19600 Pa" }) }),
+        accept: p10.exercises[1].accept,
+        target: p10.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(import_jsx_runtime102.Fragment, { children: "If the area doubles and the pressing force stays the same, what happens to the pressure?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(import_jsx_runtime102.Fragment, { children: "Pressure is inversely proportional to area." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(import_jsx_runtime102.Fragment, { children: "The pressure halves, because the area doubled and the force did not change." }),
+        accept: [...p10.exercises[2].accept, "it halves", "halves", "it is halved", "half"]
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(import_jsx_runtime102.Fragment, { children: "In communicating vessels holding a liquid at rest, how does the liquid surface sit in all the vessels?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(import_jsx_runtime102.Fragment, { children: "The free surface of a liquid at rest is horizontal." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(import_jsx_runtime102.Fragment, { children: "At the same horizontal level, whatever the shapes of the vessels." }),
+        accept: [...p10.exercises[3].accept, "same level", "at the same level", "same horizontal level", "horizontal"]
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
+          "A pressing force of ",
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "200 N" }),
+          " on an area of ",
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "0.5 m\xB2" }),
+          ". What is the pressure, in pascals?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(import_jsx_runtime102.Fragment, { children: "Divide the force by the area." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(import_jsx_runtime102.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "P = 200 \xF7 0.5 = 400 Pa" }) }),
+        accept: p10.exercises[4].accept,
+        target: p10.exercises[4].target
+      }
+    ],
+    examIncluded: p10.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(import_jsx_runtime102.Fragment, { children: "The tenth chapter is not on the grade 9 examination list according to the last published official list." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(import_jsx_runtime102.Fragment, { children: "The sections of this chapter are not yet set out in the document of the Educational Research and Development Centre, which lists chapter titles only, so they need a teacher\u2019s review." })
+  };
+
+  // src/units/c1.fr.tsx
+  var import_jsx_runtime103 = __toESM(require_jsx_runtime());
+  var c1fr = {
+    title: "La structure de l\u2019atome",
+    fact: "Chimie \xB7 Unit\xE9 1 \xB7 Structure de l\u2019atome",
+    intro: "Cette unit\xE9 pr\xE9sente les constituants de l\u2019atome, le num\xE9ro atomique et le nombre de masse, les isotopes et l\u2019ion. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "L\u2019atome est la plus petite partie d\u2019un \xE9l\xE9ment qui en conserve les propri\xE9t\xE9s ; il est form\xE9 d\u2019un noyau central autour duquel tournent les \xE9lectrons.",
+      /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(import_jsx_runtime103.Fragment, { children: "Le noyau contient les protons positifs et les neutrons neutres, et il porte presque toute la masse de l\u2019atome ; les \xE9lectrons ont une charge n\xE9gative et une masse tr\xE8s petite." }),
+      /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+        "Le num\xE9ro atomique ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "Z" }),
+        " est le nombre de protons et il d\xE9finit l\u2019\xE9l\xE9ment ; le nombre de masse ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "A" }),
+        " est le nombre de protons et de neutrons r\xE9unis."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+        "L\u2019atome est \xE9lectriquement neutre : son nombre d\u2019\xE9lectrons vaut ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "Z" }),
+        ", et son nombre de neutrons vaut ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "A \u2212 Z" }),
+        "."
+      ] }),
+      "Les isotopes sont des atomes du m\xEAme \xE9l\xE9ment qui diff\xE8rent par leur nombre de neutrons, et un ion est un atome qui a perdu ou gagn\xE9 des \xE9lectrons et devient ainsi positif ou n\xE9gatif."
+    ],
+    terms: [
+      { name: "L\u2019atome", def: "La plus petite partie d\u2019un \xE9l\xE9ment qui en conserve les propri\xE9t\xE9s ; il est form\xE9 d\u2019un noyau et d\u2019\xE9lectrons." },
+      { name: "Le noyau", def: "Le centre de l\u2019atome ; il contient les protons et les neutrons et porte presque toute sa masse." },
+      { name: "Le proton", def: "Particule du noyau de charge positive, de masse voisine d\u2019une unit\xE9 de masse atomique." },
+      { name: "Le neutron", def: "Particule du noyau sans charge, de masse proche de celle du proton." },
+      { name: "L\u2019\xE9lectron", def: "Particule de charge n\xE9gative qui tourne autour du noyau ; sa masse est tr\xE8s petite." },
+      { name: "Le num\xE9ro atomique", sym: "Z", def: "Le nombre de protons du noyau ; c\u2019est lui qui d\xE9finit l\u2019\xE9l\xE9ment." },
+      { name: "Le nombre de masse", sym: "A", def: "Le nombre de protons et de neutrons r\xE9unis dans le noyau." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+        "Confondre num\xE9ro atomique et nombre de masse et calculer les \xE9lectrons \xE0 partir de ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "A" }),
+        ", prendre les neutrons pour ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "Z" }),
+        ", ou croire qu\u2019un ion change de nombre de protons."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+        "Le num\xE9ro atomique ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "Z" }),
+        " est le nombre de protons, et aussi le nombre d\u2019\xE9lectrons dans l\u2019atome neutre ; le nombre de masse ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "A" }),
+        " compte les protons et les neutrons, donc les neutrons valent ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "A \u2212 Z" }),
+        ". Un ion ne change que par ses \xE9lectrons."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+        "L\u2019atome est \xE9lectriquement neutre : son nombre d\u2019\xE9lectrons \xE9gale son nombre de protons, c\u2019est-\xE0-dire ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "Z" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+        "Le num\xE9ro atomique ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "Z" }),
+        " est le nombre de protons, et c\u2019est lui qui fixe la nature de l\u2019\xE9l\xE9ment."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+        "Le nombre de masse ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "A" }),
+        " \xE9gale le nombre de protons plus le nombre de neutrons."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+        "Le nombre de neutrons vaut ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "A \u2212 Z" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+        "Les isotopes sont des atomes du m\xEAme \xE9l\xE9ment : ils ont le m\xEAme ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "Z" }),
+        " et diff\xE8rent par le nombre de neutrons, donc par ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "A" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(import_jsx_runtime103.Fragment, { children: "Un ion se forme par perte ou gain d\u2019\xE9lectrons, et le nombre de protons ne change pas : l\u2019ion est positif si l\u2019atome perd des \xE9lectrons, n\xE9gatif s\u2019il en gagne." })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+        "Un atome de sodium a pour num\xE9ro atomique ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "Z = 11" }),
+        " et pour nombre de masse ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "A = 23" }),
+        ". Combien a-t-il de protons, de neutrons et d\u2019\xE9lectrons ? Combien d\u2019\xE9lectrons a l\u2019ion ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "Na\u207A" }),
+        " ? Puis un atome de chlore ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "Z = 17" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "A = 35" }),
+        " : combien de neutrons, et combien d\u2019\xE9lectrons dans ",
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "Cl\u207B" }),
+        " ?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+          "Le nombre de protons \xE9gale le num\xE9ro atomique : ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "11" }),
+          " protons."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+          "Nombre de neutrons : ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "A \u2212 Z = 23 \u2212 11 = 12" }),
+          " neutrons."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+          "L\u2019atome est neutre, donc son nombre d\u2019\xE9lectrons \xE9gale celui des protons : ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "11" }),
+          " \xE9lectrons."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+          "L\u2019ion ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "Na\u207A" }),
+          " provient de la perte d\u2019un \xE9lectron : il a ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "10" }),
+          " \xE9lectrons."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+          "Pour l\u2019atome de chlore : ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "35 \u2212 17 = 18" }),
+          " neutrons."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+          "Et ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "Cl\u207B" }),
+          " provient du gain d\u2019un \xE9lectron : il a ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "17 + 1 = 18" }),
+          " \xE9lectrons."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+          "V\xE9rification : ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "11 + 12 = 23" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "17 + 18 = 35" }),
+          ", le nombre de masse dans les deux cas."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+          "Un atome a pour num\xE9ro atomique ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "Z = 11" }),
+          " et pour nombre de masse ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "A = 23" }),
+          ". Combien a-t-il de neutrons ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(import_jsx_runtime103.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "A \u2212 Z" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "23 \u2212 11 = 12" }),
+          " neutrons."
+        ] }),
+        accept: c1.exercises[0].accept,
+        target: c1.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+          "Un atome a pour num\xE9ro atomique ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "Z = 17" }),
+          ". Combien a-t-il d\u2019\xE9lectrons ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(import_jsx_runtime103.Fragment, { children: "L\u2019atome est \xE9lectriquement neutre." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+          "Le nombre d\u2019\xE9lectrons \xE9gale celui des protons, soit ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "17" }),
+          " \xE9lectrons."
+        ] }),
+        accept: c1.exercises[1].accept,
+        target: c1.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+          "Un atome a pour num\xE9ro atomique ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "Z = 6" }),
+          " et pour nombre de masse ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "A = 14" }),
+          ". Combien a-t-il de neutrons ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(import_jsx_runtime103.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "A \u2212 Z" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "14 \u2212 6 = 8" }),
+          " neutrons."
+        ] }),
+        accept: c1.exercises[2].accept,
+        target: c1.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+          "Un ion provient d\u2019un atome de num\xE9ro atomique ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "Z = 11" }),
+          " qui a perdu un \xE9lectron. Combien d\u2019\xE9lectrons a cet ion ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(import_jsx_runtime103.Fragment, { children: "La perte enl\xE8ve des \xE9lectrons et ne change pas les protons." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+          "L\u2019atome a ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "11" }),
+          " \xE9lectrons ; en perdant un, l\u2019ion en a ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "10" }),
+          "."
+        ] }),
+        accept: c1.exercises[3].accept,
+        target: c1.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+          "Deux atomes du m\xEAme \xE9l\xE9ment ont pour nombres de masse ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "12" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "14" }),
+          ", avec le m\xEAme num\xE9ro atomique ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "6" }),
+          ". Sont-ils des isotopes ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+          "Les isotopes ont le m\xEAme ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "Z" }),
+          " et diff\xE8rent par ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "A" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+          "Oui, ce sont des isotopes : m\xEAme num\xE9ro atomique ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "6" }),
+          ", et des nombres de neutrons diff\xE9rents, ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "6" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "8" }),
+          "."
+        ] }),
+        accept: [...c1.exercises[4].accept, "oui", "ce sont des isotopes", "des isotopes"]
+      }
+    ],
+    examIncluded: c1.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(import_jsx_runtime103.Fragment, { children: "La premi\xE8re unit\xE9 figure dans la liste de l\u2019examen de la classe de 9e selon la derni\xE8re liste officielle publi\xE9e." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(import_jsx_runtime103.Fragment, { children: "Les sections de cette unit\xE9 sont tir\xE9es du document de chimie, \xE0 l\u2019exclusion des parties suspendues qu\u2019il indique." })
+  };
+
+  // src/units/c1.en.tsx
+  var import_jsx_runtime104 = __toESM(require_jsx_runtime());
+  var c1en = {
+    title: "The structure of the atom",
+    fact: "Chemistry \xB7 Unit 1 \xB7 Structure of the atom",
+    intro: "This unit presents the parts of the atom, the atomic number and the mass number, isotopes and the ion. It ends with five exercises checked instantly.",
+    explain: [
+      "The atom is the smallest part of an element that keeps its properties; it is made of a central nucleus with electrons moving around it.",
+      /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(import_jsx_runtime104.Fragment, { children: "The nucleus holds the positive protons and the neutral neutrons and carries almost all the mass of the atom; electrons carry a negative charge and a very small mass." }),
+      /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+        "The atomic number ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "Z" }),
+        " is the number of protons and it defines the element; the mass number ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "A" }),
+        " counts the protons and neutrons together."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+        "The atom is electrically neutral: its number of electrons equals ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "Z" }),
+        ", and its number of neutrons is ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "A \u2212 Z" }),
+        "."
+      ] }),
+      "Isotopes are atoms of the same element that differ in their number of neutrons, and an ion is an atom that has lost or gained electrons and so becomes positive or negative."
+    ],
+    terms: [
+      { name: "The atom", def: "The smallest part of an element that keeps its properties; it consists of a nucleus and electrons." },
+      { name: "The nucleus", def: "The centre of the atom; it holds the protons and neutrons and almost all of its mass." },
+      { name: "The proton", def: "A particle of the nucleus with a positive charge and a mass close to one atomic mass unit." },
+      { name: "The neutron", def: "A particle of the nucleus with no charge and a mass close to that of the proton." },
+      { name: "The electron", def: "A particle with a negative charge moving around the nucleus; its mass is very small." },
+      { name: "The atomic number", sym: "Z", def: "The number of protons in the nucleus; it is what defines the element." },
+      { name: "The mass number", sym: "A", def: "The number of protons and neutrons together in the nucleus." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+        "Confusing the atomic number with the mass number and working out electrons from ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "A" }),
+        ", taking the neutrons to be ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "Z" }),
+        ", or thinking an ion changes its number of protons."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+        "The atomic number ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "Z" }),
+        " is the number of protons, and also the number of electrons in the neutral atom; the mass number ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "A" }),
+        " counts protons and neutrons, so the neutrons are ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "A \u2212 Z" }),
+        ". An ion differs only in its electrons."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+        "The atom is electrically neutral: its number of electrons equals its number of protons, that is ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "Z" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+        "The atomic number ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "Z" }),
+        " is the number of protons, and it fixes the identity of the element."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+        "The mass number ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "A" }),
+        " equals the number of protons plus the number of neutrons."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+        "The number of neutrons is ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "A \u2212 Z" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+        "Isotopes are atoms of the same element: they share ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "Z" }),
+        " and differ in their number of neutrons, and so in ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "A" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(import_jsx_runtime104.Fragment, { children: "An ion forms by losing or gaining electrons, and the number of protons does not change: the ion is positive if the atom loses electrons and negative if it gains them." })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+        "A sodium atom has atomic number ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "Z = 11" }),
+        " and mass number ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "A = 23" }),
+        ". How many protons, neutrons and electrons does it have? How many electrons does the ion ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "Na\u207A" }),
+        " have? Then a chlorine atom ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "Z = 17" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "A = 35" }),
+        ": how many neutrons, and how many electrons in ",
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "Cl\u207B" }),
+        "?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+          "The number of protons equals the atomic number: ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "11" }),
+          " protons."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+          "Number of neutrons: ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "A \u2212 Z = 23 \u2212 11 = 12" }),
+          " neutrons."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+          "The atom is neutral, so its number of electrons equals the number of protons: ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "11" }),
+          " electrons."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+          "The ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "Na\u207A" }),
+          " ion comes from losing one electron, so it has ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "10" }),
+          " electrons."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+          "For the chlorine atom: ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "35 \u2212 17 = 18" }),
+          " neutrons."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+          "And ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "Cl\u207B" }),
+          " comes from gaining one electron: it has ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "17 + 1 = 18" }),
+          " electrons."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+          "Check: ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "11 + 12 = 23" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "17 + 18 = 35" }),
+          ", the mass number in both cases."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+          "An atom has atomic number ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "Z = 11" }),
+          " and mass number ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "A = 23" }),
+          ". How many neutrons does it have?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(import_jsx_runtime104.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "A \u2212 Z" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "23 \u2212 11 = 12" }),
+          " neutrons."
+        ] }),
+        accept: c1.exercises[0].accept,
+        target: c1.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+          "An atom has atomic number ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "Z = 17" }),
+          ". How many electrons does it have?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(import_jsx_runtime104.Fragment, { children: "The atom is electrically neutral." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+          "The number of electrons equals the number of protons, so ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "17" }),
+          " electrons."
+        ] }),
+        accept: c1.exercises[1].accept,
+        target: c1.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+          "An atom has atomic number ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "Z = 6" }),
+          " and mass number ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "A = 14" }),
+          ". How many neutrons does it have?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(import_jsx_runtime104.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "A \u2212 Z" }) }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "14 \u2212 6 = 8" }),
+          " neutrons."
+        ] }),
+        accept: c1.exercises[2].accept,
+        target: c1.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+          "An ion comes from an atom of atomic number ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "Z = 11" }),
+          " that has lost one electron. How many electrons does the ion have?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(import_jsx_runtime104.Fragment, { children: "Losing removes electrons and leaves the protons unchanged." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+          "The atom has ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "11" }),
+          " electrons; losing one leaves the ion with ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "10" }),
+          "."
+        ] }),
+        accept: c1.exercises[3].accept,
+        target: c1.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+          "Two atoms of the same element have mass numbers ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "12" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "14" }),
+          ", with the same atomic number ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "6" }),
+          ". Are they isotopes?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+          "Isotopes share ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "Z" }),
+          " and differ in ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "A" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(import_jsx_runtime104.Fragment, { children: [
+          "Yes, they are isotopes: the same atomic number ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "6" }),
+          ", and different numbers of neutrons, ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "6" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(F2, { children: "8" }),
+          "."
+        ] }),
+        accept: [...c1.exercises[4].accept, "yes", "they are isotopes", "isotopes"]
+      }
+    ],
+    examIncluded: c1.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(import_jsx_runtime104.Fragment, { children: "The first unit is on the grade 9 examination list according to the last published official list." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(import_jsx_runtime104.Fragment, { children: "The sections of this unit come from the chemistry document, with the suspended parts it names left out." })
+  };
+
+  // src/units/c2.fr.tsx
+  var import_jsx_runtime105 = __toESM(require_jsx_runtime());
+  var c2fr = {
+    title: "R\xE9partition des \xE9lectrons et tableau p\xE9riodique",
+    fact: "Chimie \xB7 Unit\xE9 2 \xB7 R\xE9partition des \xE9lectrons et tableau p\xE9riodique",
+    intro: "Cette unit\xE9 pr\xE9sente la r\xE9partition des \xE9lectrons en couches, les \xE9lectrons externes, et le lien entre cette r\xE9partition et la place dans le tableau p\xE9riodique. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "Les \xE9lectrons se r\xE9partissent autour du noyau en couches : la couche K en contient deux, la couche L huit, et la couche M huit \xE9galement \xE0 ce niveau.",
+      /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(import_jsx_runtime105.Fragment, { children: "On remplit d\u2019abord la couche la plus proche du noyau, puis la suivante, et on n\u2019ouvre pas de nouvelle couche avant d\u2019avoir rempli la pr\xE9c\xE9dente." }),
+      /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(import_jsx_runtime105.Fragment, { children: "La couche externe est la derni\xE8re couche occup\xE9e, et ses \xE9lectrons sont ceux qui d\xE9terminent le comportement chimique de l\u2019atome." }),
+      /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(import_jsx_runtime105.Fragment, { children: "Dans le tableau p\xE9riodique, le nombre de couches occup\xE9es fixe la p\xE9riode, et le nombre d\u2019\xE9lectrons externes fixe la colonne." }),
+      "Les \xE9l\xE9ments d\u2019une m\xEAme colonne se ressemblent parce qu\u2019ils ont le m\xEAme nombre d\u2019\xE9lectrons externes ; un gaz noble a sa couche externe remplie et reste donc inactif."
+    ],
+    terms: [
+      { name: "La couche \xE9lectronique", def: "Un niveau occup\xE9 par les \xE9lectrons autour du noyau, appel\xE9 K, L puis M." },
+      { name: "La couche externe", def: "La derni\xE8re couche occup\xE9e de l\u2019atome ; c\u2019est elle qui d\xE9termine le comportement chimique." },
+      { name: "Les \xE9lectrons externes", def: "Les \xE9lectrons de la couche externe, appel\xE9s aussi \xE9lectrons de valence." },
+      { name: "La p\xE9riode", def: "Une ligne horizontale du tableau p\xE9riodique, qui r\xE9unit les \xE9l\xE9ments ayant le m\xEAme nombre de couches occup\xE9es." },
+      { name: "La colonne", def: "Une famille verticale du tableau p\xE9riodique, qui r\xE9unit les \xE9l\xE9ments ayant le m\xEAme nombre d\u2019\xE9lectrons externes." },
+      { name: "Le gaz noble", def: "Un \xE9l\xE9ment dont la couche externe est remplie et qui ne r\xE9agit donc pas facilement." },
+      { name: "Le tableau p\xE9riodique moderne", def: "Un tableau qui range les \xE9l\xE9ments par num\xE9ro atomique croissant et par r\xE9partition des \xE9lectrons." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(import_jsx_runtime105.Fragment, { children: "Remplir la couche externe avant les couches internes, prendre le nombre total d\u2019\xE9lectrons pour le num\xE9ro de colonne, ou confondre p\xE9riode et colonne en lisant le nombre de couches comme une colonne." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+        "On remplit les couches de l\u2019int\xE9rieur vers l\u2019ext\xE9rieur, ",
+        /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "K" }),
+        " puis ",
+        /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "L" }),
+        " puis ",
+        /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "M" }),
+        " ; le num\xE9ro de p\xE9riode est le nombre de couches occup\xE9es, et la colonne se d\xE9duit du nombre d\u2019\xE9lectrons externes comme dans le tableau : un \xE9lectron pour la premi\xE8re colonne, sept pour la dix-septi\xE8me."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+        "Les \xE9lectrons se r\xE9partissent en couches : la couche ",
+        /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "K" }),
+        " en contient deux, la couche ",
+        /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "L" }),
+        " huit, et la couche ",
+        /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "M" }),
+        " huit."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+        "On remplit d\u2019abord ",
+        /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "K" }),
+        ", puis ",
+        /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "L" }),
+        ", puis ",
+        /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "M" }),
+        ", et on n\u2019ouvre pas de nouvelle couche avant d\u2019avoir rempli la pr\xE9c\xE9dente."
+      ] }),
+      "Le nombre d\u2019\xE9lectrons de la couche externe fixe la colonne dans le tableau p\xE9riodique.",
+      "Le nombre de couches occup\xE9es fixe la p\xE9riode dans le tableau p\xE9riodique.",
+      "Les \xE9l\xE9ments d\u2019une m\xEAme colonne ont le m\xEAme nombre d\u2019\xE9lectrons externes, et c\u2019est pourquoi leurs propri\xE9t\xE9s chimiques se ressemblent.",
+      /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+        "Un gaz noble a sa couche externe remplie : il est chimiquement inactif, comme le n\xE9on de r\xE9partition ",
+        /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "K2 L8" }),
+        "."
+      ] })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+        "\xC9crivez la r\xE9partition des \xE9lectrons du sodium ",
+        /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "(Z = 11)" }),
+        ", du chlore ",
+        /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "(Z = 17)" }),
+        " et du magn\xE9sium ",
+        /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "(Z = 12)" }),
+        ", puis indiquez la p\xE9riode et la colonne de chacun."
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+          "Sodium ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "Z = 11" }),
+          " : on remplit ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "K" }),
+          " avec deux \xE9lectrons, puis ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "L" }),
+          " avec huit, et il reste un \xE9lectron en ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "M" }),
+          " : r\xE9partition ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "K2 L8 M1" }),
+          "."
+        ] }),
+        "Trois couches occup\xE9es, donc le sodium est dans la troisi\xE8me p\xE9riode ; un seul \xE9lectron externe, donc dans la premi\xE8re colonne.",
+        /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+          "Chlore ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "Z = 17" }),
+          " : ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "K2 L8 M7" }),
+          ", donc trois couches occup\xE9es, troisi\xE8me p\xE9riode, et sept \xE9lectrons externes, donc dix-septi\xE8me colonne."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+          "Magn\xE9sium ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "Z = 12" }),
+          " : ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "K2 L8 M2" }),
+          ", donc troisi\xE8me p\xE9riode et deuxi\xE8me colonne."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+          "V\xE9rification des sommes : ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "2 + 8 + 1 = 11" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "2 + 8 + 7 = 17" }),
+          " et ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "2 + 8 + 2 = 12" }),
+          ", le num\xE9ro atomique dans chaque cas."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+          "Le n\xE9on ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "Z = 10" }),
+          " a pour r\xE9partition ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "K2 L8" }),
+          " : sa couche externe est remplie, c\u2019est un gaz noble inactif."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+          "Un atome a pour num\xE9ro atomique ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "Z = 11" }),
+          ". Combien d\u2019\xE9lectrons compte sa couche externe ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+          "R\xE9partissez ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "2" }),
+          " en ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "K" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "8" }),
+          " en ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "L" }),
+          ", et le reste en ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "M" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+          "R\xE9partition ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "K2 L8 M1" }),
+          " : un \xE9lectron dans la couche externe."
+        ] }),
+        accept: c2.exercises[0].accept,
+        target: c2.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+          "Un atome a pour num\xE9ro atomique ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "Z = 17" }),
+          ". Combien de couches occup\xE9es a-t-il ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+          "R\xE9partissez les ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "17" }),
+          " \xE9lectrons sur les couches."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+          "R\xE9partition ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "K2 L8 M7" }),
+          " : trois couches occup\xE9es."
+        ] }),
+        accept: c2.exercises[1].accept,
+        target: c2.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+          "Un atome a pour num\xE9ro atomique ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "Z = 12" }),
+          ". Combien a-t-il d\u2019\xE9lectrons externes ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+          "R\xE9partition ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "K2 L8" }),
+          ", puis le reste en ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "M" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "12" }),
+          " \xE9lectrons : ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "K2 L8 M2" }),
+          ", donc deux \xE9lectrons dans la couche externe."
+        ] }),
+        accept: c2.exercises[2].accept,
+        target: c2.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+          "Un \xE9l\xE9ment a pour r\xE9partition \xE9lectronique ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "K2 L8" }),
+          ". Dans quelle p\xE9riode se trouve-t-il ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(import_jsx_runtime105.Fragment, { children: "Le nombre de couches occup\xE9es est le num\xE9ro de p\xE9riode." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(import_jsx_runtime105.Fragment, { children: "Deux couches occup\xE9es : l\u2019\xE9l\xE9ment est dans la deuxi\xE8me p\xE9riode, c\u2019est le n\xE9on." }),
+        accept: [...c2.exercises[3].accept, "deuxieme", "deuxieme periode", "2e", "deuxieme periode"]
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+          "Lequel des deux \xE9l\xE9ments est chimiquement inactif : celui de num\xE9ro atomique ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "10" }),
+          " ou celui de num\xE9ro atomique ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "11" }),
+          " ? \xC9crivez seulement le num\xE9ro atomique."
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(import_jsx_runtime105.Fragment, { children: "L\u2019\xE9l\xE9ment inactif a sa couche externe remplie." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+          "L\u2019\xE9l\xE9ment ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "10" }),
+          " a pour r\xE9partition ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "K2 L8" }),
+          " : sa couche est remplie, il est inactif. L\u2019\xE9l\xE9ment ",
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "11" }),
+          " n\u2019a qu\u2019un \xE9lectron externe."
+        ] }),
+        accept: c2.exercises[4].accept,
+        target: c2.exercises[4].target
+      }
+    ],
+    examIncluded: c2.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(import_jsx_runtime105.Fragment, { children: "La deuxi\xE8me unit\xE9 figure dans la liste de l\u2019examen de la classe de 9e selon la derni\xE8re liste officielle publi\xE9e." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(import_jsx_runtime105.Fragment, { children: "Les sections de cette unit\xE9 sont tir\xE9es du document de chimie, \xE0 l\u2019exclusion des parties suspendues qu\u2019il indique." })
+  };
+
+  // src/units/c2.en.tsx
+  var import_jsx_runtime106 = __toESM(require_jsx_runtime());
+  var c2en = {
+    title: "Electron arrangement and the periodic table",
+    fact: "Chemistry \xB7 Unit 2 \xB7 Electron arrangement and the periodic table",
+    intro: "This unit presents how electrons fill the shells, the outer electrons, and how the arrangement relates to a place in the periodic table. It ends with five exercises checked instantly.",
+    explain: [
+      "Electrons are arranged around the nucleus in shells: shell K holds two, shell L holds eight, and shell M holds eight at this stage.",
+      /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(import_jsx_runtime106.Fragment, { children: "We fill the shell nearest the nucleus first, then the next one, and we do not open a new shell before the previous one is full." }),
+      /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(import_jsx_runtime106.Fragment, { children: "The outer shell is the last occupied shell, and its electrons are the ones that decide the chemical behaviour of the atom." }),
+      /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(import_jsx_runtime106.Fragment, { children: "In the periodic table, the number of occupied shells fixes the period, and the number of outer electrons fixes the column." }),
+      "Elements in the same column behave alike because they have the same number of outer electrons; a noble gas has a full outer shell and is therefore unreactive."
+    ],
+    terms: [
+      { name: "The electron shell", def: "A level occupied by electrons around the nucleus, called K, L and then M." },
+      { name: "The outer shell", def: "The last occupied shell of the atom; it determines the chemical behaviour." },
+      { name: "Outer electrons", def: "The electrons of the outer shell, also called valence electrons." },
+      { name: "The period", def: "A horizontal row of the periodic table, gathering the elements with the same number of occupied shells." },
+      { name: "The column", def: "A vertical family of the periodic table, gathering the elements with the same number of outer electrons." },
+      { name: "The noble gas", def: "An element whose outer shell is full and which therefore does not react easily." },
+      { name: "The modern periodic table", def: "A table that orders the elements by increasing atomic number and by electron arrangement." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(import_jsx_runtime106.Fragment, { children: "Filling the outer shell before the inner ones, taking the total number of electrons for the column number, or confusing period and column by reading the number of shells as a column." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+        "Shells are filled from the inside out, ",
+        /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "K" }),
+        " then ",
+        /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "L" }),
+        " then ",
+        /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "M" }),
+        "; the period number is the number of occupied shells, and the column is read from the number of outer electrons as in the table: one electron for the first column, seven for the seventeenth."
+      ] })
+    },
+    rules: [
+      /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+        "Electrons fill shells: shell ",
+        /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "K" }),
+        " holds two, shell ",
+        /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "L" }),
+        " eight, and shell ",
+        /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "M" }),
+        " eight."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+        "Fill ",
+        /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "K" }),
+        " first, then ",
+        /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "L" }),
+        ", then ",
+        /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "M" }),
+        ", and do not open a new shell before the previous one is full."
+      ] }),
+      "The number of electrons in the outer shell fixes the column in the periodic table.",
+      "The number of occupied shells fixes the period in the periodic table.",
+      "Elements in the same column have the same number of outer electrons, which is why their chemical properties are alike.",
+      /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+        "A noble gas has a full outer shell and is chemically unreactive, like neon with the arrangement ",
+        /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "K2 L8" }),
+        "."
+      ] })
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+        "Write the electron arrangement of sodium ",
+        /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "(Z = 11)" }),
+        ", chlorine ",
+        /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "(Z = 17)" }),
+        " and magnesium ",
+        /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "(Z = 12)" }),
+        ", then give the period and the column of each."
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+          "Sodium ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "Z = 11" }),
+          ": fill ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "K" }),
+          " with two electrons, then ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "L" }),
+          " with eight, leaving one electron in ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "M" }),
+          ": arrangement ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "K2 L8 M1" }),
+          "."
+        ] }),
+        "Three occupied shells, so sodium sits in the third period; one outer electron, so in the first column.",
+        /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+          "Chlorine ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "Z = 17" }),
+          ": ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "K2 L8 M7" }),
+          ", so three occupied shells, third period, and seven outer electrons, so the seventeenth column."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+          "Magnesium ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "Z = 12" }),
+          ": ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "K2 L8 M2" }),
+          ", so the third period and the second column."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+          "Check the sums: ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "2 + 8 + 1 = 11" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "2 + 8 + 7 = 17" }),
+          " and ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "2 + 8 + 2 = 12" }),
+          ", the atomic number in each case."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+          "Neon ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "Z = 10" }),
+          " has the arrangement ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "K2 L8" }),
+          ": its outer shell is full, so it is an unreactive noble gas."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+          "An atom has atomic number ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "Z = 11" }),
+          ". How many electrons are in its outer shell?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+          "Put ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "2" }),
+          " in ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "K" }),
+          ", ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "8" }),
+          " in ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "L" }),
+          ", and the rest in ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "M" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+          "Arrangement ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "K2 L8 M1" }),
+          ": one electron in the outer shell."
+        ] }),
+        accept: c2.exercises[0].accept,
+        target: c2.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+          "An atom has atomic number ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "Z = 17" }),
+          ". How many occupied shells does it have?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+          "Spread the ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "17" }),
+          " electrons over the shells."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+          "Arrangement ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "K2 L8 M7" }),
+          ": three occupied shells."
+        ] }),
+        accept: c2.exercises[1].accept,
+        target: c2.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+          "An atom has atomic number ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "Z = 12" }),
+          ". How many outer electrons does it have?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+          "Arrangement ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "K2 L8" }),
+          ", then the rest in ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "M" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "12" }),
+          " electrons: ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "K2 L8 M2" }),
+          ", so two electrons in the outer shell."
+        ] }),
+        accept: c2.exercises[2].accept,
+        target: c2.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+          "An element has the electron arrangement ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "K2 L8" }),
+          ". Which period is it in?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(import_jsx_runtime106.Fragment, { children: "The number of occupied shells is the period number." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(import_jsx_runtime106.Fragment, { children: "Two occupied shells, so the element is in the second period; it is neon." }),
+        accept: [...c2.exercises[3].accept, "second", "second period", "2nd"]
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+          "Which of the two elements is chemically unreactive: the one with atomic number ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "10" }),
+          " or the one with atomic number ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "11" }),
+          "? Write only the atomic number."
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(import_jsx_runtime106.Fragment, { children: "The unreactive element has a full outer shell." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+          "Element ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "10" }),
+          " has the arrangement ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "K2 L8" }),
+          ": its shell is full, so it is unreactive. Element ",
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "11" }),
+          " has a single outer electron."
+        ] }),
+        accept: c2.exercises[4].accept,
+        target: c2.exercises[4].target
+      }
+    ],
+    examIncluded: c2.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(import_jsx_runtime106.Fragment, { children: "The second unit is on the grade 9 examination list according to the last published official list." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(import_jsx_runtime106.Fragment, { children: "The sections of this unit come from the chemistry document, with the suspended parts it names left out." })
+  };
+
+  // src/units/c3.fr.tsx
+  var import_jsx_runtime107 = __toESM(require_jsx_runtime());
+  var c3fr = {
+    title: "La liaison chimique",
+    fact: "Chimie \xB7 Unit\xE9 3 \xB7 Liaison chimique",
+    intro: "Cette unit\xE9 pr\xE9sente la liaison ionique et la liaison covalente, et la fa\xE7on dont se forment les ions et les formules chimiques. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "Les atomes se lient pour compl\xE9ter leur couche externe et devenir plus stables ; la liaison chimique est la force qui les attire l\u2019un vers l\u2019autre.",
+      /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
+        "Dans la liaison ionique, des \xE9lectrons passent d\u2019un m\xE9tal \xE0 un non-m\xE9tal, formant un ion positif et un ion n\xE9gatif qui s\u2019attirent \xE9lectriquement, comme dans ",
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "NaCl" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
+        "Dans la liaison covalente, deux atomes non m\xE9talliques mettent des \xE9lectrons en commun au lieu de se les \xE9changer, comme dans ",
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "H2O" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "CO2" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
+        "La formule chimique s\u2019\xE9crit de fa\xE7on que la somme des charges soit nulle, d\u2019o\xF9 la formule ",
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "MgCl2" }),
+        "."
+      ] }),
+      "Les compos\xE9s ioniques conduisent le courant en solution ou \xE0 l\u2019\xE9tat fondu, car leurs ions y sont libres de se d\xE9placer ; les compos\xE9s covalents, eux, ne le conduisent g\xE9n\xE9ralement pas."
+    ],
+    terms: [
+      { name: "La liaison chimique", def: "Une force qui attire deux atomes ou deux ions et forme un ensemble stable." },
+      { name: "La liaison ionique", def: "Une attraction \xE9lectrique entre un ion positif et un ion n\xE9gatif apr\xE8s un transfert d\u2019\xE9lectrons." },
+      { name: "L\u2019ion positif", def: "Un atome qui a perdu des \xE9lectrons et porte donc une charge positive." },
+      { name: "L\u2019ion n\xE9gatif", def: "Un atome qui a gagn\xE9 des \xE9lectrons et porte donc une charge n\xE9gative." },
+      { name: "La liaison covalente", def: "Une liaison form\xE9e par la mise en commun d\u2019\xE9lectrons entre deux atomes non m\xE9talliques." },
+      { name: "Les \xE9lectrons mis en commun", def: "Les \xE9lectrons que deux atomes partagent dans une liaison covalente." },
+      { name: "La formule chimique", def: "Une \xE9criture symbolique qui indique la nature et le nombre des atomes d\u2019un compos\xE9." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
+        "\xC9crire la formule sans \xE9quilibrer les charges, par exemple ",
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "MgCl" }),
+        ", confondre liaison ionique et liaison covalente en croyant que l\u2019eau est ionique, ou dire que la liaison covalente est un transfert d\u2019\xE9lectrons."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
+        "Dans un compos\xE9 ionique on \xE9quilibre les charges : ",
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "Mg\xB2\u207A" }),
+        " avec deux ions ",
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "Cl\u207B" }),
+        " donne ",
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "MgCl2" }),
+        ". Dans une liaison covalente, l\u2019\xE9lectron n\u2019est pas transf\xE9r\xE9 mais partag\xE9, et l\u2019eau ",
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "H2O" }),
+        " est un compos\xE9 covalent."
+      ] })
+    },
+    rules: [
+      "Les atomes se lient pour compl\xE9ter leur couche externe : huit \xE9lectrons pour les non-m\xE9taux, deux pour l\u2019hydrog\xE8ne.",
+      "Dans la liaison ionique, des \xE9lectrons passent d\u2019un atome m\xE9tallique \xE0 un atome non m\xE9tallique, formant deux ions qui s\u2019attirent.",
+      /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
+        "Dans le chlorure de sodium, ",
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "Na" }),
+        " perd un \xE9lectron et devient ",
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "Na\u207A" }),
+        ", tandis que ",
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "Cl" }),
+        " gagne un \xE9lectron et devient ",
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "Cl\u207B" }),
+        " : l\u2019attraction entre eux est la liaison."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
+        "Dans la liaison covalente, deux atomes non m\xE9talliques mettent des \xE9lectrons en commun, comme dans ",
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "H2O" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "CO2" }),
+        "."
+      ] }),
+      "La formule chimique d\u2019un compos\xE9 ionique s\u2019\xE9crit de fa\xE7on que la somme des charges soit nulle.",
+      "Les compos\xE9s ioniques conduisent le courant en solution ou \xE0 l\u2019\xE9tat fondu, les compos\xE9s covalents ne le conduisent g\xE9n\xE9ralement pas."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
+        "Un atome de magn\xE9sium ",
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "(Z = 12)" }),
+        " et un atome de chlore ",
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "(Z = 17)" }),
+        ". Quel ion chacun forme-t-il, et quelle est la formule du compos\xE9 obtenu ?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
+          "R\xE9partition du magn\xE9sium ",
+          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "K2 L8 M2" }),
+          " : il perd les deux \xE9lectrons de sa couche externe et devient ",
+          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "Mg\xB2\u207A" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
+          "R\xE9partition du chlore ",
+          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "K2 L8 M7" }),
+          " : il lui manque un \xE9lectron pour compl\xE9ter sa couche, il devient ",
+          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "Cl\u207B" }),
+          "."
+        ] }),
+        "L\u2019ion magn\xE9sium porte deux charges positives et l\u2019ion chlorure une charge n\xE9gative.",
+        "Pour l\u2019\xE9quilibre, il faut un ion chlorure pour chaque charge positive, donc deux ions chlorure pour un ion magn\xE9sium.",
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
+          "Formule : ",
+          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "MgCl2" }),
+          ", et la somme des charges vaut ",
+          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "(+2) + 2 \xD7 (\u22121) = 0" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(import_jsx_runtime107.Fragment, { children: "V\xE9rification des nombres : un atome de magn\xE9sium et deux atomes de chlore, et deux \xE9lectrons sont pass\xE9s du magn\xE9sium aux deux atomes de chlore, un par atome." })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
+          "Un atome de num\xE9ro atomique ",
+          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "Z = 11" }),
+          " a perdu un \xE9lectron. Quelle est la charge de l\u2019ion obtenu ? \xC9crivez la charge avec son signe."
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(import_jsx_runtime107.Fragment, { children: "Perdre un \xE9lectron donne une charge positive d\u2019un \xE9lectron." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
+          "La charge est ",
+          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "+1" }),
+          ", car l\u2019atome a perdu un \xE9lectron de charge n\xE9gative."
+        ] }),
+        accept: [...c3.exercises[0].accept, "+ 1"]
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
+          "Un atome de num\xE9ro atomique ",
+          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "Z = 17" }),
+          " a gagn\xE9 un \xE9lectron. Quelle est la charge de l\u2019ion obtenu ? \xC9crivez la charge avec son signe."
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(import_jsx_runtime107.Fragment, { children: "Gagner un \xE9lectron donne une charge n\xE9gative d\u2019un \xE9lectron." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
+          "La charge est ",
+          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "\u22121" }),
+          ", car l\u2019atome a gagn\xE9 un \xE9lectron."
+        ] }),
+        accept: c3.exercises[1].accept
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
+          "Quelle est la formule du compos\xE9 form\xE9 par l\u2019ion ",
+          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "Mg\xB2\u207A" }),
+          " et l\u2019ion ",
+          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "Cl\u207B" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(import_jsx_runtime107.Fragment, { children: "Rendez la somme des charges nulle." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
+          "Deux ions ",
+          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "Cl\u207B" }),
+          " pour un ",
+          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "Mg\xB2\u207A" }),
+          ", donc la formule est ",
+          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "MgCl2" }),
+          "."
+        ] }),
+        accept: c3.exercises[2].accept
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
+          "Combien d\u2019\xE9lectrons chaque hydrog\xE8ne met-il en commun dans la mol\xE9cule ",
+          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "H2" }),
+          " pour compl\xE9ter sa couche, qui en contient deux ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(import_jsx_runtime107.Fragment, { children: "Chaque atome d\u2019hydrog\xE8ne poss\xE8de un \xE9lectron." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(import_jsx_runtime107.Fragment, { children: "Chaque hydrog\xE8ne met un \xE9lectron en commun, si bien que chacun en compte deux en partage." }),
+        accept: c3.exercises[3].accept,
+        target: c3.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
+          "Quelle est la liaison dans la mol\xE9cule d\u2019eau ",
+          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "H2O" }),
+          " : ionique ou covalente ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(import_jsx_runtime107.Fragment, { children: "L\u2019eau est form\xE9e de deux non-m\xE9taux qui partagent des \xE9lectrons." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(import_jsx_runtime107.Fragment, { children: "La liaison est covalente, car l\u2019oxyg\xE8ne et l\u2019hydrog\xE8ne sont deux non-m\xE9taux qui mettent des \xE9lectrons en commun." }),
+        accept: [...c3.exercises[4].accept, "covalente", "la covalente"]
+      }
+    ],
+    examIncluded: c3.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(import_jsx_runtime107.Fragment, { children: "La troisi\xE8me unit\xE9 figure dans la liste de l\u2019examen de la classe de 9e selon la derni\xE8re liste officielle publi\xE9e." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(import_jsx_runtime107.Fragment, { children: "Les sections de cette unit\xE9 sont tir\xE9es du document de chimie, \xE0 l\u2019exclusion des parties suspendues qu\u2019il indique." })
+  };
+
+  // src/units/c3.en.tsx
+  var import_jsx_runtime108 = __toESM(require_jsx_runtime());
+  var c3en = {
+    title: "The chemical bond",
+    fact: "Chemistry \xB7 Unit 3 \xB7 Chemical bond",
+    intro: "This unit presents the ionic bond and the covalent bond, and how ions and chemical formulas form. It ends with five exercises checked instantly.",
+    explain: [
+      "Atoms bond to complete their outer shell and become more stable; the chemical bond is the force that pulls them together.",
+      /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+        "In an ionic bond, electrons pass from a metal to a non-metal, forming a positive ion and a negative ion that attract each other electrically, as in ",
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "NaCl" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+        "In a covalent bond, two non-metal atoms share electrons instead of exchanging them, as in ",
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "H2O" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "CO2" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+        "The chemical formula is written so that the charges add up to zero, which gives the formula ",
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "MgCl2" }),
+        "."
+      ] }),
+      "Ionic compounds conduct electricity in solution or when molten, because their ions are free to move; covalent compounds generally do not conduct."
+    ],
+    terms: [
+      { name: "The chemical bond", def: "A force that attracts two atoms or two ions and forms a stable set." },
+      { name: "The ionic bond", def: "An electrical attraction between a positive ion and a negative ion after a transfer of electrons." },
+      { name: "The positive ion", def: "An atom that has lost electrons and so carries a positive charge." },
+      { name: "The negative ion", def: "An atom that has gained electrons and so carries a negative charge." },
+      { name: "The covalent bond", def: "A bond formed by sharing electrons between two non-metal atoms." },
+      { name: "Shared electrons", def: "The electrons two atoms share in a covalent bond." },
+      { name: "The chemical formula", def: "A symbolic way of writing the kind and number of atoms in a compound." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+        "Writing the formula without balancing the charges, such as ",
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "MgCl" }),
+        ", confusing ionic and covalent bonds by taking water for an ionic compound, or saying a covalent bond is a transfer of electrons."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+        "In an ionic compound the charges are balanced: ",
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "Mg\xB2\u207A" }),
+        " with two ",
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "Cl\u207B" }),
+        " ions gives ",
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "MgCl2" }),
+        ". In a covalent bond the electron is shared, not transferred, and water ",
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "H2O" }),
+        " is a covalent compound."
+      ] })
+    },
+    rules: [
+      "Atoms bond to complete their outer shell: eight electrons for non-metals, two for hydrogen.",
+      "In an ionic bond, electrons pass from a metal atom to a non-metal atom, forming two ions that attract each other.",
+      /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+        "In sodium chloride, ",
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "Na" }),
+        " loses an electron and becomes ",
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "Na\u207A" }),
+        ", while ",
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "Cl" }),
+        " gains one and becomes ",
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "Cl\u207B" }),
+        "; the attraction between them is the bond."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+        "In a covalent bond, two non-metal atoms share electrons, as in ",
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "H2O" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "CO2" }),
+        "."
+      ] }),
+      "The formula of an ionic compound is written so that the charges add up to zero.",
+      "Ionic compounds conduct electricity in solution or molten, covalent compounds generally do not."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+        "A magnesium atom ",
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "(Z = 12)" }),
+        " and a chlorine atom ",
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "(Z = 17)" }),
+        ". Which ion does each form, and what is the formula of the compound produced?"
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+          "Magnesium arrangement ",
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "K2 L8 M2" }),
+          ": it loses the two electrons of its outer shell and becomes ",
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "Mg\xB2\u207A" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+          "Chlorine arrangement ",
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "K2 L8 M7" }),
+          ": it needs one electron to complete its shell, so it becomes ",
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "Cl\u207B" }),
+          "."
+        ] }),
+        "The magnesium ion carries two positive charges and the chloride ion one negative charge.",
+        "For balance, one chloride ion is needed for each positive charge, so two chloride ions for one magnesium ion.",
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+          "Formula: ",
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "MgCl2" }),
+          ", and the charges add up to ",
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "(+2) + 2 \xD7 (\u22121) = 0" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(import_jsx_runtime108.Fragment, { children: "Check the counts: one magnesium atom and two chlorine atoms, and two electrons pass from the magnesium to the two chlorine atoms, one to each." })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+          "An atom of atomic number ",
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "Z = 11" }),
+          " has lost one electron. What is the charge of the ion formed? Write the charge with its sign."
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(import_jsx_runtime108.Fragment, { children: "Losing an electron gives a positive charge of one electron." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+          "The charge is ",
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "+1" }),
+          ", because the atom lost one negatively charged electron."
+        ] }),
+        accept: c3.exercises[0].accept
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+          "An atom of atomic number ",
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "Z = 17" }),
+          " has gained one electron. What is the charge of the ion formed? Write the charge with its sign."
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(import_jsx_runtime108.Fragment, { children: "Gaining an electron gives a negative charge of one electron." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+          "The charge is ",
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "\u22121" }),
+          ", because the atom gained one electron."
+        ] }),
+        accept: c3.exercises[1].accept
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+          "What is the formula of the compound formed from the ion ",
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "Mg\xB2\u207A" }),
+          " and the ion ",
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "Cl\u207B" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(import_jsx_runtime108.Fragment, { children: "Make the charges add up to zero." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+          "Two ",
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "Cl\u207B" }),
+          " ions for one ",
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "Mg\xB2\u207A" }),
+          ", so the formula is ",
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "MgCl2" }),
+          "."
+        ] }),
+        accept: c3.exercises[2].accept
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+          "How many electrons does each hydrogen share in the molecule ",
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "H2" }),
+          " to complete its shell, which holds two?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(import_jsx_runtime108.Fragment, { children: "Each hydrogen atom has one electron." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(import_jsx_runtime108.Fragment, { children: "Each hydrogen shares one electron, so each ends up with two in common." }),
+        accept: c3.exercises[3].accept,
+        target: c3.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+          "What is the bond in the water molecule ",
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(F2, { children: "H2O" }),
+          ": ionic or covalent?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(import_jsx_runtime108.Fragment, { children: "Water is made of two non-metals that share electrons." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(import_jsx_runtime108.Fragment, { children: "The bond is covalent, because oxygen and hydrogen are two non-metals that share electrons." }),
+        accept: [...c3.exercises[4].accept, "covalent", "the covalent"]
+      }
+    ],
+    examIncluded: c3.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(import_jsx_runtime108.Fragment, { children: "The third unit is on the grade 9 examination list according to the last published official list." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(import_jsx_runtime108.Fragment, { children: "The sections of this unit come from the chemistry document, with the suspended parts it names left out." })
+  };
+
+  // src/units/c4.fr.tsx
+  var import_jsx_runtime109 = __toESM(require_jsx_runtime());
+  var c4fr = {
+    title: "L\u2019\xE9lectrochimie",
+    fact: "Chimie \xB7 Unit\xE9 4 \xB7 \xC9lectrochimie",
+    intro: "Cette unit\xE9 pr\xE9sente l\u2019oxydation et la r\xE9duction, l\u2019anode et la cathode d\u2019une pile, le passage des \xE9lectrons et le r\xF4le du pont salin. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "L\u2019oxydation est une perte d\u2019\xE9lectrons et la r\xE9duction un gain d\u2019\xE9lectrons ; les deux se produisent ensemble dans la m\xEAme r\xE9action.",
+      /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(import_jsx_runtime109.Fragment, { children: "Dans une pile, la r\xE9action se produit d\u2019elle-m\xEAme et fournit un courant \xE9lectrique : l\u2019anode est l\u2019\xE9lectrode d\u2019oxydation et la cathode l\u2019\xE9lectrode de r\xE9duction." }),
+      /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(import_jsx_runtime109.Fragment, { children: [
+        "Dans la pile zinc-cuivre, le zinc s\u2019oxyde \xE0 l\u2019anode ",
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(F2, { children: "Zn \u2192 Zn\xB2\u207A + 2e\u207B" }),
+        ", et les ions cuivre sont r\xE9duits \xE0 la cathode ",
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(F2, { children: "Cu\xB2\u207A + 2e\u207B \u2192 Cu" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(import_jsx_runtime109.Fragment, { children: "Les \xE9lectrons passent dans le circuit ext\xE9rieur du zinc vers le cuivre, ce qui fait circuler le courant ; le sens conventionnel du courant est l\u2019inverse." }),
+      "Le pont salin transporte les ions entre les deux solutions pour maintenir l\u2019\xE9quilibre \xE9lectrique, ce qui permet \xE0 la r\xE9action de continuer."
+    ],
+    terms: [
+      { name: "L\u2019oxydation", def: "La perte d\u2019\xE9lectrons par un atome, un ion ou une mol\xE9cule." },
+      { name: "La r\xE9duction", def: "Le gain d\u2019\xE9lectrons par un atome, un ion ou une mol\xE9cule." },
+      { name: "L\u2019anode", def: "L\u2019\xE9lectrode o\xF9 se produit l\u2019oxydation, et qui perd donc des \xE9lectrons." },
+      { name: "La cathode", def: "L\u2019\xE9lectrode o\xF9 se produit la r\xE9duction, et qui gagne donc des \xE9lectrons." },
+      { name: "La pile", def: "Un montage qui transforme l\u2019\xE9nergie chimique en \xE9nergie \xE9lectrique, gr\xE2ce \xE0 une r\xE9action d\u2019oxydor\xE9duction spontan\xE9e." },
+      { name: "Le pont salin", def: "Un tube qui relie les deux solutions de la pile et laisse passer les ions pour maintenir l\u2019\xE9quilibre \xE9lectrique." },
+      { name: "Le circuit ext\xE9rieur", def: "Le fil qui relie les deux \xE9lectrodes, o\xF9 les \xE9lectrons passent de l\u2019anode \xE0 la cathode." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(import_jsx_runtime109.Fragment, { children: "Croire que l\u2019anode est toujours l\u2019\xE9lectrode positive, que les \xE9lectrons vont de la cathode vers l\u2019anode, ou confondre oxydation et r\xE9duction en disant que l\u2019oxydation est un gain d\u2019\xE9lectrons." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(import_jsx_runtime109.Fragment, { children: "L\u2019anode est l\u2019\xE9lectrode d\u2019oxydation, o\xF9 des \xE9lectrons sont perdus, et la cathode l\u2019\xE9lectrode de r\xE9duction, o\xF9 ils sont gagn\xE9s : ces noms d\xE9signent la r\xE9action, pas la charge. Les \xE9lectrons passent de l\u2019anode \xE0 la cathode dans le circuit ext\xE9rieur." })
+    },
+    rules: [
+      "L\u2019oxydation est une perte d\u2019\xE9lectrons et la r\xE9duction un gain d\u2019\xE9lectrons ; l\u2019une ne va pas sans l\u2019autre.",
+      "Dans une pile, la r\xE9action se produit d\u2019elle-m\xEAme et fournit un courant continu tant qu\u2019elle dure.",
+      "L\u2019anode est l\u2019\xE9lectrode d\u2019oxydation et la cathode l\u2019\xE9lectrode de r\xE9duction ; ces noms d\xE9pendent de la r\xE9action, pas de la charge.",
+      /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(import_jsx_runtime109.Fragment, { children: [
+        "Dans la pile zinc-cuivre, le zinc s\u2019oxyde \xE0 l\u2019anode :",
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)("span", { className: "app-case", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { className: "app-case-code", children: "Zn \u2192 Zn\xB2\u207A + 2e\u207B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { className: "app-case-text", children: "oxydation du zinc, \xE0 l\u2019anode." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)("span", { className: "app-case", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { className: "app-case-code", children: "Cu\xB2\u207A + 2e\u207B \u2192 Cu" }),
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { className: "app-case-text", children: "r\xE9duction des ions cuivre, \xE0 la cathode." })
+        ] })
+      ] }),
+      "Les \xE9lectrons passent dans le circuit ext\xE9rieur de l\u2019anode (le zinc) vers la cathode (le cuivre), tandis que le sens conventionnel du courant est l\u2019inverse.",
+      "Le pont salin laisse passer les ions entre les deux solutions : il maintient l\u2019\xE9quilibre \xE9lectrique et la r\xE9action se poursuit."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(import_jsx_runtime109.Fragment, { children: [
+        "Dans une pile dont la premi\xE8re \xE9lectrode est en zinc ",
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(F2, { children: "(Zn)" }),
+        " et la seconde en cuivre ",
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(F2, { children: "(Cu)" }),
+        ", les solutions contenant les ions ",
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(F2, { children: "Zn\xB2\u207A" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(F2, { children: "Cu\xB2\u207A" }),
+        ". Quelle \xE9lectrode s\u2019oxyde, o\xF9 se produit la r\xE9duction, dans quel sens passent les \xE9lectrons, et qu\u2019observe-t-on sur les \xE9lectrodes ?"
+      ] }),
+      steps: [
+        "Le zinc est chimiquement plus actif que le cuivre : c\u2019est lui qui perd des \xE9lectrons, donc qui s\u2019oxyde.",
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(import_jsx_runtime109.Fragment, { children: [
+          "L\u2019\xE9lectrode de zinc est donc l\u2019anode, avec la r\xE9action ",
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(F2, { children: "Zn \u2192 Zn\xB2\u207A + 2e\u207B" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(import_jsx_runtime109.Fragment, { children: [
+          "L\u2019\xE9lectrode de cuivre est la cathode, avec la r\xE9duction ",
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(F2, { children: "Cu\xB2\u207A + 2e\u207B \u2192 Cu" }),
+          "."
+        ] }),
+        "Les \xE9lectrons passent dans le circuit ext\xE9rieur du zinc vers le cuivre, et un courant circule dans le circuit.",
+        "On observe que la lame de zinc s\u2019use, car ses atomes passent en ions dans la solution, et que du cuivre se d\xE9pose sur la lame de cuivre.",
+        "Le pont salin transporte les ions pour compenser l\u2019accumulation des charges : les deux solutions restent \xE9quilibr\xE9es et la r\xE9action continue.",
+        "V\xE9rification de l\u2019\xE9quilibre : deux \xE9lectrons sont perdus au zinc et gagn\xE9s au cuivre, le m\xEAme nombre aux deux \xE9lectrodes."
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(import_jsx_runtime109.Fragment, { children: "Dans la pile zinc-cuivre, quelle \xE9lectrode s\u2019oxyde ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(import_jsx_runtime109.Fragment, { children: "Le m\xE9tal le plus actif est celui qui perd des \xE9lectrons." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(import_jsx_runtime109.Fragment, { children: [
+          "L\u2019\xE9lectrode de zinc, qui est l\u2019anode, car le zinc perd des \xE9lectrons et devient ",
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(F2, { children: "Zn\xB2\u207A" }),
+          "."
+        ] }),
+        accept: [...c4.exercises[0].accept, "le zinc", "zinc", "anode", "l\u2019anode"]
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(import_jsx_runtime109.Fragment, { children: [
+          "Combien d\u2019\xE9lectrons un atome de zinc perd-il en s\u2019oxydant en ",
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(F2, { children: "Zn\xB2\u207A" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(import_jsx_runtime109.Fragment, { children: "Comparez la charge de l\u2019atome et celle de l\u2019ion." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(import_jsx_runtime109.Fragment, { children: [
+          "L\u2019ion porte la charge ",
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(F2, { children: "+2" }),
+          " : l\u2019atome de zinc perd deux \xE9lectrons, ",
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(F2, { children: "Zn \u2192 Zn\xB2\u207A + 2e\u207B" }),
+          "."
+        ] }),
+        accept: c4.exercises[1].accept,
+        target: c4.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(import_jsx_runtime109.Fragment, { children: "O\xF9 se produit la r\xE9duction dans une pile : \xE0 l\u2019anode ou \xE0 la cathode ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(import_jsx_runtime109.Fragment, { children: "La r\xE9duction est un gain d\u2019\xE9lectrons, et les \xE9lectrons arrivent \xE0 la cathode." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(import_jsx_runtime109.Fragment, { children: "\xC0 la cathode, o\xF9 les ions cuivre gagnent les \xE9lectrons et se d\xE9posent en cuivre m\xE9tal." }),
+        accept: [...c4.exercises[2].accept, "cathode", "la cathode", "a la cathode"]
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(import_jsx_runtime109.Fragment, { children: "Dans quel sens les \xE9lectrons passent-ils dans le circuit ext\xE9rieur : du zinc vers le cuivre, ou du cuivre vers le zinc ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(import_jsx_runtime109.Fragment, { children: "Les \xE9lectrons sortent par l\u2019\xE9lectrode d\u2019oxydation." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(import_jsx_runtime109.Fragment, { children: "Du zinc (l\u2019anode) vers le cuivre (la cathode)." }),
+        accept: [...c4.exercises[3].accept, "du zinc vers le cuivre", "zinc vers cuivre", "from zinc to copper"]
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(import_jsx_runtime109.Fragment, { children: "L\u2019oxydation : est-ce une perte d\u2019\xE9lectrons ou un gain d\u2019\xE9lectrons ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(import_jsx_runtime109.Fragment, { children: [
+          "Rappelez-vous la r\xE9action du zinc ",
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(F2, { children: "Zn \u2192 Zn\xB2\u207A + 2e\u207B" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(import_jsx_runtime109.Fragment, { children: "L\u2019oxydation est une perte d\u2019\xE9lectrons, et la r\xE9duction un gain d\u2019\xE9lectrons." }),
+        accept: [...c4.exercises[4].accept, "une perte", "une perte d electrons", "perte d electrons", "loss of electrons"]
+      }
+    ],
+    examIncluded: c4.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(import_jsx_runtime109.Fragment, { children: "La quatri\xE8me unit\xE9 figure dans la liste de l\u2019examen de la classe de 9e selon la derni\xE8re liste officielle publi\xE9e." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(import_jsx_runtime109.Fragment, { children: "Les sections de cette unit\xE9 sont tir\xE9es du document de chimie, \xE0 l\u2019exclusion des parties suspendues qu\u2019il indique." })
+  };
+
+  // src/units/c4.en.tsx
+  var import_jsx_runtime110 = __toESM(require_jsx_runtime());
+  var c4en = {
+    title: "Electrochemistry",
+    fact: "Chemistry \xB7 Unit 4 \xB7 Electrochemistry",
+    intro: "This unit presents oxidation and reduction, the anode and cathode of a galvanic cell, the movement of electrons and the job of the salt bridge. It ends with five exercises checked instantly.",
+    explain: [
+      "Oxidation is a loss of electrons and reduction a gain of electrons; both happen together in the same reaction.",
+      /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "In a galvanic cell the reaction happens by itself and produces an electric current: the anode is the electrode of oxidation and the cathode the electrode of reduction." }),
+      /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(import_jsx_runtime110.Fragment, { children: [
+        "In the zinc-copper cell, zinc is oxidised at the anode ",
+        /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "Zn \u2192 Zn\xB2\u207A + 2e\u207B" }),
+        ", and copper ions are reduced at the cathode ",
+        /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "Cu\xB2\u207A + 2e\u207B \u2192 Cu" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "Electrons travel in the outer circuit from the zinc to the copper, which is what drives the current; the conventional current runs the other way." }),
+      "The salt bridge carries ions between the two solutions to keep the charges balanced, so the reaction keeps going."
+    ],
+    terms: [
+      { name: "Oxidation", def: "The loss of electrons by an atom, an ion or a molecule." },
+      { name: "Reduction", def: "The gain of electrons by an atom, an ion or a molecule." },
+      { name: "The anode", def: "The electrode where oxidation happens, and which therefore loses electrons." },
+      { name: "The cathode", def: "The electrode where reduction happens, and which therefore gains electrons." },
+      { name: "The cell", def: "A setup that turns chemical energy into electrical energy through a spontaneous redox reaction." },
+      { name: "The salt bridge", def: "A tube joining the two solutions of the cell and letting ions pass to keep the charges balanced." },
+      { name: "The outer circuit", def: "The wire joining the two electrodes, where electrons pass from the anode to the cathode." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "Thinking the anode is always the positive electrode, that electrons go from the cathode to the anode, or confusing oxidation with reduction by calling oxidation a gain of electrons." }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "The anode is the electrode of oxidation, where electrons are lost, and the cathode the electrode of reduction, where they are gained: these names describe the reaction, not the charge. Electrons pass from the anode to the cathode in the outer circuit." })
+    },
+    rules: [
+      "Oxidation is a loss of electrons and reduction a gain of electrons; one does not happen without the other.",
+      "In a cell the reaction happens by itself and supplies a direct current for as long as it lasts.",
+      "The anode is the electrode of oxidation and the cathode the electrode of reduction; these names follow the reaction, not the charge.",
+      /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(import_jsx_runtime110.Fragment, { children: [
+        "In the zinc-copper cell, zinc is oxidised at the anode:",
+        /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)("span", { className: "app-case", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime110.jsx)("span", { className: "app-case-code", children: "Zn \u2192 Zn\xB2\u207A + 2e\u207B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime110.jsx)("span", { className: "app-case-text", children: "oxidation of zinc, at the anode." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)("span", { className: "app-case", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime110.jsx)("span", { className: "app-case-code", children: "Cu\xB2\u207A + 2e\u207B \u2192 Cu" }),
+          /* @__PURE__ */ (0, import_jsx_runtime110.jsx)("span", { className: "app-case-text", children: "reduction of copper ions, at the cathode." })
+        ] })
+      ] }),
+      "Electrons pass in the outer circuit from the anode (zinc) to the cathode (copper), while the conventional current runs the opposite way.",
+      "The salt bridge lets ions pass between the two solutions: it keeps the charges balanced and the reaction continues."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(import_jsx_runtime110.Fragment, { children: [
+        "In a cell whose first electrode is zinc ",
+        /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "(Zn)" }),
+        " and second is copper ",
+        /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "(Cu)" }),
+        ", the solutions holding the ions ",
+        /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "Zn\xB2\u207A" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "Cu\xB2\u207A" }),
+        ". Which electrode is oxidised, where does reduction happen, which way do the electrons travel, and what is seen on the electrodes?"
+      ] }),
+      steps: [
+        "Zinc is chemically more active than copper: it is the one that loses electrons, and so the one that is oxidised.",
+        /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(import_jsx_runtime110.Fragment, { children: [
+          "The zinc electrode is therefore the anode, with the reaction ",
+          /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "Zn \u2192 Zn\xB2\u207A + 2e\u207B" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(import_jsx_runtime110.Fragment, { children: [
+          "The copper electrode is the cathode, with the reduction ",
+          /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "Cu\xB2\u207A + 2e\u207B \u2192 Cu" }),
+          "."
+        ] }),
+        "Electrons travel in the outer circuit from the zinc to the copper, and a current flows in the circuit.",
+        "The zinc plate wears away as its atoms pass into the solution as ions, and copper is deposited on the copper plate.",
+        "The salt bridge carries ions to make up for the charge build-up: both solutions stay balanced and the reaction continues.",
+        "Check the balance: two electrons are lost at the zinc and gained at the copper, the same number at each electrode."
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "In the zinc-copper cell, which electrode is oxidised?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "The more active metal is the one that loses electrons." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(import_jsx_runtime110.Fragment, { children: [
+          "The zinc electrode, which is the anode, because zinc loses electrons and becomes ",
+          /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "Zn\xB2\u207A" }),
+          "."
+        ] }),
+        accept: [...c4.exercises[0].accept, "zinc", "the zinc", "anode", "the anode"]
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(import_jsx_runtime110.Fragment, { children: [
+          "How many electrons does a zinc atom lose when it is oxidised to ",
+          /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "Zn\xB2\u207A" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "Compare the charge of the atom with that of the ion." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(import_jsx_runtime110.Fragment, { children: [
+          "The ion carries a charge of ",
+          /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "+2" }),
+          ": the zinc atom loses two electrons, ",
+          /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "Zn \u2192 Zn\xB2\u207A + 2e\u207B" }),
+          "."
+        ] }),
+        accept: c4.exercises[1].accept,
+        target: c4.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "Where does reduction happen in a cell: at the anode or at the cathode?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "Reduction is a gain of electrons, and the electrons arrive at the cathode." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "At the cathode, where copper ions gain the electrons and deposit as copper metal." }),
+        accept: [...c4.exercises[2].accept, "cathode", "the cathode", "at the cathode"]
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "Which way do electrons travel in the outer circuit: from zinc to copper, or from copper to zinc?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "Electrons leave through the electrode of oxidation." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "From zinc (the anode) to copper (the cathode)." }),
+        accept: [...c4.exercises[3].accept, "from zinc to copper", "zinc to copper"]
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "Oxidation: is it a loss of electrons or a gain of electrons?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(import_jsx_runtime110.Fragment, { children: [
+          "Recall the zinc reaction ",
+          /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "Zn \u2192 Zn\xB2\u207A + 2e\u207B" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "Oxidation is a loss of electrons, and reduction a gain of electrons." }),
+        accept: [...c4.exercises[4].accept, "loss", "a loss", "loss of electrons"]
+      }
+    ],
+    examIncluded: c4.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "The fourth unit is on the grade 9 examination list according to the last published official list." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "The sections of this unit come from the chemistry document, with the suspended parts it names left out." })
+  };
+
+  // src/units/c5.fr.tsx
+  var import_jsx_runtime111 = __toESM(require_jsx_runtime());
+  var c5fr = {
+    title: "Chimie organique : les hydrocarbures aliphatiques",
+    fact: "Chimie \xB7 Unit\xE9 5 \xB7 Hydrocarbures aliphatiques",
+    intro: "Cette unit\xE9 pr\xE9sente l\u2019hydrocarbure et la cha\xEEne carbon\xE9e, les alcanes, les alc\xE8nes et les alcynes avec leurs formules g\xE9n\xE9rales, et leur combustion. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "Un hydrocarbure est un compos\xE9 organique form\xE9 uniquement de carbone et d\u2019hydrog\xE8ne, et le carbone est t\xE9travalent : il forme quatre liaisons.",
+      "La cha\xEEne d\u2019un hydrocarbure aliphatique est ouverte, non cyclique, et les compos\xE9s se nomment d\u2019apr\xE8s le nombre de leurs atomes de carbone.",
+      /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+        "Un alcane est un hydrocarbure satur\xE9, dont toutes les liaisons sont simples, de formule g\xE9n\xE9rale ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CnH2n+2" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+        "Un alc\xE8ne contient une double liaison ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "C=C" }),
+        " et a pour formule ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CnH2n" }),
+        " ; un alcyne contient une triple liaison ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "C\u2261C" }),
+        " et a pour formule ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CnH2n\u22122" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+        "La combustion compl\xE8te donne ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CO2" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "H2O" }),
+        " ; l\u2019incompl\xE8te donne du monoxyde de carbone ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CO" }),
+        " et du carbone."
+      ] })
+    ],
+    terms: [
+      { name: "L\u2019hydrocarbure", def: "Un compos\xE9 organique form\xE9 uniquement des \xE9l\xE9ments carbone et hydrog\xE8ne." },
+      { name: "Aliphatique", def: "Se dit d\u2019un hydrocarbure dont la cha\xEEne est ouverte, donc non cyclique." },
+      { name: "L\u2019alcane", def: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+        "Un hydrocarbure satur\xE9 de formule g\xE9n\xE9rale ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CnH2n+2" }),
+        ", o\xF9 toutes les liaisons du carbone sont simples."
+      ] }) },
+      { name: "L\u2019alc\xE8ne", def: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+        "Un hydrocarbure insatur\xE9 contenant une double liaison ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "C=C" }),
+        ", de formule g\xE9n\xE9rale ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CnH2n" }),
+        "."
+      ] }) },
+      { name: "L\u2019alcyne", def: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+        "Un hydrocarbure insatur\xE9 contenant une triple liaison ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "C\u2261C" }),
+        ", de formule g\xE9n\xE9rale ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CnH2n\u22122" }),
+        "."
+      ] }) },
+      { name: "Satur\xE9 et insatur\xE9", def: "Un compos\xE9 satur\xE9 n\u2019a que des liaisons simples ; un compos\xE9 insatur\xE9 a au moins une double ou triple liaison." },
+      { name: "La combustion", def: "La r\xE9action de l\u2019hydrocarbure avec le dioxyg\xE8ne ; elle donne du dioxyde de carbone et de l\u2019eau lorsqu\u2019elle est compl\xE8te." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+        "Croire qu\u2019un alc\xE8ne est satur\xE9, \xE9crire la formule d\u2019un alcyne ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CnH2n" }),
+        ", ou \xE9quilibrer une combustion sans compter les atomes d\u2019oxyg\xE8ne des produits, en \xE9crivant par exemple ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "C3H8 + 4 O2" }),
+        "."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+        "Un alcane est satur\xE9, de formule ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CnH2n+2" }),
+        ", et un alcyne est insatur\xE9, de formule ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CnH2n\u22122" }),
+        ". Pour \xE9quilibrer, on compte l\u2019oxyg\xE8ne des produits : ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "C3H8 + 5 O2 \u2192 3 CO2 + 4 H2O" }),
+        "."
+      ] })
+    },
+    rules: [
+      "Un hydrocarbure n\u2019est form\xE9 que de carbone et d\u2019hydrog\xE8ne, et le carbone t\xE9travalent forme quatre liaisons.",
+      /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+        "La formule g\xE9n\xE9rale d\u2019un alcane est ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CnH2n+2" }),
+        " : le m\xE9thane ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CH4" }),
+        ", puis l\u2019\xE9thane ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "C2H6" }),
+        ", le propane ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "C3H8" }),
+        " et le butane ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "C4H10" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+        "La formule g\xE9n\xE9rale d\u2019un alc\xE8ne est ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CnH2n" }),
+        " ; le premier est l\u2019\xE9thyl\xE8ne ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "C2H4" }),
+        ", avec une double liaison."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+        "La formule g\xE9n\xE9rale d\u2019un alcyne est ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CnH2n\u22122" }),
+        " ; le premier est l\u2019ac\xE9tyl\xE8ne ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "C2H2" }),
+        ", avec une triple liaison."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+        "La combustion compl\xE8te donne ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CO2" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "H2O" }),
+        " et demande assez de dioxyg\xE8ne ; l\u2019incompl\xE8te donne du monoxyde de carbone ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CO" }),
+        " et du carbone."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+        "Pour \xE9quilibrer la combustion d\u2019un alcane : ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CnH2n+2 + (3n+1)/2 O2 \u2192 n CO2 + (n+1) H2O" }),
+        "."
+      ] }),
+      "Le nombre d\u2019atomes d\u2019hydrog\xE8ne d\u2019un alcane vaut deux fois le nombre d\u2019atomes de carbone plus deux."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+        "\xC9crivez l\u2019\xE9quation de la combustion compl\xE8te du propane ",
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "C3H8" }),
+        " et indiquez le nombre de mol\xE9cules de dioxyg\xE8ne, de dioxyde de carbone et d\u2019eau n\xE9cessaires."
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          "On \xE9crit la formule : ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "C3H8" }),
+          ", avec ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "3" }),
+          " atomes de carbone et ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "8" }),
+          " atomes d\u2019hydrog\xE8ne."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          "Le carbone donne du dioxyde de carbone : ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "3 CO2" }),
+          ", car chaque atome de carbone donne une mol\xE9cule de ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CO2" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          "L\u2019hydrog\xE8ne donne de l\u2019eau : ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "8 \xF7 2 = 4 H2O" }),
+          ", car chaque mol\xE9cule d\u2019eau demande deux atomes d\u2019hydrog\xE8ne."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          "On compte les atomes d\u2019oxyg\xE8ne des produits : ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "3 \xD7 2 + 4 = 10" }),
+          " atomes."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          "Il faut donc ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "10 \xF7 2 = 5" }),
+          " mol\xE9cules de dioxyg\xE8ne ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "O2" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          "L\u2019\xE9quation \xE9quilibr\xE9e : ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "C3H8 + 5 O2 \u2192 3 CO2 + 4 H2O" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          "V\xE9rification : carbone ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "3 = 3" }),
+          ", hydrog\xE8ne ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "8 = 8" }),
+          ", oxyg\xE8ne ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "10 = 10" }),
+          " : l\u2019\xE9quation est \xE9quilibr\xE9e."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          "Un alcane compte ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "4" }),
+          " atomes de carbone. Combien a-t-il d\u2019atomes d\u2019hydrog\xE8ne ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          "Formule de l\u2019alcane : ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CnH2n+2" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "2n + 2 = 2 \xD7 4 + 2 = 10" }),
+          ", donc la formule est ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "C4H10" }),
+          ", le butane."
+        ] }),
+        accept: c5.exercises[0].accept,
+        target: c5.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          "Un alc\xE8ne compte ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "3" }),
+          " atomes de carbone. Combien a-t-il d\u2019atomes d\u2019hydrog\xE8ne ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          "Formule de l\u2019alc\xE8ne : ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CnH2n" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "2n = 2 \xD7 3 = 6" }),
+          ", donc la formule est ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "C3H6" }),
+          "."
+        ] }),
+        accept: c5.exercises[1].accept,
+        target: c5.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          "Combien de mol\xE9cules de dioxyg\xE8ne ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "O2" }),
+          " faut-il pour la combustion compl\xE8te d\u2019une mol\xE9cule de m\xE9thane ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CH4" }),
+          " ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          "\xC9quation : ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CH4 + 2 O2 \u2192 CO2 + 2 H2O" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CH4 + 2 O2 \u2192 CO2 + 2 H2O" }),
+          " : il faut deux mol\xE9cules de dioxyg\xE8ne."
+        ] }),
+        accept: c5.exercises[2].accept,
+        target: c5.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          "Un alcane compte ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "5" }),
+          " atomes de carbone. Combien a-t-il d\u2019atomes d\u2019hydrog\xE8ne ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          "Appliquez ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "2n + 2" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "2 \xD7 5 + 2 = 12" }),
+          ", donc la formule est ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "C5H12" }),
+          "."
+        ] }),
+        accept: c5.exercises[3].accept,
+        target: c5.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          "Combustion compl\xE8te d\u2019une mol\xE9cule d\u2019\xE9thane ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "C2H6" }),
+          " : combien de mol\xE9cules de dioxyde de carbone ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CO2" }),
+          " se forment ?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          "Chaque atome de carbone donne une mol\xE9cule de ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CO2" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "C2H6 + 7/2 O2 \u2192 2 CO2 + 3 H2O" }),
+          " : il se forme deux mol\xE9cules de ",
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(F2, { children: "CO2" }),
+          "."
+        ] }),
+        accept: c5.exercises[4].accept,
+        target: c5.exercises[4].target
+      }
+    ],
+    examIncluded: c5.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(import_jsx_runtime111.Fragment, { children: "La cinqui\xE8me unit\xE9 n\u2019est pas dans la liste de l\u2019examen de la classe de 9e selon la derni\xE8re liste officielle publi\xE9e." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(import_jsx_runtime111.Fragment, { children: "Les sections de cette unit\xE9 sont tir\xE9es du document de chimie, \xE0 l\u2019exclusion des parties suspendues qu\u2019il indique." })
+  };
+
+  // src/units/c5.en.tsx
+  var import_jsx_runtime112 = __toESM(require_jsx_runtime());
+  var c5en = {
+    title: "Organic chemistry: aliphatic hydrocarbons",
+    fact: "Chemistry \xB7 Unit 5 \xB7 Aliphatic hydrocarbons",
+    intro: "This unit presents the hydrocarbon and the carbon chain, the alkanes, alkenes and alkynes with their general formulas, and their combustion. It ends with five exercises checked instantly.",
+    explain: [
+      "A hydrocarbon is an organic compound made only of carbon and hydrogen, and carbon is tetravalent: it forms four bonds.",
+      "The chain of an aliphatic hydrocarbon is open, not cyclic, and the compounds are named after the number of carbon atoms they hold.",
+      /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+        "An alkane is a saturated hydrocarbon whose bonds are all single, with the general formula ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CnH2n+2" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+        "An alkene holds a double bond ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "C=C" }),
+        " and has the formula ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CnH2n" }),
+        "; an alkyne holds a triple bond ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "C\u2261C" }),
+        " and has the formula ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CnH2n\u22122" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+        "Complete combustion gives ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CO2" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "H2O" }),
+        "; incomplete combustion gives carbon monoxide ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CO" }),
+        " and soot."
+      ] })
+    ],
+    terms: [
+      { name: "Hydrocarbon", def: "An organic compound made only of the elements carbon and hydrogen." },
+      { name: "Aliphatic", def: "Said of a hydrocarbon whose chain is open, and so not cyclic." },
+      { name: "Alkane", def: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+        "A saturated hydrocarbon with the general formula ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CnH2n+2" }),
+        ", in which every carbon bond is single."
+      ] }) },
+      { name: "Alkene", def: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+        "An unsaturated hydrocarbon holding a double bond ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "C=C" }),
+        ", with the general formula ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CnH2n" }),
+        "."
+      ] }) },
+      { name: "Alkyne", def: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+        "An unsaturated hydrocarbon holding a triple bond ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "C\u2261C" }),
+        ", with the general formula ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CnH2n\u22122" }),
+        "."
+      ] }) },
+      { name: "Saturated and unsaturated", def: "A saturated compound has only single bonds; an unsaturated one has at least one double or triple bond." },
+      { name: "Combustion", def: "The reaction of the hydrocarbon with oxygen; it gives carbon dioxide and water when complete." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+        "Thinking an alkene is saturated, writing the formula of an alkyne as ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CnH2n" }),
+        ", or balancing a combustion without counting the oxygen atoms in the products, for instance writing ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "C3H8 + 4 O2" }),
+        "."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+        "An alkane is saturated, with formula ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CnH2n+2" }),
+        ", and an alkyne is unsaturated, with formula ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CnH2n\u22122" }),
+        ". To balance, count the oxygen in the products: ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "C3H8 + 5 O2 \u2192 3 CO2 + 4 H2O" }),
+        "."
+      ] })
+    },
+    rules: [
+      "A hydrocarbon is made only of carbon and hydrogen, and tetravalent carbon forms four bonds.",
+      /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+        "The general formula of an alkane is ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CnH2n+2" }),
+        ": methane ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CH4" }),
+        ", then ethane ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "C2H6" }),
+        ", propane ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "C3H8" }),
+        " and butane ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "C4H10" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+        "The general formula of an alkene is ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CnH2n" }),
+        "; the first is ethylene ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "C2H4" }),
+        ", with a double bond."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+        "The general formula of an alkyne is ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CnH2n\u22122" }),
+        "; the first is acetylene ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "C2H2" }),
+        ", with a triple bond."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+        "Complete combustion gives ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CO2" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "H2O" }),
+        " and needs enough oxygen; incomplete combustion gives carbon monoxide ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CO" }),
+        " and soot."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+        "To balance the combustion of an alkane: ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CnH2n+2 + (3n+1)/2 O2 \u2192 n CO2 + (n+1) H2O" }),
+        "."
+      ] }),
+      "The number of hydrogen atoms in an alkane is twice the number of carbon atoms plus two."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+        "Write the equation of the complete combustion of propane ",
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "C3H8" }),
+        " and give the number of molecules of oxygen, carbon dioxide and water needed."
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          "Write the formula: ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "C3H8" }),
+          ", with ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "3" }),
+          " carbon atoms and ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "8" }),
+          " hydrogen atoms."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          "Carbon gives carbon dioxide: ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "3 CO2" }),
+          ", because each carbon atom gives one ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CO2" }),
+          " molecule."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          "Hydrogen gives water: ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "8 \xF7 2 = 4 H2O" }),
+          ", because each water molecule needs two hydrogen atoms."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          "Count the oxygen atoms in the products: ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "3 \xD7 2 + 4 = 10" }),
+          " atoms."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          "So ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "10 \xF7 2 = 5" }),
+          " molecules of oxygen ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "O2" }),
+          " are needed."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          "The balanced equation: ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "C3H8 + 5 O2 \u2192 3 CO2 + 4 H2O" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          "Check: carbon ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "3 = 3" }),
+          ", hydrogen ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "8 = 8" }),
+          ", oxygen ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "10 = 10" }),
+          ": the equation is balanced."
+        ] })
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          "An alkane has ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "4" }),
+          " carbon atoms. How many hydrogen atoms does it have?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          "Alkane formula: ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CnH2n+2" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "2n + 2 = 2 \xD7 4 + 2 = 10" }),
+          ", so the formula is ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "C4H10" }),
+          ", butane."
+        ] }),
+        accept: c5.exercises[0].accept,
+        target: c5.exercises[0].target
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          "An alkene has ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "3" }),
+          " carbon atoms. How many hydrogen atoms does it have?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          "Alkene formula: ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CnH2n" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "2n = 2 \xD7 3 = 6" }),
+          ", so the formula is ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "C3H6" }),
+          "."
+        ] }),
+        accept: c5.exercises[1].accept,
+        target: c5.exercises[1].target
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          "How many molecules of oxygen ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "O2" }),
+          " are needed for the complete combustion of one molecule of methane ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CH4" }),
+          "?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          "Equation: ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CH4 + 2 O2 \u2192 CO2 + 2 H2O" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CH4 + 2 O2 \u2192 CO2 + 2 H2O" }),
+          ": two molecules of oxygen are needed."
+        ] }),
+        accept: c5.exercises[2].accept,
+        target: c5.exercises[2].target
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          "An alkane has ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "5" }),
+          " carbon atoms. How many hydrogen atoms does it have?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          "Apply ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "2n + 2" }),
+          "."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "2 \xD7 5 + 2 = 12" }),
+          ", so the formula is ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "C5H12" }),
+          "."
+        ] }),
+        accept: c5.exercises[3].accept,
+        target: c5.exercises[3].target
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          "Complete combustion of one molecule of ethane ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "C2H6" }),
+          ": how many molecules of carbon dioxide ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CO2" }),
+          " form?"
+        ] }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          "Each carbon atom gives one ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CO2" }),
+          " molecule."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "C2H6 + 7/2 O2 \u2192 2 CO2 + 3 H2O" }),
+          ": two molecules of ",
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "CO2" }),
+          " form."
+        ] }),
+        accept: c5.exercises[4].accept,
+        target: c5.exercises[4].target
+      }
+    ],
+    examIncluded: c5.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(import_jsx_runtime112.Fragment, { children: "The fifth unit is not on the grade 9 examination list according to the last published official list." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(import_jsx_runtime112.Fragment, { children: "The sections of this unit come from the chemistry document, with the suspended parts it names left out." })
+  };
+
+  // src/units/c6.fr.tsx
+  var import_jsx_runtime113 = __toESM(require_jsx_runtime());
+  var c6fr = {
+    title: "Chimie et environnement : les effets de la pollution",
+    fact: "Chimie \xB7 Unit\xE9 6 \xB7 Effets de la pollution",
+    intro: "Cette unit\xE9 pr\xE9sente les types de pollution et les principaux polluants, les pluies acides, l\u2019effet de serre et la couche d\u2019ozone, et les moyens de r\xE9duire la pollution. Elle se termine par cinq exercices corrig\xE9s aussit\xF4t.",
+    explain: [
+      "La pollution est l\u2019introduction dans le milieu naturel de mati\xE8res ou d\u2019\xE9nergie qui en perturbent l\u2019\xE9quilibre et nuisent aux \xEAtres vivants ; elle peut \xEAtre naturelle ou venir de l\u2019activit\xE9 humaine.",
+      /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(import_jsx_runtime113.Fragment, { children: [
+        "Les principaux polluants de l\u2019air viennent de la combustion des combustibles fossiles : ",
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "CO2" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "CO" }),
+        ", les oxydes de soufre ",
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "SO2" }),
+        ", les oxydes d\u2019azote ",
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "NOx" }),
+        " et des particules."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(import_jsx_runtime113.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "SO2" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "NOx" }),
+        " se combinent \xE0 la vapeur d\u2019eau pour former des acides : la pluie tombe alors acide et ab\xEEme les plantes, les lacs et les b\xE2timents."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(import_jsx_runtime113.Fragment, { children: [
+        "Les gaz \xE0 effet de serre comme ",
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "CO2" }),
+        " et le m\xE9thane renforcent l\u2019effet de serre, et des gaz fabriqu\xE9s comme les chlorofluorocarbures d\xE9truisent la couche d\u2019ozone."
+      ] }),
+      "R\xE9duire commence \xE0 la source : \xE9conomiser l\u2019\xE9nergie, prendre les transports en commun, utiliser les \xE9nergies renouvelables, puis trier et recycler les d\xE9chets."
+    ],
+    terms: [
+      { name: "La pollution", def: "L\u2019introduction dans le milieu naturel de mati\xE8res ou d\u2019\xE9nergie qui en perturbent l\u2019\xE9quilibre et nuisent aux \xEAtres vivants." },
+      { name: "Le polluant", def: "La mati\xE8re ou l\u2019agent qui cause la pollution : gaz, liquide, particule ou bruit." },
+      { name: "La pluie acide", def: "Une pluie devenue acide parce que des gaz acides se sont dissous dans l\u2019eau de l\u2019atmosph\xE8re." },
+      { name: "Les gaz \xE0 effet de serre", def: "Des gaz qui retiennent une partie de la chaleur de la Terre, surtout le dioxyde de carbone et le m\xE9thane." },
+      { name: "L\u2019effet de serre", def: "L\u2019\xE9l\xE9vation de la temp\xE9rature moyenne de la Terre due \xE0 l\u2019accumulation des gaz \xE0 effet de serre." },
+      { name: "La couche d\u2019ozone", def: "Une couche de la haute atmosph\xE8re qui prot\xE8ge les \xEAtres vivants des rayons ultraviolets." },
+      { name: "Le recyclage", def: "La r\xE9utilisation des d\xE9chets comme mati\xE8re premi\xE8re pour fabriquer de nouveaux produits." },
+      { name: "Le combustible fossile", def: "Charbon, p\xE9trole et gaz naturel ; leur combustion est une source majeure de polluants et de dioxyde de carbone." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(import_jsx_runtime113.Fragment, { children: [
+        "Confondre effet de serre et couche d\u2019ozone en croyant que le ",
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "CO2" }),
+        " d\xE9truit l\u2019ozone, ou croire que la pluie acide est une pluie ordinaire sans danger."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(import_jsx_runtime113.Fragment, { children: [
+        "L\u2019effet de serre vient des gaz \xE0 effet de serre comme le ",
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "CO2" }),
+        ", et la destruction de l\u2019ozone vient de gaz fabriqu\xE9s comme les chlorofluorocarbures. La pluie acide est une eau o\xF9 se sont dissous des acides form\xE9s \xE0 partir de ",
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "SO2" }),
+        " et de ",
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "NOx" }),
+        "."
+      ] })
+    },
+    rules: [
+      "La pollution a plusieurs formes : air, eau et sol, et elle peut \xEAtre naturelle ou due \xE0 l\u2019activit\xE9 humaine.",
+      /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(import_jsx_runtime113.Fragment, { children: [
+        "La combustion des combustibles fossiles donne ",
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "CO2" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "CO" }),
+        ", des oxydes de soufre ",
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "SO2" }),
+        ", des oxydes d\u2019azote ",
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "NOx" }),
+        " et des particules."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(import_jsx_runtime113.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "SO2" }),
+        " et ",
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "NOx" }),
+        " se combinent \xE0 la vapeur d\u2019eau de l\u2019air pour former des acides : la pluie tombe acide et ab\xEEme les plantes, les lacs et les b\xE2timents."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(import_jsx_runtime113.Fragment, { children: [
+        "L\u2019augmentation du ",
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "CO2" }),
+        " renforce l\u2019effet de serre : la temp\xE9rature moyenne de la Terre monte et les climats changent."
+      ] }),
+      "Certains gaz fabriqu\xE9s, comme les chlorofluorocarbures, d\xE9truisent la couche d\u2019ozone, et davantage d\u2019ultraviolets atteignent alors le sol.",
+      /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(import_jsx_runtime113.Fragment, { children: [
+        "Le monoxyde de carbone ",
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "CO" }),
+        " est toxique ; il provient d\u2019une combustion incompl\xE8te quand l\u2019oxyg\xE8ne manque."
+      ] }),
+      "R\xE9duire la pollution commence \xE0 la source : \xE9conomiser l\u2019\xE9nergie, transports en commun, \xE9nergies renouvelables, puis tri et recyclage des d\xE9chets."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(import_jsx_runtime113.Fragment, { children: [
+        "Une usine br\xFBle un combustible qui contient du soufre. Expliquez comment se forme la pluie acide \xE0 partir de ",
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "SO2" }),
+        ", quel est son effet sur l\u2019environnement, et comment on peut la limiter."
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(import_jsx_runtime113.Fragment, { children: [
+          "La combustion lib\xE8re le soufre sous forme de dioxyde de soufre : ",
+          /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "S + O2 \u2192 SO2" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(import_jsx_runtime113.Fragment, { children: [
+          "Dans l\u2019air, ",
+          /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "SO2" }),
+          " s\u2019oxyde en ",
+          /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "SO3" }),
+          " : ",
+          /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "2 SO2 + O2 \u2192 2 SO3" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(import_jsx_runtime113.Fragment, { children: [
+          "Le ",
+          /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "SO3" }),
+          " se combine \xE0 la vapeur d\u2019eau et donne de l\u2019acide sulfurique : ",
+          /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "SO3 + H2O \u2192 H2SO4" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(import_jsx_runtime113.Fragment, { children: [
+          "De m\xEAme, le ",
+          /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "CO2" }),
+          " donne de l\u2019acide carbonique avec l\u2019eau : ",
+          /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "CO2 + H2O \u2192 H2CO3" }),
+          ", un acide plus faible."
+        ] }),
+        "Cette eau tombe acide et acidifie le sol et les lacs, ab\xEEme les racines et les poissons et attaque la pierre et le fer.",
+        "L\u2019effet passe d\u2019un milieu \xE0 l\u2019autre : le polluant de l\u2019air arrive par la pluie dans l\u2019eau, puis dans le sol.",
+        "Pour limiter : d\xE9sulfurer le combustible, installer des filtres dans les usines et remplacer les combustibles fossiles par des \xE9nergies plus propres."
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(import_jsx_runtime113.Fragment, { children: "Quel gaz issu de la combustion des combustibles fossiles compte le plus dans l\u2019effet de serre ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(import_jsx_runtime113.Fragment, { children: "C\u2019est le m\xEAme gaz que produisent la respiration et la combustion compl\xE8te." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(import_jsx_runtime113.Fragment, { children: [
+          "Le dioxyde de carbone ",
+          /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "CO2" }),
+          ", un gaz \xE0 effet de serre qui s\u2019accumule dans l\u2019air."
+        ] }),
+        accept: [...c6.exercises[0].accept, "le dioxyde de carbone", "dioxyde de carbone"]
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(import_jsx_runtime113.Fragment, { children: "Quels deux gaz sont surtout responsables des pluies acides ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(import_jsx_runtime113.Fragment, { children: "L\u2019un vient du soufre et l\u2019autre de l\u2019azote." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(import_jsx_runtime113.Fragment, { children: [
+          "Le dioxyde de soufre ",
+          /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "SO2" }),
+          " et les oxydes d\u2019azote ",
+          /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "NOx" }),
+          "."
+        ] }),
+        accept: [...c6.exercises[1].accept, "so2 et nox", "so2, nox", "so2 nox"]
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(import_jsx_runtime113.Fragment, { children: "Quel gaz toxique se forme lors d\u2019une combustion incompl\xE8te ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(import_jsx_runtime113.Fragment, { children: [
+          "Sa formule est ",
+          /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "CO" }),
+          ", avec un seul atome de carbone."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(import_jsx_runtime113.Fragment, { children: [
+          "Le monoxyde de carbone ",
+          /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(F2, { children: "CO" }),
+          ", toxique car il prend la place de l\u2019oxyg\xE8ne dans le sang."
+        ] }),
+        accept: [...c6.exercises[2].accept, "le monoxyde de carbone", "monoxyde de carbone"]
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(import_jsx_runtime113.Fragment, { children: "Contre quoi la couche d\u2019ozone prot\xE8ge-t-elle les \xEAtres vivants ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(import_jsx_runtime113.Fragment, { children: "Ce sont des rayons nocifs qui viennent du Soleil." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(import_jsx_runtime113.Fragment, { children: "Elle prot\xE8ge des rayons ultraviolets venus du Soleil." }),
+        accept: [...c6.exercises[3].accept, "ultraviolets", "les ultraviolets", "rayons ultraviolets", "uv"]
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(import_jsx_runtime113.Fragment, { children: "Quelle pratique r\xE9duit la pollution : br\xFBler les d\xE9chets \xE0 l\u2019air libre ou trier les d\xE9chets et les recycler ?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(import_jsx_runtime113.Fragment, { children: "Br\xFBler \xE0 l\u2019air libre d\xE9gage des gaz toxiques." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(import_jsx_runtime113.Fragment, { children: "Trier les d\xE9chets et les recycler, car cela r\xE9duit les d\xE9chets et les mati\xE8res premi\xE8res consomm\xE9es." }),
+        accept: [...c6.exercises[4].accept, "trier et recycler", "le tri et le recyclage", "recyclage", "le recyclage"]
+      }
+    ],
+    examIncluded: c6.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(import_jsx_runtime113.Fragment, { children: "La sixi\xE8me unit\xE9 n\u2019est pas dans la liste de l\u2019examen de la classe de 9e selon la derni\xE8re liste officielle publi\xE9e." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(import_jsx_runtime113.Fragment, { children: "Les sections de cette unit\xE9 sont tir\xE9es du document de chimie, \xE0 l\u2019exclusion des parties suspendues qu\u2019il indique." })
+  };
+
+  // src/units/c6.en.tsx
+  var import_jsx_runtime114 = __toESM(require_jsx_runtime());
+  var c6en = {
+    title: "Chemistry and the environment: the effects of pollution",
+    fact: "Chemistry \xB7 Unit 6 \xB7 Effects of pollution",
+    intro: "This unit presents the kinds of pollution and the main pollutants, acid rain, the greenhouse effect and the ozone layer, and ways to reduce pollution. It ends with five exercises checked instantly.",
+    explain: [
+      "Pollution is the release into the natural environment of materials or energy that upset its balance and harm living things; it can be natural or come from human activity.",
+      /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(import_jsx_runtime114.Fragment, { children: [
+        "The main air pollutants come from burning fossil fuels: ",
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "CO2" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "CO" }),
+        ", sulphur oxides ",
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "SO2" }),
+        ", nitrogen oxides ",
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "NOx" }),
+        " and particles."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(import_jsx_runtime114.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "SO2" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "NOx" }),
+        " combine with water vapour to form acids, so the rain falls acid and damages plants, lakes and buildings."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(import_jsx_runtime114.Fragment, { children: [
+        "Greenhouse gases such as ",
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "CO2" }),
+        " and methane strengthen the greenhouse effect, and manufactured gases such as CFCs damage the ozone layer."
+      ] }),
+      "Cutting pollution starts at the source: using less energy, public transport, renewable energy, then sorting and recycling waste."
+    ],
+    terms: [
+      { name: "Pollution", def: "The release into the natural environment of materials or energy that upset its balance and harm living things." },
+      { name: "Pollutant", def: "The material or agent that causes pollution: a gas, a liquid, a particle or noise." },
+      { name: "Acid rain", def: "Rain that has turned acid because acid gases dissolved in the water of the atmosphere." },
+      { name: "Greenhouse gases", def: "Gases that trap part of the Earth\u2019s heat, mainly carbon dioxide and methane." },
+      { name: "The greenhouse effect", def: "The rise in the Earth\u2019s average temperature caused by the build-up of greenhouse gases." },
+      { name: "The ozone layer", def: "A layer of the upper atmosphere that shields living things from ultraviolet rays." },
+      { name: "Recycling", def: "Using waste again as a raw material to make new products." },
+      { name: "Fossil fuel", def: "Coal, oil and natural gas; burning them is a major source of pollutants and carbon dioxide." }
+    ],
+    mistake: {
+      wrong: /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(import_jsx_runtime114.Fragment, { children: [
+        "Confusing the greenhouse effect with the ozone layer by thinking ",
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "CO2" }),
+        " destroys ozone, or thinking acid rain is ordinary rain with no harm."
+      ] }),
+      fix: /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(import_jsx_runtime114.Fragment, { children: [
+        "The greenhouse effect comes from greenhouse gases such as ",
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "CO2" }),
+        ", while damage to the ozone layer comes from manufactured gases such as CFCs. Acid rain is water in which acids formed from ",
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "SO2" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "NOx" }),
+        " have dissolved."
+      ] })
+    },
+    rules: [
+      "Pollution takes several forms: air, water and soil, and it can be natural or caused by human activity.",
+      /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(import_jsx_runtime114.Fragment, { children: [
+        "Burning fossil fuels gives ",
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "CO2" }),
+        ", ",
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "CO" }),
+        ", sulphur oxides ",
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "SO2" }),
+        ", nitrogen oxides ",
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "NOx" }),
+        " and particles."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(import_jsx_runtime114.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "SO2" }),
+        " and ",
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "NOx" }),
+        " combine with water vapour in the air to form acids: the rain falls acid and damages plants, lakes and buildings."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(import_jsx_runtime114.Fragment, { children: [
+        "Rising ",
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "CO2" }),
+        " strengthens the greenhouse effect: the Earth\u2019s average temperature rises and climates change."
+      ] }),
+      "Some manufactured gases, such as CFCs, damage the ozone layer, and more ultraviolet light then reaches the ground.",
+      /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(import_jsx_runtime114.Fragment, { children: [
+        "Carbon monoxide ",
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "CO" }),
+        " is toxic; it comes from incomplete combustion when oxygen is short."
+      ] }),
+      "Cutting pollution starts at the source: saving energy, public transport, renewable energy, then sorting and recycling waste."
+    ],
+    example: {
+      prompt: /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(import_jsx_runtime114.Fragment, { children: [
+        "A factory burns a fuel that contains sulphur. Explain how acid rain forms from ",
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "SO2" }),
+        ", what it does to the environment, and how it can be limited."
+      ] }),
+      steps: [
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(import_jsx_runtime114.Fragment, { children: [
+          "Burning releases the sulphur as sulphur dioxide: ",
+          /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "S + O2 \u2192 SO2" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(import_jsx_runtime114.Fragment, { children: [
+          "In the air, ",
+          /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "SO2" }),
+          " is oxidised to ",
+          /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "SO3" }),
+          ": ",
+          /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "2 SO2 + O2 \u2192 2 SO3" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(import_jsx_runtime114.Fragment, { children: [
+          "The ",
+          /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "SO3" }),
+          " combines with water vapour and gives sulphuric acid: ",
+          /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "SO3 + H2O \u2192 H2SO4" }),
+          "."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(import_jsx_runtime114.Fragment, { children: [
+          "Likewise ",
+          /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "CO2" }),
+          " gives carbonic acid with water: ",
+          /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "CO2 + H2O \u2192 H2CO3" }),
+          ", a weaker acid."
+        ] }),
+        "This water falls acid, acidifies soil and lakes, damages roots and fish, and attacks stone and iron.",
+        "The effect moves from one place to another: the air pollutant arrives with the rain in the water, then in the soil.",
+        "To limit it: remove sulphur from the fuel, fit filters in factories and replace fossil fuels with cleaner energy."
+      ]
+    },
+    exercises: [
+      {
+        n: 1,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(import_jsx_runtime114.Fragment, { children: "Which gas from burning fossil fuels matters most for the greenhouse effect?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(import_jsx_runtime114.Fragment, { children: "It is the same gas that respiration and complete combustion produce." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(import_jsx_runtime114.Fragment, { children: [
+          "Carbon dioxide ",
+          /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "CO2" }),
+          ", a greenhouse gas that builds up in the air."
+        ] }),
+        accept: [...c6.exercises[0].accept, "carbon dioxide"]
+      },
+      {
+        n: 2,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(import_jsx_runtime114.Fragment, { children: "Which two gases are mainly responsible for acid rain?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(import_jsx_runtime114.Fragment, { children: "One comes from sulphur and the other from nitrogen." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(import_jsx_runtime114.Fragment, { children: [
+          "Sulphur dioxide ",
+          /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "SO2" }),
+          " and nitrogen oxides ",
+          /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "NOx" }),
+          "."
+        ] }),
+        accept: [...c6.exercises[1].accept, "sulphur dioxide and nitrogen oxides", "so2 and nox"]
+      },
+      {
+        n: 3,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(import_jsx_runtime114.Fragment, { children: "Which toxic gas forms in incomplete combustion?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(import_jsx_runtime114.Fragment, { children: [
+          "Its formula is ",
+          /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "CO" }),
+          ", with a single carbon atom."
+        ] }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(import_jsx_runtime114.Fragment, { children: [
+          "Carbon monoxide ",
+          /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(F2, { children: "CO" }),
+          ", toxic because it takes the place of oxygen in the blood."
+        ] }),
+        accept: [...c6.exercises[2].accept, "carbon monoxide"]
+      },
+      {
+        n: 4,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(import_jsx_runtime114.Fragment, { children: "What does the ozone layer shield living things from?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(import_jsx_runtime114.Fragment, { children: "These are harmful rays coming from the Sun." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(import_jsx_runtime114.Fragment, { children: "It shields them from the ultraviolet rays coming from the Sun." }),
+        accept: [...c6.exercises[3].accept, "ultraviolet", "ultraviolet rays", "uv", "uv rays"]
+      },
+      {
+        n: 5,
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(import_jsx_runtime114.Fragment, { children: "Which practice reduces pollution: burning waste in the open air or sorting waste and recycling it?" }),
+        hint: /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(import_jsx_runtime114.Fragment, { children: "Burning in the open air releases toxic gases." }),
+        answer: /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(import_jsx_runtime114.Fragment, { children: "Sorting waste and recycling it, because that reduces both the waste and the raw materials used." }),
+        accept: [...c6.exercises[4].accept, "sorting and recycling", "recycling", "sort and recycle"]
+      }
+    ],
+    examIncluded: c6.examIncluded,
+    examLead: /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(import_jsx_runtime114.Fragment, { children: "The sixth unit is not on the grade 9 examination list according to the last published official list." }),
+    caveat: /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(import_jsx_runtime114.Fragment, { children: "The sections of this unit come from the chemistry document, with the suspended parts it names left out." })
+  };
+
+  // src/units/science-translations.ts
+  var physicsTranslations = {
+    "1": { fr: p1fr, en: p1en },
+    "2": { fr: p2fr, en: p2en },
+    "3": { fr: p3fr, en: p3en },
+    "4": { fr: p4fr, en: p4en },
+    "5": { fr: p5fr, en: p5en },
+    "6": { fr: p6fr, en: p6en },
+    "7": { fr: p7fr, en: p7en },
+    "8": { fr: p8fr, en: p8en },
+    "9": { fr: p9fr, en: p9en },
+    "10": { fr: p10fr, en: p10en }
+  };
+  var chemistryTranslations = {
+    "1": { fr: c1fr, en: c1en },
+    "2": { fr: c2fr, en: c2en },
+    "3": { fr: c3fr, en: c3en },
+    "4": { fr: c4fr, en: c4en },
+    "5": { fr: c5fr, en: c5en },
+    "6": { fr: c6fr, en: c6en }
+  };
+
+  // src/App.tsx
+  var import_jsx_runtime115 = __toESM(require_jsx_runtime());
   function localize(ar2, translated) {
     return { ar: ar2, fr: translated?.fr, en: translated?.en };
   }
@@ -28906,24 +35395,24 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       "12": localize(m12, mathsTranslations["12"])
     },
     physics: {
-      "1": localize(p1, void 0),
-      "2": localize(p2, void 0),
-      "3": localize(p3, void 0),
-      "4": localize(p4, void 0),
-      "5": localize(p5, void 0),
-      "6": localize(p6, void 0),
-      "7": localize(p7, void 0),
-      "8": localize(p8, void 0),
-      "9": localize(p9, void 0),
-      "10": localize(p10, void 0)
+      "1": localize(p1, physicsTranslations["1"]),
+      "2": localize(p2, physicsTranslations["2"]),
+      "3": localize(p3, physicsTranslations["3"]),
+      "4": localize(p4, physicsTranslations["4"]),
+      "5": localize(p5, physicsTranslations["5"]),
+      "6": localize(p6, physicsTranslations["6"]),
+      "7": localize(p7, physicsTranslations["7"]),
+      "8": localize(p8, physicsTranslations["8"]),
+      "9": localize(p9, physicsTranslations["9"]),
+      "10": localize(p10, physicsTranslations["10"])
     },
     chemistry: {
-      "1": localize(c1, void 0),
-      "2": localize(c2, void 0),
-      "3": localize(c3, void 0),
-      "4": localize(c4, void 0),
-      "5": localize(c5, void 0),
-      "6": localize(c6, void 0)
+      "1": localize(c1, chemistryTranslations["1"]),
+      "2": localize(c2, chemistryTranslations["2"]),
+      "3": localize(c3, chemistryTranslations["3"]),
+      "4": localize(c4, chemistryTranslations["4"]),
+      "5": localize(c5, chemistryTranslations["5"]),
+      "6": localize(c6, chemistryTranslations["6"])
     }
   };
   function pickLesson(lesson, lang) {
@@ -28984,52 +35473,52 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const { t, lang } = useI18n();
     const name = unitTitle(subjectId, unit, lang);
     const showOriginal = unit.original.trim() !== name.trim();
-    const body = /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { className: "app-unit-number", children: unit.number }),
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { className: "app-unit-body", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { className: "app-unit-name", children: name }),
-        showOriginal && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("bdi", { children: unit.original }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { className: "app-unit-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("span", { className: "app-hours", children: [
+    const body = /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)(import_jsx_runtime115.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("span", { className: "app-unit-number", children: unit.number }),
+      /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)("div", { className: "app-unit-body", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("div", { className: "app-unit-name", children: name }),
+        showOriginal && /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("bdi", { children: unit.original }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)("div", { className: "app-unit-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)("span", { className: "app-hours", children: [
             t("hours"),
             " ",
-            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("bdi", { dir: "ltr", children: unit.hours })
+            /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("bdi", { dir: "ltr", children: unit.hours })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
-          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: solved }),
+          /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
+          /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
+          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(F2, { children: solved }),
             " / ",
-            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: "5" })
+            /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(F2, { children: "5" })
           ] })
         ] }),
-        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("p", { className: "app-unit-note", children: unit.note })
+        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("p", { className: "app-unit-note", children: unit.note })
       ] })
     ] });
     if (!unit.ready) {
-      return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { className: "app-unit is-todo", children: body });
+      return /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("div", { className: "app-unit is-todo", children: body });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
+    return /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
   }
   function SubjectCard({ subject, onOpen }) {
     const { t, lang } = useI18n();
     const id2 = subject.id;
     const ready = subject.units.filter((unit) => unit.ready).length;
-    return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("button", { type: "button", className: "app-subject-card", "data-subject": id2, onClick: onOpen, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("span", { className: "app-subject-text", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
-        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("span", { className: "app-subject-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: subject.units.length }),
+    return /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)("button", { type: "button", className: "app-subject-card", "data-subject": id2, onClick: onOpen, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+      /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)("span", { className: "app-subject-text", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
+        /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)("span", { className: "app-subject-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(F2, { children: subject.units.length }),
           " ",
           t("units"),
           " \xB7 ",
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(F2, { children: ready }),
+          /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(F2, { children: ready }),
           " ",
           t("ready")
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { className: "app-subject-chevron", "aria-hidden": "true" })
+      /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("span", { className: "app-subject-chevron", "aria-hidden": "true" })
     ] });
   }
   function Home({
@@ -29041,15 +35530,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }) {
     const { t, lang, dir } = useI18n();
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { className: "app-shell", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("header", { className: "app-hero is-compact", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
-        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
-        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("p", { className: "app-hero-sub", children: t("heroSub") })
+    return /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)("div", { className: "app-shell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
+      /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)("header", { className: "app-hero is-compact", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
+        /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("p", { className: "app-hero-sub", children: t("heroSub") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("p", { className: "app-choose", children: t("chooseSubject") }),
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("p", { className: "app-choose", children: t("chooseSubject") }),
+      /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(
         SubjectCard,
         {
           subject,
@@ -29057,7 +35546,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         subject.id
       )) }),
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Xo, { children: t("homeClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(Xo, { children: t("homeClosing", { year }) })
     ] }) });
   }
   function SubjectPage({
@@ -29074,12 +35563,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const ready = subject.units.filter((unit) => unit.ready).length;
     const intro = id2 === "physics" ? t("introPhysics") : id2 === "chemistry" ? t("introChemistry") : t("introMath");
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { className: "app-subject-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
+      /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)("div", { className: "app-subject-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+        /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(
           Do,
           {
             title: subjectTitle(id2, t),
@@ -29088,7 +35577,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Fo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(Fo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(
         UnitRow,
         {
           subjectId: id2,
@@ -29098,8 +35587,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         unit.number
       )) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Fo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Ko, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Xo, { children: t("subjectClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(Fo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(Ko, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(Xo, { children: t("subjectClosing", { year }) })
     ] }) });
   }
   var LANG_KEY = "g9.lang.v1";
@@ -29126,7 +35615,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       document.documentElement.lang = lang;
       document.documentElement.dir = dirOf(lang);
     }, [lang]);
-    return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
   }
   function AppShell({
     student: account,
@@ -29170,7 +35659,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (student) commit(markOpened(store, student.id, unitKey(id2, number)));
     };
     if (!student) {
-      return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(
         NameScreen,
         {
           onStart: (name) => {
@@ -29182,7 +35671,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     const bar = { onMarks: () => setView({ kind: "marks" }), onSwitch: () => setView({ kind: "students" }), onLogout };
     if (view.kind === "students") {
-      return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(
         StudentsScreen,
         {
           store,
@@ -29201,7 +35690,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       );
     }
     if (view.kind === "marks") {
-      return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(
         MarksScreen,
         {
           student,
@@ -29219,7 +35708,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const nextNumber = position >= 0 && position + 1 < order.length ? order[position + 1] : void 0;
       const nextLocalized = nextNumber ? lessonsBySubject[view.id][nextNumber] : void 0;
       const key = unitKey(view.id, view.number);
-      return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(
         LessonPage,
         {
           lesson: picked.lesson,
@@ -29228,7 +35717,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           solved: student.units[key]?.solved ?? [],
           onSolve: (n) => commit(markSolved(store, student.id, key, n)),
           saved: storageWorks(),
-          studentBar: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
+          studentBar: /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
           onBack: () => setView({ kind: "subject", id: view.id }),
           onNext: nextNumber ? () => openUnit(view.id, nextNumber) : void 0,
           nextLabel: nextLocalized ? pickLesson(nextLocalized, lang).lesson.title : void 0
@@ -29238,7 +35727,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     if (view.kind === "subject") {
       const subject = subjects.find((entry) => entry.id === view.id) ?? subjects[0];
-      return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(
         SubjectPage,
         {
           subject,
@@ -29253,7 +35742,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
       );
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(
       Home,
       {
         student,
@@ -29266,8 +35755,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/main.tsx
-  var import_jsx_runtime84 = __toESM(require_jsx_runtime());
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime84.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(App, {}) }));
+  var import_jsx_runtime116 = __toESM(require_jsx_runtime());
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime116.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(App, {}) }));
 })();
 /*! Bundled license information:
 
