@@ -4,7 +4,7 @@ import { F, Lesson, LessonPage, PlayIcon } from './lesson';
 import { unitVideo, unitVideoSources } from './videos';
 import { subjects, readyCount, unitCount, unitNote, Subject, Unit } from './data';
 import { Gate, GateStudent } from './gate';
-import { Lang, LangProvider, dirOf, useI18n } from './i18n';
+import { Lang, LangProvider, LangSwitch, dirOf, translate, useI18n } from './i18n';
 import { UpdateBar } from './update';
 import {
     MarksScreen,
@@ -56,6 +56,8 @@ import { c3 } from './units/c3';
 import { c4 } from './units/c4';
 import { c5 } from './units/c5';
 import { c6 } from './units/c6';
+import { c1Exam } from './units/c1-exam';
+import { Exam } from './exam';
 import { mathsTranslations } from './units/maths-translations';
 import { chemistryTranslations, physicsTranslations } from './units/science-translations';
 import { Tour, TourStep } from './tour';
@@ -109,6 +111,38 @@ export function pickLesson(lesson: LocalizedLesson, lang: Lang): { lesson: Lesso
     if (lang === 'fr' && lesson.fr) return { lesson: lesson.fr, translated: true };
     if (lang === 'en' && lesson.en) return { lesson: lesson.en, translated: true };
     return { lesson: lesson.ar, translated: lang === 'ar' };
+}
+
+/* ---------- the unit mini exams ---------- */
+
+/* Written for chemistry unit 1 so far. The rest of the units follow once the shape is approved. */
+const examsByUnit: Record<string, { ar: Exam; fr: Exam; en: Exam }> = {
+    'chemistry/1': c1Exam,
+};
+
+/* Units whose exam students see. Empty until the teacher approves the pilot. */
+const RELEASED_EXAMS: string[] = [];
+
+function examFor(subject: SubjectId, number: string, lang: Lang): Exam | undefined {
+    if (!RELEASED_EXAMS.includes(`${subject}/${number}`)) return undefined;
+    return examsByUnit[`${subject}/${number}`]?.[lang];
+}
+
+/* The teacher's preview route: #/exam/<subject>/<number>?k=<token>&lang=<lang>.
+   Nothing in the student app links to it, and without the token it renders nothing. */
+const EXAM_PREVIEW_TOKEN = '7c4f19ba26e58d03';
+
+function examPreviewRoute(): { subject: SubjectId; number: string; lang?: Lang } | null {
+    if (typeof window === 'undefined') return null;
+    const hash = (window.location.hash || '').replace(/^#/, '');
+    const [path, query] = hash.split('?');
+    const match = path.replace(/\/+$/, '').match(/^\/exam\/(math|physics|chemistry)\/(\d{1,2})$/);
+    if (!match) return null;
+    const params = new URLSearchParams(query || '');
+    if (params.get('k') !== EXAM_PREVIEW_TOKEN) return null;
+    const raw = params.get('lang');
+    const lang = raw === 'ar' || raw === 'fr' || raw === 'en' ? (raw as Lang) : undefined;
+    return { subject: match[1] as SubjectId, number: match[2], lang };
 }
 
 const orderBySubject: Record<SubjectId, string[]> = {
@@ -391,6 +425,62 @@ function loadDeviceLang(): Lang {
     return 'ar';
 }
 
+function ExamPreview({ route }: { route: { subject: SubjectId; number: string; lang?: Lang } }) {
+    const [lang, setLangState] = useState<Lang>(route.lang ?? loadDeviceLang());
+    const setLang = (next: Lang) => {
+        setLangState(next);
+        try {
+            window.localStorage.setItem(LANG_KEY, next);
+        } catch (error) {
+            /* ignore */
+        }
+        document.documentElement.lang = next;
+        document.documentElement.dir = dirOf(next);
+    };
+
+    useEffect(() => {
+        document.documentElement.lang = lang;
+        document.documentElement.dir = dirOf(lang);
+    }, [lang]);
+
+    const localized = lessonsBySubject[route.subject]?.[route.number];
+    const exam = examsByUnit[`${route.subject}/${route.number}`]?.[lang];
+    const picked = localized ? pickLesson(localized, lang) : undefined;
+
+    if (!localized || !exam || !picked) {
+        return (
+            <FileCard lang={lang} dir={dirOf(lang)}>
+                <div className="app-shell">
+                    <p className="app-guide">Not found.</p>
+                </div>
+            </FileCard>
+        );
+    }
+
+    return (
+        <LangProvider lang={lang} onChange={setLang}>
+            <LessonPage
+                key={`preview-${route.subject}-${route.number}-${lang}`}
+                lesson={picked.lesson}
+                translated={picked.translated}
+                subjectId={route.subject}
+                solved={[]}
+                onSolve={() => {}}
+                exam={exam}
+                studentBar={
+                    <div className="app-exam-banner">
+                        <span className="app-exam-banner-text">{translate(lang, 'examPreviewBanner')}</span>
+                        <LangSwitch lang={lang} onChange={setLang} />
+                    </div>
+                }
+                onBack={() => {
+                    window.location.href = window.location.pathname + window.location.search;
+                }}
+            />
+        </LangProvider>
+    );
+}
+
 export function App() {
     const [lang, setLangState] = useState<Lang>(loadDeviceLang);
 
@@ -409,6 +499,9 @@ export function App() {
         document.documentElement.lang = lang;
         document.documentElement.dir = dirOf(lang);
     }, [lang]);
+
+    const preview = examPreviewRoute();
+    if (preview) return <ExamPreview route={preview} />;
 
     return (
         <LangProvider lang={lang} onChange={setLang}>
@@ -595,6 +688,7 @@ function AppShell({
                 subjectId={view.id}
                 videoUrl={unitVideo(view.id, view.number)}
                 videoFiles={unitVideoSources(view.id, view.number, lang)}
+                exam={examFor(view.id, view.number, lang)}
                 solved={student.units[key]?.solved ?? []}
                 onSolve={(n) => commit(markSolved(store, student.id, key, n))}
                 saved={storageWorks()}

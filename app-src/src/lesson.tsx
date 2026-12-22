@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Callout, Closing, FileButton, FileCard, Group, Header, NumberedList, TextField } from '@instinct/files';
 import { Lang, useI18n } from './i18n';
+import { Exam, ExamBlock } from './exam';
 
 /* ---------- helpers ---------- */
 
@@ -79,6 +80,8 @@ export type Lesson = {
     subjectName?: string;
     examDuration?: string;
     caveat?: React.ReactNode;
+    /* the unit's school-style mini exam; shown only when it is released */
+    exam?: Exam;
 };
 
 /* ---------- pieces ---------- */
@@ -203,11 +206,13 @@ export function LessonPage({
     nextLabel,
     videoUrl,
     videoFiles,
+    exam,
 }: {
     lesson: Lesson;
     subjectId?: string;
     videoUrl?: string;
     videoFiles?: string[];
+    exam?: Exam;
     solved: number[];
     onSolve: (n: number) => void;
     saved?: boolean;
@@ -386,6 +391,12 @@ export function LessonPage({
                     />
                 ))}
             </Group>
+
+            {exam && (
+                <Group label={t('groupExamSmall')} heading>
+                    <ExamBlock exam={exam} />
+                </Group>
+            )}
 
             <Group label={t('groupExam')} heading>
                 <Callout
