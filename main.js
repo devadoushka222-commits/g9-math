@@ -13189,6 +13189,27 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     return "wrong";
   }
+  function VideoSlot({ sources, label }) {
+    const key = sources.join("|");
+    const [attempt, setAttempt] = (0, import_react31.useState)(0);
+    (0, import_react31.useEffect)(() => {
+      setAttempt(0);
+    }, [key]);
+    const index = Math.min(attempt, sources.length - 1);
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "app-video-slot", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
+      "video",
+      {
+        className: "app-video-player",
+        src: sources[index],
+        controls: true,
+        playsInline: true,
+        preload: "metadata",
+        "aria-label": label,
+        onError: () => setAttempt((current) => current + 1 < sources.length ? current + 1 : current)
+      },
+      sources[index]
+    ) });
+  }
   function ExerciseCard({
     exercise,
     solved,
@@ -13259,7 +13280,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     onNext,
     nextLabel,
     videoUrl,
-    videoFile
+    videoFiles
   }) {
     const { t, lang, dir } = useI18n();
     const [stepsShown, setStepsShown] = (0, import_react31.useState)(1);
@@ -13273,17 +13294,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       studentBar,
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { ...arDir, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Do, { title: lesson.title, fact: lesson.fact, intro: lesson.intro }) }),
-      videoFile && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "app-video-slot", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
-        "video",
-        {
-          className: "app-video-player",
-          src: videoFile,
-          controls: true,
-          playsInline: true,
-          preload: "metadata",
-          "aria-label": t("lessonVideo")
-        }
-      ) }),
+      videoFiles && videoFiles.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(VideoSlot, { sources: videoFiles, label: t("lessonVideo") }),
       videoUrl && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(
         "a",
         {
@@ -13501,6 +13512,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const byUnit = UNIT_FILES[subjectId];
     if (!byUnit) return void 0;
     return byUnit[number];
+  }
+  function unitFileFor(subjectId, number, lang) {
+    const base = unitFile(subjectId, number);
+    if (!base || lang === "ar") return void 0;
+    if (lang !== "fr" && lang !== "en") return void 0;
+    return base.replace(/\.mp4$/i, `.${lang}.mp4`);
+  }
+  function unitVideoSources(subjectId, number, lang) {
+    const base = unitFile(subjectId, number);
+    if (!base) return [];
+    const localized = unitFileFor(subjectId, number, lang);
+    return localized ? [localized, base] : [base];
   }
 
   // src/data.ts
@@ -36310,7 +36333,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             translated: picked.translated,
             subjectId: view.id,
             videoUrl: unitVideo(view.id, view.number),
-            videoFile: unitFile(view.id, view.number),
+            videoFiles: unitVideoSources(view.id, view.number, lang),
             solved: student.units[key]?.solved ?? [],
             onSolve: (n) => commit(markSolved(store, student.id, key, n)),
             saved: storageWorks(),
