@@ -6357,4 +6357,20 @@ body {
 .app-unit-video svg {
   margin-inline-start: 1px;
 }
+.app-video-slot {
+  width: 100%;
+}
+.app-video-player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  background: #0f1a33;
+  border: 1px solid var(--ds-hairline);
+  object-fit: contain;
+}
+.app-video-player:focus-visible {
+  outline: 2px solid #d8b96a;
+  outline-offset: 2px;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/

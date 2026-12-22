@@ -12539,6 +12539,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     tour4Body: "\u062A\u062D\u0642\u0651\u0642 \u0645\u0646 \u0643\u0644 \u062C\u0648\u0627\u0628\u060C \u0648\u0627\u0644\u062A\u0644\u0645\u064A\u062D \u0648\u0627\u0644\u062C\u0648\u0627\u0628 \u0645\u0648\u062C\u0648\u062F\u0627\u0646 \u0625\u0646 \u062A\u0639\u0637\u0651\u0644\u062A\u060C \u0648\u0639\u0644\u0627\u0645\u062A\u0643 \u062A\u064F\u062D\u0641\u0638 \u0641\u064A \u062A\u0642\u062F\u0651\u0645\u0643.",
     guideUnits: "\u0627\u0641\u062A\u062D \u0648\u062D\u062F\u0629 \u0648\u0627\u0639\u0645\u0644 \u0639\u0644\u064A\u0647\u0627 \u0628\u0627\u0644\u062A\u0631\u062A\u064A\u0628: \u0627\u0644\u0634\u0631\u062D\u060C \u062B\u0645 \u0627\u0644\u0645\u062B\u0627\u0644\u060C \u062B\u0645 \u0627\u0644\u062A\u0645\u0627\u0631\u064A\u0646.",
     watchVideo: "\u0634\u0648\u0641 \u0627\u0644\u0634\u0631\u062D \u0628\u0627\u0644\u0641\u064A\u062F\u064A\u0648",
+    lessonVideo: "\u0641\u064A\u062F\u064A\u0648 \u0627\u0644\u062F\u0631\u0633",
     hasVideo: "\u0641\u064A\u0647 \u0634\u0631\u062D \u0641\u064A\u062F\u064A\u0648",
     guideExplain: "\u0627\u0642\u0631\u0623 \u0627\u0644\u0634\u0631\u062D \u0623\u0648\u0644\u0627\u064B\u060C \u0641\u0647\u0648 \u0627\u0644\u0641\u0643\u0631\u0629 \u0642\u0628\u0644 \u0627\u0644\u0645\u0635\u0637\u0644\u062D\u0627\u062A.",
     guideExercises: "\u0623\u062C\u0628 \u0639\u0646 \u0627\u0644\u062A\u0645\u0627\u0631\u064A\u0646 \u0627\u0644\u062E\u0645\u0633\u0629\u060C \u0648\u062A\u062D\u0642\u0651\u0642 \u0645\u0646 \u0643\u0644 \u062C\u0648\u0627\u0628 \u0642\u0628\u0644 \u0627\u0644\u0627\u0646\u062A\u0642\u0627\u0644 \u0625\u0644\u0649 \u0627\u0644\u062A\u0627\u0644\u064A.",
@@ -12753,6 +12754,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     tour4Body: "V\xE9rifiez chaque r\xE9ponse ; l\u2019indice et la r\xE9ponse sont l\xE0 si vous bloquez, et votre note est enregistr\xE9e dans votre progression.",
     guideUnits: "Ouvrez une unit\xE9 et travaillez-la dans l\u2019ordre : l\u2019explication, puis l\u2019exemple, puis les exercices.",
     watchVideo: "Voir l\u2019explication en vid\xE9o",
+    lessonVideo: "Vid\xE9o de la le\xE7on",
     hasVideo: "Vid\xE9o disponible",
     guideExplain: "Lisez d\u2019abord l\u2019explication : c\u2019est l\u2019id\xE9e avant les termes.",
     guideExercises: "R\xE9pondez aux cinq exercices et v\xE9rifiez chaque r\xE9ponse avant de passer \xE0 la suivante.",
@@ -12964,6 +12966,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     tour4Body: "Check each answer; the hint and the answer are there if you get stuck, and your mark is saved in your progress.",
     guideUnits: "Open a unit and work through it in order: the explanation, then the example, then the exercises.",
     watchVideo: "Watch the explanation video",
+    lessonVideo: "Lesson video",
     hasVideo: "Video available",
     guideExplain: "Read the explanation first: it is the idea before the terms.",
     guideExercises: "Answer the five exercises and check each answer before moving to the next.",
@@ -13243,7 +13246,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     onBack,
     onNext,
     nextLabel,
-    videoUrl
+    videoUrl,
+    videoFile
   }) {
     const { t, lang, dir } = useI18n();
     const [stepsShown, setStepsShown] = (0, import_react31.useState)(1);
@@ -13257,6 +13261,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       studentBar,
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { ...arDir, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Do, { title: lesson.title, fact: lesson.fact, intro: lesson.intro }) }),
+      videoFile && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "app-video-slot", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
+        "video",
+        {
+          className: "app-video-player",
+          src: videoFile,
+          controls: true,
+          playsInline: true,
+          preload: "metadata",
+          "aria-label": t("lessonVideo")
+        }
+      ) }),
       videoUrl && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(
         "a",
         {
@@ -13430,6 +13445,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   function unitVideo(subjectId, number) {
     if (!subjectId) return void 0;
     const byUnit = UNIT_VIDEOS[subjectId];
+    if (!byUnit) return void 0;
+    return byUnit[number];
+  }
+  var UNIT_FILES = {
+    math: { 1: "assets/video/unit-01.mp4" }
+  };
+  function unitFile(subjectId, number) {
+    if (!subjectId) return void 0;
+    const byUnit = UNIT_FILES[subjectId];
     if (!byUnit) return void 0;
     return byUnit[number];
   }
@@ -36062,6 +36086,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             translated: picked.translated,
             subjectId: view.id,
             videoUrl: unitVideo(view.id, view.number),
+            videoFile: unitFile(view.id, view.number),
             solved: student.units[key]?.solved ?? [],
             onSolve: (n) => commit(markSolved(store, student.id, key, n)),
             saved: storageWorks(),
