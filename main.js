@@ -12529,6 +12529,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     tourSkip: "\u062A\u062E\u0637\u0651\u064A",
     tourDone: "\u062A\u0645",
     help: "\u0634\u0631\u062D",
+    helpMark: "\u061F",
+    defaultStudentName: "\u0637\u0627\u0644\u0628",
+    guestName: "\u0632\u0627\u0626\u0631",
     tour1Title: "\u0627\u062E\u062A\u0631 \u0645\u0627\u062F\u0629",
     tour1Body: "\u0643\u0644 \u0645\u0627\u062F\u0629 \u0645\u062C\u0645\u0648\u0639\u0629 \u0648\u062D\u062F\u0627\u062A\u060C \u0648\u0627\u0644\u0648\u062D\u062F\u0629 \u062F\u0631\u0633 \u0643\u0627\u0645\u0644: \u0634\u0631\u062D \u0648\u0645\u0635\u0637\u0644\u062D\u0627\u062A \u0648\u0645\u062B\u0627\u0644 \u0648\u062A\u0645\u0627\u0631\u064A\u0646.",
     tour2Title: "\u0627\u0641\u062A\u062D \u0648\u062D\u062F\u0629",
@@ -12745,6 +12748,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     tourSkip: "Passer",
     tourDone: "Termin\xE9",
     help: "Aide",
+    helpMark: "?",
+    defaultStudentName: "\xC9l\xE8ve",
+    guestName: "Invit\xE9",
     tour1Title: "Choisissez une mati\xE8re",
     tour1Body: "Chaque mati\xE8re est un ensemble d\u2019unit\xE9s, et chaque unit\xE9 est une le\xE7on compl\xE8te : explication, termes, exemple et exercices.",
     tour2Title: "Ouvrez une unit\xE9",
@@ -12958,6 +12964,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     tourSkip: "Skip",
     tourDone: "Done",
     help: "Help",
+    helpMark: "?",
+    defaultStudentName: "Student",
+    guestName: "Guest",
     tour1Title: "Pick a subject",
     tour1Body: "Each subject is a set of units, and each unit is a full lesson: explanation, terms, a worked example and exercises.",
     tour2Title: "Open a unit",
@@ -13516,6 +13525,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           hours: 10,
           included: true,
           note: "\u0641\u064A \u0622\u062E\u0631 \u0644\u0627\u0626\u062D\u0629: \u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u0623\u0648\u0644 \u0641\u0642\u0637\u060C \u0627\u0644\u0632\u0648\u0627\u064A\u0627 \u0627\u0644\u062D\u0627\u062F\u0629.",
+          noteFr: "Dans la derni\xE8re liste : la premi\xE8re partie seulement, les angles aigus.",
+          noteEn: "On the last list: the first part only, acute angles.",
           ready: true,
           path: "/math/8"
         },
@@ -13531,11 +13542,66 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       count: "10 \u0641\u0635\u0648\u0644",
       path: "/physics",
       units: [
-        { number: "1", arabic: "\u0627\u0644\u062A\u0648\u062A\u0631 \u0627\u0644\u0645\u0633\u062A\u0645\u0631", original: "Tension continue", hours: 6, included: true, ready: true, path: "/physics/1", note: "\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0641\u0635\u0644 \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0628\u0639\u062F \u0639\u0644\u0649 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." },
-        { number: "2", arabic: "\u0627\u0644\u062A\u0648\u062A\u0631\u0627\u062A \u0627\u0644\u0645\u062A\u0646\u0627\u0648\u0628\u0629", original: "Tensions alternatives", hours: 5, included: true, ready: true, path: "/physics/2", note: "\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0641\u0635\u0644 \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0628\u0639\u062F \u0639\u0644\u0649 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." },
-        { number: "3", arabic: "\u062A\u0648\u062A\u0631 \u0627\u0644\u0634\u0628\u0643\u0629", original: "La tension du secteur", hours: 3, included: true, ready: true, path: "/physics/3", note: "\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0641\u0635\u0644 \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0628\u0639\u062F \u0639\u0644\u0649 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." },
-        { number: "4", arabic: "\u0627\u0644\u0646\u0648\u0627\u0642\u0644 \u0627\u0644\u0623\u0648\u0645\u064A\u0629", original: "Conducteurs ohmiques", hours: 8, included: true, ready: true, path: "/physics/4", note: "\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0641\u0635\u0644 \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0628\u0639\u062F \u0639\u0644\u0649 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." },
-        { number: "5", arabic: "\u0627\u0644\u0642\u062F\u0631\u0629 \u0648\u0627\u0644\u0637\u0627\u0642\u0629 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629", original: "Puissance et \xE9nergie \xE9lectrique", hours: 6, included: true, ready: true, path: "/physics/5", note: "\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0641\u0635\u0644 \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0628\u0639\u062F \u0639\u0644\u0649 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." },
+        {
+          number: "1",
+          arabic: "\u0627\u0644\u062A\u0648\u062A\u0631 \u0627\u0644\u0645\u0633\u062A\u0645\u0631",
+          original: "Tension continue",
+          hours: 6,
+          included: true,
+          ready: true,
+          path: "/physics/1",
+          note: "\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0641\u0635\u0644 \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0628\u0639\u062F \u0639\u0644\u0649 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633.",
+          noteFr: "Les sections de ce chapitre ne sont pas encore \xE9tablies sur le document officiel, et demandent une relecture par un professeur.",
+          noteEn: "The sections of this chapter are not yet set out in the official document, and need a teacher\u2019s review."
+        },
+        {
+          number: "2",
+          arabic: "\u0627\u0644\u062A\u0648\u062A\u0631\u0627\u062A \u0627\u0644\u0645\u062A\u0646\u0627\u0648\u0628\u0629",
+          original: "Tensions alternatives",
+          hours: 5,
+          included: true,
+          ready: true,
+          path: "/physics/2",
+          note: "\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0641\u0635\u0644 \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0628\u0639\u062F \u0639\u0644\u0649 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633.",
+          noteFr: "Les sections de ce chapitre ne sont pas encore \xE9tablies sur le document officiel, et demandent une relecture par un professeur.",
+          noteEn: "The sections of this chapter are not yet set out in the official document, and need a teacher\u2019s review."
+        },
+        {
+          number: "3",
+          arabic: "\u062A\u0648\u062A\u0631 \u0627\u0644\u0634\u0628\u0643\u0629",
+          original: "La tension du secteur",
+          hours: 3,
+          included: true,
+          ready: true,
+          path: "/physics/3",
+          note: "\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0641\u0635\u0644 \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0628\u0639\u062F \u0639\u0644\u0649 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633.",
+          noteFr: "Les sections de ce chapitre ne sont pas encore \xE9tablies sur le document officiel, et demandent une relecture par un professeur.",
+          noteEn: "The sections of this chapter are not yet set out in the official document, and need a teacher\u2019s review."
+        },
+        {
+          number: "4",
+          arabic: "\u0627\u0644\u0646\u0648\u0627\u0642\u0644 \u0627\u0644\u0623\u0648\u0645\u064A\u0629",
+          original: "Conducteurs ohmiques",
+          hours: 8,
+          included: true,
+          ready: true,
+          path: "/physics/4",
+          note: "\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0641\u0635\u0644 \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0628\u0639\u062F \u0639\u0644\u0649 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633.",
+          noteFr: "Les sections de ce chapitre ne sont pas encore \xE9tablies sur le document officiel, et demandent une relecture par un professeur.",
+          noteEn: "The sections of this chapter are not yet set out in the official document, and need a teacher\u2019s review."
+        },
+        {
+          number: "5",
+          arabic: "\u0627\u0644\u0642\u062F\u0631\u0629 \u0648\u0627\u0644\u0637\u0627\u0642\u0629 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629",
+          original: "Puissance et \xE9nergie \xE9lectrique",
+          hours: 6,
+          included: true,
+          ready: true,
+          path: "/physics/5",
+          note: "\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0641\u0635\u0644 \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0628\u0639\u062F \u0639\u0644\u0649 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633.",
+          noteFr: "Les sections de ce chapitre ne sont pas encore \xE9tablies sur le document officiel, et demandent une relecture par un professeur.",
+          noteEn: "The sections of this chapter are not yet set out in the official document, and need a teacher\u2019s review."
+        },
         {
           number: "6",
           arabic: "\u0627\u0644\u0639\u062F\u0633\u0627\u062A",
@@ -13544,12 +13610,58 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           included: false,
           ready: true,
           path: "/physics/6",
-          note: "\u0628\u062F\u0648\u0646 \u0627\u0644\u062C\u0632\u0621 3 (\u062A\u0628\u0627\u0639\u062F \u0627\u0644\u0639\u062F\u0633\u0629 \u0627\u0644\u0631\u0642\u064A\u0642\u0629). \u0648\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0641\u0635\u0644 \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0628\u0639\u062F \u0639\u0644\u0649 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633."
+          note: "\u0628\u062F\u0648\u0646 \u0627\u0644\u062C\u0632\u0621 3 (\u062A\u0628\u0627\u0639\u062F \u0627\u0644\u0639\u062F\u0633\u0629 \u0627\u0644\u0631\u0642\u064A\u0642\u0629). \u0648\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0641\u0635\u0644 \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0628\u0639\u062F \u0639\u0644\u0649 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633.",
+          noteFr: "Sans la partie 3 (divergence de la lentille mince). Les sections de ce chapitre ne sont pas encore \xE9tablies sur le document officiel, et demandent une relecture par un professeur.",
+          noteEn: "Without part 3 (divergence of a thin lens). The sections of this chapter are not yet set out in the official document, and need a teacher\u2019s review."
         },
-        { number: "7", arabic: "\u0627\u0644\u0623\u0641\u0639\u0627\u0644 \u0627\u0644\u0645\u064A\u0643\u0627\u0646\u064A\u0643\u064A\u0629", original: "Les actions m\xE9caniques", hours: 6, included: true, ready: true, path: "/physics/7", note: "\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0641\u0635\u0644 \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0628\u0639\u062F \u0639\u0644\u0649 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." },
-        { number: "8", arabic: "\u062A\u0648\u0627\u0632\u0646 \u062C\u0633\u0645", original: "\xC9quilibre d'un corps", hours: 5, included: true, ready: true, path: "/physics/8", note: "\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0641\u0635\u0644 \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0628\u0639\u062F \u0639\u0644\u0649 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." },
-        { number: "9", arabic: "\u062F\u0641\u0639 \u0623\u0631\u062E\u0645\u064A\u062F\u0633", original: "Pouss\xE9e d'Archim\xE8de", hours: 5, included: false, ready: true, path: "/physics/9", note: "\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0641\u0635\u0644 \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0628\u0639\u062F \u0639\u0644\u0649 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." },
-        { number: "10", arabic: "\u0627\u0644\u0636\u063A\u0637 \u0641\u064A \u0627\u0644\u0633\u0648\u0627\u0626\u0644", original: "Pression dans les liquides", hours: 7, included: false, ready: true, path: "/physics/10", note: "\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0641\u0635\u0644 \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0628\u0639\u062F \u0639\u0644\u0649 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633." }
+        {
+          number: "7",
+          arabic: "\u0627\u0644\u0623\u0641\u0639\u0627\u0644 \u0627\u0644\u0645\u064A\u0643\u0627\u0646\u064A\u0643\u064A\u0629",
+          original: "Les actions m\xE9caniques",
+          hours: 6,
+          included: true,
+          ready: true,
+          path: "/physics/7",
+          note: "\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0641\u0635\u0644 \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0628\u0639\u062F \u0639\u0644\u0649 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633.",
+          noteFr: "Les sections de ce chapitre ne sont pas encore \xE9tablies sur le document officiel, et demandent une relecture par un professeur.",
+          noteEn: "The sections of this chapter are not yet set out in the official document, and need a teacher\u2019s review."
+        },
+        {
+          number: "8",
+          arabic: "\u062A\u0648\u0627\u0632\u0646 \u062C\u0633\u0645",
+          original: "\xC9quilibre d'un corps",
+          hours: 5,
+          included: true,
+          ready: true,
+          path: "/physics/8",
+          note: "\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0641\u0635\u0644 \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0628\u0639\u062F \u0639\u0644\u0649 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633.",
+          noteFr: "Les sections de ce chapitre ne sont pas encore \xE9tablies sur le document officiel, et demandent une relecture par un professeur.",
+          noteEn: "The sections of this chapter are not yet set out in the official document, and need a teacher\u2019s review."
+        },
+        {
+          number: "9",
+          arabic: "\u062F\u0641\u0639 \u0623\u0631\u062E\u0645\u064A\u062F\u0633",
+          original: "Pouss\xE9e d'Archim\xE8de",
+          hours: 5,
+          included: false,
+          ready: true,
+          path: "/physics/9",
+          note: "\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0641\u0635\u0644 \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0628\u0639\u062F \u0639\u0644\u0649 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633.",
+          noteFr: "Les sections de ce chapitre ne sont pas encore \xE9tablies sur le document officiel, et demandent une relecture par un professeur.",
+          noteEn: "The sections of this chapter are not yet set out in the official document, and need a teacher\u2019s review."
+        },
+        {
+          number: "10",
+          arabic: "\u0627\u0644\u0636\u063A\u0637 \u0641\u064A \u0627\u0644\u0633\u0648\u0627\u0626\u0644",
+          original: "Pression dans les liquides",
+          hours: 7,
+          included: false,
+          ready: true,
+          path: "/physics/10",
+          note: "\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u0641\u0635\u0644 \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0628\u0639\u062F \u0639\u0644\u0649 \u0627\u0644\u0648\u062B\u064A\u0642\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0645\u0631\u0627\u062C\u0639\u0629 \u0645\u062F\u0631\u0651\u0633.",
+          noteFr: "Les sections de ce chapitre ne sont pas encore \xE9tablies sur le document officiel, et demandent une relecture par un professeur.",
+          noteEn: "The sections of this chapter are not yet set out in the official document, and need a teacher\u2019s review."
+        }
       ]
     },
     {
@@ -13558,7 +13670,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       count: "6 \u0648\u062D\u062F\u0627\u062A",
       path: "/chemistry",
       units: [
-        { number: "1", arabic: "\u0628\u0646\u064A\u0629 \u0627\u0644\u0630\u0631\u0629", original: "Structure de l'atome", hours: 6, included: true, ready: true, path: "/chemistry/1", note: "\u0628\u062F\u0648\u0646 \u0627\u0644\u0645\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u0648\u0642\u0648\u0641\u0629 \u0641\u064A \u0627\u0644\u0648\u062B\u064A\u0642\u0629\u060C \u0648\u0645\u0646\u0647\u0627 \u0627\u0644\u0645\u0648\u0644." },
+        {
+          number: "1",
+          arabic: "\u0628\u0646\u064A\u0629 \u0627\u0644\u0630\u0631\u0629",
+          original: "Structure de l'atome",
+          hours: 6,
+          included: true,
+          ready: true,
+          path: "/chemistry/1",
+          note: "\u0628\u062F\u0648\u0646 \u0627\u0644\u0645\u0642\u0627\u0637\u0639 \u0627\u0644\u0645\u0648\u0642\u0648\u0641\u0629 \u0641\u064A \u0627\u0644\u0648\u062B\u064A\u0642\u0629\u060C \u0648\u0645\u0646\u0647\u0627 \u0627\u0644\u0645\u0648\u0644.",
+          noteFr: "Sans les sections suspendues du document, dont la mole.",
+          noteEn: "Without the suspended sections of the document, including the mole."
+        },
         {
           number: "2",
           arabic: "\u062A\u0648\u0632\u064A\u0639 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0641\u064A \u0627\u0644\u0630\u0631\u0627\u062A \u0648\u0627\u0644\u062C\u062F\u0648\u0644 \u0627\u0644\u062F\u0648\u0631\u064A",
@@ -13567,10 +13690,34 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           included: true,
           ready: true,
           path: "/chemistry/2",
-          note: "\u0628\u062F\u0648\u0646 \u062C\u062F\u0648\u0644 \u0645\u0646\u062F\u0644\u064A\u064A\u0641 (\u0645\u0642\u0637\u0639 \u0645\u0648\u0642\u0648\u0641)."
+          note: "\u0628\u062F\u0648\u0646 \u062C\u062F\u0648\u0644 \u0645\u0646\u062F\u0644\u064A\u064A\u0641 (\u0645\u0642\u0637\u0639 \u0645\u0648\u0642\u0648\u0641).",
+          noteFr: "Sans le tableau de Mendele\xEFev (section suspendue).",
+          noteEn: "Without Mendeleev\u2019s table (a suspended section)."
         },
-        { number: "3", arabic: "\u0627\u0644\u0631\u0627\u0628\u0637\u0629 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0626\u064A\u0629", original: "Liaison chimique", hours: 10, included: true, ready: true, path: "/chemistry/3", note: "\u0628\u062F\u0648\u0646 \u0627\u0644\u0634\u0628\u0643\u0629 \u0627\u0644\u0628\u0644\u0648\u0631\u064A\u0629 \u0648\u0627\u0644\u0646\u0634\u0627\u0637 2 (\u0645\u0642\u0627\u0637\u0639 \u0645\u0648\u0642\u0648\u0641\u0629)." },
-        { number: "4", arabic: "\u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629", original: "\xC9lectrochimie", hours: 14, included: true, ready: true, path: "/chemistry/4", note: "\u0628\u062F\u0648\u0646 \u0639\u062F\u062F \u0627\u0644\u0623\u0643\u0633\u062F\u0629 \u0648\u0628\u0646\u064A\u0629 \u0627\u0644\u0628\u0637\u0627\u0631\u064A\u0629 \u0627\u0644\u062C\u0627\u0641\u0629 (\u0645\u0642\u0627\u0637\u0639 \u0645\u0648\u0642\u0648\u0641\u0629)." },
+        {
+          number: "3",
+          arabic: "\u0627\u0644\u0631\u0627\u0628\u0637\u0629 \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0626\u064A\u0629",
+          original: "Liaison chimique",
+          hours: 10,
+          included: true,
+          ready: true,
+          path: "/chemistry/3",
+          note: "\u0628\u062F\u0648\u0646 \u0627\u0644\u0634\u0628\u0643\u0629 \u0627\u0644\u0628\u0644\u0648\u0631\u064A\u0629 \u0648\u0627\u0644\u0646\u0634\u0627\u0637 2 (\u0645\u0642\u0627\u0637\u0639 \u0645\u0648\u0642\u0648\u0641\u0629).",
+          noteFr: "Sans le r\xE9seau cristallin ni l\u2019activit\xE9 2 (sections suspendues).",
+          noteEn: "Without the crystal lattice and activity 2 (suspended sections)."
+        },
+        {
+          number: "4",
+          arabic: "\u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629",
+          original: "\xC9lectrochimie",
+          hours: 14,
+          included: true,
+          ready: true,
+          path: "/chemistry/4",
+          note: "\u0628\u062F\u0648\u0646 \u0639\u062F\u062F \u0627\u0644\u0623\u0643\u0633\u062F\u0629 \u0648\u0628\u0646\u064A\u0629 \u0627\u0644\u0628\u0637\u0627\u0631\u064A\u0629 \u0627\u0644\u062C\u0627\u0641\u0629 (\u0645\u0642\u0627\u0637\u0639 \u0645\u0648\u0642\u0648\u0641\u0629).",
+          noteFr: "Sans le nombre d\u2019oxydation ni la structure de la pile s\xE8che (sections suspendues).",
+          noteEn: "Without the oxidation number and the dry-cell structure (suspended sections)."
+        },
         {
           number: "5",
           arabic: "\u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621 \u0627\u0644\u0639\u0636\u0648\u064A\u0629: \u0627\u0644\u0647\u064A\u062F\u0631\u0648\u0643\u0631\u0628\u0648\u0646\u0627\u062A \u0627\u0644\u0623\u0644\u064A\u0641\u0627\u062A\u064A\u0629",
@@ -13579,7 +13726,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           included: false,
           ready: true,
           path: "/chemistry/5",
-          note: "\u0628\u062F\u0648\u0646 \u0627\u0644\u0623\u0644\u0643\u064A\u0644\u0627\u062A \u0627\u0644\u0645\u062D\u062F\u062F\u0629\u060C \u0648\u062A\u0633\u0645\u064A\u0629 \u0627\u0644\u0623\u0644\u0643\u064A\u0646\u0627\u062A \u0648\u0627\u0644\u0623\u0644\u0643\u0627\u064A\u0646\u0627\u062A \u0639\u0646\u062F n=4 \u06485\u060C \u0648\u0627\u0644\u0632\u0645\u0631\u0629 \u0627\u0644\u0648\u0638\u064A\u0641\u064A\u0629\u060C \u0648\u062A\u0641\u0627\u0639\u0644\u0627\u062A \u0627\u0644\u0627\u0633\u062A\u0628\u062F\u0627\u0644 \u0648\u0627\u0644\u0625\u0636\u0627\u0641\u0629 (\u0645\u0642\u0627\u0637\u0639 \u0645\u0648\u0642\u0648\u0641\u0629)."
+          note: "\u0628\u062F\u0648\u0646 \u0627\u0644\u0623\u0644\u0643\u064A\u0644\u0627\u062A \u0627\u0644\u0645\u062D\u062F\u062F\u0629\u060C \u0648\u062A\u0633\u0645\u064A\u0629 \u0627\u0644\u0623\u0644\u0643\u064A\u0646\u0627\u062A \u0648\u0627\u0644\u0623\u0644\u0643\u0627\u064A\u0646\u0627\u062A \u0639\u0646\u062F n=4 \u06485\u060C \u0648\u0627\u0644\u0632\u0645\u0631\u0629 \u0627\u0644\u0648\u0638\u064A\u0641\u064A\u0629\u060C \u0648\u062A\u0641\u0627\u0639\u0644\u0627\u062A \u0627\u0644\u0627\u0633\u062A\u0628\u062F\u0627\u0644 \u0648\u0627\u0644\u0625\u0636\u0627\u0641\u0629 (\u0645\u0642\u0627\u0637\u0639 \u0645\u0648\u0642\u0648\u0641\u0629).",
+          noteFr: "Sans les alkyles indiqu\xE9s, la nomenclature des alc\xE8nes et des alcynes pour n=4 et 5, le groupe fonctionnel, et les r\xE9actions de substitution et d\u2019addition (sections suspendues).",
+          noteEn: "Without the specified alkyls, the naming of alkenes and alkynes at n=4 and 5, the functional group, and substitution and addition reactions (suspended sections)."
         },
         {
           number: "6",
@@ -13589,11 +13738,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           included: false,
           ready: true,
           path: "/chemistry/6",
-          note: "\u0628\u062F\u0648\u0646 \u062A\u0644\u0648\u062B \u0627\u0644\u0645\u0639\u0627\u062F\u0646 \u0627\u0644\u062B\u0642\u064A\u0644\u0629\u060C \u0648\u062F\u0648\u0631\u0629 \u0627\u0644\u0643\u0631\u0628\u0648\u0646 \u0648\u0627\u0644\u0622\u0632\u0648\u062A\u060C \u0648\u0645\u0642\u0637\u0639 \u0627\u0644\u062D\u0644\u0648\u0644 (\u0645\u0642\u0627\u0637\u0639 \u0645\u0648\u0642\u0648\u0641\u0629)."
+          note: "\u0628\u062F\u0648\u0646 \u062A\u0644\u0648\u062B \u0627\u0644\u0645\u0639\u0627\u062F\u0646 \u0627\u0644\u062B\u0642\u064A\u0644\u0629\u060C \u0648\u062F\u0648\u0631\u0629 \u0627\u0644\u0643\u0631\u0628\u0648\u0646 \u0648\u0627\u0644\u0622\u0632\u0648\u062A\u060C \u0648\u0645\u0642\u0637\u0639 \u0627\u0644\u062D\u0644\u0648\u0644 (\u0645\u0642\u0627\u0637\u0639 \u0645\u0648\u0642\u0648\u0641\u0629).",
+          noteFr: "Sans la pollution par les m\xE9taux lourds, le cycle du carbone et de l\u2019azote, et la section des solutions (sections suspendues).",
+          noteEn: "Without heavy-metal pollution, the carbon and nitrogen cycles, and the solutions section (suspended sections)."
         }
       ]
     }
   ];
+  function unitNote(unit, lang) {
+    if (lang === "fr") return unit.noteFr ?? unit.note;
+    if (lang === "en") return unit.noteEn ?? unit.note;
+    return unit.note;
+  }
   var readyCount = subjects.reduce(
     (total, subject) => total + subject.units.filter((unit) => unit.ready).length,
     0
@@ -14133,7 +14289,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "app-student-actions", children: [
         /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "app-link", onClick: onMarks, children: t("myMarks") }),
-        onHelp && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "app-help", onClick: onHelp, "aria-label": t("help"), title: t("help"), children: "\u061F" }),
+        onHelp && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "app-help", onClick: onHelp, "aria-label": t("help"), title: t("help"), children: t("helpMark") }),
         /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "app-link", onClick: onSwitch, children: t("switchStudent") }),
         onLogout && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "app-link", onClick: onLogout, children: t("logout") }),
         /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(LangSwitch, { lang, onChange: setLang })
@@ -14338,7 +14494,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "app-mark-name", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: unit.number }),
                   " ",
-                  unit.arabic
+                  unit.label
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: solved >= unit.total ? "app-mark-score is-full" : "app-mark-score", children: opened ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
                   /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: solved }),
@@ -35800,16 +35956,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ),
     0
   );
-  var marksPlan = subjects.map((subject) => ({
-    id: subject.id,
-    name: subject.name,
-    units: subject.units.filter((unit) => unit.ready).map((unit) => ({
-      number: unit.number,
-      arabic: unit.arabic,
-      key: unitKey(subject.id, unit.number),
-      total: lessonsBySubject[subject.id][unit.number]?.ar.exercises.length ?? 5
-    }))
-  }));
+  function marksPlanFor(lang, t) {
+    return subjects.map((subject) => ({
+      id: subject.id,
+      name: subjectTitle(subject.id, t),
+      units: subject.units.filter((unit) => unit.ready).map((unit) => ({
+        number: unit.number,
+        label: unitTitle(subject.id, unit, lang),
+        key: unitKey(subject.id, unit.number),
+        total: lessonsBySubject[subject.id][unit.number]?.ar.exercises.length ?? 5
+      }))
+    }));
+  }
   function initialView() {
     const route = globalThis.window?.instinctFile?.initialRoute ?? "/";
     const match = route.replace(/\/+$/, "").match(/^\/(math|physics|chemistry)(?:\/(\d{1,2}))?$/);
@@ -35829,14 +35987,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const picked = pickLesson(localized, lang);
       if (picked.translated) return picked.lesson.title;
     }
-    if (lang !== "ar" && unit.original) return unit.original;
+    if (lang === "fr" && unit.original) return unit.original;
     return unit.arabic;
   }
   function UnitRow({ unit, onOpen, solved, subjectId }) {
     const video = unitVideo(subjectId, unit.number);
     const { t, lang } = useI18n();
     const name = unitTitle(subjectId, unit, lang);
-    const showOriginal = lang !== "fr" && unit.original.trim() !== name.trim();
+    const showOriginal = lang === "ar" && unit.original.trim() !== name.trim();
     const body = /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(import_jsx_runtime118.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime118.jsx)("span", { className: "app-unit-number", children: unit.number }),
       /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)("div", { className: "app-unit-body", children: [
@@ -35857,7 +36015,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ] }),
           video && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)("span", { className: "app-unit-video", title: t("hasVideo"), "aria-label": t("hasVideo"), role: "img", children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(PlayIcon, { size: 10 }) })
         ] }),
-        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)("p", { className: "app-unit-note", children: unit.note })
+        unitNote(unit, lang) && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)("p", { className: "app-unit-note", children: unitNote(unit, lang) })
       ] })
     ] });
     if (!unit.ready) {
@@ -36013,11 +36171,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [store, setStore] = (0, import_react36.useState)(() => {
       const loaded = loadStore();
       if (account && account.id !== "local") {
-        const next = ensureProfile(loaded, account.id, account.name);
+        const next = ensureProfile(loaded, account.id, account.name || tt2("defaultStudentName"));
         saveStore(next);
         return next;
       }
-      if (!storageWorks() && loaded.students.length === 0) return addStudent(emptyStore(), "\u0632\u0627\u0626\u0631");
+      if (!storageWorks() && loaded.students.length === 0) return addStudent(emptyStore(), tt2("guestName"));
       return loaded;
     });
     const [view, setView] = (0, import_react36.useState)(initialView);
@@ -36129,7 +36287,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           MarksScreen,
           {
             student,
-            plan: marksPlan,
+            plan: marksPlanFor(lang, tt2),
             onOpenUnit: (subjectId, number) => openUnit(subjectId, number),
             onBack: () => setView({ kind: "home" })
           }

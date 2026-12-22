@@ -5,6 +5,24 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <title>تحدي التاسع</title>
         <meta name="description" content="تطبيق دراسة للصف التاسع الأساسي: ثمان وعشرون وحدة في الرياضيات والفيزياء والكيمياء، بمصطلحات وقواعد ومثال محلول وخمسة تمارين تتحقق فوراً." />
+        <script>
+            /* The tab description follows the language the student picked, so a French or English
+               student never reads an Arabic summary in a browser tab or a search result. */
+            (function () {
+                try {
+                    var lang = localStorage.getItem('g9.lang.v1');
+                    var text = {
+                        ar: 'تطبيق دراسة للصف التاسع الأساسي: ثمان وعشرون وحدة في الرياضيات والفيزياء والكيمياء، بمصطلحات وقواعد ومثال محلول وخمسة تمارين تتحقق فوراً.',
+                        fr: 'Une application d’étude pour la classe de 9e : vingt-huit unités en mathématiques, physique et chimie, avec les termes, les règles, un exemple résolu et cinq exercices corrigés aussitôt.',
+                        en: 'A study app for grade 9: twenty-eight units in mathematics, physics and chemistry, with the terms, the rules, a worked example and five exercises checked instantly.'
+                    };
+                    if (text[lang]) {
+                        var meta = document.querySelector('meta[name="description"]');
+                        if (meta) meta.setAttribute('content', text[lang]);
+                    }
+                } catch (error) {}
+            })();
+        </script>
         <meta name="theme-color" content="#fbfafa" />
         <meta name="color-scheme" content="light" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -23,7 +41,7 @@
     </head>
     <body>
         <div id="root"></div>
-        <noscript>هذا التطبيق يحتاج جافاسكريبت في المتصفح.</noscript>
+        <noscript>هذا التطبيق يحتاج جافاسكريبت في المتصفح. This app needs JavaScript in the browser. Cette application a besoin de JavaScript dans le navigateur.</noscript>
         <script>
             (function () {
                 var initial = (location.hash || '').replace(/^#/, '') || new URLSearchParams(location.search).get('route') || '/';
