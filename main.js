@@ -13475,7 +13475,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       6: "assets/video/physics-06.mp4",
       7: "assets/video/physics-07.mp4",
       8: "assets/video/physics-08.mp4",
-      9: "assets/video/physics-09.mp4"
+      9: "assets/video/physics-09.mp4",
+      10: "assets/video/physics-10.mp4"
     },
     chemistry: {
       1: "assets/video/chemistry-01.mp4"
