@@ -13090,6 +13090,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     s = s.replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)));
     s = s.replace(/[۰-۹]/g, (d) => String(FA_DIGITS.indexOf(d)));
     s = s.replace(/[\u064B-\u0652\u0670\u0640]/g, "");
+    s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     s = s.replace(/[أإآٱ]/g, "\u0627").replace(/ى/g, "\u064A").replace(/ة/g, "\u0647");
     s = s.replace(/[−–—]/g, "-");
     s = s.replace(/٫/g, ".").replace(/,/g, ".");
