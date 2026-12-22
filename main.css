@@ -6213,12 +6213,12 @@ body {
 .app-tour-dim {
   position: absolute;
   inset: 0;
-  background: rgba(12, 18, 38, 0.58);
+  background: transparent;
 }
 .app-tour-ring {
   position: absolute;
   border-radius: 14px;
-  box-shadow: 0 0 0 2px #d8b96a, 0 0 0 9999px rgba(12, 18, 38, 0);
+  box-shadow: 0 0 0 2px #d8b96a, 0 0 0 9999px rgba(12, 18, 38, 0.58);
   pointer-events: none;
   background: transparent;
   transition:
@@ -6228,7 +6228,7 @@ body {
     height 0.18s ease;
 }
 .app-tour-ring.is-quiet {
-  box-shadow: 0 0 0 2px rgba(216, 185, 106, 0.55);
+  box-shadow: 0 0 0 2px rgba(216, 185, 106, 0.8);
 }
 .app-tour-card {
   position: absolute;
