@@ -13476,6 +13476,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       7: "assets/video/physics-07.mp4",
       8: "assets/video/physics-08.mp4",
       9: "assets/video/physics-09.mp4"
+    },
+    chemistry: {
+      1: "assets/video/chemistry-01.mp4"
     }
   };
   function unitFile(subjectId, number) {
