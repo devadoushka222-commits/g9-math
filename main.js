@@ -12532,7 +12532,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     tour1Title: "\u0627\u062E\u062A\u0631 \u0645\u0627\u062F\u0629",
     tour1Body: "\u0643\u0644 \u0645\u0627\u062F\u0629 \u0645\u062C\u0645\u0648\u0639\u0629 \u0648\u062D\u062F\u0627\u062A\u060C \u0648\u0627\u0644\u0648\u062D\u062F\u0629 \u062F\u0631\u0633 \u0643\u0627\u0645\u0644: \u0634\u0631\u062D \u0648\u0645\u0635\u0637\u0644\u062D\u0627\u062A \u0648\u0645\u062B\u0627\u0644 \u0648\u062A\u0645\u0627\u0631\u064A\u0646.",
     tour2Title: "\u0627\u0641\u062A\u062D \u0648\u062D\u062F\u0629",
-    tour2Body: "\u0627\u0644\u0631\u0642\u0645 \u0639\u0644\u0649 \u0633\u0637\u0631 \u0627\u0644\u0648\u062D\u062F\u0629 \u0647\u0648 \u0639\u0644\u0627\u0645\u062A\u0643 \u0645\u0646 \u062E\u0645\u0633\u0629 \u0641\u064A \u062A\u0644\u0643 \u0627\u0644\u0648\u062D\u062F\u0629.",
+    tour2Body: "\u0627\u0641\u062A\u062D \u0623\u064A \u0648\u062D\u062F\u0629. \u0628\u0639\u062F \u0645\u0627 \u062A\u062D\u0644\u0651 \u062A\u0645\u0627\u0631\u064A\u0646\u0647\u0627\u060C \u0628\u064A\u0638\u0647\u0631 \u0639\u0644\u0649 \u0633\u0637\u0631\u0647\u0627 \u0639\u0644\u0627\u0645\u062A\u0643 \u0645\u0646 \u062E\u0645\u0633\u0629.",
     tour3Title: "\u0627\u0628\u062F\u0623 \u0628\u0627\u0644\u0634\u0631\u062D",
     tour3Body: "\u0627\u0642\u0631\u0623 \u0627\u0644\u0634\u0631\u062D \u0623\u0648\u0644\u0627\u064B\u060C \u062B\u0645 \u0627\u0644\u0645\u062B\u0627\u0644 \u0627\u0644\u0645\u062D\u0644\u0648\u0644 \u062E\u0637\u0648\u0629 \u062E\u0637\u0648\u0629\u060C \u062B\u0645 \u0627\u0646\u062A\u0642\u0644 \u0625\u0644\u0649 \u0627\u0644\u062A\u0645\u0627\u0631\u064A\u0646.",
     tour4Title: "\u062D\u0644\u0651 \u0627\u0644\u062A\u0645\u0627\u0631\u064A\u0646",
@@ -12744,7 +12744,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     tour1Title: "Choisissez une mati\xE8re",
     tour1Body: "Chaque mati\xE8re est un ensemble d\u2019unit\xE9s, et chaque unit\xE9 est une le\xE7on compl\xE8te : explication, termes, exemple et exercices.",
     tour2Title: "Ouvrez une unit\xE9",
-    tour2Body: "Le nombre sur la ligne de l\u2019unit\xE9 est votre note sur cinq dans cette unit\xE9.",
+    tour2Body: "Ouvrez une unit\xE9. Une fois ses exercices faits, votre note sur cinq appara\xEEt sur sa ligne.",
     tour3Title: "Commencez par l\u2019explication",
     tour3Body: "Lisez l\u2019explication, puis l\u2019exemple r\xE9solu pas \xE0 pas, puis passez aux exercices.",
     tour4Title: "Faites les exercices",
@@ -12953,7 +12953,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     tour1Title: "Pick a subject",
     tour1Body: "Each subject is a set of units, and each unit is a full lesson: explanation, terms, a worked example and exercises.",
     tour2Title: "Open a unit",
-    tour2Body: "The number on the unit row is your mark out of five in that unit.",
+    tour2Body: "Open a unit. Once you finish its exercises, your mark out of five appears on its row.",
     tour3Title: "Start with the explanation",
     tour3Body: "Read the explanation first, then the worked example step by step, then go on to the exercises.",
     tour4Title: "Do the exercises",
@@ -35869,7 +35869,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [tourStep, setTourStep] = (0, import_react35.useState)(null);
     const tourSteps = [
       { title: tt2("tour1Title"), body: tt2("tour1Body"), targets: ['[data-tour="subjects"]'] },
-      { title: tt2("tour2Title"), body: tt2("tour2Body"), targets: ['[data-tour="units"]'] },
+      { title: tt2("tour2Title"), body: tt2("tour2Body"), targets: ['[data-tour="units"] .app-unit:first-child'] },
       { title: tt2("tour3Title"), body: tt2("tour3Body"), targets: ['[data-tour="sections"]'] },
       { title: tt2("tour4Title"), body: tt2("tour4Body"), targets: ['[data-tour="exercise"]', '[data-tour="progress"]'] }
     ];
