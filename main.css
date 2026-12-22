@@ -804,7 +804,7 @@ body {
 }
 @font-face {
   font-family: KMR Melange Grotesk;
-  src: url("./fonts/font-79206276c721.woff2") format("truetype");
+  src: url("./fonts/font-a5737fdbf07b.woff2") format("woff2");
   font-weight: 350;
   font-style: normal;
   font-display: swap;
@@ -828,7 +828,7 @@ body {
 }
 @font-face {
   font-family: KMR Melange Grotesk;
-  src: url("./fonts/font-6864caabb855.woff2") format("opentype");
+  src: url("./fonts/font-d6cd23358db5.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -5911,10 +5911,14 @@ body {
   font-size: 12px;
   line-height: 1;
   letter-spacing: 0.02em;
-  padding: 6px 10px;
+  padding: 0 12px;
   border-radius: 999px;
   cursor: pointer;
-  min-width: 34px;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
 }
 .app-lang-btn:hover {
@@ -5946,8 +5950,9 @@ body {
     gap: 10px;
   }
   .app-lang-btn {
-    padding: 6px 8px;
-    min-width: 30px;
+    padding: 0 9px;
+    min-width: 44px;
+    min-height: 44px;
     font-size: 11px;
   }
 }
