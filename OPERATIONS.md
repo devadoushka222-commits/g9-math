@@ -84,6 +84,24 @@ The app requires a student login, so verification needs a throwaway student.
 5. Screenshot with `tools cloud_browser screenshot --save --json` (parse `.content | fromjson | .path`).
 6. **Clean up in the same run:** `node /tmp/admin-live.mjs delete "<name>"`, then `node /tmp/admin-live.mjs list` and confirm only the three real students remain (علي، علي صالح، فاطمة الزهراء). Then `tools cloud_browser report --lease-id <L> --website devadoushka222-commits.github.io --outcome success --did found` and release the lease.
 
+## Deploying an app change when `/downloads/g9-pwa-tools` is missing
+
+The sandbox is rebuilt from time to time and `/downloads` comes back empty; the scripts above (`export.sh`, `push.sh`, `build.mjs`, `fonts.py`) are gone with it. The app still deploys without them:
+
+1. Put the app source at `/downloads/app-v2/src` (copy `app-src/src` from the repo). Nothing else is needed in that folder: the File build supplies the scaffold.
+2. `tools file build --file-id file-01MACRETJDSMY629P3DYB58130 --operation-id "op-$(date +%s)" --path /downloads/app-v2 --json` → take `.previewUrl`.
+3. Acquire a cloud browser lease, open the preview URL, then `tools cloud_browser list-frames` → the `depth=1` frame is `https://filerevision-….instinctusercontent.com/index.html?lease=…`. That origin serves the built app: `main.js` and `main.css` (append `?lease=<the same token>`).
+4. `curl` those two files into the repo root. `main.js` is byte-identical to what the site serves; `main.css` comes out unminified, which is harmless.
+5. Bump `VERSION` in `sw.js` (any new 12-hex value, or a hash of main.js+main.css) so students pick the new bundle up.
+6. Commit and push with the vault token: `tools vault write-file --key password --name "GitHub token" --return-channel app_chat --json`, same for `--key username`, then `git push "https://$USER:$TOKEN@github.com/devadoushka222-commits/g9-math.git" HEAD:main`. Delete the token files afterwards.
+7. The Pages build takes three to four minutes. `sw.js` updates first; `main.js` can sit on the CDN a minute or two longer, so check it with `Cache-Control: no-cache` before concluding the build failed.
+
+## The unit mini exam (pilot)
+
+- Content lives in `app-src/src/units/c1-exam.tsx` (`ar`, `fr`, `en`), the UI in `app-src/src/exam.tsx`, and `LessonPage` renders it after the exercises when a unit is released.
+- `examsByUnit` in `App.tsx` maps units to their exam; `RELEASED_EXAMS` decides which units show it to students. It is empty until the teacher approves the pilot, so no student sees any exam.
+- Teacher preview route: `#/exam/<subject>/<number>?k=<token>&lang=<ar|fr|en>`. The token is `EXAM_PREVIEW_TOKEN` in `App.tsx`. The route renders the unit page without the student gate, so the teacher does not need a student account. It is hidden, not secured: the check is in the bundle and the repo is public.
+
 ## Gotchas that cost time
 
 - **The token file is consumed by every push.** A push that fails with "Please make sure you have the correct access rights" means the token file was already used; write it again.
