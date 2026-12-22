@@ -13449,7 +13449,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return byUnit[number];
   }
   var UNIT_FILES = {
-    // math: { 1: 'assets/video/unit-01.mp4' },
+    math: {
+      1: "assets/video/math-01.mp4",
+      2: "assets/video/math-02.mp4",
+      3: "assets/video/math-03.mp4",
+      4: "assets/video/math-04.mp4"
+    }
   };
   function unitFile(subjectId, number) {
     if (!subjectId) return void 0;
