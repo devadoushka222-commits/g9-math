@@ -35492,14 +35492,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const node = document.querySelector(step.targets[0]);
       if (node) {
         const box = node.getBoundingClientRect();
-        const off = box.top + box.height / 2 - window.innerHeight / 2;
-        if (Math.abs(off) > 60) window.scrollBy({ top: off, behavior: "auto" });
+        if (box.top < 60 || box.bottom > window.innerHeight - 120) {
+          node.scrollIntoView({ block: "center", inline: "nearest" });
+        }
       }
       let frame = requestAnimationFrame(() => {
         remeasure();
         frame = requestAnimationFrame(remeasure);
       });
-      const timer = window.setTimeout(remeasure, 220);
+      const timer = window.setTimeout(remeasure, 420);
       return () => {
         cancelAnimationFrame(frame);
         window.clearTimeout(timer);
