@@ -12443,7 +12443,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/App.tsx
-  var import_react34 = __toESM(require_react());
+  var import_react35 = __toESM(require_react());
 
   // src/lesson.tsx
   var import_react31 = __toESM(require_react());
@@ -12524,6 +12524,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     bodyUnauthorized: "\u0627\u0646\u062A\u0647\u062A \u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0644\u062C\u0644\u0633\u0629 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632. \u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643 \u0648\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649.",
     groupWhatToDo: "\u0645\u0627 \u0627\u0644\u0639\u0645\u0644",
     retry: "\u062D\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649",
+    tourStep: "\u0627\u0644\u062E\u0637\u0648\u0629 {n} \u0645\u0646 {m}",
+    tourNext: "\u0627\u0644\u062A\u0627\u0644\u064A",
+    tourSkip: "\u062A\u062E\u0637\u0651\u064A",
+    tourDone: "\u062A\u0645",
+    help: "\u0634\u0631\u062D",
+    tour1Title: "\u0627\u062E\u062A\u0631 \u0645\u0627\u062F\u0629",
+    tour1Body: "\u0643\u0644 \u0645\u0627\u062F\u0629 \u0645\u062C\u0645\u0648\u0639\u0629 \u0648\u062D\u062F\u0627\u062A\u060C \u0648\u0627\u0644\u0648\u062D\u062F\u0629 \u062F\u0631\u0633 \u0643\u0627\u0645\u0644: \u0634\u0631\u062D \u0648\u0645\u0635\u0637\u0644\u062D\u0627\u062A \u0648\u0645\u062B\u0627\u0644 \u0648\u062A\u0645\u0627\u0631\u064A\u0646.",
+    tour2Title: "\u0627\u0641\u062A\u062D \u0648\u062D\u062F\u0629",
+    tour2Body: "\u0627\u0644\u0631\u0642\u0645 \u0639\u0644\u0649 \u0633\u0637\u0631 \u0627\u0644\u0648\u062D\u062F\u0629 \u0647\u0648 \u0639\u0644\u0627\u0645\u062A\u0643 \u0645\u0646 \u062E\u0645\u0633\u0629 \u0641\u064A \u062A\u0644\u0643 \u0627\u0644\u0648\u062D\u062F\u0629.",
+    tour3Title: "\u0627\u0628\u062F\u0623 \u0628\u0627\u0644\u0634\u0631\u062D",
+    tour3Body: "\u0627\u0642\u0631\u0623 \u0627\u0644\u0634\u0631\u062D \u0623\u0648\u0644\u0627\u064B\u060C \u062B\u0645 \u0627\u0644\u0645\u062B\u0627\u0644 \u0627\u0644\u0645\u062D\u0644\u0648\u0644 \u062E\u0637\u0648\u0629 \u062E\u0637\u0648\u0629\u060C \u062B\u0645 \u0627\u0646\u062A\u0642\u0644 \u0625\u0644\u0649 \u0627\u0644\u062A\u0645\u0627\u0631\u064A\u0646.",
+    tour4Title: "\u062D\u0644\u0651 \u0627\u0644\u062A\u0645\u0627\u0631\u064A\u0646",
+    tour4Body: "\u062A\u062D\u0642\u0651\u0642 \u0645\u0646 \u0643\u0644 \u062C\u0648\u0627\u0628\u060C \u0648\u0627\u0644\u062A\u0644\u0645\u064A\u062D \u0648\u0627\u0644\u062C\u0648\u0627\u0628 \u0645\u0648\u062C\u0648\u062F\u0627\u0646 \u0625\u0646 \u062A\u0639\u0637\u0651\u0644\u062A\u060C \u0648\u0639\u0644\u0627\u0645\u062A\u0643 \u062A\u064F\u062D\u0641\u0638 \u0641\u064A \u062A\u0642\u062F\u0651\u0645\u0643.",
+    guideUnits: "\u0627\u0641\u062A\u062D \u0648\u062D\u062F\u0629 \u0648\u0627\u0639\u0645\u0644 \u0639\u0644\u064A\u0647\u0627 \u0628\u0627\u0644\u062A\u0631\u062A\u064A\u0628: \u0627\u0644\u0634\u0631\u062D\u060C \u062B\u0645 \u0627\u0644\u0645\u062B\u0627\u0644\u060C \u062B\u0645 \u0627\u0644\u062A\u0645\u0627\u0631\u064A\u0646.",
+    guideExplain: "\u0627\u0642\u0631\u0623 \u0627\u0644\u0634\u0631\u062D \u0623\u0648\u0644\u0627\u064B\u060C \u0641\u0647\u0648 \u0627\u0644\u0641\u0643\u0631\u0629 \u0642\u0628\u0644 \u0627\u0644\u0645\u0635\u0637\u0644\u062D\u0627\u062A.",
+    guideExercises: "\u0623\u062C\u0628 \u0639\u0646 \u0627\u0644\u062A\u0645\u0627\u0631\u064A\u0646 \u0627\u0644\u062E\u0645\u0633\u0629\u060C \u0648\u062A\u062D\u0642\u0651\u0642 \u0645\u0646 \u0643\u0644 \u062C\u0648\u0627\u0628 \u0642\u0628\u0644 \u0627\u0644\u0627\u0646\u062A\u0642\u0627\u0644 \u0625\u0644\u0649 \u0627\u0644\u062A\u0627\u0644\u064A.",
     signOut: "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062E\u0631\u0648\u062C",
     lastKnown: "\u0622\u062E\u0631 \u062D\u0627\u0644\u0629 \u0645\u0639\u0631\u0648\u0641\u0629",
     statusActive: "\u0641\u0639\u0651\u0627\u0644",
@@ -12720,6 +12736,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     bodyUnauthorized: "La session a expir\xE9 sur cet appareil. \xC9crivez de nouveau votre nom et votre mot de passe.",
     groupWhatToDo: "Que faire",
     retry: "R\xE9essayer",
+    tourStep: "\xC9tape {n} sur {m}",
+    tourNext: "Suivant",
+    tourSkip: "Passer",
+    tourDone: "Termin\xE9",
+    help: "Aide",
+    tour1Title: "Choisissez une mati\xE8re",
+    tour1Body: "Chaque mati\xE8re est un ensemble d\u2019unit\xE9s, et chaque unit\xE9 est une le\xE7on compl\xE8te : explication, termes, exemple et exercices.",
+    tour2Title: "Ouvrez une unit\xE9",
+    tour2Body: "Le nombre sur la ligne de l\u2019unit\xE9 est votre note sur cinq dans cette unit\xE9.",
+    tour3Title: "Commencez par l\u2019explication",
+    tour3Body: "Lisez l\u2019explication, puis l\u2019exemple r\xE9solu pas \xE0 pas, puis passez aux exercices.",
+    tour4Title: "Faites les exercices",
+    tour4Body: "V\xE9rifiez chaque r\xE9ponse ; l\u2019indice et la r\xE9ponse sont l\xE0 si vous bloquez, et votre note est enregistr\xE9e dans votre progression.",
+    guideUnits: "Ouvrez une unit\xE9 et travaillez-la dans l\u2019ordre : l\u2019explication, puis l\u2019exemple, puis les exercices.",
+    guideExplain: "Lisez d\u2019abord l\u2019explication : c\u2019est l\u2019id\xE9e avant les termes.",
+    guideExercises: "R\xE9pondez aux cinq exercices et v\xE9rifiez chaque r\xE9ponse avant de passer \xE0 la suivante.",
     signOut: "Se d\xE9connecter",
     lastKnown: "Dernier \xE9tat connu",
     statusActive: "actif",
@@ -12913,6 +12945,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     bodyUnauthorized: "The session on this device has expired. Type your name and password again.",
     groupWhatToDo: "What to do",
     retry: "Try again",
+    tourStep: "Step {n} of {m}",
+    tourNext: "Next",
+    tourSkip: "Skip",
+    tourDone: "Done",
+    help: "Help",
+    tour1Title: "Pick a subject",
+    tour1Body: "Each subject is a set of units, and each unit is a full lesson: explanation, terms, a worked example and exercises.",
+    tour2Title: "Open a unit",
+    tour2Body: "The number on the unit row is your mark out of five in that unit.",
+    tour3Title: "Start with the explanation",
+    tour3Body: "Read the explanation first, then the worked example step by step, then go on to the exercises.",
+    tour4Title: "Do the exercises",
+    tour4Body: "Check each answer; the hint and the answer are there if you get stuck, and your mark is saved in your progress.",
+    guideUnits: "Open a unit and work through it in order: the explanation, then the example, then the exercises.",
+    guideExplain: "Read the explanation first: it is the idea before the terms.",
+    guideExercises: "Answer the five exercises and check each answer before moving to the next.",
     signOut: "Sign out",
     lastKnown: "Last known state",
     statusActive: "active",
@@ -13124,7 +13172,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     exercise,
     solved,
     onSolved,
-    contentDir
+    contentDir,
+    tour
   }) {
     const { t } = useI18n();
     const [value, setValue] = (0, import_react31.useState)("");
@@ -13137,7 +13186,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       setVerdict(result);
       if (result === "right") onSolved();
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-ex", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-ex", "data-tour": tour ? "exercise" : void 0, children: [
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "app-ex-head", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "app-ex-n", children: t("exerciseN", { n: exercise.n }) }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "app-ex-prompt", dir: contentDir, children: exercise.prompt }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "app-field", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
@@ -13199,7 +13248,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { ...arDir, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Do, { title: lesson.title, fact: lesson.fact, intro: lesson.intro }) }),
       showNotice && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Ko, { title: t("notTranslatedTitle"), tone: "note", children: t("notTranslatedBody") }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-progress", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-progress", "data-tour": "progress", children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-progress-row", children: [
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "app-progress-label", children: t("progressLabel") }),
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "app-progress-count", children: t("exercisesCount", { n: solved.length, m: lesson.exercises.length }) })
@@ -13218,7 +13267,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "app-progress-note", children: solved.length === lesson.exercises.length ? t("lessonComplete") : saved ? t("lessonSaved") : t("lessonSession") })
       ] }),
-      lesson.explain && lesson.explain.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { label: t("groupExplain"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "app-explain", ...arDir, children: lesson.explain.map((line, index) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "app-explain-line", children: line }, index)) }) }),
+      lesson.explain && lesson.explain.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { "data-tour": "sections", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Fo, { label: t("groupExplain"), heading: true, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "app-guide", children: t("guideExplain") }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "app-explain", ...arDir, children: lesson.explain.map((line, index) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "app-explain-line", children: line }, index)) })
+      ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { label: t("groupTerms"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("dl", { className: "app-terms", ...arDir, children: lesson.terms.map((term) => /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-term", children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("dt", { className: "app-term-head", children: [
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "app-term-name", children: term.name }),
@@ -13248,16 +13300,20 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "app-mistake-body", ...arDir, children: lesson.mistake.fix })
         ] })
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { label: t("groupExercises"), heading: true, children: lesson.exercises.map((exercise) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
-        ExerciseCard,
-        {
-          exercise,
-          solved: solved.includes(exercise.n),
-          onSolved: () => onSolve(exercise.n),
-          contentDir: showNotice ? "rtl" : void 0
-        },
-        exercise.n
-      )) }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Fo, { label: t("groupExercises"), heading: true, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "app-guide", children: t("guideExercises") }),
+        lesson.exercises.map((exercise, position) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
+          ExerciseCard,
+          {
+            exercise,
+            solved: solved.includes(exercise.n),
+            onSolved: () => onSolve(exercise.n),
+            contentDir: showNotice ? "rtl" : void 0,
+            tour: position === 0
+          },
+          exercise.n
+        ))
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { label: t("groupExam"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
         Ko,
         {
@@ -13887,7 +13943,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     student,
     onMarks,
     onSwitch,
-    onLogout
+    onLogout,
+    onHelp
   }) {
     const { t, lang, setLang } = useI18n();
     return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "app-student-bar", children: [
@@ -13898,6 +13955,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "app-student-actions", children: [
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "app-link", onClick: onMarks, children: t("myMarks") }),
+        onHelp && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "app-help", onClick: onHelp, "aria-label": t("help"), title: t("help"), children: "\u061F" }),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "app-link", onClick: onSwitch, children: t("switchStudent") }),
         onLogout && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "app-link", onClick: onLogout, children: t("logout") }),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(LangSwitch, { lang, onChange: setLang })
@@ -35397,8 +35455,111 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     "6": { fr: c6fr, en: c6en }
   };
 
-  // src/App.tsx
+  // src/tour.tsx
+  var import_react34 = __toESM(require_react());
   var import_jsx_runtime116 = __toESM(require_jsx_runtime());
+  var PAD = 8;
+  var CARD_GAP = 14;
+  function measure(targets) {
+    const out = [];
+    for (const selector of targets) {
+      const nodes = Array.from(document.querySelectorAll(selector));
+      for (const node of nodes.slice(0, 1)) {
+        const box = node.getBoundingClientRect();
+        if (box.width < 4 || box.height < 4) continue;
+        out.push({ top: box.top, left: box.left, width: box.width, height: box.height });
+      }
+    }
+    return out;
+  }
+  function Tour({
+    steps,
+    index,
+    onNext,
+    onSkip
+  }) {
+    const { t, lang } = useI18n();
+    const [rects, setRects] = (0, import_react34.useState)([]);
+    const [cardHeight, setCardHeight] = (0, import_react34.useState)(190);
+    const step = steps[index];
+    const last = index === steps.length - 1;
+    const remeasure = (0, import_react34.useCallback)(() => {
+      if (!step) return;
+      setRects(measure(step.targets));
+    }, [step]);
+    (0, import_react34.useEffect)(() => {
+      if (!step) return;
+      const node = document.querySelector(step.targets[0]);
+      if (node) {
+        const box = node.getBoundingClientRect();
+        const off = box.top + box.height / 2 - window.innerHeight / 2;
+        if (Math.abs(off) > 60) window.scrollBy({ top: off, behavior: "auto" });
+      }
+      let frame = requestAnimationFrame(() => {
+        remeasure();
+        frame = requestAnimationFrame(remeasure);
+      });
+      const timer = window.setTimeout(remeasure, 220);
+      return () => {
+        cancelAnimationFrame(frame);
+        window.clearTimeout(timer);
+      };
+    }, [step, lang, remeasure]);
+    (0, import_react34.useEffect)(() => {
+      const onScroll = () => remeasure();
+      window.addEventListener("scroll", onScroll, true);
+      window.addEventListener("resize", onScroll);
+      return () => {
+        window.removeEventListener("scroll", onScroll, true);
+        window.removeEventListener("resize", onScroll);
+      };
+    }, [remeasure]);
+    (0, import_react34.useLayoutEffect)(() => {
+      const card = document.getElementById("g9-tour-card");
+      if (card) setCardHeight(card.getBoundingClientRect().height);
+    });
+    if (!step) return null;
+    const viewport = { w: window.innerWidth, h: window.innerHeight };
+    const first = rects[0];
+    const ring = first ? {
+      top: first.top - PAD,
+      left: first.left - PAD,
+      width: first.width + PAD * 2,
+      height: first.height + PAD * 2
+    } : null;
+    let cardTop = viewport.h - cardHeight - 18;
+    if (ring) {
+      const below = ring.top + ring.height + CARD_GAP;
+      const above = ring.top - CARD_GAP - cardHeight;
+      if (below + cardHeight < viewport.h - 12) cardTop = below;
+      else if (above > 12) cardTop = above;
+    }
+    cardTop = Math.max(12, Math.min(cardTop, viewport.h - cardHeight - 12));
+    return /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("div", { className: "app-tour", role: "dialog", "aria-modal": "true", "aria-label": step.title, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("div", { className: "app-tour-dim", onClick: (event) => event.stopPropagation() }),
+      ring && /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("div", { className: "app-tour-ring", style: { top: ring.top, left: ring.left, width: ring.width, height: ring.height } }),
+      rects.slice(1).map((extra, i) => /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+        "div",
+        {
+          className: "app-tour-ring is-quiet",
+          style: { top: extra.top - PAD, left: extra.left - PAD, width: extra.width + PAD * 2, height: extra.height + PAD * 2 }
+        },
+        i
+      )),
+      /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("div", { className: "app-tour-card", id: "g9-tour-card", style: { top: cardTop }, dir: lang === "ar" ? "rtl" : "ltr", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("div", { className: "app-tour-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("span", { className: "app-tour-count", children: t("tourStep", { n: index + 1, m: steps.length }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("button", { type: "button", className: "app-tour-skip", onClick: onSkip, children: t("tourSkip") })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("p", { className: "app-tour-title", children: step.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("p", { className: "app-tour-body", children: step.body }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("div", { className: "app-tour-actions", children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("button", { type: "button", className: "app-tour-next", onClick: onNext, children: last ? t("tourDone") : t("tourNext") }) })
+      ] })
+    ] });
+  }
+
+  // src/App.tsx
+  var import_jsx_runtime117 = __toESM(require_jsx_runtime());
   function localize(ar2, translated) {
     return { ar: ar2, fr: translated?.fr, en: translated?.en };
   }
@@ -35496,52 +35657,52 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const { t, lang } = useI18n();
     const name = unitTitle(subjectId, unit, lang);
     const showOriginal = lang !== "fr" && unit.original.trim() !== name.trim();
-    const body = /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(import_jsx_runtime116.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("span", { className: "app-unit-number", children: unit.number }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("div", { className: "app-unit-body", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("div", { className: "app-unit-name", children: name }),
-        showOriginal && /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("bdi", { children: unit.original }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("div", { className: "app-unit-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("span", { className: "app-hours", children: [
+    const body = /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)(import_jsx_runtime117.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("span", { className: "app-unit-number", children: unit.number }),
+      /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)("div", { className: "app-unit-body", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("div", { className: "app-unit-name", children: name }),
+        showOriginal && /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("div", { className: "app-unit-original", children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("bdi", { children: unit.original }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)("div", { className: "app-unit-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)("span", { className: "app-hours", children: [
             t("hours"),
             " ",
-            /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("bdi", { dir: "ltr", children: unit.hours })
+            /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("bdi", { dir: "ltr", children: unit.hours })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
-          /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
-          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(F2, { children: solved }),
+          /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("span", { className: unit.included ? "app-badge is-exam" : "app-badge", children: unit.included ? t("badgeExam") : t("badgeOutside") }),
+          /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("span", { className: unit.ready ? "app-badge is-ready" : "app-badge is-todo", children: unit.ready ? t("badgeReady") : t("badgeTodo") }),
+          solved > 0 && /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)("span", { className: "app-badge is-score", dir: "ltr", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(F2, { children: solved }),
             " / ",
-            /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(F2, { children: "5" })
+            /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(F2, { children: "5" })
           ] })
         ] }),
-        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("p", { className: "app-unit-note", children: unit.note })
+        unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("p", { className: "app-unit-note", children: unit.note })
       ] })
     ] });
     if (!unit.ready) {
-      return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("div", { className: "app-unit is-todo", children: body });
+      return /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("div", { className: "app-unit is-todo", children: body });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
+    return /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpen, "aria-label": unitTitle(subjectId, unit, lang), children: body });
   }
   function SubjectCard({ subject, onOpen }) {
     const { t, lang } = useI18n();
     const id2 = subject.id;
     const ready = subject.units.filter((unit) => unit.ready).length;
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("button", { type: "button", className: "app-subject-card", "data-subject": id2, onClick: onOpen, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("span", { className: "app-subject-text", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("span", { className: "app-subject-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(F2, { children: subject.units.length }),
+    return /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)("button", { type: "button", className: "app-subject-card", "data-subject": id2, onClick: onOpen, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+      /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)("span", { className: "app-subject-text", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("span", { className: "app-subject-title", children: subjectTitle(id2, t) }),
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)("span", { className: "app-subject-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(F2, { children: subject.units.length }),
           " ",
           t("units"),
           " \xB7 ",
-          /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(F2, { children: ready }),
+          /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(F2, { children: ready }),
           " ",
           t("ready")
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("span", { className: "app-subject-chevron", "aria-hidden": "true" })
+      /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("span", { className: "app-subject-chevron", "aria-hidden": "true" })
     ] });
   }
   function Home({
@@ -35549,19 +35710,20 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     onOpenSubject,
     onMarks,
     onSwitch,
-    onLogout
+    onLogout,
+    onHelp
   }) {
     const { t, lang, dir } = useI18n();
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("div", { className: "app-shell", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("header", { className: "app-hero is-compact", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("p", { className: "app-hero-sub", children: t("heroSub") })
+    return /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)("div", { className: "app-shell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout, onHelp }),
+      /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)("header", { className: "app-hero is-compact", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("p", { className: "app-hero-sub", children: t("heroSub") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("p", { className: "app-choose", children: t("chooseSubject") }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("div", { className: "app-subject-cards", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("p", { className: "app-choose", children: t("chooseSubject") }),
+      /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("div", { className: "app-subject-cards", "data-tour": "subjects", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
         SubjectCard,
         {
           subject,
@@ -35569,7 +35731,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         subject.id
       )) }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Xo, { children: t("homeClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Xo, { children: t("homeClosing", { year }) })
     ] }) });
   }
   function SubjectPage({
@@ -35579,19 +35741,20 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     onOpenUnit,
     onMarks,
     onSwitch,
-    onLogout
+    onLogout,
+    onHelp
   }) {
     const { t, lang, dir } = useI18n();
     const id2 = subject.id;
     const ready = subject.units.filter((unit) => unit.ready).length;
     const intro = id2 === "physics" ? t("introPhysics") : id2 === "chemistry" ? t("introChemistry") : t("introMath");
     const year = "2026-2027";
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("div", { className: "app-subject-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)("div", { className: "app-shell app-subject-scope", "data-subject": id2, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout, onHelp }),
+      /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)("div", { className: "app-subject-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("span", { className: "app-subject-mark", "aria-hidden": "true", children: MONOGRAM[lang][id2] }),
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
           Do,
           {
             title: subjectTitle(id2, t),
@@ -35600,21 +35763,41 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Fo, { label: t("groupUnits"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("div", { className: "app-unit-list", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
-        UnitRow,
-        {
-          subjectId: id2,
-          unit,
-          solved: student.units[unitKey(subject.id, unit.number)]?.solved.length ?? 0,
-          onOpen: () => onOpenUnit(unit)
-        },
-        unit.number
-      )) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Fo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Ko, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Xo, { children: t("subjectClosing", { year }) })
+      /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)(Fo, { label: t("groupUnits"), heading: true, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("p", { className: "app-guide", children: t("guideUnits") }),
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("div", { className: "app-unit-list", "data-tour": "units", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
+          UnitRow,
+          {
+            subjectId: id2,
+            unit,
+            solved: student.units[unitKey(subject.id, unit.number)]?.solved.length ?? 0,
+            onOpen: () => onOpenUnit(unit)
+          },
+          unit.number
+        )) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Fo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Ko, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Xo, { children: t("subjectClosing", { year }) })
     ] }) });
   }
   var LANG_KEY = "g9.lang.v1";
+  var TOUR_KEY = "g9.tour.v1";
+  var tourSeenThisSession = false;
+  function tourWasSeen() {
+    if (tourSeenThisSession) return true;
+    try {
+      return window.localStorage.getItem(TOUR_KEY) === "1";
+    } catch (error) {
+      return false;
+    }
+  }
+  function setTourSeen() {
+    tourSeenThisSession = true;
+    try {
+      window.localStorage.setItem(TOUR_KEY, "1");
+    } catch (error) {
+    }
+  }
   function loadDeviceLang() {
     try {
       const raw = window.localStorage.getItem(LANG_KEY);
@@ -35624,7 +35807,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return "ar";
   }
   function App() {
-    const [lang, setLangState] = (0, import_react34.useState)(loadDeviceLang);
+    const [lang, setLangState] = (0, import_react35.useState)(loadDeviceLang);
     const setLang = (next) => {
       setLangState(next);
       try {
@@ -35634,11 +35817,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       document.documentElement.lang = next;
       document.documentElement.dir = dirOf(next);
     };
-    (0, import_react34.useEffect)(() => {
+    (0, import_react35.useEffect)(() => {
       document.documentElement.lang = lang;
       document.documentElement.dir = dirOf(lang);
     }, [lang]);
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(LangProvider, { lang, onChange: setLang, children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Gate, { lang, onLangChange: setLang, children: (account, extra) => /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(AppShell, { student: account, onLogout: extra.onLogout, lang, setLang }) }) });
   }
   function AppShell({
     student: account,
@@ -35646,7 +35829,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     lang,
     setLang
   }) {
-    const [store, setStore] = (0, import_react34.useState)(() => {
+    const [store, setStore] = (0, import_react35.useState)(() => {
       const loaded = loadStore();
       if (account && account.id !== "local") {
         const next = ensureProfile(loaded, account.id, account.name);
@@ -35656,9 +35839,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (!storageWorks() && loaded.students.length === 0) return addStudent(emptyStore(), "\u0632\u0627\u0626\u0631");
       return loaded;
     });
-    const [view, setView] = (0, import_react34.useState)(initialView);
+    const [view, setView] = (0, import_react35.useState)(initialView);
     const student = activeStudent(store);
-    (0, import_react34.useEffect)(() => {
+    (0, import_react35.useEffect)(() => {
       if (!student || student.lang === lang) return;
       saveStore({
         ...store,
@@ -35669,7 +35852,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         students: current.students.map((entry) => entry.id === student.id ? { ...entry, lang } : entry)
       }));
     }, [lang, student?.id]);
-    (0, import_react34.useEffect)(() => {
+    (0, import_react35.useEffect)(() => {
       const saved = student?.lang;
       if (saved && saved !== lang) setLang(saved);
     }, [student?.id]);
@@ -35681,8 +35864,52 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       setView({ kind: "unit", id: id2, number });
       if (student) commit(markOpened(store, student.id, unitKey(id2, number)));
     };
+    const { t: tt2 } = useI18n();
+    const [tourStep, setTourStep] = (0, import_react35.useState)(null);
+    const tourSteps = [
+      { title: tt2("tour1Title"), body: tt2("tour1Body"), targets: ['[data-tour="subjects"]'] },
+      { title: tt2("tour2Title"), body: tt2("tour2Body"), targets: ['[data-tour="units"]'] },
+      { title: tt2("tour3Title"), body: tt2("tour3Body"), targets: ['[data-tour="sections"]'] },
+      { title: tt2("tour4Title"), body: tt2("tour4Body"), targets: ['[data-tour="exercise"]', '[data-tour="progress"]'] }
+    ];
+    const tourDone = () => {
+      setTourSeen();
+      setTourStep(null);
+    };
+    const tourNext = () => {
+      if (tourStep === null) return;
+      if (tourStep === 0) {
+        setView({ kind: "subject", id: "math" });
+        setTourStep(1);
+        return;
+      }
+      if (tourStep === 1) {
+        openUnit("math", "1");
+        setTourStep(2);
+        return;
+      }
+      if (tourStep === 2) {
+        setTourStep(3);
+        return;
+      }
+      tourDone();
+    };
+    const openHelp = () => {
+      setView({ kind: "home" });
+      setTourStep(0);
+    };
+    (0, import_react35.useEffect)(() => {
+      if (tourWasSeen()) return;
+      const timer = window.setTimeout(() => setTourStep((current) => current === null ? 0 : current), 500);
+      return () => window.clearTimeout(timer);
+    }, []);
+    const overlay = tourStep !== null ? /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Tour, { steps: tourSteps, index: tourStep, onNext: tourNext, onSkip: tourDone }) : null;
+    const shell = (content) => /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)(import_jsx_runtime117.Fragment, { children: [
+      content,
+      overlay
+    ] });
     if (!student) {
-      return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
         NameScreen,
         {
           onStart: (name) => {
@@ -35694,33 +35921,37 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     const bar = { onMarks: () => setView({ kind: "marks" }), onSwitch: () => setView({ kind: "students" }), onLogout };
     if (view.kind === "students") {
-      return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
-        StudentsScreen,
-        {
-          store,
-          onSwitch: (id2) => {
-            commit(switchStudent(store, id2));
-            setView({ kind: "home" });
-          },
-          onAdd: (name) => {
-            commit(addStudent(store, name));
-            setView({ kind: "home" });
-          },
-          onRemove: (id2) => commit(removeStudent(store, id2)),
-          onLogout,
-          onBack: () => setView({ kind: "home" })
-        }
+      return shell(
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
+          StudentsScreen,
+          {
+            store,
+            onSwitch: (id2) => {
+              commit(switchStudent(store, id2));
+              setView({ kind: "home" });
+            },
+            onAdd: (name) => {
+              commit(addStudent(store, name));
+              setView({ kind: "home" });
+            },
+            onRemove: (id2) => commit(removeStudent(store, id2)),
+            onLogout,
+            onBack: () => setView({ kind: "home" })
+          }
+        )
       );
     }
     if (view.kind === "marks") {
-      return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
-        MarksScreen,
-        {
-          student,
-          plan: marksPlan,
-          onOpenUnit: (subjectId, number) => openUnit(subjectId, number),
-          onBack: () => setView({ kind: "home" })
-        }
+      return shell(
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
+          MarksScreen,
+          {
+            student,
+            plan: marksPlan,
+            onOpenUnit: (subjectId, number) => openUnit(subjectId, number),
+            onBack: () => setView({ kind: "home" })
+          }
+        )
       );
     }
     if (view.kind === "unit") {
@@ -35731,55 +35962,63 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const nextNumber = position >= 0 && position + 1 < order.length ? order[position + 1] : void 0;
       const nextLocalized = nextNumber ? lessonsBySubject[view.id][nextNumber] : void 0;
       const key = unitKey(view.id, view.number);
-      return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
-        LessonPage,
-        {
-          lesson: picked.lesson,
-          translated: picked.translated,
-          subjectId: view.id,
-          solved: student.units[key]?.solved ?? [],
-          onSolve: (n) => commit(markSolved(store, student.id, key, n)),
-          saved: storageWorks(),
-          studentBar: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout }),
-          onBack: () => setView({ kind: "subject", id: view.id }),
-          onNext: nextNumber ? () => openUnit(view.id, nextNumber) : void 0,
-          nextLabel: nextLocalized ? pickLesson(nextLocalized, lang).lesson.title : void 0
-        },
-        `${view.id}-${view.number}-${lang}`
+      return shell(
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
+          LessonPage,
+          {
+            lesson: picked.lesson,
+            translated: picked.translated,
+            subjectId: view.id,
+            solved: student.units[key]?.solved ?? [],
+            onSolve: (n) => commit(markSolved(store, student.id, key, n)),
+            saved: storageWorks(),
+            studentBar: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(StudentBar, { student, onMarks: bar.onMarks, onSwitch: bar.onSwitch, onLogout, onHelp: openHelp }),
+            onBack: () => setView({ kind: "subject", id: view.id }),
+            onNext: nextNumber ? () => openUnit(view.id, nextNumber) : void 0,
+            nextLabel: nextLocalized ? pickLesson(nextLocalized, lang).lesson.title : void 0
+          },
+          `${view.id}-${view.number}-${lang}`
+        )
       );
     }
     if (view.kind === "subject") {
       const subject = subjects.find((entry) => entry.id === view.id) ?? subjects[0];
-      return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
-        SubjectPage,
-        {
-          subject,
-          student,
-          onBack: () => setView({ kind: "home" }),
-          onOpenUnit: (unit) => {
-            if (unit.ready) openUnit(view.id, unit.number);
-          },
-          onMarks: bar.onMarks,
-          onSwitch: bar.onSwitch,
-          onLogout
-        }
+      return shell(
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
+          SubjectPage,
+          {
+            subject,
+            student,
+            onBack: () => setView({ kind: "home" }),
+            onOpenUnit: (unit) => {
+              if (unit.ready) openUnit(view.id, unit.number);
+            },
+            onMarks: bar.onMarks,
+            onSwitch: bar.onSwitch,
+            onLogout,
+            onHelp: openHelp
+          }
+        )
       );
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
-      Home,
-      {
-        student,
-        onOpenSubject: (id2) => setView({ kind: "subject", id: id2 }),
-        onMarks: bar.onMarks,
-        onSwitch: bar.onSwitch,
-        onLogout
-      }
+    return shell(
+      /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
+        Home,
+        {
+          student,
+          onOpenSubject: (id2) => setView({ kind: "subject", id: id2 }),
+          onMarks: bar.onMarks,
+          onSwitch: bar.onSwitch,
+          onLogout,
+          onHelp: openHelp
+        }
+      )
     );
   }
 
   // src/main.tsx
-  var import_jsx_runtime117 = __toESM(require_jsx_runtime());
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime117.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(App, {}) }));
+  var import_jsx_runtime118 = __toESM(require_jsx_runtime());
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime118.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(App, {}) }));
 })();
 /*! Bundled license information:
 
