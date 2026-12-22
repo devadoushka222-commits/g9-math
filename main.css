@@ -6132,4 +6132,54 @@ body {
   margin-inline: 0;
   max-width: 46ch;
 }
+.app-brand-block {
+  display: flex;
+  justify-content: center;
+  margin: 2px 0 18px;
+}
+.app-brand-logo {
+  display: block;
+  width: 100%;
+  max-width: 292px;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(20, 30, 60, 0.14);
+  box-shadow: 0 6px 18px rgba(20, 30, 60, 0.16);
+}
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.app-brand-emblem {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  object-fit: cover;
+  object-position: center 45%;
+  border: 1px solid rgba(20, 30, 60, 0.14);
+}
+.app-brand-name {
+  font-family: var(--file-font-display);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--ds-ink);
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .app-brand-name {
+    font-size: 15px;
+  }
+  .app-brand-emblem {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+  .app-brand-logo {
+    max-width: 268px;
+  }
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
