@@ -35472,7 +35472,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   function UnitRow({ unit, onOpen, solved, subjectId }) {
     const { t, lang } = useI18n();
     const name = unitTitle(subjectId, unit, lang);
-    const showOriginal = unit.original.trim() !== name.trim();
+    const showOriginal = lang !== "fr" && unit.original.trim() !== name.trim();
     const body = /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)(import_jsx_runtime115.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("span", { className: "app-unit-number", children: unit.number }),
       /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)("div", { className: "app-unit-body", children: [
