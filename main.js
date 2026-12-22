@@ -12538,6 +12538,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     tour4Title: "\u062D\u0644\u0651 \u0627\u0644\u062A\u0645\u0627\u0631\u064A\u0646",
     tour4Body: "\u062A\u062D\u0642\u0651\u0642 \u0645\u0646 \u0643\u0644 \u062C\u0648\u0627\u0628\u060C \u0648\u0627\u0644\u062A\u0644\u0645\u064A\u062D \u0648\u0627\u0644\u062C\u0648\u0627\u0628 \u0645\u0648\u062C\u0648\u062F\u0627\u0646 \u0625\u0646 \u062A\u0639\u0637\u0651\u0644\u062A\u060C \u0648\u0639\u0644\u0627\u0645\u062A\u0643 \u062A\u064F\u062D\u0641\u0638 \u0641\u064A \u062A\u0642\u062F\u0651\u0645\u0643.",
     guideUnits: "\u0627\u0641\u062A\u062D \u0648\u062D\u062F\u0629 \u0648\u0627\u0639\u0645\u0644 \u0639\u0644\u064A\u0647\u0627 \u0628\u0627\u0644\u062A\u0631\u062A\u064A\u0628: \u0627\u0644\u0634\u0631\u062D\u060C \u062B\u0645 \u0627\u0644\u0645\u062B\u0627\u0644\u060C \u062B\u0645 \u0627\u0644\u062A\u0645\u0627\u0631\u064A\u0646.",
+    watchVideo: "\u0634\u0648\u0641 \u0627\u0644\u0634\u0631\u062D \u0628\u0627\u0644\u0641\u064A\u062F\u064A\u0648",
+    hasVideo: "\u0641\u064A\u0647 \u0634\u0631\u062D \u0641\u064A\u062F\u064A\u0648",
     guideExplain: "\u0627\u0642\u0631\u0623 \u0627\u0644\u0634\u0631\u062D \u0623\u0648\u0644\u0627\u064B\u060C \u0641\u0647\u0648 \u0627\u0644\u0641\u0643\u0631\u0629 \u0642\u0628\u0644 \u0627\u0644\u0645\u0635\u0637\u0644\u062D\u0627\u062A.",
     guideExercises: "\u0623\u062C\u0628 \u0639\u0646 \u0627\u0644\u062A\u0645\u0627\u0631\u064A\u0646 \u0627\u0644\u062E\u0645\u0633\u0629\u060C \u0648\u062A\u062D\u0642\u0651\u0642 \u0645\u0646 \u0643\u0644 \u062C\u0648\u0627\u0628 \u0642\u0628\u0644 \u0627\u0644\u0627\u0646\u062A\u0642\u0627\u0644 \u0625\u0644\u0649 \u0627\u0644\u062A\u0627\u0644\u064A.",
     signOut: "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062E\u0631\u0648\u062C",
@@ -12750,6 +12752,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     tour4Title: "Faites les exercices",
     tour4Body: "V\xE9rifiez chaque r\xE9ponse ; l\u2019indice et la r\xE9ponse sont l\xE0 si vous bloquez, et votre note est enregistr\xE9e dans votre progression.",
     guideUnits: "Ouvrez une unit\xE9 et travaillez-la dans l\u2019ordre : l\u2019explication, puis l\u2019exemple, puis les exercices.",
+    watchVideo: "Voir l\u2019explication en vid\xE9o",
+    hasVideo: "Vid\xE9o disponible",
     guideExplain: "Lisez d\u2019abord l\u2019explication : c\u2019est l\u2019id\xE9e avant les termes.",
     guideExercises: "R\xE9pondez aux cinq exercices et v\xE9rifiez chaque r\xE9ponse avant de passer \xE0 la suivante.",
     signOut: "Se d\xE9connecter",
@@ -12959,6 +12963,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     tour4Title: "Do the exercises",
     tour4Body: "Check each answer; the hint and the answer are there if you get stuck, and your mark is saved in your progress.",
     guideUnits: "Open a unit and work through it in order: the explanation, then the example, then the exercises.",
+    watchVideo: "Watch the explanation video",
+    hasVideo: "Video available",
     guideExplain: "Read the explanation first: it is the idea before the terms.",
     guideExercises: "Answer the five exercises and check each answer before moving to the next.",
     signOut: "Sign out",
@@ -13223,6 +13229,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       answerOpen && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "app-answer", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { dir: contentDir, children: exercise.answer }) })
     ] });
   }
+  function PlayIcon({ size = 16 }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("svg", { width: size, height: size, viewBox: "0 0 16 16", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("path", { d: "M5 3.2v9.6c0 .5.55.8.97.53l7.1-4.8a.63.63 0 0 0 0-1.06l-7.1-4.8A.63.63 0 0 0 5 3.2Z", fill: "currentColor" }) });
+  }
   function LessonPage({
     lesson,
     subjectId,
@@ -13233,7 +13242,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     studentBar,
     onBack,
     onNext,
-    nextLabel
+    nextLabel,
+    videoUrl
   }) {
     const { t, lang, dir } = useI18n();
     const [stepsShown, setStepsShown] = (0, import_react31.useState)(1);
@@ -13247,6 +13257,19 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       studentBar,
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("nav", { className: "app-back", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "app-back-link", onClick: onBack, children: t("backToSubjects") }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { ...arDir, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Do, { title: lesson.title, fact: lesson.fact, intro: lesson.intro }) }),
+      videoUrl && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(
+        "a",
+        {
+          className: "app-video",
+          href: videoUrl,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "app-video-icon", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(PlayIcon, { size: 13 }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "app-video-label", children: t("watchVideo") })
+          ]
+        }
+      ),
       showNotice && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Ko, { title: t("notTranslatedTitle"), tone: "note", children: t("notTranslatedBody") }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-progress", "data-tour": "progress", children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "app-progress-row", children: [
@@ -13343,6 +13366,72 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] })
       ] })
     ] }) });
+  }
+
+  // src/videos.ts
+  var UNIT_VIDEOS = {
+    math: {
+      1: "https://www.youtube.com/watch?v=mC9Rmxydcok",
+      // الأعداد الحقيقية
+      2: "https://www.youtube.com/watch?v=xMWTpNntnII",
+      // التعابير الجبرية
+      3: "https://www.youtube.com/playlist?list=PLqDd_VjbNnloKQWVNZ1rLPsyW8ebv7D7Y",
+      // المستقيمات والدوائر
+      4: "https://www.youtube.com/watch?v=tlv3EARFwZ4",
+      // التناسب والمعلم
+      5: "https://www.youtube.com/watch?v=0S25yUCrk-U",
+      // المستقيمات في معلم
+      6: "https://www.youtube.com/watch?v=u95S84mTHjk",
+      // خاصية طاليس
+      7: "https://www.youtube.com/watch?v=htOxr-lfetw",
+      // الهندسة التحليلية
+      8: "https://www.youtube.com/watch?v=uGioQ1vWLK0",
+      // النسب المثلثية
+      9: "https://www.youtube.com/watch?v=SCE3N0Qngzc",
+      // جملة معادلتين
+      10: "https://www.youtube.com/watch?v=qEeiv9IZ5_M",
+      // الانسحاب والأشعة
+      11: "https://www.youtube.com/watch?v=EuRuhD2Y0ks",
+      // السلاسل الإحصائية
+      12: "https://www.youtube.com/watch?v=I-x49t4z3sk"
+      // المثلثات المتشابهة
+    },
+    physics: {
+      1: "https://www.youtube.com/watch?v=9iGCBZs6n64",
+      // التوتر المستمر
+      2: "https://www.youtube.com/watch?v=ZPGpnaa2VAU",
+      // التوترات المتناوبة
+      4: "https://www.youtube.com/watch?v=PMIUjIl1j54",
+      // النواقل الأومية
+      5: "https://www.youtube.com/watch?v=nI8ATa_VJNo",
+      // القدرة والطاقة الكهربائية
+      6: "https://www.youtube.com/watch?v=reVijm1HHJs",
+      // العدسات
+      7: "https://www.youtube.com/watch?v=Yd_0LQcb9a4",
+      // الأفعال الميكانيكية
+      8: "https://www.youtube.com/watch?v=YIlOzuijrBc",
+      // توازن جسم
+      10: "https://www.youtube.com/watch?v=i7h9IhD7hQI"
+      // الضغط في السوائل
+    },
+    chemistry: {
+      1: "https://www.youtube.com/watch?v=QnwP8M8xaj4",
+      // بنية الذرة
+      2: "https://www.youtube.com/watch?v=pTqNBpvaQcg",
+      // توزيع الإلكترونات في الذرات والجدول الدوري
+      3: "https://www.youtube.com/watch?v=CJfDFVF-AZk",
+      // الرابطة الكيميائية
+      4: "https://www.youtube.com/watch?v=3RR6VpSMrss",
+      // الكيمياء الكهربائية
+      5: "https://www.youtube.com/watch?v=l7EKytsBI_k"
+      // الكيمياء العضوية: الهيدروكربونات الأليفاتية
+    }
+  };
+  function unitVideo(subjectId, number) {
+    if (!subjectId) return void 0;
+    const byUnit = UNIT_VIDEOS[subjectId];
+    if (!byUnit) return void 0;
+    return byUnit[number];
   }
 
   // src/data.ts
@@ -35655,6 +35744,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return unit.arabic;
   }
   function UnitRow({ unit, onOpen, solved, subjectId }) {
+    const video = unitVideo(subjectId, unit.number);
     const { t, lang } = useI18n();
     const name = unitTitle(subjectId, unit, lang);
     const showOriginal = lang !== "fr" && unit.original.trim() !== name.trim();
@@ -35675,7 +35765,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(F2, { children: solved }),
             " / ",
             /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(F2, { children: "5" })
-          ] })
+          ] }),
+          video && /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("span", { className: "app-unit-video", title: t("hasVideo"), "aria-label": t("hasVideo"), role: "img", children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(PlayIcon, { size: 10 }) })
         ] }),
         unit.note && lang === "ar" && /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("p", { className: "app-unit-note", children: unit.note })
       ] })
@@ -35970,6 +36061,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             lesson: picked.lesson,
             translated: picked.translated,
             subjectId: view.id,
+            videoUrl: unitVideo(view.id, view.number),
             solved: student.units[key]?.solved ?? [],
             onSolve: (n) => commit(markSolved(store, student.id, key, n)),
             saved: storageWorks(),

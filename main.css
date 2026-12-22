@@ -6300,4 +6300,61 @@ body {
 [dir=rtl] .app-tour-actions {
   justify-content: flex-start;
 }
+.app-video {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  min-height: 46px;
+  padding: 0 20px 0 14px;
+  border-radius: 999px;
+  border: 1px solid #d8b96a;
+  background: #1b2a52;
+  color: #f7e7b8;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+}
+[dir=rtl] .app-video {
+  padding: 0 14px 0 20px;
+}
+.app-video:hover {
+  background: #24345f;
+}
+.app-video:focus-visible {
+  outline: 2px solid #d8b96a;
+  outline-offset: 2px;
+}
+.app-video-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #d8b96a;
+  color: #1b2a52;
+  flex: none;
+}
+.app-video-icon svg {
+  margin-inline-start: 1px;
+}
+.app-video-label {
+  white-space: nowrap;
+}
+.app-unit-video {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 185, 106, 0.85);
+  color: #8a6a1f;
+  flex: none;
+}
+.app-unit-video svg {
+  margin-inline-start: 1px;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
