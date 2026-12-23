@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة المعلّم — اشتراكات الصف التاسع</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14514e">
+<meta name="color-scheme" content="light">
+<style>
+@font-face{font-family:Aime;src:url("https://devadoushka222-commits.github.io/g9-math/assets/fonts/aime-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Aime;src:url("https://devadoushka222-commits.github.io/g9-math/assets/fonts/aime-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Aime;src:url("https://devadoushka222-commits.github.io/g9-math/assets/fonts/aime-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"GT America";src:url("https://devadoushka222-commits.github.io/g9-math/assets/fonts/gt-america-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"GT America";src:url("https://devadoushka222-commits.github.io/g9-math/assets/fonts/gt-america-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+:root{
+  --page:#fbfafa; --card:#ffffff; --raised:#f6f2ef;
+  --ink:#3d2b29; --ink-2:#6b5452; --ink-3:#826b68;
+  --hairline:rgba(77,53,51,.12); --hairline-strong:rgba(77,53,51,.2);
+  --green:#14514e; --green-ink:#0f3f3c; --green-wash:#e6f1ec; --green-line:rgba(20,81,78,.22);
+  --navy:#2f4b8f; --navy-wash:#e9edf7; --navy-line:rgba(47,75,143,.22);
+  --gold:#a2661a; --gold-ink:#7a4a10; --gold-wash:#fbf1dc; --gold-line:rgba(162,102,26,.28);
+  --red:#a8281f; --red-wash:#fbeceb; --red-line:rgba(168,40,31,.25);
+  --radius:16px; --radius-sm:12px;
+  --shadow:0 1px 2px rgba(61,43,41,.05),0 8px 24px rgba(61,43,41,.06);
+  --font:"Aime","GT America","SF Arabic","Geeza Pro","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+.hidden{display:none!important}
+.ltr{direction:ltr;unicode-bidi:isolate;text-align:left}
+button{font:inherit;color:inherit}
+
+.shell{max-width:940px;margin:0 auto;padding:14px 14px 64px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 14px;border-bottom:1px solid var(--hairline)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{flex:none;width:40px;height:40px;border-radius:12px;background:var(--green);color:#fdfbf8;font-weight:700;font-size:19px;display:inline-flex;align-items:center;justify-content:center;padding-bottom:3px}
+.brand-text{display:flex;flex-direction:column;min-width:0}
+.brand-name{font-weight:700;font-size:15px;line-height:1.3}
+.brand-sub{font-size:12px;line-height:1.4;color:var(--ink-2)}
+
+.btn{appearance:none;border:1px solid var(--hairline-strong);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;line-height:1.2;padding:11px 16px;min-height:44px;border-radius:11px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .15s,border-color .15s,transform .06s}
+.btn:hover{border-color:var(--ink-3)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.btn-primary{background:var(--green);border-color:var(--green);color:#fdfbf8}
+.btn-primary:hover{background:var(--green-ink);border-color:var(--green-ink)}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--ink-2);padding-inline:10px;font-weight:700}
+.btn-ghost:hover{color:var(--ink);background:var(--raised);border-color:transparent}
+.btn-danger{color:var(--red);border-color:var(--red-line);background:var(--card)}
+.btn-danger:hover{background:var(--red-wash);border-color:var(--red)}
+.btn-block{width:100%}
+.btn-sm{font-size:13px;padding:9px 12px;min-height:40px;border-radius:10px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+.muted{color:var(--ink-2)}
+.small{font-size:13px;line-height:1.5}
+
+/* login */
+.login-wrap{display:flex;justify-content:center;padding:34px 0 20px}
+.login-card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius);padding:24px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.login-card h1{margin:0;font-size:24px;line-height:1.25;font-weight:800;color:var(--green-ink)}
+.login-card p{margin:0}
+label.fld{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+input[type=password],input[type=text],input[type=search],input[type=number],select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--hairline-strong);border-radius:11px;padding:11px 12px;min-height:46px;width:100%}
+input:focus,select:focus{outline:2px solid rgba(20,81,78,.4);outline-offset:1px;border-color:var(--green-line)}
+input[type=password],input.ltr{text-align:left}
+.msg{margin:0;font-size:13.5px;line-height:1.5;border-radius:10px;padding:9px 11px}
+.msg.is-error{background:var(--red-wash);color:var(--red)}
+.msg.is-ok{background:var(--green-wash);color:var(--green-ink)}
+
+/* hero + stats */
+.hero{padding:22px 2px 16px;display:flex;flex-direction:column;gap:6px}
+.hero h1{margin:0;font-size:27px;line-height:1.2;font-weight:800;letter-spacing:-.01em;color:var(--green-ink)}
+.hero p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.55;max-width:56ch}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius-sm);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.stat-num{font-size:26px;line-height:1.1;font-weight:800;letter-spacing:-.02em;color:var(--green-ink)}
+.stat-label{font-size:12.5px;color:var(--ink-2);font-weight:700}
+.stat.is-green .stat-num{color:var(--green)}
+.stat.is-gold .stat-num{color:var(--gold-ink)}
+.stat.is-red .stat-num{color:var(--red)}
+.stat.is-navy .stat-num{color:var(--navy)}
+
+/* toolbar */
+.toolbar{display:flex;gap:10px;align-items:center;margin:18px 0 10px}
+.search{position:relative;flex:1;min-width:0}
+.search input{padding-inline-start:42px;padding-inline-end:38px;background:var(--card)}
+.search .s-ico{position:absolute;inset-inline-start:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ink-3);pointer-events:none}
+.search .s-clear{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--ink-3);width:32px;height:32px;border-radius:999px;cursor:pointer;font-size:18px;line-height:1}
+.search .s-clear:hover{background:var(--raised);color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--hairline);background:var(--card);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:38px}
+.chip b{font-weight:800;font-size:12px;color:var(--ink-3);background:var(--raised);border-radius:999px;padding:1px 7px}
+.chip:hover{border-color:var(--hairline-strong);color:var(--ink)}
+.chip.is-on{background:var(--green);border-color:var(--green);color:#fdfbf8}
+.chip.is-on b{background:rgba(255,255,255,.18);color:#fdfbf8}
+.chip:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.sort{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);font-weight:700;flex:none}
+.sort select{min-height:38px;padding:6px 10px;font-size:13px;width:auto;border-radius:999px;background:var(--card)}
+
+/* list */
+.list{display:flex;flex-direction:column;gap:8px}
+.row{width:100%;text-align:start;background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius-sm);padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .06s}
+.row:hover{border-color:var(--green-line);box-shadow:var(--shadow)}
+.row:active{transform:translateY(1px)}
+.row:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.avatar{flex:none;width:40px;height:40px;border-radius:12px;background:var(--raised);color:var(--green-ink);font-weight:800;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+.row-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.row-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row-name{font-weight:700;font-size:15.5px;line-height:1.3;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.row-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);line-height:1.4}
+.row-meta .sep{width:3px;height:3px;border-radius:999px;background:var(--ink-3);opacity:.6}
+.row-meta b{font-weight:700;color:var(--ink)}
+.chev{flex:none;color:var(--ink-3);font-size:18px;line-height:1;transform:scaleX(-1)}
+
+/* status pills: icon + word, never colour alone */
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;line-height:1.3;border-radius:999px;padding:3px 9px 3px 7px;border:1px solid transparent;white-space:nowrap}
+.pill svg{width:12px;height:12px;flex:none}
+.pill-active{background:var(--green-wash);color:var(--green-ink);border-color:var(--green-line)}
+.pill-soon{background:var(--gold-wash);color:var(--gold-ink);border-color:var(--gold-line)}
+.pill-expired{background:var(--raised);color:#5d4d4a;border-color:rgba(77,53,51,.16)}
+.pill-suspended{background:var(--navy-wash);color:var(--navy);border-color:var(--navy-line)}
+.empty{background:var(--card);border:1px dashed var(--hairline-strong);border-radius:var(--radius-sm);padding:26px 18px;text-align:center;color:var(--ink-2);font-size:14px}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(42,28,26,.42);backdrop-filter:blur(1px);z-index:40;opacity:0;transition:opacity .18s}
+.scrim.is-on{opacity:1}
+.drawer{position:fixed;z-index:50;inset-block:0;inset-inline-start:0;width:min(430px,100%);background:var(--card);border-inline-end:1px solid var(--hairline);box-shadow:0 0 40px rgba(42,28,26,.18);display:flex;flex-direction:column;transform:translateX(-102%);transition:transform .22s cubic-bezier(.2,.7,.3,1);overscroll-behavior:contain}
+[dir=rtl] .drawer{transform:translateX(-102%)}
+.drawer.is-on{transform:none}
+.drawer-head{display:flex;align-items:flex-start;gap:10px;padding:14px 16px 12px;border-bottom:1px solid var(--hairline);background:var(--raised)}
+.drawer-head .d-title{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.drawer-head h2{margin:0;font-size:20px;line-height:1.25;font-weight:800;color:var(--green-ink);overflow-wrap:anywhere}
+.icon-btn{flex:none;width:40px;height:40px;border-radius:999px;border:1px solid var(--hairline);background:var(--card);color:var(--ink-2);font-size:20px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.icon-btn:hover{color:var(--ink);border-color:var(--hairline-strong)}
+.drawer-body{padding:14px 16px 28px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fact{background:var(--raised);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.fact-k{font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.fact-v{font-size:15px;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.fact-v.is-big{font-size:20px;line-height:1.2;font-weight:800;color:var(--green-ink)}
+.act-group{border:1px solid var(--hairline);border-radius:var(--radius-sm);padding:12px;display:flex;flex-direction:column;gap:9px}
+.act-group h3{margin:0;font-size:13px;font-weight:800;color:var(--ink-2);letter-spacing:.01em}
+.act-group.danger{border-color:var(--red-line);background:var(--red-wash)}
+.act-group.danger h3{color:var(--red)}
+.inline{display:flex;gap:8px;align-items:center}
+.inline input{min-height:44px}
+.inline .btn{flex:none}
+.hint{margin:0;font-size:12px;line-height:1.5;color:var(--ink-3)}
+.reveal{background:var(--green-wash);border:1px solid var(--green-line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--green-ink);display:flex;flex-direction:column;gap:6px}
+.reveal code{direction:ltr;unicode-bidi:isolate;font-family:"GT America",ui-monospace,monospace;font-size:15px;font-weight:700;background:#fff;border:1px solid var(--green-line);border-radius:8px;padding:6px 9px;display:inline-block;letter-spacing:.04em}
+
+/* dialog */
+dialog{border:0;padding:0;background:transparent;max-width:min(460px,calc(100vw - 24px));width:100%}
+dialog::backdrop{background:rgba(42,28,26,.42)}
+.dlg-card{background:var(--card);border-radius:var(--radius);box-shadow:0 20px 60px rgba(42,28,26,.25);padding:20px;display:flex;flex-direction:column;gap:12px}
+.dlg-card h2{margin:0;font-size:19px;line-height:1.3;font-weight:800;color:var(--green-ink)}
+.dlg-card p{margin:0;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+.dlg-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:2px}
+
+/* toast */
+.toasts{position:fixed;z-index:60;inset-inline:0;bottom:16px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 12px}
+.toast{pointer-events:auto;background:#2b1f1d;color:#fdfbf8;font-size:13.5px;font-weight:700;line-height:1.4;padding:10px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(42,28,26,.3);max-width:min(520px,100%);text-align:center}
+.toast.is-err{background:var(--red)}
+
+@media (min-width:720px){
+  .shell{padding:22px 24px 80px}
+  .stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .hero{padding:26px 2px 18px}
+  .hero h1{font-size:31px}
+  .row{padding:14px 16px}
+  .avatar{width:44px;height:44px;font-size:17px}
+  .drawer{width:min(440px,46vw)}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">ت</span>
+      <span class="brand-text">
+        <span class="brand-name">الصف التاسع الأساسي</span>
+        <span class="brand-sub">لوحة المعلّم · الاشتراكات</span>
+      </span>
+    </div>
+    <button class="btn btn-ghost hidden" id="logout" type="button">خروج</button>
+  </header>
+
+  <section id="login-view" class="login-wrap hidden">
+    <div class="login-card">
+      <h1>دخول المعلّم</h1>
+      <p class="muted small">كلمة سر المعلّم فقط. هذه اللوحة لا يفتحها أحد غيرك.</p>
+      <div>
+        <label class="fld" for="pass">كلمة السر</label>
+        <input id="pass" type="password" autocomplete="current-password" enterkeyhint="go">
+      </div>
+      <p class="msg is-error hidden" id="login-msg"></p>
+      <button class="btn btn-primary btn-block" id="login-btn" type="button">دخول</button>
+    </div>
+  </section>
+
+  <section id="dash-view" class="hidden">
+    <div class="hero">
+      <h1>لوحة المعلّم</h1>
+      <p>كل طالب واشتراكه بمكان واحد: شوف الأيام الباقية، افتح ملف الطالب، وجدّد أو أوقف أو حرّر الجهاز بضغطة.</p>
+    </div>
+
+    <div class="stats" aria-label="ملخّص الاشتراكات">
+      <div class="stat"><span class="stat-num" id="c-total">0</span><span class="stat-label">كل الطلاب</span></div>
+      <div class="stat is-green"><span class="stat-num" id="c-active">0</span><span class="stat-label">فعّالون</span></div>
+      <div class="stat is-gold"><span class="stat-num" id="c-soon">0</span><span class="stat-label">ينتهي قريباً</span></div>
+      <div class="stat is-red"><span class="stat-num" id="c-expired">0</span><span class="stat-label">منتهون</span></div>
+      <div class="stat is-navy"><span class="stat-num" id="c-suspended">0</span><span class="stat-label">موقوفون</span></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search">
+        <svg class="s-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="q" type="search" placeholder="ابحث بالاسم…" autocomplete="off" aria-label="بحث بالاسم">
+        <button class="s-clear hidden" id="q-clear" type="button" aria-label="مسح البحث">×</button>
+      </div>
+      <button class="btn btn-primary" id="add-open" type="button">طالب جديد</button>
+    </div>
+
+    <div class="filters">
+      <div class="chips" id="filter-chips" role="group" aria-label="فلتر الحالة">
+        <button class="chip is-on" data-filter="all" type="button">الكل <b id="n-all">0</b></button>
+        <button class="chip" data-filter="active" type="button">فعّال <b id="n-active">0</b></button>
+        <button class="chip" data-filter="soon" type="button">ينتهي قريباً <b id="n-soon">0</b></button>
+        <button class="chip" data-filter="expired" type="button">منتهي <b id="n-expired">0</b></button>
+        <button class="chip" data-filter="suspended" type="button">موقوف <b id="n-suspended">0</b></button>
+      </div>
+      <label class="sort" for="sort">
+        <span>ترتيب</span>
+        <select id="sort">
+          <option value="soon">الأقرب انتهاءً</option>
+          <option value="name">الاسم</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="list" id="students"></div>
+    <p class="empty hidden" id="empty"></p>
+  </section>
+</div>
+
+<div class="scrim hidden" id="scrim"></div>
+
+<aside class="drawer hidden" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-name">
+  <div class="drawer-head">
+    <div class="d-title">
+      <h2 id="d-name">—</h2>
+      <span id="d-pill" class="pill pill-active"></span>
+    </div>
+    <button class="icon-btn" id="d-close" type="button" aria-label="إغلاق">×</button>
+  </div>
+  <div class="drawer-body">
+    <div class="facts">
+      <div class="fact"><span class="fact-k">الأيام الباقية</span><span class="fact-v is-big" id="d-days">—</span></div>
+      <div class="fact"><span class="fact-k">ينتهي في</span><span class="fact-v" id="d-until">—</span></div>
+      <div class="fact"><span class="fact-k">الجهاز</span><span class="fact-v" id="d-device">—</span></div>
+      <div class="fact"><span class="fact-k">المعرّف</span><span class="fact-v ltr small" id="d-id">—</span></div>
+    </div>
+
+    <section class="act-group">
+      <h3>تمدید الاشتراك</h3>
+      <div class="chips" id="d-renew-chips">
+        <button class="chip" data-days="7" type="button">+7</button>
+        <button class="chip is-on" data-days="30" type="button">+30</button>
+        <button class="chip" data-days="90" type="button">+90</button>
+        <button class="chip" data-days="365" type="button">+365</button>
+      </div>
+      <div class="inline">
+        <input id="d-renew-days" type="number" min="1" max="3650" step="1" value="30" inputmode="numeric" aria-label="عدد الأيام">
+        <button class="btn btn-primary" id="d-renew" type="button">مدّد</button>
+      </div>
+      <p class="hint">التمديد يفتح التطبيق للطالب من جديد بنفس كلمة السر والجهاز.</p>
+    </section>
+
+    <section class="act-group">
+      <h3>الجهاز</h3>
+      <p class="hint" id="d-device-note">الحساب مربوط بجهاز واحد. إذا بدّل الطالب تلفونه، حرّر الجهاز ليقدر يدخل من الجهاز الجديد.</p>
+      <button class="btn" id="d-device-btn" type="button">تحرير الجهاز</button>
+    </section>
+
+    <section class="act-group">
+      <h3>الحالة</h3>
+      <button class="btn" id="d-suspend" type="button">إيقاف الحساب</button>
+      <p class="hint">الإيقاف يقفل التطبيق فوراً ويحفظ الاشتراك متل ما هو.</p>
+    </section>
+
+    <section class="act-group">
+      <h3>كلمة السر</h3>
+      <button class="btn" id="d-pass" type="button">كلمة سر جديدة</button>
+      <div class="reveal hidden" id="d-pass-box"></div>
+    </section>
+
+    <section class="act-group danger">
+      <h3>حذف</h3>
+      <button class="btn btn-danger" id="d-delete" type="button">حذف الطالب نهائياً</button>
+      <p class="hint">الحذف ما بينرجع. استعمله لحساب تجريبي أو حساب غلط.</p>
+    </section>
+  </div>
+</aside>
+
+<dialog id="add-dlg">
+  <form class="dlg-card" id="add-form" method="dialog">
+    <h2>طالب جديد</h2>
+    <p>اكتب الاسم، وخُد كلمة السر الجاهزة وسلّمها للطالب. الاشتراك يبدأ من اليوم.</p>
+    <div>
+      <label class="fld" for="add-name">اسم الطالب</label>
+      <input id="add-name" type="text" autocomplete="off" placeholder="مثال: سارة خليل">
+    </div>
+    <div>
+      <label class="fld" for="add-pass">كلمة السر</label>
+      <div class="inline">
+        <input id="add-pass" type="text" class="ltr" autocomplete="off" spellcheck="false">
+        <button class="btn btn-sm" id="add-regen" type="button">جديدة</button>
+      </div>
+    </div>
+    <div>
+      <label class="fld" for="add-days">المدة</label>
+      <select id="add-days">
+        <option value="7">تجربة — 7 أيام</option>
+        <option value="30" selected>شهري — 30 يوماً</option>
+        <option value="90">فصلي — 90 يوماً</option>
+        <option value="365">سنوي — 365 يوماً</option>
+      </select>
+    </div>
+    <p class="msg is-error hidden" id="add-msg"></p>
+    <div class="dlg-actions">
+      <button class="btn" id="add-cancel" type="button">إلغاء</button>
+      <button class="btn btn-primary" id="add-submit" type="submit">أضف الطالب</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirm-dlg">
+  <div class="dlg-card">
+    <h2 id="cf-title">تأكيد</h2>
+    <p id="cf-body"></p>
+    <div class="dlg-actions">
+      <button class="btn" id="cf-no" type="button">إلغاء</button>
+      <button class="btn btn-danger" id="cf-yes" type="button">تأكيد</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var API = 'https://g9-subs.g9-8b4e72d5.workers.dev';
+  var TOKEN_KEY = 'g9.admin.token.v1';
+  var SAME_ORIGIN = location.origin === new URL(API).origin;
+  var MONTHS = ['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+  var state = { students: [], q: '', filter: 'all', sort: 'soon', openId: null, busy: false };
+
+  function $(id) { return document.getElementById(id); }
+  function show(node) { if (node) node.classList.remove('hidden'); }
+  function hide(node) { if (node) node.classList.add('hidden'); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+
+  /* ---------- auth helpers (identical to the old page) ---------- */
+
+  function hex(buffer) {
+    return Array.prototype.map.call(new Uint8Array(buffer), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+  }
+  function normName(value) {
+    return String(value || '')
+      .replace(/[\u064B-\u0652\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+  function clientHash(password, nameKey) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']).then(function (key) {
+      return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode('g9:' + nameKey), iterations: 150000, hash: 'SHA-256' }, key, 256);
+    }).then(hex);
+  }
+  function makePassword() {
+    var alphabet = 'abcdefghjkmnpqrstuvwxyz23456789';
+    var bytes = crypto.getRandomValues(new Uint8Array(10));
+    var out = '';
+    for (var i = 0; i < 10; i++) out += alphabet[bytes[i] % alphabet.length];
+    return out;
+  }
+  function getToken() { try { return sessionStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
+  function setToken(value) { try { if (value) sessionStorage.setItem(TOKEN_KEY, value); else sessionStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+
+  function api(path, options) {
+    options = options || {};
+    var headers = { 'content-type': 'application/json' };
+    var token = getToken();
+    if (token) headers.authorization = 'Bearer ' + token;
+    return fetch(API + path, {
+      method: options.method || 'GET',
+      headers: headers,
+      body: options.body ? JSON.stringify(options.body) : undefined,
+      credentials: SAME_ORIGIN ? 'include' : 'omit',
+      cache: 'no-store'
+    });
+  }
+
+  /* ---------- formatting ---------- */
+
+  function fmtDate(iso) {
+    var parts = String(iso || '').split('-');
+    if (parts.length !== 3) return iso || '—';
+    var month = MONTHS[Number(parts[1]) - 1];
+    if (!month) return iso;
+    return Number(parts[2]) + ' ' + month + ' ' + parts[0];
+  }
+  function viewState(s) {
+    if (s.status === 'suspended') return 'suspended';
+    var d = Number(s.daysLeft);
+    if (!isFinite(d)) return 'active';
+    if (d < 0) return 'expired';
+    if (d <= 7) return 'soon';
+    return 'active';
+  }
+  function daysText(s) {
+    var d = Number(s.daysLeft);
+    if (!isFinite(d)) return '—';
+    if (s.status === 'suspended') return d >= 0 ? 'باقٍ ' + d + ' يوم' : 'انتهى';
+    if (d === 0) return 'ينتهي اليوم';
+    if (d === 1) return 'باقٍ يوم واحد';
+    if (d === 2) return 'باقٍ يومان';
+    if (d > 2 && d <= 10) return 'باقٍ ' + d + ' أيام';
+    if (d > 10) return 'باقٍ ' + d + ' يوماً';
+    if (d === -1) return 'انتهى من يوم';
+    return 'انتهى من ' + Math.abs(d) + ' أيام';
+  }
+  var ICONS = {
+    active: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>',
+    soon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>',
+    expired: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>',
+    suspended: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3.4" height="12" rx="1.1"/><rect x="13.6" y="6" width="3.4" height="12" rx="1.1"/></svg>'
+  };
+  var LABELS = { active: 'فعّال', soon: 'ينتهي قريباً', expired: 'منتهي', suspended: 'موقوف' };
+  function pill(vs) {
+    var span = el('span', 'pill pill-' + vs);
+    span.innerHTML = ICONS[vs];
+    span.appendChild(document.createTextNode(LABELS[vs]));
+    return span;
+  }
+
+  function toast(message, isError) {
+    var box = $('toasts');
+    var node = el('div', 'toast' + (isError ? ' is-err' : ''), message);
+    box.appendChild(node);
+    setTimeout(function () { node.remove(); }, isError ? 5200 : 3400);
+  }
+
+  function initial(name) {
+    var clean = String(name || '').replace(/[\u064B-\u0652\u0640]/g, '').trim();
+    return clean ? clean.charAt(0) : '؟';
+  }
+
+  /* ---------- list ---------- */
+
+  function bucketCounts() {
+    var c = { all: state.students.length, active: 0, soon: 0, expired: 0, suspended: 0 };
+    state.students.forEach(function (s) { c[viewState(s)] += 1; });
+    return c;
+  }
+
+  function visibleStudents() {
+    var q = normName(state.q);
+    var rows = state.students.filter(function (s) {
+      if (state.filter !== 'all' && viewState(s) !== state.filter) return false;
+      if (!q) return true;
+      return normName(s.name).indexOf(q) !== -1;
+    });
+    var byName = function (a, b) { return String(a.name).localeCompare(String(b.name), 'ar'); };
+    if (state.sort === 'name') return rows.sort(byName);
+    return rows.sort(function (a, b) {
+      var da = Number(a.daysLeft), db = Number(b.daysLeft);
+      var ea = !isFinite(da) || da < 0, eb = !isFinite(db) || db < 0;
+      if (ea !== eb) return ea ? 1 : -1;
+      if (ea && eb) return db - da;
+      return da - db;
+    });
+  }
+
+  function renderCounts() {
+    var c = bucketCounts();
+    $('c-total').textContent = c.all;
+    $('c-active').textContent = c.active;
+    $('c-soon').textContent = c.soon;
+    $('c-expired').textContent = c.expired;
+    $('c-suspended').textContent = c.suspended;
+    ['all', 'active', 'soon', 'expired', 'suspended'].forEach(function (key) {
+      var node = $('n-' + key);
+      if (node) node.textContent = c[key];
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#filter-chips .chip'), function (chip) {
+      chip.classList.toggle('is-on', chip.getAttribute('data-filter') === state.filter);
+    });
+  }
+
+  function render() {
+    renderCounts();
+    var list = $('students');
+    list.replaceChildren();
+    var rows = visibleStudents();
+
+    rows.forEach(function (s) {
+      var vs = viewState(s);
+      var row = el('button', 'row');
+      row.type = 'button';
+      row.setAttribute('data-id', s.id);
+      row.setAttribute('aria-label', s.name + ' — ' + LABELS[vs]);
+
+      var av = el('span', 'avatar', initial(s.name));
+      av.setAttribute('aria-hidden', 'true');
+
+      var main = el('span', 'row-main');
+      var top = el('span', 'row-top');
+      top.appendChild(el('span', 'row-name', s.name));
+      top.appendChild(pill(vs));
+
+      var meta = el('span', 'row-meta');
+      meta.appendChild(el('b', null, daysText(s)));
+      meta.appendChild(el('span', 'sep'));
+      meta.appendChild(el('span', null, (vs === 'expired' ? 'انتهى في ' : 'ينتهي في ') + fmtDate(s.paidUntil)));
+      meta.appendChild(el('span', 'sep'));
+      meta.appendChild(el('span', null, s.deviceBound ? 'جهاز مربوط' : 'بلا جهاز'));
+
+      main.appendChild(top);
+      main.appendChild(meta);
+
+      var chev = el('span', 'chev', '‹');
+      chev.setAttribute('aria-hidden', 'true');
+
+      row.appendChild(av);
+      row.appendChild(main);
+      row.appendChild(chev);
+      row.addEventListener('click', function () { openDrawer(s.id); });
+      list.appendChild(row);
+    });
+
+    var empty = $('empty');
+    if (!rows.length) {
+      var text = state.students.length === 0
+        ? 'ما في طلاب بعد. اضغط «طالب جديد» لتضيف أول طالب.'
+        : (state.q ? 'ما في طالب بهذا الاسم.' : 'ما في طالب بهذه الحالة.');
+      empty.textContent = text;
+      show(empty);
+    } else {
+      hide(empty);
+    }
+    $('q-clear').classList.toggle('hidden', !state.q);
+  }
+
+  /* ---------- drawer ---------- */
+
+  function studentById(id) {
+    for (var i = 0; i < state.students.length; i++) if (state.students[i].id === id) return state.students[i];
+    return null;
+  }
+
+  function openDrawer(id) {
+    var s = studentById(id);
+    if (!s) return;
+    state.openId = id;
+    hide($('d-pass-box'));
+    $('d-pass-box').replaceChildren();
+    setRenewDays(30);
+    fillDrawer(s);
+    var drawer = $('drawer');
+    var scrim = $('scrim');
+    scrim.classList.remove('hidden');
+    drawer.classList.remove('hidden');
+    requestAnimationFrame(function () { scrim.classList.add('is-on'); drawer.classList.add('is-on'); });
+    document.body.style.overflow = 'hidden';
+    $('d-close').focus();
+  }
+
+  function fillDrawer(s) {
+    var vs = viewState(s);
+    $('d-name').textContent = s.name;
+    var p = $('d-pill');
+    p.className = 'pill pill-' + vs;
+    p.innerHTML = ICONS[vs];
+    p.appendChild(document.createTextNode(LABELS[vs]));
+    $('d-days').textContent = daysText(s);
+    $('d-until').textContent = fmtDate(s.paidUntil);
+    $('d-device').textContent = s.deviceBound ? 'مربوط بجهاز' : 'بلا جهاز';
+    $('d-id').textContent = s.id;
+    $('d-suspend').textContent = s.status === 'suspended' ? 'إعادة التفعيل' : 'إيقاف الحساب';
+    $('d-suspend').className = 'btn' + (s.status === 'suspended' ? ' btn-primary' : '');
+    $('d-device-btn').textContent = s.deviceBound ? 'تحرير الجهاز' : 'تحرير الجهاز (بلا جهاز)';
+  }
+
+  function closeDrawer() {
+    var drawer = $('drawer');
+    var scrim = $('scrim');
+    state.openId = null;
+    drawer.classList.remove('is-on');
+    scrim.classList.remove('is-on');
+    document.body.style.overflow = '';
+    setTimeout(function () {
+      drawer.classList.add('hidden');
+      scrim.classList.add('hidden');
+    }, 200);
+  }
+
+  function setRenewDays(days) {
+    $('d-renew-days').value = days;
+    Array.prototype.forEach.call(document.querySelectorAll('#d-renew-chips .chip'), function (chip) {
+      chip.classList.toggle('is-on', Number(chip.getAttribute('data-days')) === Number(days));
+    });
+  }
+
+  /* ---------- actions ---------- */
+
+  function act(body, doneMessage) {
+    if (state.busy) return Promise.resolve(null);
+    state.busy = true;
+    return api('/api/admin/action', { method: 'POST', body: body }).then(function (res) {
+      if (res.status === 401) { unauth(); return null; }
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok || (data && data.error)) {
+          toast('لم يتم: ' + ((data && data.error) || ('خطأ ' + res.status)), true);
+          return null;
+        }
+        if (doneMessage) toast(doneMessage);
+        return load().then(function () {
+          if (state.openId) {
+            var s = studentById(state.openId);
+            if (s) fillDrawer(s); else closeDrawer();
+          }
+          return data;
+        });
+      });
+    }).catch(function () {
+      toast('تعذّر الاتصال بالخادم.', true);
+      return null;
+    }).then(function (value) {
+      state.busy = false;
+      return value;
+    });
+  }
+
+  function askConfirm(title, body, yesLabel) {
+    return new Promise(function (resolve) {
+      var dlg = $('confirm-dlg');
+      $('cf-title').textContent = title;
+      $('cf-body').textContent = body;
+      $('cf-yes').textContent = yesLabel || 'تأكيد';
+      function finish(value) {
+        $('cf-yes').onclick = null;
+        $('cf-no').onclick = null;
+        dlg.close();
+        resolve(value);
+      }
+      $('cf-yes').onclick = function () { finish(true); };
+      $('cf-no').onclick = function () { finish(false); };
+      dlg.showModal();
+    });
+  }
+
+  function renew(days) {
+    var s = studentById(state.openId);
+    if (!s) return;
+    if (!isFinite(days) || days < 1 || days > 3650) { toast('اكتب عدد أيام بين 1 و3650.', true); return; }
+    act({ action: 'renew', id: s.id, days: days }, 'جُدّد ' + s.name + ' ' + days + ' يوماً');
+  }
+
+  function toggleSuspend() {
+    var s = studentById(state.openId);
+    if (!s) return;
+    if (s.status === 'suspended') {
+      act({ action: 'reactivate', id: s.id }, 'أُعيد تفعيل ' + s.name);
+      return;
+    }
+    askConfirm('إيقاف ' + s.name + '؟', 'رح ينقفل التطبيق عند الطالب فوراً، والاشتراك بيضل محفوظ.', 'أوقف').then(function (yes) {
+      if (yes) act({ action: 'suspend', id: s.id }, 'أُوقف ' + s.name);
+    });
+  }
+
+  function resetDevice() {
+    var s = studentById(state.openId);
+    if (!s) return;
+    if (!s.deviceBound) { toast('هذا الحساب ما عليه جهاز مربوط أصلاً.'); return; }
+    askConfirm('تحرير جهاز ' + s.name + '؟', 'بيخرج من تلفونه الحالي، وبينربط من جديد عند أول تسجيل دخول.', 'حرّر الجهاز').then(function (yes) {
+      if (yes) act({ action: 'reset-device', id: s.id }, 'حُرّر جهاز ' + s.name);
+    });
+  }
+
+  function resetPassword() {
+    var s = studentById(state.openId);
+    if (!s) return;
+    var password = makePassword();
+    clientHash(password, normName(s.name)).then(function (hash) {
+      return act({ action: 'reset-password', id: s.id, hash: hash }, 'صارت كلمة سر جديدة لـ ' + s.name);
+    }).then(function (data) {
+      if (!data) return;
+      var box = $('d-pass-box');
+      box.replaceChildren();
+      box.appendChild(el('span', null, 'كلمة السر الجديدة لـ ' + s.name + ' — سلّمها له الآن، ما بتنعرض مرة تانية:'));
+      var code = el('code', null, password);
+      box.appendChild(code);
+      show(box);
+    });
+  }
+
+  function removeStudent() {
+    var s = studentById(state.openId);
+    if (!s) return;
+    askConfirm('حذف ' + s.name + ' نهائياً؟', 'رح ينحذف الحساب وكل اشتراكه. ما في رجعة.', 'احذف نهائياً').then(function (yes) {
+      if (!yes) return;
+      act({ action: 'delete', id: s.id }, 'حُذف ' + s.name).then(function (data) {
+        if (data) closeDrawer();
+      });
+    });
+  }
+
+  /* ---------- add student ---------- */
+
+  function openAdd() {
+    $('add-name').value = '';
+    $('add-pass').value = makePassword();
+    $('add-days').value = '30';
+    hide($('add-msg'));
+    $('add-dlg').showModal();
+    setTimeout(function () { $('add-name').focus(); }, 60);
+  }
+
+  function submitAdd(event) {
+    event.preventDefault();
+    var name = $('add-name').value.trim();
+    var password = $('add-pass').value.trim();
+    var days = Number($('add-days').value);
+    var msg = $('add-msg');
+    if (!name) { msg.textContent = 'اكتب اسم الطالب.'; show(msg); return; }
+    if (password.length < 6) { msg.textContent = 'كلمة السر قصيرة. اضغط «جديدة».'; show(msg); return; }
+    hide(msg);
+    var button = $('add-submit');
+    button.disabled = true;
+    clientHash(password, normName(name)).then(function (hash) {
+      return api('/api/admin/action', { method: 'POST', body: { action: 'add', name: name, hash: hash, days: days } });
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (res.ok && !(data && data.error)) {
+          $('add-dlg').close();
+          toast('أُضيف ' + name + ' — كلمة السر: ' + password);
+          load();
+        } else if (data && data.error === 'name_taken') {
+          msg.textContent = 'في طالب بهذا الاسم.';
+          show(msg);
+        } else {
+          msg.textContent = 'لم تتم الإضافة. جرّب مرة تانية.';
+          show(msg);
+        }
+      });
+    }).catch(function () {
+      msg.textContent = 'تعذّر الاتصال بالخادم.';
+      show(msg);
+    }).then(function () { button.disabled = false; });
+  }
+
+  /* ---------- auth views ---------- */
+
+  function unauth() {
+    setToken('');
+    hide($('dash-view'));
+    hide($('logout'));
+    show($('login-view'));
+    $('pass').value = '';
+  }
+
+  function showDash() {
+    hide($('login-view'));
+    show($('dash-view'));
+    show($('logout'));
+  }
+
+  function load() {
+    return api('/api/admin/students').then(function (res) {
+      if (res.status === 401) { unauth(); return null; }
+      if (!res.ok) { toast('تعذّر تحميل اللائحة (' + res.status + ').', true); return null; }
+      return res.json().then(function (data) {
+        state.students = data.students || [];
+        render();
+        return data;
+      });
+    }).catch(function () {
+      toast('تعذّر الاتصال بالخادم. تحقق من الشبكة.', true);
+      return null;
+    });
+  }
+
+  function doLogin() {
+    var password = $('pass').value;
+    var msg = $('login-msg');
+    if (!password) { msg.textContent = 'اكتب كلمة السر.'; show(msg); return; }
+    msg.className = 'msg';
+    msg.textContent = 'جارٍ التحقق…';
+    show(msg);
+    var button = $('login-btn');
+    button.disabled = true;
+    clientHash(password, 'teacher').then(function (hash) {
+      return api('/api/admin/login', { method: 'POST', body: { hash: hash } });
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (res.ok) {
+          var token = (data && (data.token || data.sessionToken || data.session)) || '';
+          if (token && typeof token === 'string') setToken(token);
+          hide(msg);
+          showDash();
+          load().then(function (result) {
+            if (!result) toast('دخلت، بس اللائحة ما تحمّلت. جرّب تعيد تحميل الصفحة.', true);
+          });
+        } else if (res.status === 429) {
+          msg.className = 'msg is-error';
+          msg.textContent = 'محاولات كثيرة. جرّب بعد ربع ساعة.';
+        } else {
+          msg.className = 'msg is-error';
+          msg.textContent = 'كلمة السر غير صحيحة.';
+        }
+      });
+    }).catch(function () {
+      msg.className = 'msg is-error';
+      msg.textContent = 'تعذّر الوصول إلى الخادم. تحقق من الاتصال.';
+    }).then(function () { button.disabled = false; });
+  }
+
+  /* ---------- wiring ---------- */
+
+  $('login-btn').addEventListener('click', doLogin);
+  $('pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); doLogin(); } });
+  $('logout').addEventListener('click', function () {
+    api('/api/admin/logout', { method: 'POST' }).catch(function () {}).then(function () { unauth(); });
+  });
+
+  $('q').addEventListener('input', function () { state.q = $('q').value; render(); });
+  $('q-clear').addEventListener('click', function () { $('q').value = ''; state.q = ''; render(); $('q').focus(); });
+  $('filter-chips').addEventListener('click', function (event) {
+    var chip = event.target.closest('.chip');
+    if (!chip) return;
+    state.filter = chip.getAttribute('data-filter');
+    render();
+  });
+  $('sort').addEventListener('change', function () { state.sort = $('sort').value; render(); });
+
+  $('d-close').addEventListener('click', closeDrawer);
+  $('scrim').addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.openId) closeDrawer(); });
+  $('d-renew-chips').addEventListener('click', function (event) {
+    var chip = event.target.closest('.chip');
+    if (!chip) return;
+    setRenewDays(Number(chip.getAttribute('data-days')));
+  });
+  $('d-renew').addEventListener('click', function () { renew(Number($('d-renew-days').value)); });
+  $('d-suspend').addEventListener('click', toggleSuspend);
+  $('d-device-btn').addEventListener('click', resetDevice);
+  $('d-pass').addEventListener('click', resetPassword);
+  $('d-delete').addEventListener('click', removeStudent);
+
+  $('add-open').addEventListener('click', openAdd);
+  $('add-cancel').addEventListener('click', function () { $('add-dlg').close(); });
+  $('add-regen').addEventListener('click', function () { $('add-pass').value = makePassword(); });
+  $('add-form').addEventListener('submit', submitAdd);
+
+  /* ---------- boot ---------- */
+
+  api('/api/admin/students').then(function (res) {
+    if (res.status === 200) { showDash(); load(); }
+    else { unauth(); }
+  }).catch(function () { unauth(); });
+})();
+</script>
+</body>
+</html>
