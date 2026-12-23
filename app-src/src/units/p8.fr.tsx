@@ -111,11 +111,11 @@ export const p8fr: Lesson = {
         },
         {
             n: 5,
-            prompt: <>Un corps est soumis à deux forces de <F>10 N</F> et <F>12 N</F> sur la même droite d’action et de sens opposés. Est-il en équilibre ?</>,
+            prompt: <>Un corps est soumis à deux forces de <F>30 N</F> et <F>20 N</F> sur la même droite d’action et de sens opposés. Est-il en équilibre ?</>,
             hint: <>L’équilibre exige deux intensités égales.</>,
             answer: (
                 <>
-                    <F>R = 12 − 10 = 2 N</F>, la résultante n’est pas nulle : le corps n’est pas en équilibre.
+                    <F>R = 30 − 20 = 10 N</F>, la résultante n’est pas nulle : le corps n’est pas en équilibre.
                 </>
             ),
             accept: [...p8.exercises[4].accept, 'non', 'pas en equilibre'],

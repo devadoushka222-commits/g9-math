@@ -111,11 +111,11 @@ export const p8en: Lesson = {
         },
         {
             n: 5,
-            prompt: <>A body is under two forces of <F>10 N</F> and <F>12 N</F> on the same line of action pointing opposite ways. Is it in equilibrium?</>,
+            prompt: <>A body is under two forces of <F>30 N</F> and <F>20 N</F> on the same line of action pointing opposite ways. Is it in equilibrium?</>,
             hint: <>Equilibrium needs two equal strengths.</>,
             answer: (
                 <>
-                    <F>R = 12 − 10 = 2 N</F>, the resultant is not zero, so the body is not in equilibrium.
+                    <F>R = 30 − 20 = 10 N</F>, the resultant is not zero, so the body is not in equilibrium.
                 </>
             ),
             accept: [...p8.exercises[4].accept, 'no', 'not in equilibrium'],

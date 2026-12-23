@@ -20122,14 +20122,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         n: 5,
         prompt: /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
           "\u062C\u0633\u0645 \u062A\u0624\u062B\u0631 \u0641\u064A\u0647 \u0642\u0648\u062A\u0627\u0646 ",
-          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "10 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "30 N" }),
           " \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "12 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "20 N" }),
           " \u0639\u0644\u0649 \u0627\u0644\u062D\u0627\u0645\u0644 \u0646\u0641\u0633\u0647 \u0648\u062C\u0647\u062A\u0627\u0646 \u0645\u062A\u0639\u0627\u0643\u0633\u062A\u0627\u0646. \u0647\u0644 \u064A\u0643\u0648\u0646 \u0641\u064A \u062A\u0648\u0627\u0632\u0646\u061F"
         ] }),
         hint: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_jsx_runtime53.Fragment, { children: "\u0627\u0644\u062A\u0648\u0627\u0632\u0646 \u064A\u0642\u062A\u0636\u064A \u0634\u062F\u062A\u064A\u0646 \u0645\u062A\u0633\u0627\u0648\u064A\u062A\u064A\u0646." }),
         answer: /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(import_jsx_runtime53.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "R = 12 \u2212 10 = 2 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(F2, { children: "R = 30 \u2212 20 = 10 N" }),
           "\u060C \u0648\u0627\u0644\u0645\u062D\u0635\u0644\u0629 \u063A\u064A\u0631 \u0645\u0639\u062F\u0648\u0645\u0629\u060C \u0641\u0627\u0644\u062C\u0633\u0645 \u0644\u0627 \u064A\u0643\u0648\u0646 \u0641\u064A \u062A\u0648\u0627\u0632\u0646."
         ] }),
         accept: ["\u0644\u0627", "\u0644\u064A\u0633 \u0641\u064A \u062A\u0648\u0627\u0632\u0646", "\u063A\u064A\u0631 \u0645\u062A\u0648\u0627\u0632\u0646", "no"]
@@ -33023,14 +33023,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         n: 5,
         prompt: /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
           "Un corps est soumis \xE0 deux forces de ",
-          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "10 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "30 N" }),
           " et ",
-          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "12 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "20 N" }),
           " sur la m\xEAme droite d\u2019action et de sens oppos\xE9s. Est-il en \xE9quilibre ?"
         ] }),
         hint: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(import_jsx_runtime101.Fragment, { children: "L\u2019\xE9quilibre exige deux intensit\xE9s \xE9gales." }),
         answer: /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "R = 12 \u2212 10 = 2 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(F2, { children: "R = 30 \u2212 20 = 10 N" }),
           ", la r\xE9sultante n\u2019est pas nulle : le corps n\u2019est pas en \xE9quilibre."
         ] }),
         accept: [...p8.exercises[4].accept, "non", "pas en equilibre"]
@@ -33203,14 +33203,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         n: 5,
         prompt: /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
           "A body is under two forces of ",
-          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "10 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "30 N" }),
           " and ",
-          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "12 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "20 N" }),
           " on the same line of action pointing opposite ways. Is it in equilibrium?"
         ] }),
         hint: /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(import_jsx_runtime102.Fragment, { children: "Equilibrium needs two equal strengths." }),
         answer: /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "R = 12 \u2212 10 = 2 N" }),
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(F2, { children: "R = 30 \u2212 20 = 10 N" }),
           ", the resultant is not zero, so the body is not in equilibrium."
         ] }),
         accept: [...p8.exercises[4].accept, "no", "not in equilibrium"]
