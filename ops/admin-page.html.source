@@ -318,7 +318,7 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
     </div>
 
     <section class="act-group">
-      <h3>تمدید الاشتراك</h3>
+      <h3>تمديد الاشتراك</h3>
       <div class="chips" id="d-renew-chips">
         <button class="chip" data-days="7" type="button" dir="ltr">+7</button>
         <button class="chip is-on" data-days="30" type="button" dir="ltr">+30</button>
