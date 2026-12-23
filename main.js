@@ -14230,6 +14230,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var STATUS_KEY = "g9.status.v1";
   var GRACE_DAYS = 7;
   var TIMEOUT_MS = 6e3;
+  var REVALIDATE_MS = 5 * 60 * 1e3;
   function apiBase() {
     const win = globalThis;
     return win.window && win.window.G9_API || "";
@@ -14299,7 +14300,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
     try {
-      const response = await fetch(`${apiBase()}/api/status`, {
+      const response = await fetch(`${apiBase()}/api/me`, {
         headers: { authorization: `Bearer ${token}`, "x-g9-device": deviceId() },
         signal: controller.signal,
         cache: "no-store"
@@ -14659,6 +14660,53 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (!base) return;
       void check();
     }, [base, check]);
+    const revalidate = (0, import_react33.useCallback)(async () => {
+      const raw = storageGet(SESSION_KEY);
+      if (!raw) return;
+      let token = "";
+      try {
+        token = JSON.parse(raw).token || "";
+      } catch (error) {
+        token = "";
+      }
+      if (!token) return;
+      const result = await fetchStatus(token);
+      if (result.kind === "ok") {
+        const student = result.student;
+        if (student.status === "active") {
+          storageSet(STATUS_KEY, JSON.stringify({ student, at: Date.now() }));
+          setState((prev) => prev.phase === "open" ? { phase: "open", student, offline: false } : prev);
+        } else {
+          setState({ phase: "blocked", reason: student.status === "suspended" ? "suspended" : "expired", student });
+        }
+        return;
+      }
+      if (result.kind === "device") {
+        setState({ phase: "blocked", reason: "device" });
+        return;
+      }
+      if (result.kind === "unauthorized") {
+        storageDrop(SESSION_KEY);
+        storageDrop(STATUS_KEY);
+        setState({ phase: "login", error: "" });
+      }
+    }, []);
+    (0, import_react33.useEffect)(() => {
+      if (!base || state.phase !== "open") return;
+      const timer = setInterval(() => {
+        void revalidate();
+      }, REVALIDATE_MS);
+      const onVisible = () => {
+        if (document.visibilityState === "visible") void revalidate();
+      };
+      document.addEventListener("visibilitychange", onVisible);
+      window.addEventListener("focus", onVisible);
+      return () => {
+        clearInterval(timer);
+        document.removeEventListener("visibilitychange", onVisible);
+        window.removeEventListener("focus", onVisible);
+      };
+    }, [base, state.phase, revalidate]);
     const login = (0, import_react33.useCallback)(
       async (name, password) => {
         setBusy(true);
