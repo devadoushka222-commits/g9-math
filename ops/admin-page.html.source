@@ -307,6 +307,13 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
       <button class="btn btn-primary" id="pw-save" type="button">تغيير كلمة السر</button>
       <p class="muted" id="pw-msg" role="status"></p>
     </section>
+
+    <section class="act-group" id="backup-group">
+      <h3>نسخة احتياطية</h3>
+      <p>بينزّل ملف JSON فيه الطلاب والأجهزة والإشعارات على جهازك. الملف ما بينحفظ على الخادم.</p>
+      <button class="btn btn-ghost" id="backup-now" type="button">نسخة احتياطية الآن</button>
+      <p class="muted" id="backup-msg" role="status"></p>
+    </section>
   </section>
 </div>
 
@@ -1061,6 +1068,35 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
     }
   }
 
+  function downloadBackup() {
+    var msg = $('backup-msg');
+    msg.textContent = 'عم نجهّز الملف…';
+    $('backup-now').disabled = true;
+    api('/api/admin/export', { method: 'POST', body: {} }).then(function (res) {
+      if (res.status === 401) { unauth(); return null; }
+      if (!res.ok) { throw new Error(String(res.status)); }
+      return res.json();
+    }).then(function (data) {
+      $('backup-now').disabled = false;
+      if (!data) return;
+      var stamp = (data.exportedAt || new Date().toISOString()).replace(/[:.]/g, '-').slice(0, 19);
+      var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = 'g9-backup-' + stamp + '.json';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      msg.textContent = 'نزل الملف: ' + link.download;
+      toast('نزلت النسخة الاحتياطية.');
+    }).catch(function (error) {
+      $('backup-now').disabled = false;
+      msg.textContent = 'تعذّر إنشاء الملف (' + (error && error.message ? error.message : 'خطأ') + ').';
+    });
+  }
+
   function changePassword() {
     var a = $('pw-new').value;
     var b = $('pw-confirm').value;
@@ -1139,6 +1175,7 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
 
   $('login-btn').addEventListener('click', doLogin);
   $('pw-save').addEventListener('click', changePassword);
+  $('backup-now').addEventListener('click', downloadBackup);
   $('pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); doLogin(); } });
   $('logout').addEventListener('click', function () {
     api('/api/admin/logout', { method: 'POST' }).catch(function () {}).then(function () { unauth(); });

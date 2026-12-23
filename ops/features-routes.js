@@ -6,8 +6,8 @@
         return handlePaymentClaim(request, env);
       if (url.pathname === "/api/admin/password" && request.method === "POST")
         return handleAdminPassword(request, env);
-      if (url.pathname === "/api/admin/backup" && request.method === "POST")
-        return handleAdminBackup(request, env);
+      if (url.pathname === "/api/admin/export" && request.method === "POST")
+        return handleAdminExport(request, env);
       if (url.pathname === "/api/admin/notifications" && request.method === "GET")
         return handleAdminNotifications(request, env);
       if (url.pathname === "/api/admin/notifications/seen" && request.method === "POST")

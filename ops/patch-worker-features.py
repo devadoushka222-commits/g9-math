@@ -64,10 +64,5 @@ once('''  let cred = null;
     }
   }''', 'teacher cred from settings')
 
-once('''var worker_default = {
-  async fetch(request, env) {''', '''var worker_default = {
-  scheduled: handleScheduled,
-  async fetch(request, env) {''', 'scheduled handler')
-
 open(sys.argv[2], 'w', encoding='utf-8').write(src)
 print('written:', len(src), 'bytes')
