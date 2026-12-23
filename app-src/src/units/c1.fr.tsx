@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { c1Figures } from './c1-figures';
 import { c1 } from './c1';
 
 /* French version of chemistry unit 1. The Arabic original is c1.tsx; the English version is c1.en.tsx. */
@@ -9,6 +10,7 @@ export const c1fr: Lesson = {
     fact: 'Chimie · Unité 1 · Structure de l’atome',
     intro:
         'Cette unité présente les constituants de l’atome, le numéro atomique et le nombre de masse, les isotopes et l’ion. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: c1Figures,
     explain: [
         'L’atome est la plus petite partie d’un élément qui en conserve les propriétés ; il est formé d’un noyau central autour duquel tournent les électrons.',
         <>Le noyau contient les protons positifs et les neutrons neutres, et il porte presque toute la masse de l’atome ; les électrons ont une charge négative et une masse très petite.</>,

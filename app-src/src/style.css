@@ -1205,3 +1205,21 @@ body { background: var(--ds-page); }
 .app-exam-model li.is-right .app-exam-model-marks { color: var(--ds-success); }
 .app-exam-model li.is-wrong .app-exam-model-marks { color: var(--ds-red); }
 .app-exam-closing { margin: 0; font-size: 13px; color: var(--ds-ink-2); }
+
+/* ---------- رسومات الدرس ---------- */
+.app-figure {
+    margin: 14px 0 18px;
+    max-width: 520px;
+}
+.app-figure svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+}
+.app-figure figcaption {
+    margin-top: 6px;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    opacity: 0.85;
+}

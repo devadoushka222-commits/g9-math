@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { c1Figures } from './c1-figures';
 import { c1 } from './c1';
 
 /* English version of chemistry unit 1. The Arabic original is c1.tsx; the French version is c1.fr.tsx. */
@@ -9,6 +10,7 @@ export const c1en: Lesson = {
     fact: 'Chemistry · Unit 1 · Structure of the atom',
     intro:
         'This unit presents the parts of the atom, the atomic number and the mass number, isotopes and the ion. It ends with five exercises checked instantly.',
+    figures: c1Figures,
     explain: [
         'The atom is the smallest part of an element that keeps its properties; it is made of a central nucleus with electrons moving around it.',
         <>The nucleus holds the positive protons and the neutral neutrons and carries almost all the mass of the atom; electrons carry a negative charge and a very small mass.</>,

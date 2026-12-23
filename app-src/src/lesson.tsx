@@ -69,6 +69,8 @@ export type Lesson = {
     intro: string;
     /* الشرح: four or five short plain-language lines, the idea before any terms */
     explain?: React.ReactNode[];
+    /* رسومات توضيحية تُعرض بعد أسطر الشرح: المفتاح هو رقم السطر */
+    figures?: Record<number, React.ReactNode>;
     terms: { name: string; sym?: string; def: React.ReactNode }[];
     rules: React.ReactNode[];
     /* خطأ شائع: the mistake students make on this idea, and the fix */
@@ -309,7 +311,10 @@ export function LessonPage({
                     <p className="app-guide">{t('guideExplain')}</p>
                     <div className="app-explain" {...arDir}>
                         {lesson.explain.map((line, index) => (
-                            <p className="app-explain-line" key={index}>{line}</p>
+                            <React.Fragment key={index}>
+                                <p className="app-explain-line">{line}</p>
+                                {lesson.figures?.[index] && <div className="app-figure">{lesson.figures[index]}</div>}
+                            </React.Fragment>
                         ))}
                     </div>
                 </Group>
