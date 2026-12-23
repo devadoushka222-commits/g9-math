@@ -174,8 +174,37 @@ const examsByUnit: Record<string, { ar: Exam; fr: Exam; en: Exam }> = {
     'chemistry/6': c6Exam,
 };
 
-/* Units whose exam students see. The teacher releases them one by one. */
-const RELEASED_EXAMS: string[] = ['math/1'];
+/* Units whose exam students see. All 28 are released. */
+const RELEASED_EXAMS: string[] = [
+    'math/1',
+    'math/2',
+    'math/3',
+    'math/4',
+    'math/5',
+    'math/6',
+    'math/7',
+    'math/8',
+    'math/9',
+    'math/10',
+    'math/11',
+    'math/12',
+    'physics/1',
+    'physics/2',
+    'physics/3',
+    'physics/4',
+    'physics/5',
+    'physics/6',
+    'physics/7',
+    'physics/8',
+    'physics/9',
+    'physics/10',
+    'chemistry/1',
+    'chemistry/2',
+    'chemistry/3',
+    'chemistry/4',
+    'chemistry/5',
+    'chemistry/6',
+];
 
 function examFor(subject: SubjectId, number: string, lang: Lang): Exam | undefined {
     if (!RELEASED_EXAMS.includes(`${subject}/${number}`)) return undefined;
