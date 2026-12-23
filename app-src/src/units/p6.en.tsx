@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { p6Figures } from './p6-figures';
 import { p6 } from './p6';
 
 /* English version of physics unit 6. The Arabic original is p6.tsx; the French version is p6.fr.tsx. */
@@ -9,6 +10,7 @@ export const p6en: Lesson = {
     fact: 'Physics · Chapter 6 · Lenses',
     intro:
         'This chapter presents the converging and diverging lens, the optical centre, the optical axis, the focus and the focal length, and how a converging lens forms an image. It ends with five exercises checked instantly.',
+    figures: p6Figures,
     explain: [
         'A lens is a transparent body bounded by two spherical surfaces; it is either converging, thicker in the middle, or diverging, thinner in the middle.',
         <>The optical centre <F>O</F> is the centre of the lens, the optical axis is the line perpendicular to the lens through that centre, and rays passing through <F>O</F> are not deviated.</>,

@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { p8Figures } from './p8-figures';
 import { p8 } from './p8';
 
 /* French version of physics unit 8. The Arabic original is p8.tsx; the English version is p8.en.tsx. */
@@ -9,6 +10,7 @@ export const p8fr: Lesson = {
     fact: 'Physique · Chapitre 8 · Équilibre d’un corps',
     intro:
         'Cette unité présente la condition d’équilibre d’un solide, la résultante de deux forces, le centre de gravité et l’équilibre d’un corps suspendu. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: p8Figures,
     explain: [
         'Un solide est en équilibre si la résultante des forces qui s’exercent sur lui est nulle : il reste alors immobile ou en mouvement rectiligne uniforme.',
         <>Deux forces se compensent si elles ont la même droite d’action, la même intensité et des sens opposés.</>,

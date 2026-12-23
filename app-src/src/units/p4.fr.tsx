@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { p4Figures } from './p4-figures';
 import { p4 } from './p4';
 
 /* French version of physics unit 4. The Arabic original is p4.tsx; the English version is p4.en.tsx. */
@@ -9,6 +10,7 @@ export const p4fr: Lesson = {
     fact: 'Physique · Chapitre 4 · Conducteurs ohmiques',
     intro:
         'Cette unité présente la loi d’Ohm, la résistance et son unité, la caractéristique d’un conducteur ohmique, et le calcul de la résistance équivalente en série et en dérivation. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: p4Figures,
     explain: [
         <>Un conducteur ohmique est un conducteur dont la résistance obéit à la loi d’Ohm : elle reste constante quelle que soit la tension à ses bornes.</>,
         <>La loi d’Ohm relie tension, intensité et résistance : <F>U = R × I</F>, ce qui permet de calculer l’une des trois grandeurs si l’on connaît les deux autres.</>,

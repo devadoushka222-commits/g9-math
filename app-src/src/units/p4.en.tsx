@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { p4Figures } from './p4-figures';
 import { p4 } from './p4';
 
 /* English version of physics unit 4. The Arabic original is p4.tsx; the French version is p4.fr.tsx. */
@@ -9,6 +10,7 @@ export const p4en: Lesson = {
     fact: 'Physics · Chapter 4 · Ohmic conductors',
     intro:
         'This unit presents Ohm’s law, resistance and its unit, the characteristic curve of an ohmic conductor, and how to work out the equivalent resistance in series and in parallel. It ends with five exercises checked instantly.',
+    figures: p4Figures,
     explain: [
         <>An ohmic conductor is one whose resistance obeys Ohm’s law: it stays constant however the voltage across it changes.</>,
         <>Ohm’s law links voltage, current and resistance: <F>U = R × I</F>, which lets you work out any one of the three when you know the other two.</>,

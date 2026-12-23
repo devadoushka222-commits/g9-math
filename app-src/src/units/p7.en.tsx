@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { p7Figures } from './p7-figures';
 import { p7 } from './p7';
 
 /* English version of physics unit 7. The Arabic original is p7.tsx; the French version is p7.fr.tsx. */
@@ -9,6 +10,7 @@ export const p7en: Lesson = {
     fact: 'Physics · Chapter 7 · Mechanical actions',
     intro:
         'This unit presents the mechanical action, the force vector and its elements, how the strength of a force is measured, and weight as an action at a distance. It ends with five exercises checked instantly.',
+    figures: p7Figures,
     explain: [
         'A mechanical action is an effect one body has on another; it may be by contact, like pushing, pulling or rubbing, or at a distance, like weight or the pull of a magnet.',
         <>We model that action with a force vector defined by four elements: the point of application, the line of action, the direction and the strength.</>,

@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { p8Figures } from './p8-figures';
 import { p8 } from './p8';
 
 /* English version of physics unit 8. The Arabic original is p8.tsx; the French version is p8.fr.tsx. */
@@ -9,6 +10,7 @@ export const p8en: Lesson = {
     fact: 'Physics · Chapter 8 · Equilibrium of a body',
     intro:
         'This unit presents the condition for a solid body to be in equilibrium, the resultant of two forces, the centre of gravity, and the equilibrium of a suspended body. It ends with five exercises checked instantly.',
+    figures: p8Figures,
     explain: [
         'A solid body is in equilibrium when the resultant of the forces on it is zero: it then stays at rest or moves in a straight line at constant speed.',
         <>Two forces balance each other if they share the same line of action, have equal strength and point in opposite directions.</>,

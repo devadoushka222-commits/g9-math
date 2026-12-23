@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { p7Figures } from './p7-figures';
 import { p7 } from './p7';
 
 /* French version of physics unit 7. The Arabic original is p7.tsx; the English version is p7.en.tsx. */
@@ -9,6 +10,7 @@ export const p7fr: Lesson = {
     fact: 'Physique · Chapitre 7 · Les actions mécaniques',
     intro:
         'Cette unité présente l’action mécanique, le vecteur force et ses éléments, la mesure de l’intensité d’une force, et le poids comme action à distance. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: p7Figures,
     explain: [
         'Une action mécanique est l’effet qu’un corps exerce sur un autre ; elle peut être de contact, comme pousser, tirer ou frotter, ou à distance, comme le poids ou l’attraction d’un aimant.',
         <>On modélise cette action par un vecteur force défini par quatre éléments : le point d’application, la droite d’action, le sens et l’intensité.</>,

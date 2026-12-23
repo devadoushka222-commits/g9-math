@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { p5Figures } from './p5-figures';
 import { p5 } from './p5';
 
 /* English version of physics unit 5. The Arabic original is p5.tsx; the French version is p5.fr.tsx. */
@@ -9,6 +10,7 @@ export const p5en: Lesson = {
     fact: 'Physics · Chapter 5 · Electrical power and energy',
     intro:
         'This unit presents electrical power and its unit, electrical energy and the kilowatt-hour, how the cost of consumption is worked out, and how to choose a breaker. It ends with five exercises checked instantly.',
+    figures: p5Figures,
     explain: [
         'Electrical power is what an appliance consumes every second, or what a generator produces; its unit is the watt (W).',
         <>It is worked out from voltage and current: <F>P = U × I</F>, so an appliance at <F>220 V</F> carrying <F>5 A</F> has a power of <F>1100 W</F>.</>,

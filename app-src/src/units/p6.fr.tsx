@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { p6Figures } from './p6-figures';
 import { p6 } from './p6';
 
 /* French version of physics unit 6. The Arabic original is p6.tsx; the English version is p6.en.tsx. */
@@ -9,6 +10,7 @@ export const p6fr: Lesson = {
     fact: 'Physique · Chapitre 6 · Les lentilles',
     intro:
         'Ce chapitre présente la lentille convergente et la lentille divergente, le centre optique, l’axe optique, le foyer et la distance focale, et la formation de l’image par une lentille convergente. Il se termine par cinq exercices corrigés aussitôt.',
+    figures: p6Figures,
     explain: [
         'Une lentille est un corps transparent limité par deux surfaces sphériques ; elle est soit convergente, plus épaisse au centre, soit divergente, plus mince au centre.',
         <>Le centre optique <F>O</F> est le centre de la lentille, l’axe optique est la droite perpendiculaire à la lentille qui passe par ce centre, et les rayons qui passent par <F>O</F> ne sont pas déviés.</>,

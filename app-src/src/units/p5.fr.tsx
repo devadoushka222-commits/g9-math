@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { p5Figures } from './p5-figures';
 import { p5 } from './p5';
 
 /* French version of physics unit 5. The Arabic original is p5.tsx; the English version is p5.en.tsx. */
@@ -9,6 +10,7 @@ export const p5fr: Lesson = {
     fact: 'Physique · Chapitre 5 · Puissance et énergie électrique',
     intro:
         'Cette unité présente la puissance électrique et son unité, l’énergie électrique et le kilowattheure, le calcul du coût de la consommation et le choix du disjoncteur. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: p5Figures,
     explain: [
         'La puissance électrique est ce qu’un appareil consomme chaque seconde, ou ce qu’un générateur produit ; son unité est le watt (W).',
         <>Elle se calcule à partir de la tension et de l’intensité : <F>P = U × I</F> ; un appareil sous <F>220 V</F> traversé par <F>5 A</F> a une puissance de <F>1100 W</F>.</>,
