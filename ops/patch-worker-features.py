@@ -64,5 +64,18 @@ once('''  let cred = null;
     }
   }''', 'teacher cred from settings')
 
+
+once("""  await clearFailures(env, [{ key: keys[0].key }]);
+  if (!row.device_id) {""", """  await clearFailures(env, [{ key: keys[0].key }]);
+  const deviceNew = !row.device_id;
+  if (!row.device_id) {""", 'login device flag')
+
+once("""  const session = await createSession(env, "student", row.id, SESSION_DAYS_STUDENT);""",
+     """  try {
+    await noteLogin(env, row, deviceNew);
+  } catch (error) {
+  }
+  const session = await createSession(env, "student", row.id, SESSION_DAYS_STUDENT);""", 'login event')
+
 open(sys.argv[2], 'w', encoding='utf-8').write(src)
 print('written:', len(src), 'bytes')

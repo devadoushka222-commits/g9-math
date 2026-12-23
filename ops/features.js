@@ -133,3 +133,37 @@ async function handleAdminExport(request, env) {
   return json({ exportedAt: now, students, devices, events }, 200, cors);
 }
 __name(handleAdminExport, "handleAdminExport");
+
+async function noteLogin(env, row, deviceNew) {
+  const now = /* @__PURE__ */ new Date();
+  const nowIso = now.toISOString();
+  const hourAgo = new Date(now.getTime() - 36e5).toISOString();
+  const dayStart = `${nowIso.slice(0, 10)}T00:00:00.000Z`;
+  const recent = await env.DB.prepare(
+    "SELECT id, meta FROM events WHERE type = 'login' AND student_id = ? AND created_at >= ? AND resolved_at IS NULL ORDER BY created_at DESC LIMIT 1"
+  ).bind(row.id, hourAgo).first();
+  if (recent) {
+    let meta = {};
+    try {
+      meta = JSON.parse(recent.meta || "{}");
+    } catch (error) {
+      meta = {};
+    }
+    meta.count = (Number(meta.count) || 1) + 1;
+    meta.lastAt = nowIso;
+    if (deviceNew)
+      meta.deviceNew = true;
+    await env.DB.prepare("UPDATE events SET meta = ?, seen_at = NULL WHERE id = ?").bind(JSON.stringify(meta), recent.id).run();
+    return;
+  }
+  const earlier = await env.DB.prepare(
+    "SELECT id FROM events WHERE type = 'login' AND student_id = ? AND created_at >= ? LIMIT 1"
+  ).bind(row.id, dayStart).first();
+  await addEvent(env, "login", row.id, row.name, {
+    count: 1,
+    at: nowIso,
+    deviceNew: !!deviceNew,
+    firstOfDay: !earlier
+  });
+}
+__name(noteLogin, "noteLogin");

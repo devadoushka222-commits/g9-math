@@ -1246,3 +1246,25 @@ body { background: var(--ds-page); }
     color: #8a6a1f;
 }
 .app-exam-model li.is-review .app-exam-model-marks { color: #b98b2e; }
+
+/* Last three days: a thin alert strip above the app, never a pop-up. */
+.app-renew {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 8px 14px;
+    background: var(--gold-wash, #fbf1dc);
+    border-bottom: 1px solid var(--gold-line, rgba(162, 102, 26, 0.28));
+    color: var(--gold-ink, #7a4a10);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+.app-renew > span {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.app-renew .app-actions {
+    margin: 0;
+}

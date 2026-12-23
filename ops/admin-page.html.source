@@ -701,6 +701,19 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
       var planName = meta.plan === 'yearly' ? 'سنوي' : meta.plan === 'term' ? '٣ أشهر' : 'شهري';
       return 'أرسل تحويل — ' + planName + (meta.usd ? ' (' + meta.usd + '$)' : '');
     }
+    if (entry.type === 'login') {
+      var lmeta = {};
+      try { lmeta = JSON.parse(entry.meta || '{}'); } catch (e) { lmeta = {}; }
+      var times = Number(lmeta.count) || 1;
+      var when = lmeta.lastAt || lmeta.at || '';
+      var clock = '';
+      if (when) {
+        var d = new Date(when);
+        if (!isNaN(d.getTime())) clock = ' · ' + d.toLocaleTimeString('ar-LB', { hour: '2-digit', minute: '2-digit' });
+      }
+      var head = times > 1 ? times + ' دخول آخر ساعة' : 'دخول جديد';
+      return head + (lmeta.deviceNew ? ' · جهاز جديد' : '') + clock;
+    }
     return 'سجّل حساب جديد';
   }
 

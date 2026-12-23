@@ -37,6 +37,7 @@ type GateState =
     | { phase: 'register'; error: string }
     | { phase: 'login'; error: string; detail?: string }
     | { phase: 'blocked'; reason: 'expired' | 'suspended' | 'stale' | 'unauthorized'; student?: GateStudent }
+    | { phase: 'renew'; student: GateStudent }
     | { phase: 'open'; student: GateStudent; offline: boolean };
 
 const SESSION_KEY = 'g9.session.v1';
@@ -44,6 +45,7 @@ const DEVICE_KEY = 'g9.device.v1';
 const STATUS_KEY = 'g9.status.v1';
 const GRACE_DAYS = 7;
 const TIMEOUT_MS = 6000;
+const REVALIDATE_MS = 5 * 60 * 1000;
 
 function apiBase(): string {
     const win = globalThis as { window?: { G9_API?: string } };
@@ -143,7 +145,7 @@ async function fetchStatus(
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
     try {
-        const response = await fetch(`${apiBase()}/api/status`, {
+        const response = await fetch(`${apiBase()}/api/me`, {
             headers: { authorization: `Bearer ${token}`, 'x-g9-device': deviceId() },
             signal: controller.signal,
             cache: 'no-store',
@@ -457,6 +459,103 @@ function RegisterScreen({
     );
 }
 
+function PayGroup({
+    config,
+    claim,
+    onClaim,
+    lang,
+}: {
+    config: GateConfig;
+    claim: 'idle' | 'sending' | 'sent' | 'error';
+    onClaim: (plan: Plan) => void;
+    lang: Lang;
+}) {
+    const { t } = useI18n();
+    const whish = (lang === 'ar' ? config.whishLocal || config.whish : config.whish) || '—';
+    return (
+        <Group label={t('groupPay')} heading>
+            <p className="app-progress-note">{t('payIntro', { whish })}</p>
+            {claim === 'sent' ? (
+                <Callout title={t('payClaimSentTitle')} tone="note">
+                    {t('payClaimSentBody')}
+                </Callout>
+            ) : (
+                <div className="app-actions">
+                    <FileButton variant="primary" onClick={() => onClaim('monthly')}>
+                        {t('payPlanMonthly', { usd: config.prices.monthly })}
+                    </FileButton>
+                    <FileButton variant="secondary" onClick={() => onClaim('term')}>
+                        {t('payPlanTerm', { usd: config.prices.term })}
+                    </FileButton>
+                    <FileButton variant="secondary" onClick={() => onClaim('yearly')}>
+                        {t('payPlanYearly', { usd: config.prices.yearly })}
+                    </FileButton>
+                </div>
+            )}
+            {claim === 'sending' && <p className="app-progress-note">{t('payClaiming')}</p>}
+            {claim === 'error' && (
+                <p className="app-feedback" data-verdict="wrong" role="status">
+                    {t('payClaimErr')}
+                </p>
+            )}
+        </Group>
+    );
+}
+
+/* Last three days of a subscription: a thin bar above the app, never a pop-up. */
+function RenewBar({ days, onOpen }: { days: number; onOpen: () => void }) {
+    const { t } = useI18n();
+    return (
+        <div className="app-renew" role="status">
+            <span>{days <= 1 ? t('renewBarOne') : t('renewBar', { days })}</span>
+            <FileButton variant="primary" onClick={onOpen}>
+                {t('renewCta')}
+            </FileButton>
+        </div>
+    );
+}
+
+function RenewScreen({
+    days,
+    config,
+    claim,
+    onClaim,
+    onBack,
+    lang,
+    onLangChange,
+}: {
+    days: number;
+    config: GateConfig;
+    claim: 'idle' | 'sending' | 'sent' | 'error';
+    onClaim: (plan: Plan) => void;
+    onBack: () => void;
+    lang: Lang;
+    onLangChange: (lang: Lang) => void;
+}) {
+    const { t, dir } = useI18n();
+    return (
+        <FileCard lang={lang} dir={dir}>
+            <div className="app-shell">
+                <div className="app-topline">
+                    <LangSwitch lang={lang} onChange={onLangChange} />
+                </div>
+                <Header
+                    title={days <= 1 ? t('renewBarOne') : t('renewTitleDays', { days })}
+                    fact={t('renewTitle')}
+                    intro={t('renewIntro')}
+                />
+                <PayGroup config={config} claim={claim} onClaim={onClaim} lang={lang} />
+                <div className="app-actions">
+                    <FileButton variant="ghost" onClick={onBack}>
+                        {t('renewBack')}
+                    </FileButton>
+                </div>
+                <Closing>{t('closingTeacher')}</Closing>
+            </div>
+        </FileCard>
+    );
+}
+
 function BlockedScreen({
     reason,
     student,
@@ -535,32 +634,7 @@ function BlockedScreen({
                     )}
                 </Group>
                 {reason === 'expired' && (
-                    <Group label={t('groupPay')} heading>
-                        <p className="app-progress-note">{t('payIntro', { whish: (lang === 'ar' ? config.whishLocal || config.whish : config.whish) || '—' })}</p>
-                        {claim === 'sent' ? (
-                            <Callout title={t('payClaimSentTitle')} tone="note">
-                                {t('payClaimSentBody')}
-                            </Callout>
-                        ) : (
-                            <div className="app-actions">
-                                <FileButton variant="primary" onClick={() => onClaim('monthly')}>
-                                    {t('payPlanMonthly', { usd: config.prices.monthly })}
-                                </FileButton>
-                                <FileButton variant="secondary" onClick={() => onClaim('term')}>
-                                    {t('payPlanTerm', { usd: config.prices.term })}
-                                </FileButton>
-                                <FileButton variant="secondary" onClick={() => onClaim('yearly')}>
-                                    {t('payPlanYearly', { usd: config.prices.yearly })}
-                                </FileButton>
-                            </div>
-                        )}
-                        {claim === 'sending' && <p className="app-progress-note">{t('payClaiming')}</p>}
-                        {claim === 'error' && (
-                            <p className="app-feedback" data-verdict="wrong" role="status">
-                                {t('payClaimErr')}
-                            </p>
-                        )}
-                    </Group>
+                    <PayGroup config={config} claim={claim} onClaim={onClaim} lang={lang} />
                 )}
                 <Closing>{t('closingTeacher')}</Closing>
             </div>
@@ -667,6 +741,58 @@ export function Gate({
         if (!base) return;
         void check();
     }, [base, check]);
+
+    /* The server stays the judge while the app is open: a deleted, suspended or expired
+       account closes the app on the next look, and a network failure changes nothing. */
+    const revalidate = useCallback(async () => {
+        const raw = storageGet(SESSION_KEY);
+        if (!raw) return;
+        let token = '';
+        try {
+            token = (JSON.parse(raw) as { token?: string }).token || '';
+        } catch (error) {
+            token = '';
+        }
+        if (!token) return;
+        const result = await fetchStatus(token);
+        if (result.kind === 'ok') {
+            const student = result.student;
+            if (student.status === 'active') {
+                storageSet(STATUS_KEY, JSON.stringify({ student, at: Date.now() }));
+                setState((prev) => (prev.phase === 'open' ? { phase: 'open', student, offline: false } : prev));
+            } else {
+                setState({ phase: 'blocked', reason: student.status === 'suspended' ? 'suspended' : 'expired', student });
+            }
+            return;
+        }
+        if (result.kind === 'device') {
+            setState({ phase: 'blocked', reason: 'device' });
+            return;
+        }
+        if (result.kind === 'unauthorized') {
+            storageDrop(SESSION_KEY);
+            storageDrop(STATUS_KEY);
+            setState({ phase: 'login', error: '' });
+        }
+        /* offline: keep what is on screen; the next look tries again. */
+    }, []);
+
+    useEffect(() => {
+        if (!base || state.phase !== 'open') return;
+        const timer = setInterval(() => {
+            void revalidate();
+        }, REVALIDATE_MS);
+        const onVisible = () => {
+            if (document.visibilityState === 'visible') void revalidate();
+        };
+        document.addEventListener('visibilitychange', onVisible);
+        window.addEventListener('focus', onVisible);
+        return () => {
+            clearInterval(timer);
+            document.removeEventListener('visibilitychange', onVisible);
+            window.removeEventListener('focus', onVisible);
+        };
+    }, [base, state.phase, revalidate]);
 
     const login = useCallback(
         async (name: string, password: string) => {
@@ -824,9 +950,34 @@ export function Gate({
         );
     }
 
+    if (state.phase === 'renew') {
+        const left = state.student.daysLeft;
+        return (
+            <RenewScreen
+                days={left}
+                config={config}
+                claim={claim}
+                onClaim={sendClaim}
+                onBack={() => setState({ phase: 'open', student: state.student, offline: false })}
+                lang={lang}
+                onLangChange={onLangChange}
+            />
+        );
+    }
+
+    const daysLeft = state.student.daysLeft;
+    const showRenew = state.student.status === 'active' && daysLeft <= 3;
+    const renewDays = Math.max(1, Math.min(3, daysLeft));
+
     return (
         <>
             {state.offline && <OfflineBanner student={state.student} />}
+            {showRenew && (
+                <RenewBar
+                    days={renewDays}
+                    onOpen={() => setState({ phase: 'renew', student: state.student })}
+                />
+            )}
             {children(state.student, { offline: state.offline, onLogout: logout })}
         </>
     );
