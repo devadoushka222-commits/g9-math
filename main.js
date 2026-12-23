@@ -13693,7 +13693,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         "button",
         {
           type: "button",
-          className: "app-unit-row",
+          className: "app-unit is-open",
           onClick: () => onOpen(entry.number),
           children: [
             /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "app-unit-number", children: entry.number }),
@@ -51409,7 +51409,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] }),
       examCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime177.jsxs)(Fo, { label: t("examsGroup"), heading: true, children: [
         /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("p", { className: "app-guide", children: t("examsGroupGuide") }),
-        /* @__PURE__ */ (0, import_jsx_runtime177.jsxs)("button", { type: "button", className: "app-unit-row", onClick: onOpenExams, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime177.jsxs)("button", { type: "button", className: "app-unit is-open", onClick: onOpenExams, children: [
           /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("span", { className: "app-unit-number", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime177.jsx)(F2, { children: examCount }) }),
           /* @__PURE__ */ (0, import_jsx_runtime177.jsxs)("div", { className: "app-unit-body", children: [
             /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("div", { className: "app-unit-name", children: t("examsTitle") }),

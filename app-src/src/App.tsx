@@ -492,7 +492,7 @@ function SubjectPage({
                 {examCount > 0 && (
                     <Group label={t('examsGroup')} heading>
                         <p className="app-guide">{t('examsGroupGuide')}</p>
-                        <button type="button" className="app-unit-row" onClick={onOpenExams}>
+                        <button type="button" className="app-unit is-open" onClick={onOpenExams}>
                             <span className="app-unit-number" aria-hidden="true">
                                 <F>{examCount}</F>
                             </span>

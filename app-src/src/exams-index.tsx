@@ -73,7 +73,7 @@ export function ExamsScreen({
                             <button
                                 key={entry.number}
                                 type="button"
-                                className="app-unit-row"
+                                className="app-unit is-open"
                                 onClick={() => onOpen(entry.number)}
                             >
                                 <span className="app-unit-number">{entry.number}</span>
