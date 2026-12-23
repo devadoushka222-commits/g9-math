@@ -100,7 +100,7 @@ const fr: Exam = {
                 },
                 {
                     prompt: <>Quelle est l’unité de la tension électrique ?</>,
-                    fields: [{ id: 's1q3', label: 'Unité', accept: ['volt', 'volts', 'v', 'فولط'], marks: 1.5, answer: <>Le volt, de symbole <F>V</F>.</> }],
+                    fields: [{ id: 's1q3', label: 'Unité', accept: ['volt', 'volts', 'v'], marks: 1.5, answer: <>Le volt, de symbole <F>V</F>.</> }],
                 },
                 {
                     prompt: <>Comment branche-t-on le voltmètre pour mesurer la tension d’un dipôle : en série ou en dérivation ?</>,

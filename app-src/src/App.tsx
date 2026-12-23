@@ -645,6 +645,9 @@ function AppShell({
     lang: Lang;
     setLang: (lang: Lang) => void;
 }) {
+    /* Read before the first useState: its initialiser calls tt(), and reading a const
+       before its declaration throws. A viewer that blocks storage takes that path. */
+    const { t: tt } = useI18n();
     /* A viewer that blocks storage still gets a session-only student instead of a name screen it cannot remember. */
     const [store, setStore] = useState<Store>(() => {
         const loaded = loadStore();
@@ -692,7 +695,6 @@ function AppShell({
 
     /* ---------- the first-visit tour and the help button ---------- */
 
-    const { t: tt } = useI18n();
     const [tourStep, setTourStep] = useState<number | null>(null);
 
     const tourSteps: TourStep[] = [
