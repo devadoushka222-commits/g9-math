@@ -58,7 +58,7 @@ export const m7fr: Lesson = {
         ),
         steps: [
             <>Longueur <F>[AB]</F> : <F>AB = √((4 − 1)² + (6 − 2)²) = √(9 + 16) = √25 = 5</F>.</>,
-            <>Milieu de <F>[AB]</F> : <F>I((1 + 4)/2 ; (2 + 6)/2)</F>, soit <F>I(2.5 ; 4)</F>.</>,
+            <>Milieu de <F>[AB]</F> : <F>I((1 + 4)/2 ; (2 + 6)/2)</F>, soit <F>I(2,5 ; 4)</F>.</>,
             <>Coefficient directeur de <F>(AB)</F> : <F>m = (6 − 2)/(4 − 1) = 4/3</F>.</>,
             <>Équation de <F>(AB)</F> avec le point <F>A</F> : <F>y = (4/3)(x − 1) + 2</F>.</>,
             <>Après développement : <F>y = (4/3)x − 4/3 + 2 = (4/3)x + 2/3</F>.</>,
