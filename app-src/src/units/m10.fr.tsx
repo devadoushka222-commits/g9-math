@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m10Figures } from './m10-figures';
 import { m10 } from './m10';
 
 /* French version of unit 10. Arabic original: m10.tsx. English version: m10.en.tsx.
@@ -10,6 +11,7 @@ export const m10fr: Lesson = {
     fact: 'Mathématiques · Unité 10 · Translations et vecteurs',
     intro:
         'Cette unité présente le vecteur et la translation, l’égalité de deux vecteurs et leur somme, ainsi que les coordonnées d’un vecteur dans un repère. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: m10Figures,
     explain: [
         'Un vecteur a une origine et une extrémité, et il est décrit par sa direction, son sens et sa longueur : on l’écrit AB, de A vers B.',
         'Deux vecteurs sont égaux s’ils ont la même longueur, la même direction et le même sens, même s’ils sont placés ailleurs sur la figure.',

@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m9Figures } from './m9-figures';
 import { m9 } from './m9';
 
 /* English version of unit 9. Arabic original: m9.tsx. French version: m9.fr.tsx.
@@ -10,6 +11,7 @@ export const m9en: Lesson = {
     fact: 'Mathematics · Unit 9 · System of two equations',
     intro:
         'This unit covers a system of two first-degree equations in two unknowns, solving it by substitution and by elimination, and reading the solution on a graph. It ends with five exercises checked instantly.',
+    figures: m9Figures,
     explain: [
         'A system of two equations is two first-degree equations in two unknowns, x and y, whose values we look for together, not one after the other.',
         'The solution of the system is a pair (x ; y) that satisfies both equations at the same time; satisfying only one of them is not enough.',

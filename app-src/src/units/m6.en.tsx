@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m6Figures } from './m6-figures';
 import { m6 } from './m6';
 
 /* English version of unit 6. Arabic original: m6.tsx. French version: m6.fr.tsx.
@@ -10,6 +11,7 @@ export const m6en: Lesson = {
     fact: 'Mathematics · Unit 6 · Thales proportionality theorem',
     intro:
         'This unit covers Thales’ theorem in a triangle, its converse which proves that two lines are parallel, and how to work out unknown lengths with proportions. It ends with five exercises checked instantly.',
+    figures: m6Figures,
     explain: [
         'Thales’ theorem links parallel lines in a triangle to ratios of lengths: the parallel line forces three ratios to be equal.',
         'In triangle ABC, if M lies on [AB], N lies on [AC] and (MN) is parallel to (BC), then the three ratios AM/AB, AN/AC and MN/BC are equal.',

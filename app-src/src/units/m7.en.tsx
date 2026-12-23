@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m7Figures } from './m7-figures';
 import { m7 } from './m7';
 
 /* English version of unit 7. Arabic original: m7.tsx. French version: m7.fr.tsx.
@@ -10,6 +11,7 @@ export const m7en: Lesson = {
     fact: 'Mathematics · Unit 7 · Coordinate geometry',
     intro:
         'This unit covers the equation of a line through a point with a known gradient, the length of a segment in a coordinate plane and the midpoint of a segment. It ends with five exercises checked instantly.',
+    figures: m7Figures,
     explain: [
         'Coordinate geometry solves geometry problems with arithmetic: every point has two coordinates, so figures turn into numbers we can calculate with.',
         'From two points we get the length with a square root, the midpoint with the average of the coordinates, and the gradient with the difference in y-coordinates divided by the difference in x-coordinates.',

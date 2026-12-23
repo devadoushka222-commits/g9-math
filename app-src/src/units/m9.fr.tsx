@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m9Figures } from './m9-figures';
 import { m9 } from './m9';
 
 /* French version of unit 9. Arabic original: m9.tsx. English version: m9.en.tsx.
@@ -10,6 +11,7 @@ export const m9fr: Lesson = {
     fact: 'Mathématiques · Unité 9 · Système de deux équations',
     intro:
         'Cette unité présente le système de deux équations du premier degré à deux inconnues, sa résolution par substitution et par combinaison, et l’interprétation graphique de la solution. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: m9Figures,
     explain: [
         'Un système de deux équations, ce sont deux équations du premier degré à deux inconnues, x et y, dont on cherche les valeurs en même temps, et non l’une après l’autre.',
         'La solution du système est un couple (x ; y) qui vérifie les deux équations à la fois ; vérifier une seule équation ne suffit pas.',

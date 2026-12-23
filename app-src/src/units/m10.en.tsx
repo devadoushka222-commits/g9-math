@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m10Figures } from './m10-figures';
 import { m10 } from './m10';
 
 /* English version of unit 10. Arabic original: m10.tsx. French version: m10.fr.tsx.
@@ -10,6 +11,7 @@ export const m10en: Lesson = {
     fact: 'Mathematics · Unit 10 · Translations and vectors',
     intro:
         'This unit covers the vector and the translation, equal vectors and their sum, and the coordinates of a vector in a coordinate plane. It ends with five exercises checked instantly.',
+    figures: m10Figures,
     explain: [
         'A vector has a start point and an end point, and it is described by its direction, its sense and its length: we write AB, from A to B.',
         'Two vectors are equal when they have the same length, the same direction and the same sense, even if they sit elsewhere on the figure.',

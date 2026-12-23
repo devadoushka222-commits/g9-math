@@ -37,5 +37,5 @@ export const m4Figures: Record<number, React.ReactNode> = {
     1: <F index={1}><Coord line={{ m: 2, p: 0 }} points={[{ x: 3, y: 6, label: '(3 ; 6)' }]} xRange={[0, 5]} yRange={[0, 10]} /></F>,
     2: <F index={2}><Coord line={{ m: 2, p: 0 }} points={[{ x: 1, y: 2, label: 'k = 2', color: P.gold2 }]} xRange={[0, 5]} yRange={[0, 10]} /></F>,
     3: <F index={3}><Coord line={{ m: 2, p: 0 }} points={[{ x: 0, y: 0, label: 'O' }]} xRange={[0, 5]} yRange={[0, 10]} /></F>,
-    4: <F index={4}><Coord line={{ m: 2, p: 0 }} points={[{ x: 7, y: 14, label: '(7 ; 14)' }, { x: 7, y: 15, label: '(7 ; 15)', color: P.red }]} xRange={[0, 8]} yRange={[0, 18]} /></F>,
+    4: <F index={4}><Coord line={{ m: 2, p: 0 }} points={[{ x: 2, y: 4, label: '(2 ; 4)' }, { x: 5, y: 11, label: '(5 ; 11)', color: P.red }]} xRange={[0, 8]} yRange={[0, 18]} /></F>,
 };

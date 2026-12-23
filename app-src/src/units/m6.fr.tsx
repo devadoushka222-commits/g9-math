@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m6Figures } from './m6-figures';
 import { m6 } from './m6';
 
 /* French version of unit 6. Arabic original: m6.tsx. English version: m6.en.tsx.
@@ -10,6 +11,7 @@ export const m6fr: Lesson = {
     fact: 'Mathématiques · Unité 6 · Propriété de Thalès',
     intro:
         'Cette unité présente la propriété de Thalès dans un triangle, sa réciproque qui permet de démontrer un parallélisme, et le calcul de longueurs inconnues par proportionnalité. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: m6Figures,
     explain: [
         'La propriété de Thalès relie un parallélisme dans un triangle aux rapports de longueurs : le parallélisme entraîne l’égalité de trois rapports.',
         'Dans le triangle ABC, si M est sur [AB], N sur [AC] et (MN) parallèle à (BC), alors les trois rapports AM/AB, AN/AC et MN/BC sont égaux.',

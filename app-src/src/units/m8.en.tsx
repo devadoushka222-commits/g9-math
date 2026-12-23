@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m8Figures } from './m8-figures';
 import { m8 } from './m8';
 
 /* English version of unit 8. Arabic original: m8.tsx. French version: m8.fr.tsx.
@@ -10,6 +11,7 @@ export const m8en: Lesson = {
     fact: 'Mathematics · Unit 8 · Trigonometric ratios',
     intro:
         'This unit covers the sine, cosine and tangent of an acute angle, their properties, and the link between the tangent and the gradient of a line in a coordinate plane. It ends with five exercises checked instantly.',
+    figures: m8Figures,
     explain: [
         'Trigonometric ratios are numbers that link an acute angle in a right-angled triangle to the lengths of its sides, so knowing the angle is enough to know the ratios.',
         'The hypotenuse is the longest side, the one facing the right angle. For a given acute angle, the opposite side is the one that does not pass through its vertex, and the adjacent side is the other side, which is not the hypotenuse.',

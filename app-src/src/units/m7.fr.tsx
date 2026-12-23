@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m7Figures } from './m7-figures';
 import { m7 } from './m7';
 
 /* French version of unit 7. Arabic original: m7.tsx. English version: m7.en.tsx.
@@ -10,6 +11,7 @@ export const m7fr: Lesson = {
     fact: 'Mathématiques · Unité 7 · Géométrie analytique',
     intro:
         'Cette unité présente l’équation d’une droite passant par un point dont on connaît le coefficient directeur, la longueur d’un segment dans un repère orthonormé et le milieu d’un segment. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: m7Figures,
     explain: [
         'La géométrie analytique traite les problèmes de géométrie par le calcul : chaque point a deux coordonnées, et les figures deviennent des nombres sur lesquels on peut calculer.',
         'À partir de deux points on calcule la longueur avec une racine carrée, le milieu avec la moyenne des coordonnées, et le coefficient directeur avec la différence des ordonnées divisée par celle des abscisses.',

@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m8Figures } from './m8-figures';
 import { m8 } from './m8';
 
 /* French version of unit 8. Arabic original: m8.tsx. English version: m8.en.tsx.
@@ -10,6 +11,7 @@ export const m8fr: Lesson = {
     fact: 'Mathématiques · Unité 8 · Relations trigonométriques',
     intro:
         'Cette unité présente le sinus, le cosinus et la tangente d’un angle aigu, leurs propriétés, et le lien entre la tangente et le coefficient directeur d’une droite dans un repère. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: m8Figures,
     explain: [
         'Les rapports trigonométriques sont des nombres qui relient un angle aigu d’un triangle rectangle aux longueurs de ses côtés : connaître l’angle suffit à connaître les rapports.',
         'L’hypoténuse est le plus long côté, celui qui fait face à l’angle droit. Pour un angle aigu donné, le côté opposé est celui qui ne passe pas par son sommet, et le côté adjacent est l’autre côté, qui n’est pas l’hypoténuse.',
