@@ -20,10 +20,10 @@ export const m5en: Lesson = {
         'Two parallel lines have the same gradient, and two perpendicular lines have gradients whose product is −1. A line parallel to the y-axis has equation x = c and its gradient is not defined.',
     ],
     terms: [
-        { name: 'Coordinate plane', def: <>Two perpendicular axes crossing at the origin <F>O</F>, with the same unit on both axes.</> },
+        { name: 'Orthonormal coordinate system', def: <>Two perpendicular axes crossing at the origin <F>O</F>, with the same unit on both axes.</> },
         { name: 'x-axis', def: 'The horizontal axis, on which the x-coordinate is read.' },
         { name: 'y-axis', def: 'The vertical axis, on which the y-coordinate is read.' },
-        { name: 'Coordinates of a point', def: <>The pair <F>(x ; y)</F>: the x-coordinate <F>x</F> then the y-coordinate <span className="app-end"><F>y</F>.</span></> },
+        { name: 'Coordinates of a point', def: <>The pair <F>(x, y)</F>: the x-coordinate <F>x</F> then the y-coordinate <span className="app-end"><F>y</F>.</span></> },
         { name: 'Equation of a line', def: <>A relation between <F>x</F> and <F>y</F> that is true for every point of the line, and for no other point.</> },
         { name: 'Gradient', sym: 'm', def: 'A number measuring how steep the line is compared with the x-axis. It is also called the slope.' },
         { name: 'y-intercept', sym: 'p', def: 'The y-coordinate of the point where the line crosses the y-axis.' },
@@ -45,7 +45,7 @@ export const m5en: Lesson = {
     },
     rules: [
         <>Every line not parallel to the y-axis has an equation of the form <F>y = mx + p</F>, where <F>m</F> is the gradient and <F>p</F> the y-intercept.</>,
-        <>The gradient of the line through <F>A(xA ; yA)</F> and <F>B(xB ; yB)</F>, with <F>xA ≠ xB</F>, is <F>m = (yB − yA)/(xB − xA)</F>.</>,
+        <>The gradient of the line through <F>A(xA, yA)</F> and <F>B(xB, yB)</F>, with <F>xA ≠ xB</F>, is <F>m = (yB − yA)/(xB − xA)</F>.</>,
         <>A line parallel to the y-axis has equation <F>x = c</F>; a line parallel to the x-axis has equation <F>y = c</F> and its gradient is zero.</>,
         <>Two lines not parallel to the y-axis are parallel if and only if they have the same gradient, that is <F>m = m′</F>.</>,
         <>Two lines are perpendicular if and only if the product of their gradients is <F>−1</F>, that is <F>m × m′ = −1</F>.</>,
@@ -54,7 +54,7 @@ export const m5en: Lesson = {
     example: {
         prompt: (
             <>
-                In a coordinate plane, <F>A(2 ; 1)</F> and <span className="app-end"><F>B(6 ; 5)</F>.</span> What is the equation of the line <F>(AB)</F>? Does the point <F>C(9 ; 8)</F> lie on it? And what is the equation of the line through <F>A</F> perpendicular to <F>(AB)</F>?
+                In a coordinate plane, <F>A(2, 1)</F> and <span className="app-end"><F>B(6, 5)</F>.</span> What is the equation of the line <F>(AB)</F>? Does the point <F>C(9, 8)</F> lie on it? And what is the equation of the line through <F>A</F> perpendicular to <F>(AB)</F>?
             </>
         ),
         steps: [
@@ -62,7 +62,7 @@ export const m5en: Lesson = {
             <>So the equation has the form <F>y = x + p</F>; put in the coordinates of <F>A</F>: <F>1 = 2 + p</F>, so <F>p = −1</F>.</>,
             <>The equation of <F>(AB)</F> is <F>y = x − 1</F>.</>,
             <>Check with <F>B</F>: <F>6 − 1 = 5</F>, which is the y-coordinate of <F>B</F>, so the calculation is right.</>,
-            <>Check with <F>C(9 ; 8)</F>: <F>9 − 1 = 8</F>, so <F>C</F> lies on the line.</>,
+            <>Check with <F>C(9, 8)</F>: <F>9 − 1 = 8</F>, so <F>C</F> lies on the line.</>,
             <>The perpendicular to <F>(AB)</F> has gradient <F>m′</F> with <F>1 × m′ = −1</F>, so <F>m′ = −1</F>.</>,
             <>Its equation is <F>y = −x + p</F>; putting in <F>A</F>: <F>1 = −2 + p</F>, so <F>p = 3</F> and the equation is <F>y = −x + 3</F>.</>,
         ],
@@ -78,7 +78,7 @@ export const m5en: Lesson = {
         },
         {
             n: 2,
-            prompt: <>What is the gradient of the line <F>(AB)</F> with <F>A(1 ; 4)</F> and <F>B(3 ; 10)</F>?</>,
+            prompt: <>What is the gradient of the line <F>(AB)</F> with <F>A(1, 4)</F> and <F>B(3, 10)</F>?</>,
             hint: <>Use <F>m = (yB − yA)/(xB − xA)</F>.</>,
             answer: <><F>m = (10 − 4)/(3 − 1) = 6/2 = 3</F>.</>,
             accept: m5.exercises[1].accept,
@@ -102,7 +102,7 @@ export const m5en: Lesson = {
         },
         {
             n: 5,
-            prompt: <>A line has gradient <F>2</F> and passes through the point <span className="app-end"><F>A(3 ; 5)</F>.</span> What is the y-intercept <F>p</F>?</>,
+            prompt: <>A line has gradient <F>2</F> and passes through the point <span className="app-end"><F>A(3, 5)</F>.</span> What is the y-intercept <F>p</F>?</>,
             hint: <>Put <F>x = 3</F> and <F>y = 5</F> into <F>y = 2x + p</F>.</>,
             answer: <><F>5 = 2 × 3 + p</F>, that is <F>5 = 6 + p</F>, so <F>p = −1</F> and the equation of the line is <span className="app-end"><F>y = 2x − 1</F>.</span></>,
             accept: m5.exercises[4].accept,

@@ -14,14 +14,14 @@ export const m9en: Lesson = {
     figures: m9Figures,
     explain: [
         'A system of two equations is two first-degree equations in two unknowns, x and y, whose values we look for together, not one after the other.',
-        'The solution of the system is a pair (x ; y) that satisfies both equations at the same time; satisfying only one of them is not enough.',
+        'The solution of the system is a pair (x, y) that satisfies both equations at the same time; satisfying only one of them is not enough.',
         'By substitution, we express one unknown in terms of the other in one equation, then put it into the second, which leaves a single unknown.',
         'By elimination, we multiply one or both equations by a chosen number so that the coefficients of one unknown become opposite, then add them, and that unknown drops out.',
         'On a graph each equation is a line and the solution is where the lines meet: one point, no point (parallel lines), or infinitely many (the same line).',
     ],
     terms: [
         { name: 'System of two equations', def: <>Two first-degree equations in two unknowns <F>x</F> and <F>y</F>, solved together.</> },
-        { name: 'Solution of the system', def: <>Any pair <F>(x ; y)</F> that satisfies both equations at the same time.</> },
+        { name: 'Solution of the system', def: <>Any pair <F>(x, y)</F> that satisfies both equations at the same time.</> },
         { name: 'Substitution method', def: 'Express one unknown in terms of the other in one equation, then put it into the second.' },
         { name: 'Elimination method', def: 'Multiply the equations by chosen numbers and add them, which removes one unknown.' },
         { name: 'System with a unique solution', def: 'The system satisfied by one pair only, the point where the two lines meet.' },
@@ -43,7 +43,7 @@ export const m9en: Lesson = {
         ),
     },
     rules: [
-        <>The solution is a pair <F>(x ; y)</F> that satisfies both equations, not just one of them.</>,
+        <>The solution is a pair <F>(x, y)</F> that satisfies both equations, not just one of them.</>,
         <>By substitution: express <F>x</F> in terms of <F>y</F> in one equation, then put it into the other to get an equation in one unknown.</>,
         <>By elimination: multiply each equation by a number so that the coefficients of one unknown are opposite, then add them to remove it.</>,
         <>If the two lines meet at one point, the system has a unique solution: the coordinates of that point.</>,
@@ -62,9 +62,9 @@ export const m9en: Lesson = {
             <>Put it into the first equation: <F>2(y + 1) + 3y = 12</F>.</>,
             <>Expand: <F>2y + 2 + 3y = 12</F>, that is <F>5y + 2 = 12</F>.</>,
             <>Solve: <F>5y = 10</F>, so <F>y = 2</F>.</>,
-            <>Go back to the substitution: <F>x = 2 + 1 = 3</F>, so the solution is the pair <F>(3 ; 2)</F>.</>,
+            <>Go back to the substitution: <F>x = 2 + 1 = 3</F>, so the solution is the pair <F>(3, 2)</F>.</>,
             <>Check in the first: <F>2 × 3 + 3 × 2 = 6 + 6 = 12</F>, and in the second: <F>3 − 2 = 1</F>, so the solution is right.</>,
-            <>On a graph the two equations are two lines that meet at <F>(3 ; 2)</F>, the only solution of the system.</>,
+            <>On a graph the two equations are two lines that meet at <F>(3, 2)</F>, the only solution of the system.</>,
         ],
     },
     exercises: [

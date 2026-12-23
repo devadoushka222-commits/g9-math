@@ -93,7 +93,7 @@ export const m2en: Lesson = {
         {
             n: 2,
             prompt: <><F>P(x) = 2x² − 3x + 1</F>. Work out the numerical value <F>P(−2)</F>.</>,
-            hint: <>Put <F>−2</F> in brackets when you substitute, because <F>(−2)² = 4</F> and not <F>−4</F>.</>,
+            hint: <>Substitute <F>x = −2</F>, keeping the number in brackets, because <F>(−2)² = 4</F> and not <F>−4</F>.</>,
             answer: <><F>P(−2) = 2(4) − 3(−2) + 1 = 8 + 6 + 1 = 15</F>, so the numerical value is 15.</>,
             accept: m2.exercises[1].accept,
             target: m2.exercises[1].target,

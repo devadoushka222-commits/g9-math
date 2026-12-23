@@ -21,8 +21,8 @@ export const p10en: Lesson = {
     terms: [
         { name: 'Pressure', sym: 'P', def: <>The force pressing perpendicularly on unit area: <F>P = F ÷ S</F>.</> },
         { name: 'The pascal', sym: 'Pa', def: <>The unit of pressure, with <F>1 Pa = 1 N/m²</F>; the kilopascal and the bar are also used.</> },
-        { name: 'The pressing force', sym: 'F', def: 'A force perpendicular to a surface, spread over its area.' },
-        { name: 'The pressed area', sym: 'S', def: 'The area of the surface over which the pressing force is spread, in square metres.' },
+        { name: 'Pressure force', sym: 'F', def: 'A force perpendicular to a surface, spread over its area.' },
+        { name: 'Contact area', sym: 'S', def: 'The area of the surface over which the pressure force is spread, in square metres.' },
         { name: 'Pressure of the liquid', def: 'Pressure caused by the weight of liquid above the point; it grows with depth.' },
         { name: 'Communicating vessels', def: 'Containers of different shapes joined by a liquid, whose surface settles at the same horizontal level.' },
         { name: 'Pascal’s principle', def: 'A pressure applied to an enclosed liquid is transmitted undiminished to every point of the liquid.' },
@@ -40,7 +40,7 @@ export const p10en: Lesson = {
         ),
     },
     rules: [
-        <>Pressure is the pressing force divided by the area: <F>P = F ÷ S</F>, in pascals.</>,
+        <>Pressure is the pressure force divided by the area: <F>P = F ÷ S</F>, in pascals.</>,
         'For the same force, a larger area gives a smaller pressure, and a smaller area gives a larger pressure.',
         <>In a liquid at rest, the relative pressure at depth <F>h</F> is <F>P = ρ × g × h</F>.</>,
         'The pressure in a liquid depends neither on the shape of the container nor on the amount of liquid, but on the depth and the density of the liquid.',
@@ -51,7 +51,7 @@ export const p10en: Lesson = {
     example: {
         prompt: (
             <>
-                A water tank is <F>3 m</F> deep and the density of water is <F>1000 kg/m³</F>. Work out the relative pressure at the bottom of the tank, then the pressing force on a plate of area <F>0.02 m²</F> lying at the bottom. (take <F>g = 9.8 N/kg</F>)
+                A water tank is <F>3 m</F> deep and the density of water is <F>1000 kg/m³</F>. Work out the relative pressure at the bottom of the tank, then the pressure force on a plate of area <F>0.02 m²</F> lying at the bottom. (take <F>g = 9.8 N/kg</F>)
             </>
         ),
         steps: [
@@ -67,7 +67,7 @@ export const p10en: Lesson = {
     exercises: [
         {
             n: 1,
-            prompt: <>A pressing force of <F>60 N</F> acts on an area of <F>0.03 m²</F>. What is the pressure, in pascals?</>,
+            prompt: <>A pressure force of <F>60 N</F> acts on an area of <F>0.03 m²</F>. What is the pressure, in pascals?</>,
             hint: <>Divide the force by the area.</>,
             answer: <><F>P = 60 ÷ 0.03 = 2000 Pa</F></>,
             accept: p10.exercises[0].accept,
@@ -83,7 +83,7 @@ export const p10en: Lesson = {
         },
         {
             n: 3,
-            prompt: <>If the area doubles and the pressing force stays the same, what happens to the pressure?</>,
+            prompt: <>If the area doubles and the pressure force stays the same, what happens to the pressure?</>,
             hint: <>Pressure is inversely proportional to area.</>,
             answer: <>The pressure halves, because the area doubled and the force did not change.</>,
             accept: [...p10.exercises[2].accept, 'it halves', 'halves', 'it is halved', 'half'],
@@ -97,7 +97,7 @@ export const p10en: Lesson = {
         },
         {
             n: 5,
-            prompt: <>A pressing force of <F>200 N</F> on an area of <F>0.5 m²</F>. What is the pressure, in pascals?</>,
+            prompt: <>A pressure force of <F>200 N</F> on an area of <F>0.5 m²</F>. What is the pressure, in pascals?</>,
             hint: <>Divide the force by the area.</>,
             answer: <><F>P = 200 ÷ 0.5 = 400 Pa</F></>,
             accept: p10.exercises[4].accept,

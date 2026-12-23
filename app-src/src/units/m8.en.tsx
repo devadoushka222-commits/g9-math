@@ -48,7 +48,7 @@ export const m8en: Lesson = {
         <>For every acute angle: <F>sin²α + cos²α = 1</F>, which gives one ratio when the other is known.</>,
         <>The ratios depend only on the angle, not on the size of the triangle: two similar triangles have the same ratios for their equal angles.</>,
         <>For an acute angle <F>α</F>: <F>0 &lt; sin α &lt; 1</F>, <F>0 &lt; cos α &lt; 1</F> and <F>tan α &gt; 0</F>.</>,
-        <>In a coordinate plane, if <F>A(x ; y)</F> is a point of the line <F>(OA)</F> other than <F>O</F>, the tangent of the angle <F>(OA)</F> makes with the x-axis is <F>y/x</F>, which is the gradient of the line.</>,
+        <>In a coordinate plane, if <F>A(x, y)</F> is a point of the line <F>(OA)</F> other than <F>O</F>, the tangent of the angle <F>(OA)</F> makes with the x-axis is <F>y/x</F>, which is the gradient of the line.</>,
     ],
     example: {
         prompt: (
@@ -63,7 +63,7 @@ export const m8en: Lesson = {
             <>And <F>tan A = 4/3 ≈ 1.33</F>, which is also <F>0.8/0.6</F>.</>,
             <>Check: <F>0.8² + 0.6² = 0.64 + 0.36 = 1</F>, so the relation holds.</>,
             <>For angle <F>C</F>: the opposite side is <F>[AB]</F>, of length <F>3</F>, and the adjacent side is <F>[BC]</F>, of length <F>4</F>, so <F>tan C = 3/4 = 0.75</F>.</>,
-            <>And if we draw in a coordinate plane the line through <F>O</F> and <F>A(2 ; 6)</F>, the tangent of its angle with the x-axis is <F>6/2 = 3</F>, which is its gradient.</>,
+            <>And if we draw in a coordinate plane the line through <F>O</F> and <F>A(2, 6)</F>, the tangent of its angle with the x-axis is <F>6/2 = 3</F>, which is its gradient.</>,
         ],
     },
     exercises: [
@@ -101,7 +101,7 @@ export const m8en: Lesson = {
         },
         {
             n: 5,
-            prompt: <>In a coordinate plane, the line <F>(OA)</F> passes through the origin <F>O</F> and through the point <span className="app-end"><F>A(1 ; 2)</F>.</span> What is the tangent of the angle it makes with the x-axis?</>,
+            prompt: <>In a coordinate plane, the line <F>(OA)</F> passes through the origin <F>O</F> and through the point <span className="app-end"><F>A(1, 2)</F>.</span> What is the tangent of the angle it makes with the x-axis?</>,
             hint: <>The tangent of the angle is <F>y/x</F>, which is the gradient.</>,
             answer: <><F>tan α = y/x = 2/1 = 2</F>, which is the gradient of the line <span className="app-end"><F>(OA)</F>.</span></>,
             accept: m8.exercises[4].accept,

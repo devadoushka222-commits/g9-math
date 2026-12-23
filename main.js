@@ -38064,9 +38064,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           "."
         ] }),
         hint: /* @__PURE__ */ (0, import_jsx_runtime123.jsxs)(import_jsx_runtime123.Fragment, { children: [
-          "Put ",
-          /* @__PURE__ */ (0, import_jsx_runtime123.jsx)(F2, { children: "\u22122" }),
-          " in brackets when you substitute, because ",
+          "Substitute ",
+          /* @__PURE__ */ (0, import_jsx_runtime123.jsx)(F2, { children: "x = \u22122" }),
+          ", keeping the number in brackets, because ",
           /* @__PURE__ */ (0, import_jsx_runtime123.jsx)(F2, { children: "(\u22122)\xB2 = 4" }),
           " and not ",
           /* @__PURE__ */ (0, import_jsx_runtime123.jsx)(F2, { children: "\u22124" }),
@@ -39186,7 +39186,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] }) },
       { name: "Coordinates of a point", def: /* @__PURE__ */ (0, import_jsx_runtime127.jsxs)(import_jsx_runtime127.Fragment, { children: [
         "The pair ",
-        /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "(x ; y)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "(x, y)" }),
         " that fixes the position of the point: ",
         /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "x" }),
         " on the x-axis and ",
@@ -39263,7 +39263,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime127.jsxs)(import_jsx_runtime127.Fragment, { children: [
         "The point ",
-        /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "(x ; y)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "(x, y)" }),
         " lies on the line if the equality ",
         /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "y = kx" }),
         " holds, and it does not lie on it if the equality fails."
@@ -39285,7 +39285,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         " and ",
         /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "10" }),
         " litres, write the relation, then check whether the point ",
-        /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "(7 ; 15)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "(7, 15)" }),
         " lies on the line."
       ] }),
       steps: [
@@ -39320,22 +39320,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime127.jsxs)(import_jsx_runtime127.Fragment, { children: [
           "The graph is a straight line through the origin ",
-          /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "O(0 ; 0)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "O(0, 0)" }),
           " and through the point ",
-          /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "(5 ; 10)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "(5, 10)" }),
           "; it rises because ",
           /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "k = 2 > 0" }),
           "."
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime127.jsxs)(import_jsx_runtime127.Fragment, { children: [
           "We test the point ",
-          /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "(7 ; 15)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "(7, 15)" }),
           ": ",
           /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "2 \xD7 7 = 14" }),
           ", and ",
           /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "14 \u2260 15" }),
           ", so the point is not on the line. The point ",
-          /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "(7 ; 14)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "(7, 14)" }),
           " is on it."
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime127.jsxs)(import_jsx_runtime127.Fragment, { children: [
@@ -39410,7 +39410,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "y = kx" }),
           " passes through the point ",
           /* @__PURE__ */ (0, import_jsx_runtime127.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "(6 ; 15)" }),
+            /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "(6, 15)" }),
             "."
           ] }),
           " What is the constant of proportionality?"
@@ -39822,7 +39822,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       "Two parallel lines have the same gradient, and two perpendicular lines have gradients whose product is \u22121. A line parallel to the y-axis has equation x = c and its gradient is not defined."
     ],
     terms: [
-      { name: "Coordinate plane", def: /* @__PURE__ */ (0, import_jsx_runtime129.jsxs)(import_jsx_runtime129.Fragment, { children: [
+      { name: "Orthonormal coordinate system", def: /* @__PURE__ */ (0, import_jsx_runtime129.jsxs)(import_jsx_runtime129.Fragment, { children: [
         "Two perpendicular axes crossing at the origin ",
         /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "O" }),
         ", with the same unit on both axes."
@@ -39831,7 +39831,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { name: "y-axis", def: "The vertical axis, on which the y-coordinate is read." },
       { name: "Coordinates of a point", def: /* @__PURE__ */ (0, import_jsx_runtime129.jsxs)(import_jsx_runtime129.Fragment, { children: [
         "The pair ",
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "(x ; y)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "(x, y)" }),
         ": the x-coordinate ",
         /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "x" }),
         " then the y-coordinate ",
@@ -39870,9 +39870,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime129.jsxs)(import_jsx_runtime129.Fragment, { children: [
         "The gradient of the line through ",
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "A(xA ; yA)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "A(xA, yA)" }),
         " and ",
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "B(xB ; yB)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "B(xB, yB)" }),
         ", with ",
         /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "xA \u2260 xB" }),
         ", is ",
@@ -39913,16 +39913,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     example: {
       prompt: /* @__PURE__ */ (0, import_jsx_runtime129.jsxs)(import_jsx_runtime129.Fragment, { children: [
         "In a coordinate plane, ",
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "A(2 ; 1)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "A(2, 1)" }),
         " and ",
         /* @__PURE__ */ (0, import_jsx_runtime129.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "B(6 ; 5)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "B(6, 5)" }),
           "."
         ] }),
         " What is the equation of the line ",
         /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "(AB)" }),
         "? Does the point ",
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "C(9 ; 8)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "C(9, 8)" }),
         " lie on it? And what is the equation of the line through ",
         /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "A" }),
         " perpendicular to ",
@@ -39964,7 +39964,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime129.jsxs)(import_jsx_runtime129.Fragment, { children: [
           "Check with ",
-          /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "C(9 ; 8)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "C(9, 8)" }),
           ": ",
           /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "9 \u2212 1 = 8" }),
           ", so ",
@@ -40030,9 +40030,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           "What is the gradient of the line ",
           /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "(AB)" }),
           " with ",
-          /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "A(1 ; 4)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "A(1, 4)" }),
           " and ",
-          /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "B(3 ; 10)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "B(3, 10)" }),
           "?"
         ] }),
         hint: /* @__PURE__ */ (0, import_jsx_runtime129.jsxs)(import_jsx_runtime129.Fragment, { children: [
@@ -40092,7 +40092,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "2" }),
           " and passes through the point ",
           /* @__PURE__ */ (0, import_jsx_runtime129.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "A(3 ; 5)" }),
+            /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(F2, { children: "A(3, 5)" }),
             "."
           ] }),
           " What is the y-intercept ",
@@ -40560,8 +40560,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/units/m6.en.tsx
   var import_jsx_runtime131 = __toESM(require_jsx_runtime());
   var m6en = {
-    title: "Thales proportionality theorem",
-    fact: "Mathematics \xB7 Unit 6 \xB7 Thales proportionality theorem",
+    title: "Thales\u2019 theorem",
+    fact: "Mathematics \xB7 Unit 6 \xB7 Thales\u2019 theorem",
     intro: "This unit covers Thales\u2019 theorem in a triangle, its converse which proves that two lines are parallel, and how to work out unknown lengths with proportions. It ends with five exercises checked instantly.",
     figures: m6Figures,
     explain: [
@@ -41320,14 +41320,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       "The lengths give the type of triangle: the converse of Pythagoras shows a right angle, and two equal lengths show an isosceles triangle."
     ],
     terms: [
-      { name: "Coordinate plane", def: /* @__PURE__ */ (0, import_jsx_runtime133.jsxs)(import_jsx_runtime133.Fragment, { children: [
+      { name: "Orthonormal coordinate system", def: /* @__PURE__ */ (0, import_jsx_runtime133.jsxs)(import_jsx_runtime133.Fragment, { children: [
         "Two perpendicular axes, with the origin ",
         /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "O" }),
         " and the same unit on both axes."
       ] }) },
       { name: "Coordinates of a point", def: /* @__PURE__ */ (0, import_jsx_runtime133.jsxs)(import_jsx_runtime133.Fragment, { children: [
         "The pair ",
-        /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "(x ; y)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "(x, y)" }),
         " that fixes the position of the point in the plane."
       ] }) },
       { name: "Gradient", sym: "m", def: "A number measuring how steep the line is compared with the x-axis." },
@@ -41355,7 +41355,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         "The equation of the line with gradient ",
         /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "m" }),
         " through ",
-        /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "A(xA ; yA)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "A(xA, yA)" }),
         " is ",
         /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "y = m(x \u2212 xA) + yA" }),
         ", which expands into ",
@@ -41375,7 +41375,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         " is the point ",
         /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "I" }),
         " with coordinates ",
-        /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "((xA + xB)/2 ; (yA + yB)/2)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "((xA + xB)/2, (yA + yB)/2)" }),
         "."
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(import_jsx_runtime133.Fragment, { children: "A point lies on a line if its coordinates satisfy the equation of the line, and not otherwise." }),
@@ -41397,10 +41397,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     example: {
       prompt: /* @__PURE__ */ (0, import_jsx_runtime133.jsxs)(import_jsx_runtime133.Fragment, { children: [
         "In a coordinate plane, ",
-        /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "A(1 ; 2)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "A(1, 2)" }),
         " and ",
         /* @__PURE__ */ (0, import_jsx_runtime133.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "B(4 ; 6)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "B(4, 6)" }),
           "."
         ] }),
         " What is the length ",
@@ -41427,9 +41427,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           "Midpoint of ",
           /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "[AB]" }),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "I((1 + 4)/2 ; (2 + 6)/2)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "I((1 + 4)/2, (2 + 6)/2)" }),
           ", that is ",
-          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "I(2.5 ; 4)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "I(2.5, 4)" }),
           "."
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime133.jsxs)(import_jsx_runtime133.Fragment, { children: [
@@ -41491,9 +41491,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           "What is the length of segment ",
           /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "[AB]" }),
           " with ",
-          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "A(0 ; 0)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "A(0, 0)" }),
           " and ",
-          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "B(3 ; 4)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "B(3, 4)" }),
           "?"
         ] }),
         hint: /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(import_jsx_runtime133.Fragment, { children: "Put the numbers into the length formula: the square of the difference in x plus the square of the difference in y, then the square root." }),
@@ -41510,9 +41510,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           "What is the length of segment ",
           /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "[AB]" }),
           " with ",
-          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "A(1 ; 1)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "A(1, 1)" }),
           " and ",
-          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "B(4 ; 5)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "B(4, 5)" }),
           "?"
         ] }),
         hint: /* @__PURE__ */ (0, import_jsx_runtime133.jsxs)(import_jsx_runtime133.Fragment, { children: [
@@ -41535,9 +41535,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           "What is the x-coordinate of the midpoint of segment ",
           /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "[AB]" }),
           " with ",
-          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "A(2 ; 3)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "A(2, 3)" }),
           " and ",
-          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "B(6 ; 7)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "B(6, 7)" }),
           "? Write the number only."
         ] }),
         hint: /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(import_jsx_runtime133.Fragment, { children: "The x-coordinate of the midpoint is half the sum of the x-coordinates." }),
@@ -41547,7 +41547,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           " and its y-coordinate is ",
           /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "(3 + 7)/2 = 5" }),
           ", so the midpoint is ",
-          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "(4 ; 5)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "(4, 5)" }),
           "."
         ] }),
         accept: m7.exercises[2].accept,
@@ -41560,7 +41560,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "3" }),
           " passes through the point ",
           /* @__PURE__ */ (0, import_jsx_runtime133.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "A(2 ; 1)" }),
+            /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "A(2, 1)" }),
             "."
           ] }),
           " What is ",
@@ -41587,14 +41587,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         n: 5,
         prompt: /* @__PURE__ */ (0, import_jsx_runtime133.jsxs)(import_jsx_runtime133.Fragment, { children: [
           "The line through ",
-          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "A(2 ; 5)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "A(2, 5)" }),
           " has gradient ",
           /* @__PURE__ */ (0, import_jsx_runtime133.jsxs)("span", { className: "app-end", children: [
             /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "\u22121" }),
             "."
           ] }),
           " Does the point ",
-          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "B(4 ; 3)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(F2, { children: "B(4, 3)" }),
           " lie on it?"
         ] }),
         hint: /* @__PURE__ */ (0, import_jsx_runtime133.jsxs)(import_jsx_runtime133.Fragment, { children: [
@@ -42020,7 +42020,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime135.jsxs)(import_jsx_runtime135.Fragment, { children: [
         "In a coordinate plane, if ",
-        /* @__PURE__ */ (0, import_jsx_runtime135.jsx)(F2, { children: "A(x ; y)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime135.jsx)(F2, { children: "A(x, y)" }),
         " is a point of the line ",
         /* @__PURE__ */ (0, import_jsx_runtime135.jsx)(F2, { children: "(OA)" }),
         " other than ",
@@ -42122,7 +42122,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           "And if we draw in a coordinate plane the line through ",
           /* @__PURE__ */ (0, import_jsx_runtime135.jsx)(F2, { children: "O" }),
           " and ",
-          /* @__PURE__ */ (0, import_jsx_runtime135.jsx)(F2, { children: "A(2 ; 6)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime135.jsx)(F2, { children: "A(2, 6)" }),
           ", the tangent of its angle with the x-axis is ",
           /* @__PURE__ */ (0, import_jsx_runtime135.jsx)(F2, { children: "6/2 = 3" }),
           ", which is its gradient."
@@ -42248,7 +42248,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime135.jsx)(F2, { children: "O" }),
           " and through the point ",
           /* @__PURE__ */ (0, import_jsx_runtime135.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime135.jsx)(F2, { children: "A(1 ; 2)" }),
+            /* @__PURE__ */ (0, import_jsx_runtime135.jsx)(F2, { children: "A(1, 2)" }),
             "."
           ] }),
           " What is the tangent of the angle it makes with the x-axis?"
@@ -42550,7 +42550,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     figures: m9Figures,
     explain: [
       "A system of two equations is two first-degree equations in two unknowns, x and y, whose values we look for together, not one after the other.",
-      "The solution of the system is a pair (x ; y) that satisfies both equations at the same time; satisfying only one of them is not enough.",
+      "The solution of the system is a pair (x, y) that satisfies both equations at the same time; satisfying only one of them is not enough.",
       "By substitution, we express one unknown in terms of the other in one equation, then put it into the second, which leaves a single unknown.",
       "By elimination, we multiply one or both equations by a chosen number so that the coefficients of one unknown become opposite, then add them, and that unknown drops out.",
       "On a graph each equation is a line and the solution is where the lines meet: one point, no point (parallel lines), or infinitely many (the same line)."
@@ -42565,7 +42565,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] }) },
       { name: "Solution of the system", def: /* @__PURE__ */ (0, import_jsx_runtime137.jsxs)(import_jsx_runtime137.Fragment, { children: [
         "Any pair ",
-        /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(F2, { children: "(x ; y)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(F2, { children: "(x, y)" }),
         " that satisfies both equations at the same time."
       ] }) },
       { name: "Substitution method", def: "Express one unknown in terms of the other in one equation, then put it into the second." },
@@ -42581,7 +42581,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     rules: [
       /* @__PURE__ */ (0, import_jsx_runtime137.jsxs)(import_jsx_runtime137.Fragment, { children: [
         "The solution is a pair ",
-        /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(F2, { children: "(x ; y)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(F2, { children: "(x, y)" }),
         " that satisfies both equations, not just one of them."
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime137.jsxs)(import_jsx_runtime137.Fragment, { children: [
@@ -42636,7 +42636,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           "Go back to the substitution: ",
           /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(F2, { children: "x = 2 + 1 = 3" }),
           ", so the solution is the pair ",
-          /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(F2, { children: "(3 ; 2)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(F2, { children: "(3, 2)" }),
           "."
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime137.jsxs)(import_jsx_runtime137.Fragment, { children: [
@@ -42648,7 +42648,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime137.jsxs)(import_jsx_runtime137.Fragment, { children: [
           "On a graph the two equations are two lines that meet at ",
-          /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(F2, { children: "(3 ; 2)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(F2, { children: "(3, 2)" }),
           ", the only solution of the system."
         ] })
       ]
@@ -43146,7 +43146,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       "Two vectors are equal when they have the same length, the same direction and the same sense, even if they sit elsewhere on the figure.",
       "A translation moves every point by the same vector, so it keeps lengths, parallel lines and angles unchanged.",
       "We add two vectors that follow each other with Chasles\u2019 relation: AB + BC = AC, where the middle point disappears.",
-      "In a coordinate plane, the coordinates of the vector AB are (x_B \u2212 x_A ; y_B \u2212 y_A), and the image of M(x ; y) under the translation of vector u(a ; b) is M\u2032(x + a ; y + b)."
+      "In a coordinate plane, the coordinates of the vector AB are (x_B \u2212 x_A, y_B \u2212 y_A), and the image of M(x, y) under the translation of vector u(a, b) is M\u2032(x + a, y + b)."
     ],
     terms: [
       { name: "Vector", sym: "AB", def: /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)(import_jsx_runtime139.Fragment, { children: [
@@ -43195,11 +43195,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] }) },
       { name: "Coordinates of a vector", def: /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)(import_jsx_runtime139.Fragment, { children: [
         "If ",
-        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "A(x_A ; y_A)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "A(x_A, y_A)" }),
         " and ",
-        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "B(x_B ; y_B)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "B(x_B, y_B)" }),
         ", then ",
-        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "AB(x_B \u2212 x_A ; y_B \u2212 y_A)" })
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "AB(x_B \u2212 x_A, y_B \u2212 y_A)" })
       ] }) }
     ],
     mistake: {
@@ -43209,7 +43209,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         " and ",
         /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "BA" }),
         " are the same vector, subtracting the coordinates instead of adding them when finding the image of a point, or writing the vector\u2019s coordinates the other way round, ",
-        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "(x_A \u2212 x_B ; y_A \u2212 y_B)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "(x_A \u2212 x_B, y_A \u2212 y_B)" }),
         "."
       ] }),
       fix: /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)(import_jsx_runtime139.Fragment, { children: [
@@ -43220,7 +43220,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         " is ",
         /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "BA" }),
         ". A vector\u2019s coordinates are end minus start, while the image of a point under a translation is found by adding: ",
-        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "M\u2032(x + a ; y + b)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "M\u2032(x + a, y + b)" }),
         "."
       ] })
     },
@@ -43256,32 +43256,32 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         "The coordinates of the vector ",
         /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "AB" }),
         " are the end coordinates minus the start coordinates: ",
-        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "(x_B \u2212 x_A ; y_B \u2212 y_A)" })
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "(x_B \u2212 x_A, y_B \u2212 y_A)" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)(import_jsx_runtime139.Fragment, { children: [
         "The image of the point ",
-        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "M(x ; y)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "M(x, y)" }),
         " under the translation of vector ",
-        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "u(a ; b)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "u(a, b)" }),
         " is the point ",
-        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "M\u2032(x + a ; y + b)" })
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "M\u2032(x + a, y + b)" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(import_jsx_runtime139.Fragment, { children: "A translation does not change direction: the image of a line is a parallel line, and the image of a segment is a segment of the same length." })
     ],
     example: {
       prompt: /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)(import_jsx_runtime139.Fragment, { children: [
         "In a coordinate plane, ",
-        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "A(1 ; 2)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "A(1, 2)" }),
         " and ",
         /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "B(4 ; 3)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "B(4, 3)" }),
           "."
         ] }),
         " Let ",
         /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "u = AB" }),
         ", and ",
         /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)("span", { className: "app-end", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "M(2 ; 0)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "M(2, 0)" }),
           "."
         ] }),
         " What are the coordinates of the vector ",
@@ -43297,7 +43297,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       steps: [
         /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)(import_jsx_runtime139.Fragment, { children: [
           "Work out the coordinates of the vector: ",
-          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "AB(4 \u2212 1 ; 3 \u2212 2) = AB(3 ; 1)" })
+          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "AB(4 \u2212 1, 3 \u2212 2) = AB(3, 1)" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)(import_jsx_runtime139.Fragment, { children: [
           "So the translation moves every point ",
@@ -43308,13 +43308,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)(import_jsx_runtime139.Fragment, { children: [
           "The image of ",
-          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "M(2 ; 0)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "M(2, 0)" }),
           " is ",
-          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "M\u2032(2 + 3 ; 0 + 1) = M\u2032(5 ; 1)" })
+          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "M\u2032(2 + 3, 0 + 1) = M\u2032(5, 1)" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)(import_jsx_runtime139.Fragment, { children: [
           "Check: ",
-          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "MM\u2032(5 \u2212 2 ; 1 \u2212 0) = MM\u2032(3 ; 1)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "MM\u2032(5 \u2212 2, 1 \u2212 0) = MM\u2032(3, 1)" }),
           ", which is ",
           /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "u" }),
           ", so the image is right."
@@ -43337,9 +43337,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)(import_jsx_runtime139.Fragment, { children: [
           "If ",
-          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "C(1 ; 5)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "C(1, 5)" }),
           ", its image is ",
-          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "C\u2032(1 + 3 ; 5 + 1) = C\u2032(4 ; 6)" })
+          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "C\u2032(1 + 3, 5 + 1) = C\u2032(4, 6)" })
         ] })
       ]
     },
@@ -43348,9 +43348,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         n: 1,
         prompt: /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)(import_jsx_runtime139.Fragment, { children: [
           "If ",
-          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "A(2 ; 1)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "A(2, 1)" }),
           " and ",
-          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "B(5 ; 5)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "B(5, 5)" }),
           ", what is the x-coordinate of the vector ",
           /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "AB" }),
           "?"
@@ -43361,7 +43361,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           "."
         ] }),
         answer: /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)(import_jsx_runtime139.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "AB(5 \u2212 2 ; 5 \u2212 1) = AB(3 ; 4)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "AB(5 \u2212 2, 5 \u2212 1) = AB(3, 4)" }),
           ", so the x-coordinate is ",
           /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "3" }),
           " and the y-coordinate ",
@@ -43375,10 +43375,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         n: 2,
         prompt: /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)(import_jsx_runtime139.Fragment, { children: [
           "The point ",
-          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "M(1 ; 2)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "M(1, 2)" }),
           " and the translation of vector ",
           /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)("span", { className: "app-end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "u(2 ; 3)" }),
+            /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "u(2, 3)" }),
             "."
           ] }),
           " What is the y-coordinate of the image of ",
@@ -43395,7 +43395,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ] })
         ] }),
         answer: /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)(import_jsx_runtime139.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "M\u2032(1 + 2 ; 2 + 3) = M\u2032(3 ; 5)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "M\u2032(1 + 2, 2 + 3) = M\u2032(3, 5)" }),
           ", so the y-coordinate is ",
           /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(F2, { children: "5" }),
           "."
@@ -48247,8 +48247,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime163.jsx)(F2, { children: "1 Pa = 1 N/m\xB2" }),
         "; the kilopascal and the bar are also used."
       ] }) },
-      { name: "The pressing force", sym: "F", def: "A force perpendicular to a surface, spread over its area." },
-      { name: "The pressed area", sym: "S", def: "The area of the surface over which the pressing force is spread, in square metres." },
+      { name: "Pressure force", sym: "F", def: "A force perpendicular to a surface, spread over its area." },
+      { name: "Contact area", sym: "S", def: "The area of the surface over which the pressure force is spread, in square metres." },
       { name: "Pressure of the liquid", def: "Pressure caused by the weight of liquid above the point; it grows with depth." },
       { name: "Communicating vessels", def: "Containers of different shapes joined by a liquid, whose surface settles at the same horizontal level." },
       { name: "Pascal\u2019s principle", def: "A pressure applied to an enclosed liquid is transmitted undiminished to every point of the liquid." }
@@ -48267,7 +48267,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     },
     rules: [
       /* @__PURE__ */ (0, import_jsx_runtime163.jsxs)(import_jsx_runtime163.Fragment, { children: [
-        "Pressure is the pressing force divided by the area: ",
+        "Pressure is the pressure force divided by the area: ",
         /* @__PURE__ */ (0, import_jsx_runtime163.jsx)(F2, { children: "P = F \xF7 S" }),
         ", in pascals."
       ] }),
@@ -48296,7 +48296,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime163.jsx)(F2, { children: "3 m" }),
         " deep and the density of water is ",
         /* @__PURE__ */ (0, import_jsx_runtime163.jsx)(F2, { children: "1000 kg/m\xB3" }),
-        ". Work out the relative pressure at the bottom of the tank, then the pressing force on a plate of area ",
+        ". Work out the relative pressure at the bottom of the tank, then the pressure force on a plate of area ",
         /* @__PURE__ */ (0, import_jsx_runtime163.jsx)(F2, { children: "0.02 m\xB2" }),
         " lying at the bottom. (take ",
         /* @__PURE__ */ (0, import_jsx_runtime163.jsx)(F2, { children: "g = 9.8 N/kg" }),
@@ -48354,7 +48354,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       {
         n: 1,
         prompt: /* @__PURE__ */ (0, import_jsx_runtime163.jsxs)(import_jsx_runtime163.Fragment, { children: [
-          "A pressing force of ",
+          "A pressure force of ",
           /* @__PURE__ */ (0, import_jsx_runtime163.jsx)(F2, { children: "60 N" }),
           " acts on an area of ",
           /* @__PURE__ */ (0, import_jsx_runtime163.jsx)(F2, { children: "0.03 m\xB2" }),
@@ -48387,7 +48387,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       {
         n: 3,
-        prompt: /* @__PURE__ */ (0, import_jsx_runtime163.jsx)(import_jsx_runtime163.Fragment, { children: "If the area doubles and the pressing force stays the same, what happens to the pressure?" }),
+        prompt: /* @__PURE__ */ (0, import_jsx_runtime163.jsx)(import_jsx_runtime163.Fragment, { children: "If the area doubles and the pressure force stays the same, what happens to the pressure?" }),
         hint: /* @__PURE__ */ (0, import_jsx_runtime163.jsx)(import_jsx_runtime163.Fragment, { children: "Pressure is inversely proportional to area." }),
         answer: /* @__PURE__ */ (0, import_jsx_runtime163.jsx)(import_jsx_runtime163.Fragment, { children: "The pressure halves, because the area doubled and the force did not change." }),
         accept: [...p10.exercises[2].accept, "it halves", "halves", "it is halved", "half"]
@@ -48402,7 +48402,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       {
         n: 5,
         prompt: /* @__PURE__ */ (0, import_jsx_runtime163.jsxs)(import_jsx_runtime163.Fragment, { children: [
-          "A pressing force of ",
+          "A pressure force of ",
           /* @__PURE__ */ (0, import_jsx_runtime163.jsx)(F2, { children: "200 N" }),
           " on an area of ",
           /* @__PURE__ */ (0, import_jsx_runtime163.jsx)(F2, { children: "0.5 m\xB2" }),

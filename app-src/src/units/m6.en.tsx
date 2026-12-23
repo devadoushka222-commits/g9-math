@@ -7,8 +7,8 @@ import { m6 } from './m6';
    Accepted answers come from the Arabic exercise so the three languages agree. */
 
 export const m6en: Lesson = {
-    title: 'Thales proportionality theorem',
-    fact: 'Mathematics · Unit 6 · Thales proportionality theorem',
+    title: 'Thales’ theorem',
+    fact: 'Mathematics · Unit 6 · Thales’ theorem',
     intro:
         'This unit covers Thales’ theorem in a triangle, its converse which proves that two lines are parallel, and how to work out unknown lengths with proportions. It ends with five exercises checked instantly.',
     figures: m6Figures,
