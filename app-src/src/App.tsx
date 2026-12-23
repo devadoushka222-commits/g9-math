@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Callout, Closing, FileCard, Group, Header } from '@instinct/files';
+import { ExamEntry, ExamRun, ExamsScreen, ExamScores, readScores } from './exams-index';
 import { F, Lesson, LessonPage, PlayIcon } from './lesson';
 import { unitVideo, unitVideoSources } from './videos';
 import { subjects, readyCount, unitCount, unitNote, Subject, Unit } from './data';
@@ -84,7 +85,7 @@ import { c3Exam } from './units/c3-exam';
 import { c4Exam } from './units/c4-exam';
 import { c5Exam } from './units/c5-exam';
 import { c6Exam } from './units/c6-exam';
-import { Exam } from './exam';
+import { Exam, countQuestions } from './exam';
 import { mathsTranslations } from './units/maths-translations';
 import { chemistryTranslations, physicsTranslations } from './units/science-translations';
 import { Tour, TourStep } from './tour';
@@ -211,6 +212,25 @@ function examFor(subject: SubjectId, number: string, lang: Lang): Exam | undefin
     return examsByUnit[`${subject}/${number}`]?.[lang];
 }
 
+/* Every released exam of a subject, for the mini exams page. */
+function examEntries(subject: SubjectId, lang: Lang): ExamEntry[] {
+    const list = subjects.find((entry) => entry.id === subject);
+    if (!list) return [];
+    const out: ExamEntry[] = [];
+    list.units.forEach((unit) => {
+        if (!unit.ready) return;
+        const exam = examFor(subject, unit.number, lang);
+        if (!exam) return;
+        out.push({
+            number: unit.number,
+            title: unitTitle(subject, unit, lang),
+            questions: countQuestions(exam),
+            marks: exam.total,
+        });
+    });
+    return out;
+}
+
 /* The teacher's preview route: #/exam/<subject>/<number>?k=<token>&lang=<lang>.
    Nothing in the student app links to it, and without the token it renders nothing. */
 const EXAM_PREVIEW_TOKEN = '7c4f19ba26e58d03';
@@ -270,6 +290,8 @@ type View =
     | { kind: 'subject'; id: SubjectId }
     | { kind: 'unit'; id: SubjectId; number: string }
     | { kind: 'students' }
+    | { kind: 'exams'; id: SubjectId }
+    | { kind: 'exam'; id: SubjectId; number: string }
     | { kind: 'marks' };
 
 /* The hosted viewer starts on the home screen; a local render can open a deeper screen. */
@@ -414,6 +436,8 @@ function SubjectPage({
     student,
     onBack,
     onOpenUnit,
+    onOpenExams,
+    examCount,
     onMarks,
     onSwitch,
     onLogout,
@@ -423,6 +447,8 @@ function SubjectPage({
     student: Student;
     onBack: () => void;
     onOpenUnit: (unit: Unit) => void;
+    onOpenExams: () => void;
+    examCount: number;
     onMarks: () => void;
     onSwitch: () => void;
     onLogout: () => void;
@@ -463,6 +489,22 @@ function SubjectPage({
                         ))}
                     </div>
                 </Group>
+                {examCount > 0 && (
+                    <Group label={t('examsGroup')} heading>
+                        <p className="app-guide">{t('examsGroupGuide')}</p>
+                        <button type="button" className="app-unit-row" onClick={onOpenExams}>
+                            <span className="app-unit-number" aria-hidden="true">
+                                <F>{examCount}</F>
+                            </span>
+                            <div className="app-unit-body">
+                                <div className="app-unit-name">{t('examsTitle')}</div>
+                                <div className="app-unit-meta">
+                                    <span className="app-badge is-exam">{t('examsBadge', { n: examCount })}</span>
+                                </div>
+                            </div>
+                        </button>
+                    </Group>
+                )}
                 <Group label={t('groupBefore')} heading>
                     <Callout title={t('subjectNoteTitle')} tone="note">
                         {t('subjectNoteBody', { exam: '2025-2026', next: '2027' })}
@@ -755,6 +797,45 @@ function AppShell({
         );
     }
 
+    if (view.kind === 'exams') {
+        const subject = subjects.find((entry) => entry.id === view.id) ?? subjects[0];
+        const entries = examEntries(view.id, lang);
+        return shell(
+            <ExamsScreen
+                subjectName={subjectTitle(view.id, tt)}
+                entries={entries}
+                scores={readScores()}
+                onOpen={(number) => setView({ kind: 'exam', id: view.id, number })}
+                onBack={() => setView({ kind: 'subject', id: view.id })}
+            />,
+        );
+    }
+
+    if (view.kind === 'exam') {
+        const exam = examFor(view.id, view.number, lang);
+        const localized = lessonsBySubject[view.id][view.number];
+        const title = localized ? pickLesson(localized, lang).lesson.title : '';
+        if (exam) {
+            return shell(
+                <ExamRun
+                    title={title}
+                    exam={exam}
+                    scoreKey={`${view.id}/${view.number}`}
+                    onBack={() => setView({ kind: 'exams', id: view.id })}
+                />,
+            );
+        }
+        return shell(
+            <ExamsScreen
+                subjectName={subjectTitle(view.id, tt)}
+                entries={examEntries(view.id, lang)}
+                scores={readScores()}
+                onOpen={(number) => setView({ kind: 'exam', id: view.id, number })}
+                onBack={() => setView({ kind: 'subject', id: view.id })}
+            />,
+        );
+    }
+
     if (view.kind === 'unit') {
         const localized = lessonsBySubject[view.id][view.number];
         const picked = pickLesson(localized, lang);
@@ -793,6 +874,8 @@ function AppShell({
                 onOpenUnit={(unit) => {
                     if (unit.ready) openUnit(view.id, unit.number);
                 }}
+                onOpenExams={() => setView({ kind: 'exams', id: view.id })}
+                examCount={examEntries(view.id, lang).length}
                 onMarks={bar.onMarks}
                 onSwitch={bar.onSwitch}
                 onLogout={onLogout}

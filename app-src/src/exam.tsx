@@ -93,7 +93,11 @@ function ExamInput({
     );
 }
 
-export function ExamBlock({ exam }: { exam: Exam }) {
+export function countQuestions(exam: Exam): number {
+    return fieldsOf(exam).length;
+}
+
+export function ExamBlock({ exam, onScored }: { exam: Exam; onScored?: (earned: number) => void }) {
     const { t, lang } = useI18n();
     const [answers, setAnswers] = useState<Record<string, string>>({});
     const [checked, setChecked] = useState(false);
@@ -192,7 +196,15 @@ export function ExamBlock({ exam }: { exam: Exam }) {
 
             <div className="app-actions app-exam-actions">
                 {!checked ? (
-                    <FileButton variant="primary" onClick={() => setChecked(true)}>{t('examCorrect')}</FileButton>
+                    <FileButton
+                        variant="primary"
+                        onClick={() => {
+                            setChecked(true);
+                            if (onScored) onScored(earned);
+                        }}
+                    >
+                        {t('examCorrect')}
+                    </FileButton>
                 ) : (
                     <>
                         <FileButton
