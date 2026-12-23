@@ -13244,6 +13244,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     s = s.replace(/[۰-۹]/g, (d) => String(FA_DIGITS.indexOf(d)));
     s = s.replace(/[\u064B-\u0652\u0670\u0640]/g, "");
     s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    s = s.replace(/['’]/g, "");
     s = s.replace(/[أإآٱ]/g, "\u0627").replace(/ى/g, "\u064A").replace(/ة/g, "\u0647");
     s = s.replace(/[−–—]/g, "-");
     s = s.replace(/٫/g, ".").replace(/,/g, ".");
@@ -32495,7 +32496,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             "\u0637\u0627\u0642\u0629 ",
             /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "2 kWh" }),
             ". \u0643\u0645 \u062A\u0633\u0627\u0648\u064A \u0628\u0627\u0644\u062C\u0648\u0644\u061F"
-          ] }), fields: [{ id: "s3q2", label: "\u0628\u0627\u0644\u062C\u0648\u0644", accept: ["7200000", "7.2e6", "7,2"], target: "7200000", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
+          ] }), fields: [{ id: "s3q2", label: "\u0628\u0627\u0644\u062C\u0648\u0644", accept: ["7200000", "7.2e6", "7,2x10\u2076"], target: "7200000", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
             /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(F2, { children: "2 \xD7 3,6 \xD7 10\u2076 = 7200000 J" }),
             "."
           ] }) }] },
@@ -33528,7 +33529,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(F2, { children: "40\xB0" }),
             " et ",
             /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(F2, { children: "60\xB0" }),
-            ", un autre aussi. Combien mesure le troisi\xE8me angle ?"
+            ", un autre aussi. Combien mesure le troisi\xE8me angle, et les deux triangles sont-ils semblables ?"
           ] }), fields: [{ id: "s3q3", label: "Angle", accept: ["80", "80\xB0"], target: "80", marks: 3, answer: /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(import_jsx_runtime109.Fragment, { children: [
             /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(F2, { children: "180 \u2212 40 \u2212 60 = 80\xB0" }),
             " : les trois angles sont \xE9gaux, les triangles sont semblables."
@@ -33693,7 +33694,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(F2, { children: "40\xB0" }),
             " and ",
             /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(F2, { children: "60\xB0" }),
-            ", another too. How big is the third angle?"
+            ", another too. How big is the third angle, and are the two triangles similar?"
           ] }), fields: [{ id: "s3q3", label: "Angle", accept: ["80", "80\xB0"], target: "80", marks: 3, answer: /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(import_jsx_runtime109.Fragment, { children: [
             /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(F2, { children: "180 \u2212 40 \u2212 60 = 80\xB0" }),
             ": the three angles match, so the triangles are similar."
@@ -33744,7 +33745,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           head: ["\u0645\u0648\u0636\u0639 \u0627\u0644\u062C\u0633\u0645", "\u0646\u0648\u0639 \u0627\u0644\u0635\u0648\u0631\u0629"],
           rows: [
             ["\u0623\u0628\u0639\u062F \u0645\u0646 \u0627\u0644\u0628\u0624\u0631\u0629", { id: "s2r1", label: "\u0635\u0641 1", accept: ["\u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0642\u0644\u0648\u0628\u0629", "\u062D\u0642\u064A\u0642\u064A\u0647 \u0645\u0642\u0644\u0648\u0628\u0647", "\u062D\u0642\u064A\u0642\u064A\u0629", "\u0645\u0642\u0644\u0648\u0628\u0629"], marks: 1, answer: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "\u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0642\u0644\u0648\u0628\u0629\u060C \u0648\u064A\u0645\u0643\u0646 \u0627\u0633\u062A\u0642\u0628\u0627\u0644\u0647\u0627 \u0639\u0644\u0649 \u0634\u0627\u0634\u0629." }) }],
-            ["\u0641\u064A \u0627\u0644\u0628\u0624\u0631\u0629", { id: "s2r2", label: "\u0635\u0641 2", accept: ["\u0644\u0627 \u0635\u0648\u0631\u0629", "\u0644\u0627 \u062A\u0648\u062C\u062F \u0635\u0648\u0631\u0629", "\u0644\u0627 \u0635\u0648\u0631\u0647"], marks: 1, answer: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "\u0644\u0627 \u062A\u062A\u0643\u0648\u0646 \u0635\u0648\u0631\u0629\u060C \u0641\u0627\u0644\u0623\u0634\u0639\u0629 \u062A\u062E\u0631\u062C \u0645\u062A\u0648\u0627\u0632\u064A\u0629." }) }],
+            ["\u0641\u064A \u0627\u0644\u0628\u0624\u0631\u0629", { id: "s2r2", label: "\u0635\u0641 2", accept: ["\u0644\u0627 \u0635\u0648\u0631\u0629", "\u0644\u0627 \u062A\u0648\u062C\u062F \u0635\u0648\u0631\u0629", "\u0644\u0627 \u062A\u062A\u0643\u0648\u0646 \u0635\u0648\u0631\u0629", "\u0644\u0627 \u0635\u0648\u0631\u0647", "\u0644\u0627 \u062A\u062A\u0643\u0648\u0646 \u0635\u0648\u0631\u0647"], marks: 1, answer: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "\u0644\u0627 \u062A\u062A\u0643\u0648\u0646 \u0635\u0648\u0631\u0629\u060C \u0641\u0627\u0644\u0623\u0634\u0639\u0629 \u062A\u062E\u0631\u062C \u0645\u062A\u0648\u0627\u0632\u064A\u0629." }) }],
             ["\u0628\u064A\u0646 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u0628\u0635\u0631\u064A \u0648\u0627\u0644\u0628\u0624\u0631\u0629", { id: "s2r3", label: "\u0635\u0641 3", accept: ["\u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629", "\u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0647", "\u0648\u0647\u0645\u064A\u0629"], marks: 1, answer: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "\u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629\u060C \u0641\u064A \u0627\u0644\u062C\u0647\u0629 \u0646\u0641\u0633\u0647\u0627 \u0645\u0646 \u0627\u0644\u0639\u062F\u0633\u0629\u060C \u0648\u0644\u0627 \u062A\u064F\u0633\u062A\u0642\u0628\u0644 \u0639\u0644\u0649 \u0634\u0627\u0634\u0629." }) }]
           ]
         },
@@ -35762,7 +35763,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             "\u0644\u0645\u0627\u0630\u0627 \u064A\u0648\u0635\u0644 \u0645\u062D\u0644\u0648\u0644 ",
             /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(F2, { children: "NaCl" }),
             " \u0627\u0644\u062A\u064A\u0627\u0631 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u061F"
-          ] }), fields: [{ id: "s3q2", label: "\u0627\u0644\u0633\u0628\u0628", accept: ["\u0644\u0623\u0646 \u0627\u0644\u0634\u0648\u0627\u0631\u062F \u062D\u0631\u0629 \u0627\u0644\u062D\u0631\u0643\u0629", "\u0634\u0648\u0627\u0631\u062F \u062D\u0631\u0629", "\u0627\u0644\u0634\u0648\u0627\u0631\u062F"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(import_jsx_runtime116.Fragment, { children: "\u0644\u0623\u0646 \u0634\u0648\u0627\u0626\u062F\u0647 \u062D\u0631\u0629 \u0627\u0644\u062D\u0631\u0643\u0629 \u0641\u064A \u0627\u0644\u0645\u062D\u0644\u0648\u0644 \u0641\u062A\u062D\u0645\u0644 \u0627\u0644\u062A\u064A\u0627\u0631." }) }] },
+          ] }), fields: [{ id: "s3q2", label: "\u0627\u0644\u0633\u0628\u0628", accept: ["\u0644\u0623\u0646 \u0627\u0644\u0634\u0648\u0627\u0631\u062F \u062D\u0631\u0629 \u0627\u0644\u062D\u0631\u0643\u0629", "\u0634\u0648\u0627\u0631\u062F \u062D\u0631\u0629", "\u0627\u0644\u0634\u0648\u0627\u0631\u062F"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(import_jsx_runtime116.Fragment, { children: "\u0644\u0623\u0646 \u0634\u0648\u0627\u0631\u062F\u0647 \u062D\u0631\u0629 \u0627\u0644\u062D\u0631\u0643\u0629 \u0641\u064A \u0627\u0644\u0645\u062D\u0644\u0648\u0644 \u0641\u062A\u062D\u0645\u0644 \u0627\u0644\u062A\u064A\u0627\u0631." }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(import_jsx_runtime116.Fragment, { children: "\u0644\u0645\u0627\u0630\u0627 \u064A\u0643\u0648\u0646 \u0627\u0644\u063A\u0627\u0632 \u0627\u0644\u0646\u0628\u064A\u0644 \u062E\u0627\u0645\u0644\u0627\u064B \u0643\u064A\u0645\u064A\u0627\u0626\u064A\u0627\u064B\u061F" }), fields: [{ id: "s3q3", label: "\u0627\u0644\u0633\u0628\u0628", accept: ["\u0637\u0628\u0642\u062A\u0647 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629 \u0645\u0645\u062A\u0644\u0626\u0629", "\u0637\u0628\u0642\u0647 \u0645\u0645\u062A\u0644\u0626\u0647", "\u0645\u0645\u062A\u0644\u0626\u0629"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(import_jsx_runtime116.Fragment, { children: "\u0644\u0623\u0646 \u0637\u0628\u0642\u062A\u0647 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629 \u0645\u0645\u062A\u0644\u0626\u0629\u060C \u0641\u0644\u0627 \u064A\u062D\u062A\u0627\u062C \u0625\u0644\u0649 \u0643\u0633\u0628 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0623\u0648 \u0641\u0642\u062F\u0627\u0646\u0647\u0627." }) }] }
         ]
       }

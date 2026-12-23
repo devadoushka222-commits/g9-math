@@ -82,7 +82,7 @@ const fr: Exam = {
             questions: [
                 { prompt: <>Aire du premier <F>9</F>, aire du second <F>36</F>. Quel est le rapport de similitude du premier au second ?</>, fields: [{ id: 's3q1', label: 'Rapport', accept: ['0.5', '0,5', '1/2'], target: '0.5', marks: 2, answer: <><F>k² = 9/36 = 1/4</F>, donc <F>k = 1/2</F>.</> }] },
                 { prompt: <>Périmètre du premier <F>15</F>, rapport <F>1/2</F>. Quel est le périmètre du second ?</>, fields: [{ id: 's3q2', label: 'Périmètre', accept: ['7.5', '7,5'], target: '7.5', marks: 2, answer: <><F>15 × 1/2 = 7,5</F>.</> }] },
-                { prompt: <>Un triangle a deux angles de <F>40°</F> et <F>60°</F>, un autre aussi. Combien mesure le troisième angle ?</>, fields: [{ id: 's3q3', label: 'Angle', accept: ['80', '80°'], target: '80', marks: 3, answer: <><F>180 − 40 − 60 = 80°</F> : les trois angles sont égaux, les triangles sont semblables.</> }] },
+                { prompt: <>Un triangle a deux angles de <F>40°</F> et <F>60°</F>, un autre aussi. Combien mesure le troisième angle, et les deux triangles sont-ils semblables ?</>, fields: [{ id: 's3q3', label: 'Angle', accept: ['80', '80°'], target: '80', marks: 3, answer: <><F>180 − 40 − 60 = 80°</F> : les trois angles sont égaux, les triangles sont semblables.</> }] },
             ],
         },
     ],
@@ -124,7 +124,7 @@ const en: Exam = {
             questions: [
                 { prompt: <>Area of the first <F>9</F>, of the second <F>36</F>. What is the ratio of similarity from the first to the second?</>, fields: [{ id: 's3q1', label: 'Ratio', accept: ['0.5', '0,5', '1/2'], target: '0.5', marks: 2, answer: <><F>k² = 9/36 = 1/4</F>, so <F>k = 1/2</F>.</> }] },
                 { prompt: <>Perimeter of the first <F>15</F>, ratio <F>1/2</F>. What is the perimeter of the second?</>, fields: [{ id: 's3q2', label: 'Perimeter', accept: ['7.5', '7,5'], target: '7.5', marks: 2, answer: <><F>15 × 1/2 = 7.5</F>.</> }] },
-                { prompt: <>One triangle has angles <F>40°</F> and <F>60°</F>, another too. How big is the third angle?</>, fields: [{ id: 's3q3', label: 'Angle', accept: ['80', '80°'], target: '80', marks: 3, answer: <><F>180 − 40 − 60 = 80°</F>: the three angles match, so the triangles are similar.</> }] },
+                { prompt: <>One triangle has angles <F>40°</F> and <F>60°</F>, another too. How big is the third angle, and are the two triangles similar?</>, fields: [{ id: 's3q3', label: 'Angle', accept: ['80', '80°'], target: '80', marks: 3, answer: <><F>180 − 40 − 60 = 80°</F>: the three angles match, so the triangles are similar.</> }] },
             ],
         },
     ],

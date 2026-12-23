@@ -19,6 +19,7 @@ export function norm(raw: string): string {
     s = s.replace(/[\u064B-\u0652\u0670\u0640]/g, '');
     /* French and English answers are compared without their accents, so "deuxieme" and "deuxième" match */
     s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    s = s.replace(/['’]/g, '');
     s = s.replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
     s = s.replace(/[−–—]/g, '-');
     s = s.replace(/٫/g, '.').replace(/,/g, '.');
