@@ -102,7 +102,7 @@ export const m9fr: Lesson = {
         },
         {
             n: 5,
-            prompt: <>Quatre stylos et trois cahiers coûtent <F>26</F> dollars, et un stylo avec un cahier coûtent <F>7</F> dollars. Combien coûte un stylo, en dollars ?</>,
+            prompt: <>Quatre stylos et trois cahiers coûtent <F>26</F> dollars, et un stylo avec un cahier coûte <F>7</F> dollars. Combien coûte un stylo, en dollars ?</>,
             hint: <>Écrivez le système : <F>4p + 3c = 26</F> et <F>p + c = 7</F>, puis exprimez <F>c</F> et remplacez.</>,
             answer: <><F>c = 7 − p</F>, donc <F>4p + 21 − 3p = 26</F>, d’où <F>p = 5</F> dollars, et le cahier <F>2</F> dollars.</>,
             accept: m9.exercises[4].accept,

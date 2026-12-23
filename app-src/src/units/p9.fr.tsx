@@ -23,7 +23,7 @@ export const p9fr: Lesson = {
         { name: 'Corps immergé', def: 'Corps placé entièrement ou partiellement dans le liquide ; le volume de la partie entrée est le volume immergé.' },
         { name: 'Volume déplacé', def: 'Le volume de liquide déplacé par le corps, égal au volume de la partie immergée.' },
         { name: 'Masse volumique du liquide', sym: 'ρ', def: <>La masse de l’unité de volume du liquide, en kilogrammes par mètre cube <F>(kg/m³)</F>.</> },
-        { name: 'Poids apparent', sym: 'P′', def: 'Le poids mesuré dans le liquide ; il est plus petit que le poids réel de la poussée d’Archimède.' },
+        { name: 'Poids apparent', sym: 'P′', def: 'Le poids mesuré dans le liquide ; il est plus petit que le poids réel : on lui retranche la poussée d’Archimède.' },
         { name: 'La flottaison', def: 'Le fait qu’un corps reste à la surface du liquide ou dans le liquide sans couler, parce que la poussée équilibre son poids.' },
         { name: 'Immersion totale', def: 'Le corps entièrement entré dans le liquide ; le volume déplacé est alors le plus grand possible.' },
     ],

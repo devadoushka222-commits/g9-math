@@ -42510,7 +42510,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         prompt: /* @__PURE__ */ (0, import_jsx_runtime136.jsxs)(import_jsx_runtime136.Fragment, { children: [
           "Quatre stylos et trois cahiers co\xFBtent ",
           /* @__PURE__ */ (0, import_jsx_runtime136.jsx)(F2, { children: "26" }),
-          " dollars, et un stylo avec un cahier co\xFBtent ",
+          " dollars, et un stylo avec un cahier co\xFBte ",
           /* @__PURE__ */ (0, import_jsx_runtime136.jsx)(F2, { children: "7" }),
           " dollars. Combien co\xFBte un stylo, en dollars ?"
         ] }),
@@ -47634,7 +47634,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime160.jsx)(F2, { children: "(kg/m\xB3)" }),
         "."
       ] }) },
-      { name: "Poids apparent", sym: "P\u2032", def: "Le poids mesur\xE9 dans le liquide ; il est plus petit que le poids r\xE9el de la pouss\xE9e d\u2019Archim\xE8de." },
+      { name: "Poids apparent", sym: "P\u2032", def: "Le poids mesur\xE9 dans le liquide ; il est plus petit que le poids r\xE9el : on lui retranche la pouss\xE9e d\u2019Archim\xE8de." },
       { name: "La flottaison", def: "Le fait qu\u2019un corps reste \xE0 la surface du liquide ou dans le liquide sans couler, parce que la pouss\xE9e \xE9quilibre son poids." },
       { name: "Immersion totale", def: "Le corps enti\xE8rement entr\xE9 dans le liquide ; le volume d\xE9plac\xE9 est alors le plus grand possible." }
     ],
