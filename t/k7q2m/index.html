@@ -368,9 +368,10 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
 (function () {
   'use strict';
 
-  var API = 'https://g9-subs.g9-8b4e72d5.workers.dev';
+  var PROD = 'https://g9-subs.g9-8b4e72d5.workers.dev';
+  var API = /\.workers\.dev$/.test(location.hostname) ? location.origin : PROD;
   var TOKEN_KEY = 'g9.admin.token.v1';
-  var SAME_ORIGIN = location.origin === new URL(API).origin;
+  var SAME_ORIGIN = location.origin === API;
   var MONTHS = ['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
   var state = { students: [], q: '', filter: 'all', sort: 'soon', openId: null, busy: false };
 
