@@ -98,3 +98,70 @@ async function handleAdminSeen(request, env) {
   return json({ ok: true });
 }
 __name(handleAdminSeen, "handleAdminSeen");
+
+async function handleAdminPassword(request, env) {
+  const cors = corsHeaders(request, env);
+  const teacher = await requireTeacher(env, request);
+  if (!teacher)
+    return json({ error: "unauthorized" }, 401);
+  const body = await request.json().catch(() => ({}));
+  const hash = String(body.hash || "").toLowerCase();
+  if (!/^[a-f0-9]{64}$/.test(hash))
+    return json({ error: "bad_request" }, 400);
+  const salt = randomHex(16);
+  const server = await serverHash(hash, salt);
+  const now = (/* @__PURE__ */ new Date()).toISOString();
+  const value = JSON.stringify({ salt, hash: server, updatedAt: now });
+  await env.DB.prepare(
+    "INSERT INTO settings (key, value, updated_at) VALUES ('teacher_cred', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at"
+  ).bind(value, now).run();
+  await audit(env, "teacher", "password-change", clientIp(request));
+  return json({ ok: true, updatedAt: now }, 200, cors);
+}
+__name(handleAdminPassword, "handleAdminPassword");
+async function handleScheduled(event, env) {
+  if (!env.BACKUPS)
+    return;
+  const students = (await env.DB.prepare("SELECT * FROM students").all()).results || [];
+  const devices = (await env.DB.prepare("SELECT * FROM devices").all()).results || [];
+  const events = (await env.DB.prepare("SELECT * FROM events").all()).results || [];
+  const now = /* @__PURE__ */ new Date();
+  const stamp = now.toISOString().replace(/[:.]/g, "-").slice(0, 19);
+  const payload = JSON.stringify({ exportedAt: now.toISOString(), students, devices, events });
+  await env.BACKUPS.put(`backups/g9-${stamp}.json`, payload, {
+    httpMetadata: { contentType: "application/json" }
+  });
+  const listed = await env.BACKUPS.list({ prefix: "backups/" });
+  const keepMs = 60 * 864e5;
+  for (const obj of listed.objects || []) {
+    const when = obj.uploaded ? new Date(obj.uploaded).getTime() : now.getTime();
+    if (now.getTime() - when > keepMs)
+      await env.BACKUPS.delete(obj.key);
+  }
+}
+__name(handleScheduled, "handleScheduled");
+
+async function runBackup(env) {
+  const students = (await env.DB.prepare("SELECT * FROM students").all()).results || [];
+  const devices = (await env.DB.prepare("SELECT * FROM devices").all()).results || [];
+  const events = (await env.DB.prepare("SELECT * FROM events").all()).results || [];
+  const now = /* @__PURE__ */ new Date();
+  const stamp = now.toISOString().replace(/[:.]/g, "-").slice(0, 19);
+  const payload = JSON.stringify({ exportedAt: now.toISOString(), students, devices, events });
+  const key = `backups/g9-${stamp}.json`;
+  await env.BACKUPS.put(key, payload, { httpMetadata: { contentType: "application/json" } });
+  return { key, bytes: payload.length, students: students.length };
+}
+__name(runBackup, "runBackup");
+async function handleAdminBackup(request, env) {
+  const cors = corsHeaders(request, env);
+  const teacher = await requireTeacher(env, request);
+  if (!teacher)
+    return json({ error: "unauthorized" }, 401);
+  if (!env.BACKUPS)
+    return json({ error: "no_bucket" }, 503, cors);
+  const result = await runBackup(env);
+  await audit(env, "teacher", "backup", result.key);
+  return json({ ok: true, key: result.key, bytes: result.bytes, students: result.students }, 200, cors);
+}
+__name(handleAdminBackup, "handleAdminBackup");

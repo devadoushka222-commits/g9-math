@@ -296,6 +296,17 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
 
     <div class="list" id="students"></div>
     <p class="empty hidden" id="empty"></p>
+
+    <section class="act-group" id="pw-group">
+      <h3>تغيير كلمة السر</h3>
+      <p>كلمة السر الجديدة بتشتغل فوراً على كل الأجهزة. الجلسات المفتوحة بتضل شغالة ٧ أيام، وكلمة السر القديمة بتبطل.</p>
+      <label for="pw-new">كلمة السر الجديدة</label>
+      <input id="pw-new" type="password" autocomplete="new-password" minlength="8" placeholder="٨ أحرف على الأقل">
+      <label for="pw-confirm">تأكيد كلمة السر</label>
+      <input id="pw-confirm" type="password" autocomplete="new-password" minlength="8" placeholder="أعد كتابتها">
+      <button class="btn btn-primary" id="pw-save" type="button">تغيير كلمة السر</button>
+      <p class="muted" id="pw-msg" role="status"></p>
+    </section>
   </section>
 </div>
 
@@ -1050,6 +1061,30 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
     }
   }
 
+  function changePassword() {
+    var a = $('pw-new').value;
+    var b = $('pw-confirm').value;
+    var msg = $('pw-msg');
+    msg.textContent = '';
+    if (a.length < 8) { msg.textContent = 'كلمة السر لازم تكون ٨ أحرف أو أكثر.'; return; }
+    if (a !== b) { msg.textContent = 'كلمتا السر ما متطابقتين.'; return; }
+    $('pw-save').disabled = true;
+    clientHash(a, 'teacher').then(function (hash) {
+      return api('/api/admin/password', { method: 'POST', body: { hash: hash } });
+    }).then(function (res) {
+      $('pw-save').disabled = false;
+      if (res.status === 401) { unauth(); return; }
+      if (!res.ok) { msg.textContent = 'تعذّر التغيير (' + res.status + '). جرّب مرة تانية.'; return; }
+      $('pw-new').value = '';
+      $('pw-confirm').value = '';
+      msg.textContent = 'تم التغيير. كلمة السر القديمة بطلت، واحفظ الجديدة بمكان آمن.';
+      toast('تم تغيير كلمة السر.');
+    }).catch(function () {
+      $('pw-save').disabled = false;
+      msg.textContent = 'تعذّر الاتصال بالخادم.';
+    });
+  }
+
   function load() {
     return api('/api/admin/students').then(function (res) {
       if (res.status === 401) { unauth(); return null; }
@@ -1103,6 +1138,7 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
   /* ---------- wiring ---------- */
 
   $('login-btn').addEventListener('click', doLogin);
+  $('pw-save').addEventListener('click', changePassword);
   $('pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); doLogin(); } });
   $('logout').addEventListener('click', function () {
     api('/api/admin/logout', { method: 'POST' }).catch(function () {}).then(function () { unauth(); });
