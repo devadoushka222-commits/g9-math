@@ -20614,8 +20614,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("text", { x: "160", y: "90", textAnchor: "middle", fontSize: "15", fontWeight: "700", fill: "#2a1c05", children: "+" }),
       [[40, 85], [280, 85], [160, 33], [160, 137]].map(([x2, y], i) => /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("circle", { cx: x2, cy: y, r: "5", fill: C2.cream }, `o${i}`)),
       [[90, 65], [230, 105]].map(([x2, y], i) => /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("circle", { cx: x2, cy: y, r: "5", fill: C2.cream }, `i${i}`)),
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("text", { x: "160", y: "24", textAnchor: "middle", fontSize: "11", fill: C2.dim, children: "K \xB7 L" }),
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("text", { x: "160", y: "160", textAnchor: "middle", fontSize: "12", fill: C2.gold2, children: "noyau \xB7 \u0627\u0644\u0646\u0648\u0627\u0629" })
+      /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("text", { x: "160", y: "24", textAnchor: "middle", fontSize: "11", fill: C2.dim, children: "K \xB7 L" })
     ] });
   }
   function Numbers() {

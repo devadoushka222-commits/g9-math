@@ -63,7 +63,6 @@ function Atom() {
                 <circle key={`i${i}`} cx={x} cy={y} r="5" fill={C.cream} />
             ))}
             <text x="160" y="24" textAnchor="middle" fontSize="11" fill={C.dim}>K · L</text>
-            <text x="160" y="160" textAnchor="middle" fontSize="12" fill={C.gold2}>noyau · النواة</text>
         </svg>
     );
 }
