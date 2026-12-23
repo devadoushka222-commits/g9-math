@@ -19,8 +19,8 @@ const ar: Exam = {
             lead: 'أجب عن الأسئلة الأربعة (1.5 علامة لكل سؤال).',
             questions: [
                 {
-                    prompt: <>العدد <F>−7</F> عدد صحيح سالب. ما أصغر مجموعة من المجموعات الأربع ينتمي إليها؟ اكتب: طبيعي، أو صحيح، أو ناطق، أو حقيقي.</>,
-                    fields: [{ id: 's1q1', label: 'المجموعة', accept: ['صحيح', 'عدد صحيح', 'صحيحة', 'z', 'ℤ'], marks: 1.5, answer: <>الأعداد الصحيحة: <F>−7</F> صحيح وليس طبيعياً لأنه سالب.</> }],
+                    prompt: <>العدد <F ltr>−7</F> عدد صحيح سالب. ما أصغر مجموعة من المجموعات الأربع ينتمي إليها؟ اكتب: طبيعي، أو صحيح، أو ناطق، أو حقيقي.</>,
+                    fields: [{ id: 's1q1', label: 'المجموعة', accept: ['صحيح', 'عدد صحيح', 'صحيحة', 'z', 'ℤ'], marks: 1.5, answer: <>الأعداد الصحيحة: <F ltr>−7</F> صحيح وليس طبيعياً لأنه سالب.</> }],
                 },
                 {
                     prompt: <>العدد <F ltr>0,454545…</F> توسيعه العشري دوري. اكتبه على شكل كسر في أبسط صورة.</>,
@@ -45,14 +45,14 @@ const ar: Exam = {
                 head: ['العدد', 'ناطق أم غير ناطق؟', 'المجموعة الأصغر'],
                 rows: [
                     ['√5', { id: 's2r1a', label: 'طبيعة √5', accept: ['غير ناطق', 'غيرناطق', 'لا', 'irrationnel', 'irrational'], marks: 1, answer: <>غير ناطق: توسيعه العشري غير منتهٍ وغير دوري.</> }, { id: 's2r1b', label: 'مجموعة √5', accept: ['حقيقي', 'حقيقية', 'r', 'ℝ'], marks: 1, answer: <>حقيقي، لأن كل عدد غير ناطق هو عدد حقيقي.</> }],
-                    ['−3', { id: 's2r2a', label: 'طبيعة −3', accept: ['ناطق', 'ناطقة', 'q', 'ℚ'], marks: 1, answer: <>ناطق: <F>−3 = −3/1</F> كسر بسطه ومقامه صحيحان.</> }, { id: 's2r2b', label: 'مجموعة −3', accept: ['صحيح', 'عدد صحيح', 'z', 'ℤ'], marks: 1, answer: <>صحيح، وهو أصغر مجموعة ينتمي إليها.</> }],
+                    ['−3', { id: 's2r2a', label: 'طبيعة −3', accept: ['ناطق', 'ناطقة', 'q', 'ℚ'], marks: 1, answer: <>ناطق: <F ltr>−3 = −3/1</F> كسر بسطه ومقامه صحيحان.</> }, { id: 's2r2b', label: 'مجموعة −3', accept: ['صحيح', 'عدد صحيح', 'z', 'ℤ'], marks: 1, answer: <>صحيح، وهو أصغر مجموعة ينتمي إليها.</> }],
                     ['√9', { id: 's2r3a', label: 'طبيعة √9', accept: ['ناطق', 'ناطقة', 'q', 'ℚ'], marks: 1, answer: <><F>√9 = 3</F>، فهو ناطق.</> }, { id: 's2r3b', label: 'مجموعة √9', accept: ['طبيعي', 'عدد طبيعي', 'n', 'ℕ'], marks: 1, answer: <><F>√9 = 3</F>، وهو عدد طبيعي.</> }],
                 ],
             },
             questions: [
                 {
                     prompt: <>أي الأعداد الثلاثة عدد طبيعي؟</>,
-                    fields: [{ id: 's2q1', label: 'الجواب', accept: ['√9', 'جذر9', 'جذر 9', '3', 'ثلاثة'], marks: 1, answer: <><F>√9 = 3</F> وحده عدد طبيعي؛ و <F>√5</F> غير ناطق، و <F>−3</F> صحيح سالب.</> }],
+                    fields: [{ id: 's2q1', label: 'الجواب', accept: ['√9', 'جذر9', 'جذر 9', '3', 'ثلاثة'], marks: 1, answer: <><F>√9 = 3</F> وحده عدد طبيعي؛ و <F>√5</F> غير ناطق، و <F ltr>−3</F> صحيح سالب.</> }],
                 },
             ],
         },
@@ -93,8 +93,8 @@ const fr: Exam = {
             lead: 'Répondez aux quatre questions (1,5 point par question).',
             questions: [
                 {
-                    prompt: <>Le nombre <F>−7</F> est un entier négatif. Quel est le plus petit des quatre ensembles auquel il appartient ? Écrivez : naturel, entier, rationnel ou réel.</>,
-                    fields: [{ id: 's1q1', label: 'Ensemble', accept: ['entier', 'entiers', 'z', 'ℤ'], marks: 1.5, answer: <>Les entiers : <F>−7</F> est entier mais pas naturel, car il est négatif.</> }],
+                    prompt: <>Le nombre <F ltr>−7</F> est un entier négatif. Quel est le plus petit des quatre ensembles auquel il appartient ? Écrivez : naturel, entier, rationnel ou réel.</>,
+                    fields: [{ id: 's1q1', label: 'Ensemble', accept: ['entier', 'entiers', 'z', 'ℤ'], marks: 1.5, answer: <>Les entiers : <F ltr>−7</F> est entier mais pas naturel, car il est négatif.</> }],
                 },
                 {
                     prompt: <>Le nombre <F ltr>0,454545…</F> a un développement décimal périodique. Écrivez-le sous forme de fraction irréductible.</>,
@@ -119,14 +119,14 @@ const fr: Exam = {
                 head: ['Nombre', 'Rationnel ou non ?', 'Plus petit ensemble'],
                 rows: [
                     ['√5', { id: 's2r1a', label: 'Nature de √5', accept: ['non rationnel', 'irrationnel', 'non', 'irrational'], marks: 1, answer: <>Non rationnel : son développement décimal est illimité et non périodique.</> }, { id: 's2r1b', label: 'Ensemble de √5', accept: ['réel', 'reel', 'r', 'ℝ'], marks: 1, answer: <>Réel, car tout irrationnel est un réel.</> }],
-                    ['−3', { id: 's2r2a', label: 'Nature de −3', accept: ['rationnel', 'q', 'ℚ'], marks: 1, answer: <>Rationnel : <F>−3 = −3/1</F>, quotient de deux entiers.</> }, { id: 's2r2b', label: 'Ensemble de −3', accept: ['entier', 'entiers', 'z', 'ℤ'], marks: 1, answer: <>Entier : c’est le plus petit ensemble qui le contient.</> }],
+                    ['−3', { id: 's2r2a', label: 'Nature de −3', accept: ['rationnel', 'q', 'ℚ'], marks: 1, answer: <>Rationnel : <F ltr>−3 = −3/1</F>, quotient de deux entiers.</> }, { id: 's2r2b', label: 'Ensemble de −3', accept: ['entier', 'entiers', 'z', 'ℤ'], marks: 1, answer: <>Entier : c’est le plus petit ensemble qui le contient.</> }],
                     ['√9', { id: 's2r3a', label: 'Nature de √9', accept: ['rationnel', 'q', 'ℚ'], marks: 1, answer: <><F>√9 = 3</F>, donc il est rationnel.</> }, { id: 's2r3b', label: 'Ensemble de √9', accept: ['naturel', 'entier naturel', 'n', 'ℕ'], marks: 1, answer: <><F>√9 = 3</F>, c’est un entier naturel.</> }],
                 ],
             },
             questions: [
                 {
                     prompt: <>Lequel des trois nombres est un entier naturel ?</>,
-                    fields: [{ id: 's2q1', label: 'Réponse', accept: ['√9', 'racine9', '3', 'trois'], marks: 1, answer: <><F>√9 = 3</F> seul est un entier naturel ; <F>√5</F> est irrationnel et <F>−3</F> est un entier négatif.</> }],
+                    fields: [{ id: 's2q1', label: 'Réponse', accept: ['√9', 'racine9', '3', 'trois'], marks: 1, answer: <><F>√9 = 3</F> seul est un entier naturel ; <F>√5</F> est irrationnel et <F ltr>−3</F> est un entier négatif.</> }],
                 },
             ],
         },
@@ -167,8 +167,8 @@ const en: Exam = {
             lead: 'Answer the four questions (1.5 marks each).',
             questions: [
                 {
-                    prompt: <>The number <F>−7</F> is a negative integer. What is the smallest of the four sets it belongs to? Write: natural, integer, rational or real.</>,
-                    fields: [{ id: 's1q1', label: 'Set', accept: ['integer', 'integers', 'z', 'ℤ'], marks: 1.5, answer: <>The integers: <F>−7</F> is an integer but not a natural number, because it is negative.</> }],
+                    prompt: <>The number <F ltr>−7</F> is a negative integer. What is the smallest of the four sets it belongs to? Write: natural, integer, rational or real.</>,
+                    fields: [{ id: 's1q1', label: 'Set', accept: ['integer', 'integers', 'z', 'ℤ'], marks: 1.5, answer: <>The integers: <F ltr>−7</F> is an integer but not a natural number, because it is negative.</> }],
                 },
                 {
                     prompt: <>The number <F ltr>0,454545…</F> has a repeating decimal. Write it as a fraction in its simplest form.</>,
@@ -193,14 +193,14 @@ const en: Exam = {
                 head: ['Number', 'Rational or not?', 'Smallest set'],
                 rows: [
                     ['√5', { id: 's2r1a', label: 'Nature of √5', accept: ['irrational', 'not rational', 'no'], marks: 1, answer: <>Irrational: its decimal expansion is endless and non-repeating.</> }, { id: 's2r1b', label: 'Set of √5', accept: ['real', 'reals', 'r', 'ℝ'], marks: 1, answer: <>Real, because every irrational number is real.</> }],
-                    ['−3', { id: 's2r2a', label: 'Nature of −3', accept: ['rational', 'q', 'ℚ'], marks: 1, answer: <>Rational: <F>−3 = −3/1</F>, a quotient of two integers.</> }, { id: 's2r2b', label: 'Set of −3', accept: ['integer', 'integers', 'z', 'ℤ'], marks: 1, answer: <>Integer: the smallest set that contains it.</> }],
+                    ['−3', { id: 's2r2a', label: 'Nature of −3', accept: ['rational', 'q', 'ℚ'], marks: 1, answer: <>Rational: <F ltr>−3 = −3/1</F>, a quotient of two integers.</> }, { id: 's2r2b', label: 'Set of −3', accept: ['integer', 'integers', 'z', 'ℤ'], marks: 1, answer: <>Integer: the smallest set that contains it.</> }],
                     ['√9', { id: 's2r3a', label: 'Nature of √9', accept: ['rational', 'q', 'ℚ'], marks: 1, answer: <><F>√9 = 3</F>, so it is rational.</> }, { id: 's2r3b', label: 'Set of √9', accept: ['natural', 'natural number', 'n', 'ℕ'], marks: 1, answer: <><F>√9 = 3</F>, a natural number.</> }],
                 ],
             },
             questions: [
                 {
                     prompt: <>Which of the three numbers is a natural number?</>,
-                    fields: [{ id: 's2q1', label: 'Answer', accept: ['√9', 'sqrt9', '3', 'three'], marks: 1, answer: <><F>√9 = 3</F> alone is a natural number; <F>√5</F> is irrational and <F>−3</F> is a negative integer.</> }],
+                    fields: [{ id: 's2q1', label: 'Answer', accept: ['√9', 'sqrt9', '3', 'three'], marks: 1, answer: <><F>√9 = 3</F> alone is a natural number; <F>√5</F> is irrational and <F ltr>−3</F> is a negative integer.</> }],
                 },
             ],
         },

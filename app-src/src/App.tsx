@@ -62,6 +62,11 @@ import { m2Exam } from './units/m2-exam';
 import { m3Exam } from './units/m3-exam';
 import { m4Exam } from './units/m4-exam';
 import { m5Exam } from './units/m5-exam';
+import { m6Exam } from './units/m6-exam';
+import { m7Exam } from './units/m7-exam';
+import { m8Exam } from './units/m8-exam';
+import { m9Exam } from './units/m9-exam';
+import { m10Exam } from './units/m10-exam';
 import { Exam } from './exam';
 import { mathsTranslations } from './units/maths-translations';
 import { chemistryTranslations, physicsTranslations } from './units/science-translations';
@@ -128,6 +133,11 @@ const examsByUnit: Record<string, { ar: Exam; fr: Exam; en: Exam }> = {
     'math/3': m3Exam,
     'math/4': m4Exam,
     'math/5': m5Exam,
+    'math/6': m6Exam,
+    'math/7': m7Exam,
+    'math/8': m8Exam,
+    'math/9': m9Exam,
+    'math/10': m10Exam,
 };
 
 /* Units whose exam students see. Empty until the teacher approves the pilot. */

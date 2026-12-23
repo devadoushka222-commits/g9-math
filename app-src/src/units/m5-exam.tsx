@@ -44,7 +44,7 @@ const ar: Exam = {
                 head: ['المعادلة', 'الميل m', 'الجزء المقطوع p'],
                 rows: [
                     ['y = 2x + 3', { id: 's2r1m', label: 'ميل y=2x+3', accept: ['2'], target: '2', marks: 1, answer: <>الميل <F>2</F>.</> }, { id: 's2r1p', label: 'p لـ y=2x+3', accept: ['3'], target: '3', marks: 1, answer: <>الجزء المقطوع <F>3</F>.</> }],
-                    ['y = −x + 5', { id: 's2r2m', label: 'ميل y=−x+5', accept: ['-1', '−1'], target: '-1', marks: 1, answer: <>الميل <F>−1</F>، لأن معامل <F>x</F> هو <F>−1</F>.</> }, { id: 's2r2p', label: 'p لـ y=−x+5', accept: ['5'], target: '5', marks: 1, answer: <>الجزء المقطوع <F>5</F>.</> }],
+                    ['y = −x + 5', { id: 's2r2m', label: 'ميل y=−x+5', accept: ['-1', '−1'], target: '-1', marks: 1, answer: <>الميل <F ltr>−1</F>، لأن معامل <F>x</F> هو <F ltr>−1</F>.</> }, { id: 's2r2p', label: 'p لـ y=−x+5', accept: ['5'], target: '5', marks: 1, answer: <>الجزء المقطوع <F>5</F>.</> }],
                     ['y = 4x', { id: 's2r3m', label: 'ميل y=4x', accept: ['4'], target: '4', marks: 1, answer: <>الميل <F>4</F>.</> }, { id: 's2r3p', label: 'p لـ y=4x', accept: ['0', 'صفر', '٠'], target: '0', marks: 1, answer: <>الجزء المقطوع <F>0</F>، فالمستقيم يمر بالمبدأ.</> }],
                 ],
             },
@@ -121,7 +121,7 @@ const fr: Exam = {
                 head: ['Équation', 'Coefficient m', 'Ordonnée p'],
                 rows: [
                     ['y = 2x + 3', { id: 's2r1m', label: 'm de y=2x+3', accept: ['2'], target: '2', marks: 1, answer: <>Le coefficient directeur <F>2</F>.</> }, { id: 's2r1p', label: 'p de y=2x+3', accept: ['3'], target: '3', marks: 1, answer: <>L’ordonnée à l’origine <F>3</F>.</> }],
-                    ['y = −x + 5', { id: 's2r2m', label: 'm de y=−x+5', accept: ['-1', '−1'], target: '-1', marks: 1, answer: <>Le coefficient directeur <F>−1</F>, car le coefficient de <F>x</F> est <F>−1</F>.</> }, { id: 's2r2p', label: 'p de y=−x+5', accept: ['5'], target: '5', marks: 1, answer: <>L’ordonnée à l’origine <F>5</F>.</> }],
+                    ['y = −x + 5', { id: 's2r2m', label: 'm de y=−x+5', accept: ['-1', '−1'], target: '-1', marks: 1, answer: <>Le coefficient directeur <F ltr>−1</F>, car le coefficient de <F>x</F> est <F ltr>−1</F>.</> }, { id: 's2r2p', label: 'p de y=−x+5', accept: ['5'], target: '5', marks: 1, answer: <>L’ordonnée à l’origine <F>5</F>.</> }],
                     ['y = 4x', { id: 's2r3m', label: 'm de y=4x', accept: ['4'], target: '4', marks: 1, answer: <>Le coefficient directeur <F>4</F>.</> }, { id: 's2r3p', label: 'p de y=4x', accept: ['0', 'zéro'], target: '0', marks: 1, answer: <>L’ordonnée à l’origine <F>0</F> : la droite passe par l’origine.</> }],
                 ],
             },
@@ -198,7 +198,7 @@ const en: Exam = {
                 head: ['Equation', 'Gradient m', 'Intercept p'],
                 rows: [
                     ['y = 2x + 3', { id: 's2r1m', label: 'm of y=2x+3', accept: ['2'], target: '2', marks: 1, answer: <>The gradient is <F>2</F>.</> }, { id: 's2r1p', label: 'p of y=2x+3', accept: ['3'], target: '3', marks: 1, answer: <>The intercept is <F>3</F>.</> }],
-                    ['y = −x + 5', { id: 's2r2m', label: 'm of y=−x+5', accept: ['-1', '−1'], target: '-1', marks: 1, answer: <>The gradient is <F>−1</F>, because the coefficient of <F>x</F> is <F>−1</F>.</> }, { id: 's2r2p', label: 'p of y=−x+5', accept: ['5'], target: '5', marks: 1, answer: <>The intercept is <F>5</F>.</> }],
+                    ['y = −x + 5', { id: 's2r2m', label: 'm of y=−x+5', accept: ['-1', '−1'], target: '-1', marks: 1, answer: <>The gradient is <F ltr>−1</F>, because the coefficient of <F>x</F> is <F ltr>−1</F>.</> }, { id: 's2r2p', label: 'p of y=−x+5', accept: ['5'], target: '5', marks: 1, answer: <>The intercept is <F>5</F>.</> }],
                     ['y = 4x', { id: 's2r3m', label: 'm of y=4x', accept: ['4'], target: '4', marks: 1, answer: <>The gradient is <F>4</F>.</> }, { id: 's2r3p', label: 'p of y=4x', accept: ['0', 'zero'], target: '0', marks: 1, answer: <>The intercept is <F>0</F>, so the line passes through the origin.</> }],
                 ],
             },
