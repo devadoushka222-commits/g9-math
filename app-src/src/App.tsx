@@ -72,6 +72,13 @@ import { p2Exam } from './units/p2-exam';
 import { p3Exam } from './units/p3-exam';
 import { p4Exam } from './units/p4-exam';
 import { p5Exam } from './units/p5-exam';
+import { m11Exam } from './units/m11-exam';
+import { m12Exam } from './units/m12-exam';
+import { p6Exam } from './units/p6-exam';
+import { p7Exam } from './units/p7-exam';
+import { p8Exam } from './units/p8-exam';
+import { p9Exam } from './units/p9-exam';
+import { p10Exam } from './units/p10-exam';
 import { Exam } from './exam';
 import { mathsTranslations } from './units/maths-translations';
 import { chemistryTranslations, physicsTranslations } from './units/science-translations';
@@ -148,6 +155,13 @@ const examsByUnit: Record<string, { ar: Exam; fr: Exam; en: Exam }> = {
     'physics/3': p3Exam,
     'physics/4': p4Exam,
     'physics/5': p5Exam,
+    'math/11': m11Exam,
+    'math/12': m12Exam,
+    'physics/6': p6Exam,
+    'physics/7': p7Exam,
+    'physics/8': p8Exam,
+    'physics/9': p9Exam,
+    'physics/10': p10Exam,
 };
 
 /* Units whose exam students see. Empty until the teacher approves the pilot. */
