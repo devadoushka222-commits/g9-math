@@ -33768,7 +33768,21 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             "\u060C \u0648\u062A\u064F\u0642\u0627\u0633 \u0628\u0627\u0644\u0645\u062A\u0631 \u0623\u0648 \u0628\u0627\u0644\u0633\u0646\u062A\u064A\u0645\u062A\u0631."
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "\u0628\u0639\u062F \u0631\u0633\u0645 \u0634\u0639\u0627\u0639\u064A\u0646: \u062A\u0642\u0627\u0637\u0639\u0627 \u0628\u0639\u062F \u0627\u0644\u0639\u062F\u0633\u0629. \u0627\u0644\u0635\u0648\u0631\u0629 \u062D\u0642\u064A\u0642\u064A\u0629 \u0623\u0645 \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629\u061F" }), fields: [{ id: "s3q2", label: "\u0627\u0644\u0646\u0648\u0639", accept: ["\u062D\u0642\u064A\u0642\u064A\u0629", "\u062D\u0642\u064A\u0642\u064A\u0647"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "\u062D\u0642\u064A\u0642\u064A\u0629\u060C \u0644\u0623\u0646 \u0627\u0644\u0623\u0634\u0639\u0629 \u0646\u0641\u0633\u0647\u0627 \u062A\u062A\u0642\u0627\u0637\u0639 \u0628\u0639\u062F \u0627\u0644\u0639\u062F\u0633\u0629." }) }] },
-          { prompt: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "\u0643\u0645 \u0639\u0646\u0635\u0631\u0627\u064B \u064A\u064F\u062D\u062F\u064E\u0651\u062F \u0628\u0647\u0627 \u0634\u0639\u0627\u0639 \u0627\u0644\u0642\u0648\u0629\u061F \u0627\u0643\u062A\u0628 \u0627\u0644\u0639\u062F\u062F." }), fields: [{ id: "s3q3", label: "\u0627\u0644\u0639\u062F\u062F", accept: ["4", "\u0627\u0631\u0628\u0639\u0629", "\u0623\u0631\u0628\u0639\u0629", "\u0664"], target: "4", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "\u0623\u0631\u0628\u0639\u0629 \u0639\u0646\u0627\u0635\u0631: \u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u0623\u062B\u064A\u0631\u060C \u0648\u0627\u0644\u062D\u0627\u0645\u0644\u060C \u0648\u0627\u0644\u062C\u0647\u0629\u060C \u0648\u0627\u0644\u0634\u062F\u0629." }) }] }
+          { prompt: /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(import_jsx_runtime110.Fragment, { children: [
+            "\u0639\u062F\u0633\u0629 \u0645\u062C\u0645\u0639\u0629 \u0645\u0633\u0627\u0641\u062A\u0647\u0627 \u0627\u0644\u0628\u0624\u0631\u064A\u0629 ",
+            /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "f = 10 cm" }),
+            ". \u0645\u0627 \u0628\u064F\u0639\u062F \u0628\u0624\u0631\u062A\u0647\u0627 \u0639\u0646 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u0628\u0635\u0631\u064A \u0628\u0627\u0644\u0633\u0646\u062A\u064A\u0645\u062A\u0631\u061F"
+          ] }), fields: [{ id: "s3q3", label: "\u0627\u0644\u0628\u0639\u062F", accept: ["10", "10 cm", "10cm"], target: "10", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(import_jsx_runtime110.Fragment, { children: [
+            "\u0627\u0644\u0628\u0624\u0631\u0629 ",
+            /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "F" }),
+            " \u0639\u0644\u0649 \u0627\u0644\u0645\u062D\u0648\u0631 \u0627\u0644\u0628\u0635\u0631\u064A \u0639\u0644\u0649 \u0628\u0639\u062F ",
+            /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "10 cm" }),
+            " \u0645\u0646 \u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u0628\u0635\u0631\u064A ",
+            /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "O" }),
+            "\u060C \u0648\u0647\u064A \u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0627\u0644\u0628\u0624\u0631\u064A\u0629 ",
+            /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "f" }),
+            "."
+          ] }) }] }
         ]
       }
     ]
@@ -33834,7 +33848,21 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             ", en m\xE8tres ou en centim\xE8tres."
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "Apr\xE8s construction, deux rayons se croisent derri\xE8re la lentille. L\u2019image est-elle r\xE9elle ou virtuelle ?" }), fields: [{ id: "s3q2", label: "Type", accept: ["reelle"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "R\xE9elle, car les rayons eux-m\xEAmes se croisent derri\xE8re la lentille." }) }] },
-          { prompt: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "Combien d\u2019\xE9l\xE9ments d\xE9finissent le vecteur force ? Donnez le nombre." }), fields: [{ id: "s3q3", label: "Nombre", accept: ["4", "quatre"], target: "4", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "Quatre : point d\u2019application, support, sens et valeur." }) }] }
+          { prompt: /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(import_jsx_runtime110.Fragment, { children: [
+            "Une lentille convergente a une distance focale ",
+            /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "f = 10 cm" }),
+            ". \xC0 quelle distance de son centre optique se trouve son foyer, en centim\xE8tres ?"
+          ] }), fields: [{ id: "s3q3", label: "Distance", accept: ["10", "10 cm", "10cm"], target: "10", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(import_jsx_runtime110.Fragment, { children: [
+            "Le foyer ",
+            /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "F" }),
+            " est sur l\u2019axe optique, \xE0 ",
+            /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "10 cm" }),
+            " du centre optique ",
+            /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "O" }),
+            " : c\u2019est la distance focale ",
+            /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "f" }),
+            "."
+          ] }) }] }
         ]
       }
     ]
@@ -33900,7 +33928,21 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             ", in metres or centimetres."
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "After a ray construction, two rays cross behind the lens. Is the image real or virtual?" }), fields: [{ id: "s3q2", label: "Type", accept: ["real"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "Real, because the rays themselves cross behind the lens." }) }] },
-          { prompt: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "How many elements define a force vector? Give the number." }), fields: [{ id: "s3q3", label: "Number", accept: ["4", "four"], target: "4", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(import_jsx_runtime110.Fragment, { children: "Four: point of application, line of action, direction and magnitude." }) }] }
+          { prompt: /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(import_jsx_runtime110.Fragment, { children: [
+            "A converging lens has focal length ",
+            /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "f = 10 cm" }),
+            ". How far is its focus from the optical centre, in centimetres?"
+          ] }), fields: [{ id: "s3q3", label: "Distance", accept: ["10", "10 cm", "10cm"], target: "10", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(import_jsx_runtime110.Fragment, { children: [
+            "The focus ",
+            /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "F" }),
+            " is on the optical axis, ",
+            /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "10 cm" }),
+            " from the optical centre ",
+            /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "O" }),
+            ": that is the focal length ",
+            /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(F2, { children: "f" }),
+            "."
+          ] }) }] }
         ]
       }
     ]
@@ -35764,7 +35806,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(F2, { children: "NaCl" }),
             " \u0627\u0644\u062A\u064A\u0627\u0631 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u061F"
           ] }), fields: [{ id: "s3q2", label: "\u0627\u0644\u0633\u0628\u0628", accept: ["\u0644\u0623\u0646 \u0627\u0644\u0634\u0648\u0627\u0631\u062F \u062D\u0631\u0629 \u0627\u0644\u062D\u0631\u0643\u0629", "\u0634\u0648\u0627\u0631\u062F \u062D\u0631\u0629", "\u0627\u0644\u0634\u0648\u0627\u0631\u062F"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(import_jsx_runtime116.Fragment, { children: "\u0644\u0623\u0646 \u0634\u0648\u0627\u0631\u062F\u0647 \u062D\u0631\u0629 \u0627\u0644\u062D\u0631\u0643\u0629 \u0641\u064A \u0627\u0644\u0645\u062D\u0644\u0648\u0644 \u0641\u062A\u062D\u0645\u0644 \u0627\u0644\u062A\u064A\u0627\u0631." }) }] },
-          { prompt: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(import_jsx_runtime116.Fragment, { children: "\u0644\u0645\u0627\u0630\u0627 \u064A\u0643\u0648\u0646 \u0627\u0644\u063A\u0627\u0632 \u0627\u0644\u0646\u0628\u064A\u0644 \u062E\u0627\u0645\u0644\u0627\u064B \u0643\u064A\u0645\u064A\u0627\u0626\u064A\u0627\u064B\u061F" }), fields: [{ id: "s3q3", label: "\u0627\u0644\u0633\u0628\u0628", accept: ["\u0637\u0628\u0642\u062A\u0647 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629 \u0645\u0645\u062A\u0644\u0626\u0629", "\u0637\u0628\u0642\u0647 \u0645\u0645\u062A\u0644\u0626\u0647", "\u0645\u0645\u062A\u0644\u0626\u0629"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(import_jsx_runtime116.Fragment, { children: "\u0644\u0623\u0646 \u0637\u0628\u0642\u062A\u0647 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629 \u0645\u0645\u062A\u0644\u0626\u0629\u060C \u0641\u0644\u0627 \u064A\u062D\u062A\u0627\u062C \u0625\u0644\u0649 \u0643\u0633\u0628 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0623\u0648 \u0641\u0642\u062F\u0627\u0646\u0647\u0627." }) }] }
+          { prompt: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(import_jsx_runtime116.Fragment, { children: "\u0644\u0645\u0627\u0630\u0627 \u062A\u062A\u0643\u0648\u0646 \u0627\u0644\u0631\u0627\u0628\u0637\u0629 \u0627\u0644\u0623\u064A\u0648\u0646\u064A\u0629 \u0628\u064A\u0646 \u0641\u0644\u0632 \u0648\u0644\u0627\u0641\u0644\u0632\u061F" }), fields: [{ id: "s3q3", label: "\u0627\u0644\u0633\u0628\u0628", accept: ["\u0644\u0623\u0646 \u0627\u0644\u0641\u0644\u0632 \u064A\u0641\u0642\u062F \u0648\u0627\u0644\u0644\u0627\u0641\u0644\u0632 \u064A\u0643\u0633\u0628", "\u0627\u0646\u062A\u0642\u0627\u0644 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A", "\u062A\u062C\u0627\u0630\u0628 \u0627\u0644\u0634\u0627\u0631\u062F\u062A\u064A\u0646"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(import_jsx_runtime116.Fragment, { children: "\u0644\u0623\u0646 \u0627\u0644\u0641\u0644\u0632 \u064A\u0641\u0642\u062F \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0641\u064A\u0635\u064A\u0631 \u0634\u0627\u0631\u062F\u0629 \u0645\u0648\u062C\u0628\u0629\u060C \u0648\u0627\u0644\u0644\u0627\u0641\u0644\u0632 \u064A\u0643\u0633\u0628\u0647\u0627 \u0641\u064A\u0635\u064A\u0631 \u0634\u0627\u0631\u062F\u0629 \u0633\u0627\u0644\u0628\u0629\u060C \u0641\u064A\u062A\u062C\u0627\u0630\u0628\u0627\u0646 \u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0627\u064B." }) }] }
         ]
       }
     ]
@@ -35893,7 +35935,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(F2, { children: "NaCl" }),
             " conduit-elle le courant ?"
           ] }), fields: [{ id: "s3q2", label: "Raison", accept: ["ions libres", "les ions sont libres", "ions"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(import_jsx_runtime116.Fragment, { children: "Parce que ses ions sont libres de se d\xE9placer dans la solution et portent le courant." }) }] },
-          { prompt: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(import_jsx_runtime116.Fragment, { children: "Pourquoi un gaz noble est-il chimiquement inerte ?" }), fields: [{ id: "s3q3", label: "Raison", accept: ["couche externe saturee", "couche saturee", "saturee"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(import_jsx_runtime116.Fragment, { children: "Parce que sa couche externe est satur\xE9e : il n\u2019a besoin ni de gagner ni de perdre d\u2019\xE9lectrons." }) }] }
+          { prompt: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(import_jsx_runtime116.Fragment, { children: "Pourquoi une liaison ionique se forme-t-elle entre un m\xE9tal et un non-m\xE9tal ?" }), fields: [{ id: "s3q3", label: "Raison", accept: ["le metal perd des electrons", "transfert delectrons", "attraction des ions"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(import_jsx_runtime116.Fragment, { children: "Le m\xE9tal perd des \xE9lectrons et devient un ion positif, le non-m\xE9tal en gagne et devient un ion n\xE9gatif : les deux ions s\u2019attirent." }) }] }
         ]
       }
     ]
@@ -36022,7 +36064,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(F2, { children: "NaCl" }),
             " solution conduct electricity?"
           ] }), fields: [{ id: "s3q2", label: "Reason", accept: ["free ions", "ions are free", "ions"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(import_jsx_runtime116.Fragment, { children: "Because its ions move freely in the solution and carry the current." }) }] },
-          { prompt: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(import_jsx_runtime116.Fragment, { children: "Why is a noble gas chemically inert?" }), fields: [{ id: "s3q3", label: "Reason", accept: ["full outer shell", "outer shell is full", "full shell"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(import_jsx_runtime116.Fragment, { children: "Because its outer shell is full: it needs neither to gain nor to lose electrons." }) }] }
+          { prompt: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(import_jsx_runtime116.Fragment, { children: "Why does an ionic bond form between a metal and a non-metal?" }), fields: [{ id: "s3q3", label: "Reason", accept: ["the metal loses electrons", "electron transfer", "ions attract"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(import_jsx_runtime116.Fragment, { children: "The metal loses electrons and becomes a positive ion, the non-metal gains them and becomes a negative ion: the two ions attract." }) }] }
         ]
       }
     ]
@@ -36085,7 +36127,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         marks: 7,
         lead: "\u0623\u062C\u0628 \u0639\u0646 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u062B\u0644\u0627\u062B\u0629.",
         questions: [
-          { prompt: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(import_jsx_runtime117.Fragment, { children: "\u0645\u0627 \u0627\u0644\u0634\u0627\u0631\u062F\u0629 \u0627\u0644\u062A\u064A \u062A\u062A\u0643\u0648\u0646 \u0639\u0646\u062F \u0627\u0644\u0645\u0647\u0628\u0637 \u0641\u064A \u062E\u0644\u064A\u0629 \u0627\u0644\u0632\u0646\u0643 \u0648\u0627\u0644\u0646\u062D\u0627\u0633\u061F" }), fields: [{ id: "s3q1", label: "\u0627\u0644\u0634\u0627\u0631\u062F\u0629", accept: ["cu", "\u0627\u0644\u0646\u062D\u0627\u0633", "cu2+"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)(import_jsx_runtime117.Fragment, { children: [
+          { prompt: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(import_jsx_runtime117.Fragment, { children: "\u0645\u0627 \u0627\u0644\u0630\u064A \u064A\u062D\u062F\u062B \u0644\u0634\u0648\u0627\u0631\u062F \u0627\u0644\u0646\u062D\u0627\u0633 \u0639\u0646\u062F \u0627\u0644\u0645\u0647\u0628\u0637 \u0641\u064A \u062E\u0644\u064A\u0629 \u0627\u0644\u0632\u0646\u0643 \u0648\u0627\u0644\u0646\u062D\u0627\u0633\u061F" }), fields: [{ id: "s3q1", label: "\u0627\u0644\u0634\u0627\u0631\u062F\u0629", accept: ["\u062A\u0643\u062A\u0633\u0628 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A", "\u062A\u062A\u062D\u0648\u0644 \u0625\u0644\u0649 \u0646\u062D\u0627\u0633", "\u0646\u062D\u0627\u0633 \u0645\u0639\u062F\u0646\u064A", "cu", "\u0627\u0644\u0646\u062D\u0627\u0633", "cu2+"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)(import_jsx_runtime117.Fragment, { children: [
             "\u0634\u0648\u0627\u0631\u062F \u0627\u0644\u0646\u062D\u0627\u0633 ",
             /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(F2, { children: "Cu\xB2\u207A" }),
             " \u062A\u0643\u062A\u0633\u0628 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u0627\u062A \u0648\u062A\u062A\u062D\u0648\u0644 \u0625\u0644\u0649 \u0646\u062D\u0627\u0633 \u0645\u0639\u062F\u0646\u064A."
@@ -36158,7 +36200,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         marks: 7,
         lead: "R\xE9pondez aux trois questions.",
         questions: [
-          { prompt: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(import_jsx_runtime117.Fragment, { children: "Quel ion se forme \xE0 la cathode dans la pile zinc-cuivre ?" }), fields: [{ id: "s3q1", label: "Ion", accept: ["cu2+", "cuivre", "cu"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)(import_jsx_runtime117.Fragment, { children: [
+          { prompt: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(import_jsx_runtime117.Fragment, { children: "Que devient l\u2019ion cuivre \xE0 la cathode dans la pile zinc-cuivre ?" }), fields: [{ id: "s3q1", label: "Ion", accept: ["gagnent des electrons", "devient du cuivre", "cuivre metal", "cu2+", "cuivre", "cu"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)(import_jsx_runtime117.Fragment, { children: [
             "Les ions ",
             /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(F2, { children: "Cu\xB2\u207A" }),
             " gagnent des \xE9lectrons et donnent du cuivre m\xE9tal."
@@ -36231,7 +36273,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         marks: 7,
         lead: "Answer the three questions.",
         questions: [
-          { prompt: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(import_jsx_runtime117.Fragment, { children: "Which ion forms at the cathode in the zinc-copper cell?" }), fields: [{ id: "s3q1", label: "Ion", accept: ["cu2+", "copper", "cu"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)(import_jsx_runtime117.Fragment, { children: [
+          { prompt: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(import_jsx_runtime117.Fragment, { children: "What happens to the copper ions at the cathode in the zinc-copper cell?" }), fields: [{ id: "s3q1", label: "Ion", accept: ["gain electrons", "become copper", "copper metal", "cu2+", "copper", "cu"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)(import_jsx_runtime117.Fragment, { children: [
             "The ",
             /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(F2, { children: "Cu\xB2\u207A" }),
             " ions gain electrons and become copper metal."
