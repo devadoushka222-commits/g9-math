@@ -51394,6 +51394,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
+      examCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime177.jsxs)(Fo, { label: t("examsGroup"), heading: true, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("p", { className: "app-guide", children: t("examsGroupGuide") }),
+        /* @__PURE__ */ (0, import_jsx_runtime177.jsxs)("button", { type: "button", className: "app-unit is-open", onClick: onOpenExams, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("span", { className: "app-unit-number", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime177.jsx)(F2, { children: examCount }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime177.jsxs)("div", { className: "app-unit-body", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("div", { className: "app-unit-name", children: t("examsTitle") }),
+            /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("div", { className: "app-unit-meta", children: /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("span", { className: "app-badge is-exam", children: t("examsBadge", { n: examCount }) }) })
+          ] })
+        ] })
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime177.jsxs)(Fo, { label: t("groupUnits"), heading: true, children: [
         /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("p", { className: "app-guide", children: t("guideUnits") }),
         /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("div", { className: "app-unit-list", "data-tour": "units", children: subject.units.map((unit) => /* @__PURE__ */ (0, import_jsx_runtime177.jsx)(
@@ -51406,16 +51416,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           },
           unit.number
         )) })
-      ] }),
-      examCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime177.jsxs)(Fo, { label: t("examsGroup"), heading: true, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("p", { className: "app-guide", children: t("examsGroupGuide") }),
-        /* @__PURE__ */ (0, import_jsx_runtime177.jsxs)("button", { type: "button", className: "app-unit is-open", onClick: onOpenExams, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("span", { className: "app-unit-number", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime177.jsx)(F2, { children: examCount }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime177.jsxs)("div", { className: "app-unit-body", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("div", { className: "app-unit-name", children: t("examsTitle") }),
-            /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("div", { className: "app-unit-meta", children: /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("span", { className: "app-badge is-exam", children: t("examsBadge", { n: examCount }) }) })
-          ] })
-        ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime177.jsx)(Fo, { label: t("groupBefore"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime177.jsx)(Ko, { title: t("subjectNoteTitle"), tone: "note", children: t("subjectNoteBody", { exam: "2025-2026", next: "2027" }) }) }),
       /* @__PURE__ */ (0, import_jsx_runtime177.jsx)(Xo, { children: t("subjectClosing", { year }) })

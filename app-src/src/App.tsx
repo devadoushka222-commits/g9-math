@@ -475,20 +475,6 @@ function SubjectPage({
                         intro={intro}
                     />
                 </div>
-                <Group label={t('groupUnits')} heading>
-                    <p className="app-guide">{t('guideUnits')}</p>
-                    <div className="app-unit-list" data-tour="units">
-                        {subject.units.map((unit) => (
-                            <UnitRow
-                                key={unit.number}
-                                subjectId={id}
-                                unit={unit}
-                                solved={student.units[unitKey(subject.id, unit.number)]?.solved.length ?? 0}
-                                onOpen={() => onOpenUnit(unit)}
-                            />
-                        ))}
-                    </div>
-                </Group>
                 {examCount > 0 && (
                     <Group label={t('examsGroup')} heading>
                         <p className="app-guide">{t('examsGroupGuide')}</p>
@@ -505,6 +491,20 @@ function SubjectPage({
                         </button>
                     </Group>
                 )}
+                <Group label={t('groupUnits')} heading>
+                    <p className="app-guide">{t('guideUnits')}</p>
+                    <div className="app-unit-list" data-tour="units">
+                        {subject.units.map((unit) => (
+                            <UnitRow
+                                key={unit.number}
+                                subjectId={id}
+                                unit={unit}
+                                solved={student.units[unitKey(subject.id, unit.number)]?.solved.length ?? 0}
+                                onOpen={() => onOpenUnit(unit)}
+                            />
+                        ))}
+                    </div>
+                </Group>
                 <Group label={t('groupBefore')} heading>
                     <Callout title={t('subjectNoteTitle')} tone="note">
                         {t('subjectNoteBody', { exam: '2025-2026', next: '2027' })}
