@@ -70,6 +70,8 @@ import { m10Exam } from './units/m10-exam';
 import { p1Exam } from './units/p1-exam';
 import { p2Exam } from './units/p2-exam';
 import { p3Exam } from './units/p3-exam';
+import { p4Exam } from './units/p4-exam';
+import { p5Exam } from './units/p5-exam';
 import { Exam } from './exam';
 import { mathsTranslations } from './units/maths-translations';
 import { chemistryTranslations, physicsTranslations } from './units/science-translations';
@@ -144,6 +146,8 @@ const examsByUnit: Record<string, { ar: Exam; fr: Exam; en: Exam }> = {
     'physics/1': p1Exam,
     'physics/2': p2Exam,
     'physics/3': p3Exam,
+    'physics/4': p4Exam,
+    'physics/5': p5Exam,
 };
 
 /* Units whose exam students see. Empty until the teacher approves the pilot. */
