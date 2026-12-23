@@ -33,7 +33,7 @@ export const p7en: Lesson = {
         ),
         fix: (
             <>
-                Mass is measured in kilograms and weight is a force measured in newtons: <F>P = m × g</F>, so a <F>2 kg</F> body weighs <F>19.6 N</F>. Convert grams to kilograms first: <F>200 g = 0.2 kg</F>. A force vector is drawn with its four elements, not with its strength alone.
+                Mass is measured in kilograms and weight is a force measured in newtons: <F>P = m × g</F>, so a <F>2 kg</F> body weighs <F>19.6 N</F>. Convert grams to kilograms first: <F>100 g = 0.1 kg</F>. A force vector is drawn with its four elements, not with its strength alone.
             </>
         ),
     },
@@ -101,11 +101,11 @@ export const p7en: Lesson = {
         },
         {
             n: 5,
-            prompt: <>What is the weight of a body of mass <F>200 g</F>, in newtons, with <F>g = 9.8 N/kg</F>?</>,
+            prompt: <>What is the weight of a body of mass <F>100 g</F>, in newtons, with <F>g = 9.8 N/kg</F>?</>,
             hint: <>Convert the grams to kilograms first.</>,
             answer: (
                 <>
-                    <F>m = 0.2 kg</F>, and <F>P = 0.2 × 9.8 = 1.96 N</F>
+                    <F>m = 0.1 kg</F>, and <F>P = 0.1 × 9.8 = 0.98 N</F>
                 </>
             ),
             accept: p7.exercises[4].accept,

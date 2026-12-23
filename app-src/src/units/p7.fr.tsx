@@ -33,7 +33,7 @@ export const p7fr: Lesson = {
         ),
         fix: (
             <>
-                La masse se mesure en kilogrammes et le poids est une force en newtons : <F>P = m × g</F>, donc un corps de <F>2 kg</F> pèse <F>19,6 N</F>. On convertit d’abord les grammes en kilogrammes : <F>200 g = 0,2 kg</F>, et un vecteur force se dessine avec ses quatre éléments, pas seulement avec son intensité.
+                La masse se mesure en kilogrammes et le poids est une force en newtons : <F>P = m × g</F>, donc un corps de <F>2 kg</F> pèse <F>19,6 N</F>. On convertit d’abord les grammes en kilogrammes : <F>100 g = 0,1 kg</F>, et un vecteur force se dessine avec ses quatre éléments, pas seulement avec son intensité.
             </>
         ),
     },
@@ -101,11 +101,11 @@ export const p7fr: Lesson = {
         },
         {
             n: 5,
-            prompt: <>Quel est le poids d’un corps de masse <F>200 g</F>, en newtons, avec <F>g = 9,8 N/kg</F> ?</>,
+            prompt: <>Quel est le poids d’un corps de masse <F>100 g</F>, en newtons, avec <F>g = 9,8 N/kg</F> ?</>,
             hint: <>Convertissez d’abord les grammes en kilogrammes.</>,
             answer: (
                 <>
-                    <F>m = 0,2 kg</F>, et <F>P = 0,2 × 9,8 = 1,96 N</F>
+                    <F>m = 0,1 kg</F>, et <F>P = 0,1 × 9,8 = 0,98 N</F>
                 </>
             ),
             accept: p7.exercises[4].accept,

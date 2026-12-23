@@ -19816,7 +19816,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         " \u0648\u0632\u0646\u0647 ",
         /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "19.6 N" }),
         ". \u0648\u0646\u062D\u0648\u0651\u0644 \u0627\u0644\u063A\u0631\u0627\u0645\u0627\u062A \u0625\u0644\u0649 \u0643\u064A\u0644\u0648\u063A\u0631\u0627\u0645 \u0623\u0648\u0644\u0627\u064B: ",
-        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "200 g = 0.2 kg" }),
+        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "100 g = 0.1 kg" }),
         "\u060C \u0648\u0634\u0639\u0627\u0639 \u0627\u0644\u0642\u0648\u0629 \u064A\u064F\u0631\u0633\u0645 \u0628\u0623\u0631\u0628\u0639\u0629 \u0639\u0646\u0627\u0635\u0631 \u0644\u0627 \u0628\u0627\u0644\u0634\u062F\u0629 \u0648\u062D\u062F\u0647\u0627."
       ] })
     },
@@ -19938,19 +19938,19 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         n: 5,
         prompt: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
           "\u0645\u0627 \u0648\u0632\u0646 \u062C\u0633\u0645 \u0643\u062A\u0644\u062A\u0647 ",
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "200 g" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "100 g" }),
           " \u0628\u0627\u0644\u0646\u064A\u0648\u062A\u0646\u060C \u0628\u0627\u0639\u062A\u0645\u0627\u062F ",
           /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "g = 9.8 N/kg" }),
           "\u061F"
         ] }),
         hint: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(import_jsx_runtime52.Fragment, { children: "\u062D\u0648\u0651\u0644 \u0627\u0644\u063A\u0631\u0627\u0645\u0627\u062A \u0625\u0644\u0649 \u0643\u064A\u0644\u0648\u063A\u0631\u0627\u0645 \u0623\u0648\u0644\u0627\u064B." }),
         answer: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "m = 0.2 kg" }),
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "m = 0.1 kg" }),
           "\u060C \u0648 ",
-          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "P = 0.2 \xD7 9.8 = 1.96 N" })
+          /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(F2, { children: "P = 0.1 \xD7 9.8 = 0.98 N" })
         ] }),
-        accept: ["1.96"],
-        target: "1.96"
+        accept: ["0.98"],
+        target: "0.98"
       }
     ],
     examIncluded: true,
@@ -32528,7 +32528,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         " p\xE8se ",
         /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "19,6 N" }),
         ". On convertit d\u2019abord les grammes en kilogrammes : ",
-        /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "200 g = 0,2 kg" }),
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "100 g = 0,1 kg" }),
         ", et un vecteur force se dessine avec ses quatre \xE9l\xE9ments, pas seulement avec son intensit\xE9."
       ] })
     },
@@ -32650,16 +32650,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         n: 5,
         prompt: /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
           "Quel est le poids d\u2019un corps de masse ",
-          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "200 g" }),
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "100 g" }),
           ", en newtons, avec ",
           /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "g = 9,8 N/kg" }),
           " ?"
         ] }),
         hint: /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(import_jsx_runtime99.Fragment, { children: "Convertissez d\u2019abord les grammes en kilogrammes." }),
         answer: /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(import_jsx_runtime99.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "m = 0,2 kg" }),
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "m = 0,1 kg" }),
           ", et ",
-          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "P = 0,2 \xD7 9,8 = 1,96 N" })
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(F2, { children: "P = 0,1 \xD7 9,8 = 0,98 N" })
         ] }),
         accept: p7.exercises[4].accept,
         target: p7.exercises[4].target
@@ -32720,7 +32720,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         " body weighs ",
         /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "19.6 N" }),
         ". Convert grams to kilograms first: ",
-        /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "200 g = 0.2 kg" }),
+        /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "100 g = 0.1 kg" }),
         ". A force vector is drawn with its four elements, not with its strength alone."
       ] })
     },
@@ -32842,16 +32842,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         n: 5,
         prompt: /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
           "What is the weight of a body of mass ",
-          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "200 g" }),
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "100 g" }),
           ", in newtons, with ",
           /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "g = 9.8 N/kg" }),
           "?"
         ] }),
         hint: /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(import_jsx_runtime100.Fragment, { children: "Convert the grams to kilograms first." }),
         answer: /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "m = 0.2 kg" }),
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "m = 0.1 kg" }),
           ", and ",
-          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "P = 0.2 \xD7 9.8 = 1.96 N" })
+          /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(F2, { children: "P = 0.1 \xD7 9.8 = 0.98 N" })
         ] }),
         accept: p7.exercises[4].accept,
         target: p7.exercises[4].target
