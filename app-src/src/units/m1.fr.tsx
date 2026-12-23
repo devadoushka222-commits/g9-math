@@ -92,7 +92,7 @@ export const m1fr: Lesson = {
             prompt: <>Le nombre <F>−7</F> est un entier négatif. À quel plus petit ensemble des trois appartient-il ? Écrivez : naturel, relatif ou rationnel.</>,
             hint: <>Les entiers naturels commencent à zéro et augmentent ; <F>−7</F> en fait-il partie ?</>,
             answer: <>Le plus petit ensemble auquel il appartient est celui des entiers relatifs. Le nombre <F>−7</F> est relatif, mais il n’est pas naturel car il est négatif. Il est aussi rationnel et réel, car tout entier relatif est rationnel.</>,
-            accept: m1.exercises[0].accept,
+            accept: [...m1.exercises[0].accept, 'relatif', 'entier relatif', 'entiers relatifs', 'entier'],
         },
         {
             n: 2,

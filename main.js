@@ -37518,7 +37518,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime120.jsx)(F2, { children: "\u22127" }),
           " est relatif, mais il n\u2019est pas naturel car il est n\xE9gatif. Il est aussi rationnel et r\xE9el, car tout entier relatif est rationnel."
         ] }),
-        accept: m1.exercises[0].accept
+        accept: [...m1.exercises[0].accept, "relatif", "entier relatif", "entiers relatifs", "entier"]
       },
       {
         n: 2,
@@ -37819,7 +37819,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(F2, { children: "\u22127" }),
           " is an integer, but not a natural number because it is negative. It is also rational and real, because every integer is rational."
         ] }),
-        accept: m1.exercises[0].accept
+        accept: [...m1.exercises[0].accept, "integer", "integers", "whole number"]
       },
       {
         n: 2,

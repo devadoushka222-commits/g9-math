@@ -92,7 +92,7 @@ export const m1en: Lesson = {
             prompt: <>The number <F>−7</F> is a negative integer. What is the smallest of the three sets it belongs to? Write: natural, integer, or rational.</>,
             hint: <>The natural numbers start at zero and go up; is <F>−7</F> one of them?</>,
             answer: <>The smallest set it belongs to is the integers. The number <F>−7</F> is an integer, but not a natural number because it is negative. It is also rational and real, because every integer is rational.</>,
-            accept: m1.exercises[0].accept,
+            accept: [...m1.exercises[0].accept, 'integer', 'integers', 'whole number'],
         },
         {
             n: 2,
