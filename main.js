@@ -51032,7 +51032,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     "chemistry/5": c5Exam,
     "chemistry/6": c6Exam
   };
-  var RELEASED_EXAMS = [];
+  var RELEASED_EXAMS = ["math/1"];
   function examFor(subject, number, lang) {
     if (!RELEASED_EXAMS.includes(`${subject}/${number}`)) return void 0;
     return examsByUnit[`${subject}/${number}`]?.[lang];

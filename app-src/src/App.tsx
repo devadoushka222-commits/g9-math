@@ -174,8 +174,8 @@ const examsByUnit: Record<string, { ar: Exam; fr: Exam; en: Exam }> = {
     'chemistry/6': c6Exam,
 };
 
-/* Units whose exam students see. Empty until the teacher approves the pilot. */
-const RELEASED_EXAMS: string[] = [];
+/* Units whose exam students see. The teacher releases them one by one. */
+const RELEASED_EXAMS: string[] = ['math/1'];
 
 function examFor(subject: SubjectId, number: string, lang: Lang): Exam | undefined {
     if (!RELEASED_EXAMS.includes(`${subject}/${number}`)) return undefined;
