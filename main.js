@@ -30968,7 +30968,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           },
           {
             prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(import_jsx_runtime103.Fragment, { children: "Quelle est l\u2019unit\xE9 de la tension \xE9lectrique ?" }),
-            fields: [{ id: "s1q3", label: "Unit\xE9", accept: ["volt", "volts", "v", "\u0641\u0648\u0644\u0637"], marks: 1.5, answer: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+            fields: [{ id: "s1q3", label: "Unit\xE9", accept: ["volt", "volts", "v"], marks: 1.5, answer: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
               "Le volt, de symbole ",
               /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "V" }),
               "."
@@ -39158,27 +39158,27 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/units/m4.en.tsx
   var import_jsx_runtime127 = __toESM(require_jsx_runtime());
   var m4en = {
-    title: "Proportion and coordinates",
-    fact: "Mathematics \xB7 Unit 4 \xB7 Proportionnalit\xE9 et rep\xE8re",
+    title: "Proportionality and coordinates",
+    fact: "Mathematics \xB7 Unit 4 \xB7 Proportionality and coordinates",
     intro: "This unit covers proportion in a table, the algebraic relation that writes it, and its graph in a coordinate system. It ends with five exercises checked instantly.",
     figures: m4Figures,
     explain: [
       "Two quantities are in proportion when they change by the same factor: if one doubles, the other doubles; if one is halved, the other is halved.",
-      "We check a table by dividing each number in the second row by the number above it: if every quotient gives the same number, the table is a table of proportion.",
-      "That constant quotient is the coefficient of proportion k, and the relation is written y = kx.",
+      "We check a table by dividing each number in the second row by the number above it: if every quotient gives the same number, the table is a proportion table.",
+      "That constant quotient is the constant of proportionality k, and the relation is written y = kx.",
       "In a coordinate system the graph of y = kx is a straight line through the origin O; if k is positive the line rises, if k is negative it falls.",
       "To test a point, put its coordinates into the relation: if the equality holds the point is on the line, otherwise it is not."
     ],
     terms: [
-      { name: "Proportion", def: "A relation between two quantities: when one is multiplied by a number, the other is multiplied by the same number." },
-      { name: "Coefficient of proportion", sym: "k", def: /* @__PURE__ */ (0, import_jsx_runtime127.jsxs)(import_jsx_runtime127.Fragment, { children: [
+      { name: "Proportionality", def: "A relation between two quantities: when one is multiplied by a number, the other is multiplied by the same number." },
+      { name: "Constant of proportionality", sym: "k", def: /* @__PURE__ */ (0, import_jsx_runtime127.jsxs)(import_jsx_runtime127.Fragment, { children: [
         "The quotient of one value by the matching value: ",
         /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "k = y/x" }),
         ", with ",
         /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "x \u2260 0" }),
         "."
       ] }) },
-      { name: "Table of proportion", def: "A two-row table where the quotient of each number in the second row by the number above it is constant." },
+      { name: "Proportion table", def: "A two-row table where the quotient of each number in the second row by the number above it is constant." },
       { name: "Coordinate system", def: /* @__PURE__ */ (0, import_jsx_runtime127.jsxs)(import_jsx_runtime127.Fragment, { children: [
         "Two perpendicular axes meeting at the origin ",
         /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "O" }),
@@ -39193,7 +39193,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "y" }),
         " on the y-axis."
       ] }) },
-      { name: "The relation y = kx", def: "The algebraic form of proportion, where k is the coefficient of proportion, a constant number that is not zero." }
+      { name: "The relation y = kx", def: "The algebraic form of a proportional relationship, where k is the constant of proportionality, a number that is not zero." }
     ],
     mistake: {
       wrong: /* @__PURE__ */ (0, import_jsx_runtime127.jsxs)(import_jsx_runtime127.Fragment, { children: [
@@ -39208,14 +39208,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "y/x" }),
         ", and remember that ",
         /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "k" }),
-        " is a constant number that is not zero and may be negative. The line of a proportion passes through the origin ",
+        " is a constant number that is not zero and may be negative. The graph of a proportional relationship is a line through the origin ",
         /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "O" }),
-        "; if it does not, it is not a proportion."
+        "; if the line does not pass through ",
+        /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "O" }),
+        ", the relationship is not proportional."
       ] })
     },
     rules: [
       /* @__PURE__ */ (0, import_jsx_runtime127.jsxs)(import_jsx_runtime127.Fragment, { children: [
-        "A table is a table of proportion if all the quotients ",
+        "A table is a proportion table if all the quotients ",
         /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "y/x" }),
         " are equal to the same number ",
         /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "k" }),
@@ -39226,7 +39228,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "y = kx" }),
         " with ",
         /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "k \u2260 0" }),
-        " writes the proportion. It gives ",
+        " expresses the proportional relationship. It gives ",
         /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "y" }),
         " when ",
         /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "x" }),
@@ -39278,7 +39280,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "4" }),
         " litres cost ",
         /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "8" }),
-        " dollars. What is the coefficient of proportion? Complete the table for ",
+        " dollars. What is the constant of proportionality? Complete the table for ",
         /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "6" }),
         " and ",
         /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "10" }),
@@ -39290,7 +39292,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime127.jsxs)(import_jsx_runtime127.Fragment, { children: [
           "We work out the quotient: ",
           /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "8/4 = 2" }),
-          ", so the coefficient of proportion is ",
+          ", so the constant of proportionality is ",
           /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "k = 2" }),
           ", the price of one litre in dollars."
         ] }),
@@ -39353,7 +39355,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "5" }),
           " books is proportional to their number, and the price is ",
           /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "15" }),
-          " dollars. What is the coefficient of proportion, that is the price of one book?"
+          " dollars. What is the constant of proportionality, that is the price of one book?"
         ] }),
         hint: /* @__PURE__ */ (0, import_jsx_runtime127.jsxs)(import_jsx_runtime127.Fragment, { children: [
           "The coefficient is the price divided by the number: ",
@@ -39372,7 +39374,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       {
         n: 2,
         prompt: /* @__PURE__ */ (0, import_jsx_runtime127.jsxs)(import_jsx_runtime127.Fragment, { children: [
-          "In a table of proportion: ",
+          "In a proportion table: ",
           /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "x = 2" }),
           " matches ",
           /* @__PURE__ */ (0, import_jsx_runtime127.jsxs)("span", { className: "app-end", children: [
@@ -39404,14 +39406,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       {
         n: 3,
         prompt: /* @__PURE__ */ (0, import_jsx_runtime127.jsxs)(import_jsx_runtime127.Fragment, { children: [
-          "The line of proportion ",
+          "The line ",
           /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "y = kx" }),
           " passes through the point ",
           /* @__PURE__ */ (0, import_jsx_runtime127.jsxs)("span", { className: "app-end", children: [
             /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(F2, { children: "(6 ; 15)" }),
             "."
           ] }),
-          " What is the coefficient of proportion?"
+          " What is the constant of proportionality?"
         ] }),
         hint: /* @__PURE__ */ (0, import_jsx_runtime127.jsxs)(import_jsx_runtime127.Fragment, { children: [
           "Put the coordinates of the point into the relation, then divide by ",
@@ -41108,7 +41110,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           " : ",
           /* @__PURE__ */ (0, import_jsx_runtime132.jsx)(F2, { children: "I((1 + 4)/2 ; (2 + 6)/2)" }),
           ", soit ",
-          /* @__PURE__ */ (0, import_jsx_runtime132.jsx)(F2, { children: "I(2.5 ; 4)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime132.jsx)(F2, { children: "I(2,5 ; 4)" }),
           "."
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime132.jsxs)(import_jsx_runtime132.Fragment, { children: [
@@ -41759,21 +41761,21 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime134.jsxs)(import_jsx_runtime134.Fragment, { children: [
           "Donc ",
-          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "sin A = 4/5 = 0.8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "sin A = 4/5 = 0,8" }),
           " et ",
-          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "cos A = 3/5 = 0.6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "cos A = 3/5 = 0,6" }),
           "."
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime134.jsxs)(import_jsx_runtime134.Fragment, { children: [
           "Et ",
-          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "tan A = 4/3 \u2248 1.33" }),
+          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "tan A = 4/3 \u2248 1,33" }),
           ", ce qui est aussi ",
-          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "0.8/0.6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "0,8/0,6" }),
           "."
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime134.jsxs)(import_jsx_runtime134.Fragment, { children: [
           "V\xE9rification : ",
-          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "0.8\xB2 + 0.6\xB2 = 0.64 + 0.36 = 1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "0,8\xB2 + 0,6\xB2 = 0,64 + 0,36 = 1" }),
           ", la relation est bien v\xE9rifi\xE9e."
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime134.jsxs)(import_jsx_runtime134.Fragment, { children: [
@@ -41788,7 +41790,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ", de longueur ",
           /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "4" }),
           ", donc ",
-          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "tan C = 3/4 = 0.75" }),
+          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "tan C = 3/4 = 0,75" }),
           "."
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime134.jsxs)(import_jsx_runtime134.Fragment, { children: [
@@ -41833,7 +41835,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           "."
         ] }),
         answer: /* @__PURE__ */ (0, import_jsx_runtime134.jsxs)(import_jsx_runtime134.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "sin A = BC/AC = 4/5 = 0.8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "sin A = BC/AC = 4/5 = 0,8" }),
           "."
         ] }),
         accept: m8.exercises[0].accept,
@@ -41856,7 +41858,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           "."
         ] }),
         answer: /* @__PURE__ */ (0, import_jsx_runtime134.jsxs)(import_jsx_runtime134.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "cos A = AB/AC = 3/5 = 0.6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "cos A = AB/AC = 3/5 = 0,6" }),
           "."
         ] }),
         accept: m8.exercises[1].accept,
@@ -41879,7 +41881,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           "."
         ] }),
         answer: /* @__PURE__ */ (0, import_jsx_runtime134.jsxs)(import_jsx_runtime134.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "tan C = AB/BC = 3/4 = 0.75" }),
+          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "tan C = AB/BC = 3/4 = 0,75" }),
           "."
         ] }),
         accept: m8.exercises[2].accept,
@@ -41889,7 +41891,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         n: 4,
         prompt: /* @__PURE__ */ (0, import_jsx_runtime134.jsxs)(import_jsx_runtime134.Fragment, { children: [
           "Si ",
-          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "sin \u03B1 = 0.6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "sin \u03B1 = 0,6" }),
           " et que ",
           /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "\u03B1" }),
           " est un angle aigu, combien vaut ",
@@ -41902,11 +41904,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           "."
         ] }),
         answer: /* @__PURE__ */ (0, import_jsx_runtime134.jsxs)(import_jsx_runtime134.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "cos\xB2\u03B1 = 1 \u2212 0.36 = 0.64" }),
+          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "cos\xB2\u03B1 = 1 \u2212 0,36 = 0,64" }),
           ", et comme ",
           /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "\u03B1" }),
           " est aigu son cosinus est positif, donc ",
-          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "cos \u03B1 = 0.8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(F2, { children: "cos \u03B1 = 0,8" }),
           "."
         ] }),
         accept: m8.exercises[3].accept,
@@ -51565,6 +51567,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     lang,
     setLang
   }) {
+    const { t: tt2 } = useI18n();
     const [store, setStore] = (0, import_react37.useState)(() => {
       const loaded = loadStore();
       if (account && account.id !== "local") {
@@ -51600,7 +51603,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       setView({ kind: "unit", id: id2, number });
       if (student) commit(markOpened(store, student.id, unitKey(id2, number)));
     };
-    const { t: tt2 } = useI18n();
     const [tourStep, setTourStep] = (0, import_react37.useState)(null);
     const tourSteps = [
       { title: tt2("tour1Title"), body: tt2("tour1Body"), targets: ['[data-tour="subjects"]'] },
