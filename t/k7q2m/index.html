@@ -117,6 +117,10 @@ input[type=password],input.ltr{text-align:left}
 .row-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);line-height:1.4}
 .row-meta .sep{width:3px;height:3px;border-radius:999px;background:var(--ink-3);opacity:.6}
 .row-meta b{font-weight:700;color:var(--ink)}
+.days-active{color:var(--green)!important}
+.days-soon{color:var(--gold-ink)!important}
+.days-expired{color:var(--red)!important}
+.days-suspended{color:var(--navy)!important}
 .chev{flex:none;color:var(--ink-3);font-size:18px;line-height:1;transform:scaleX(-1)}
 
 /* status pills: icon + word, never colour alone */
@@ -135,7 +139,7 @@ input[type=password],input.ltr{text-align:left}
 [dir=rtl] .drawer{transform:translateX(-102%)}
 .drawer.is-on{transform:none}
 .drawer-head{display:flex;align-items:flex-start;gap:10px;padding:14px 16px 12px;border-bottom:1px solid var(--hairline);background:var(--raised)}
-.drawer-head .d-title{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.drawer-head .d-title{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
 .drawer-head h2{margin:0;font-size:20px;line-height:1.25;font-weight:800;color:var(--green-ink);overflow-wrap:anywhere}
 .icon-btn{flex:none;width:40px;height:40px;border-radius:999px;border:1px solid var(--hairline);background:var(--card);color:var(--ink-2);font-size:20px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .icon-btn:hover{color:var(--ink);border-color:var(--hairline-strong)}
@@ -171,7 +175,7 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
 
 @media (min-width:720px){
   .shell{padding:22px 24px 80px}
-  .stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
   .hero{padding:26px 2px 18px}
   .hero h1{font-size:31px}
   .row{padding:14px 16px}
@@ -219,7 +223,6 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
       <div class="stat is-green"><span class="stat-num" id="c-active">0</span><span class="stat-label">فعّالون</span></div>
       <div class="stat is-gold"><span class="stat-num" id="c-soon">0</span><span class="stat-label">ينتهي قريباً</span></div>
       <div class="stat is-red"><span class="stat-num" id="c-expired">0</span><span class="stat-label">منتهون</span></div>
-      <div class="stat is-navy"><span class="stat-num" id="c-suspended">0</span><span class="stat-label">موقوفون</span></div>
     </div>
 
     <div class="toolbar">
@@ -274,10 +277,10 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
     <section class="act-group">
       <h3>تمدید الاشتراك</h3>
       <div class="chips" id="d-renew-chips">
-        <button class="chip" data-days="7" type="button">+7</button>
-        <button class="chip is-on" data-days="30" type="button">+30</button>
-        <button class="chip" data-days="90" type="button">+90</button>
-        <button class="chip" data-days="365" type="button">+365</button>
+        <button class="chip" data-days="7" type="button" dir="ltr">+7</button>
+        <button class="chip is-on" data-days="30" type="button" dir="ltr">+30</button>
+        <button class="chip" data-days="90" type="button" dir="ltr">+90</button>
+        <button class="chip" data-days="365" type="button" dir="ltr">+365</button>
       </div>
       <div class="inline">
         <input id="d-renew-days" type="number" min="1" max="3650" step="1" value="30" inputmode="numeric" aria-label="عدد الأيام">
@@ -509,7 +512,6 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
     $('c-active').textContent = c.active;
     $('c-soon').textContent = c.soon;
     $('c-expired').textContent = c.expired;
-    $('c-suspended').textContent = c.suspended;
     ['all', 'active', 'soon', 'expired', 'suspended'].forEach(function (key) {
       var node = $('n-' + key);
       if (node) node.textContent = c[key];
@@ -541,7 +543,7 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
       top.appendChild(pill(vs));
 
       var meta = el('span', 'row-meta');
-      meta.appendChild(el('b', null, daysText(s)));
+      meta.appendChild(el('b', 'days-' + vs, daysText(s)));
       meta.appendChild(el('span', 'sep'));
       meta.appendChild(el('span', null, (vs === 'expired' ? 'انتهى في ' : 'ينتهي في ') + fmtDate(s.paidUntil)));
       meta.appendChild(el('span', 'sep'));
