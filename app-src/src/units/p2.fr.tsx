@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { p2Figures } from './p2-figures';
 import { p2 } from './p2';
 
 /* French version of physics unit 2. The Arabic original is p2.tsx; the English version is p2.en.tsx. */
@@ -9,6 +10,7 @@ export const p2fr: Lesson = {
     fact: 'Physique · Chapitre 2 · Tensions alternatives',
     intro:
         'Cette unité présente la tension alternative, la période, la fréquence, la valeur maximale et la valeur efficace, ainsi que la lecture d’un oscilloscope. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: p2Figures,
     explain: [
         'Une tension alternative est une tension dont le sens et la valeur changent périodiquement au cours du temps ; sa source est un générateur alternatif, et la tension du secteur en fait partie.',
         <>La période <F>T</F> est la durée d’un cycle complet et son unité est la seconde ; la fréquence <F>f</F> est le nombre de périodes par seconde et son unité est le hertz. On a <F>f = 1/T</F>.</>,

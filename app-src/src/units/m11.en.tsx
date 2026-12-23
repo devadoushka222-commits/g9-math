@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m11Figures } from './m11-figures';
 import { m11 } from './m11';
 
 /* English version of unit 11. Arabic original: m11.tsx. French version: m11.fr.tsx.
@@ -10,6 +11,7 @@ export const m11en: Lesson = {
     fact: 'Mathematics · Unit 11 · Statistical series',
     intro:
         'This unit covers the statistical series, frequencies and percentages, then the mean, the median and the range. It ends with five exercises checked instantly.',
+    figures: m11Figures,
     explain: [
         'A statistical series is the set of results of a study made on a group of people about one feature, for example the marks of a class.',
         'We summarise the series in a table: each value with its frequency, the number of people who have that value; the frequencies add up to the number of people.',

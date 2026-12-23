@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { p3Figures } from './p3-figures';
 import { p3 } from './p3';
 
 /* French version of physics unit 3. The Arabic original is p3.tsx; the English version is p3.en.tsx. */
@@ -9,6 +10,7 @@ export const p3fr: Lesson = {
     fact: 'Physique · Chapitre 3 · La tension du secteur',
     intro:
         'Cette unité présente la tension du secteur au Liban, les trois fils d’une prise de courant, et le rôle du disjoncteur, du fusible et du fil de terre dans la protection. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: p3Figures,
     explain: [
         'Le courant arrive dans les logements par le réseau électrique sous forme d’une tension alternative, de valeur efficace <F>220 V</F> et de fréquence <F>50 Hz</F> au Liban.',
         <>Une prise de courant a trois fils : la phase qui porte la tension, le neutre qui ramène le courant, et le fil de terre qui protège.</>,

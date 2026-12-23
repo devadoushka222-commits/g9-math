@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m12Figures } from './m12-figures';
 import { m12 } from './m12';
 
 /* French version of unit 12. Arabic original: m12.tsx. English version: m12.en.tsx.
@@ -10,6 +11,7 @@ export const m12fr: Lesson = {
     fact: 'Mathématiques · Unité 12 · Triangles semblables',
     intro:
         'Cette unité présente les triangles semblables et les cas de similitude, le rapport entre les périmètres et entre les aires, et le lien avec la propriété de Thalès. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: m12Figures,
     explain: [
         'Deux triangles semblables ont la même forme à des tailles différentes : leurs angles correspondants sont égaux et leurs côtés correspondants sont proportionnels.',
         'Le rapport de similitude k est un côté du second triangle divisé par le côté correspondant du premier, et c’est le même rapport pour tous les côtés correspondants.',

@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { p3Figures } from './p3-figures';
 import { p3 } from './p3';
 
 /* English version of physics unit 3. The Arabic original is p3.tsx; the French version is p3.fr.tsx. */
@@ -9,6 +10,7 @@ export const p3en: Lesson = {
     fact: 'Physics · Chapter 3 · The mains voltage',
     intro:
         'This unit presents the mains voltage in Lebanon, the three wires of a socket, and the job of the circuit breaker, the fuse and the earth wire in protection. It ends with five exercises checked instantly.',
+    figures: p3Figures,
     explain: [
         'Electricity reaches homes through the mains as an alternating voltage, with an effective value of <F>220 V</F> and a frequency of <F>50 Hz</F> in Lebanon.',
         <>A socket has three wires: the live wire that carries the voltage, the neutral that returns the current, and the earth wire that protects.</>,

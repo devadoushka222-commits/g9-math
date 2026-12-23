@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m12Figures } from './m12-figures';
 import { m12 } from './m12';
 
 /* English version of unit 12. Arabic original: m12.tsx. French version: m12.fr.tsx.
@@ -10,6 +11,7 @@ export const m12en: Lesson = {
     fact: 'Mathematics · Unit 12 · Similar triangles',
     intro:
         'This unit covers similar triangles and the conditions for similarity, the ratio between perimeters and between areas, and the link to Thales’ property. It ends with five exercises checked instantly.',
+    figures: m12Figures,
     explain: [
         'Two similar triangles have the same shape at different sizes: their corresponding angles are equal and their corresponding sides are in proportion.',
         'The similarity ratio k is a side of the second triangle divided by the corresponding side of the first, and it is the same ratio for every pair of corresponding sides.',

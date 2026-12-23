@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { p1Figures } from './p1-figures';
 import { p1 } from './p1';
 
 /* English version of physics unit 1. The Arabic original is p1.tsx; the French version is p1.fr.tsx.
@@ -11,6 +12,7 @@ export const p1en: Lesson = {
     fact: 'Physics · Chapter 1 · Direct voltage',
     intro:
         'This unit presents direct voltage, its unit and the instrument that measures it, and how voltages add up in a series circuit and stay equal in a parallel one. It ends with five exercises checked instantly.',
+    figures: p1Figures,
     explain: [
         <>Voltage is the quantity that characterises a source, or the electrical difference between the terminals of a component in a circuit; its symbol is <F>U</F>.</>,
         <>Its unit is the volt <F>(V)</F>, and it is measured with a voltmeter connected in parallel with the component whose voltage we want.</>,

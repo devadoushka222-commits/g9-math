@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { p2Figures } from './p2-figures';
 import { p2 } from './p2';
 
 /* English version of physics unit 2. The Arabic original is p2.tsx; the French version is p2.fr.tsx. */
@@ -9,6 +10,7 @@ export const p2en: Lesson = {
     fact: 'Physics · Chapter 2 · Alternating voltages',
     intro:
         'This unit presents alternating voltage, period, frequency, peak value and effective value, and how to read an oscilloscope. It ends with five exercises checked instantly.',
+    figures: p2Figures,
     explain: [
         'An alternating voltage is one whose direction and value change periodically over time; its source is an alternator, and the mains supply is one of them.',
         <>The period <F>T</F> is the duration of one complete cycle and is measured in seconds; the frequency <F>f</F> is the number of periods per second and is measured in hertz, with <F>f = 1/T</F>.</>,

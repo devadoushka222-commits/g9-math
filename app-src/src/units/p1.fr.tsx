@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { p1Figures } from './p1-figures';
 import { p1 } from './p1';
 
 /* French version of physics unit 1. The Arabic original is p1.tsx; the English version is p1.en.tsx.
@@ -11,6 +12,7 @@ export const p1fr: Lesson = {
     fact: 'Physique · Chapitre 1 · Tension continue',
     intro:
         'Cette unité présente la tension électrique continue, son unité de mesure et son appareil, ainsi que l’addition des tensions dans un montage en série et leur égalité en dérivation. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: p1Figures,
     explain: [
         <>La tension électrique est la grandeur qui caractérise un générateur, ou la différence électrique entre les bornes d’un dipôle du circuit ; son symbole est <F>U</F>.</>,
         <>Son unité est le volt <F>(V)</F>, et elle se mesure avec un voltmètre que l’on branche en dérivation aux bornes du dipôle dont on veut mesurer la tension.</>,

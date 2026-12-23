@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m11Figures } from './m11-figures';
 import { m11 } from './m11';
 
 /* French version of unit 11. Arabic original: m11.tsx. English version: m11.en.tsx.
@@ -10,6 +11,7 @@ export const m11fr: Lesson = {
     fact: 'Mathématiques · Unité 11 · Relevés statistiques',
     intro:
         'Cette unité présente la série statistique, les effectifs et les pourcentages, puis la moyenne, la médiane et l’étendue. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: m11Figures,
     explain: [
         'Une série statistique, c’est l’ensemble des résultats d’une étude menée sur un groupe de personnes à propos d’un caractère, par exemple les notes d’une classe.',
         'On résume la série dans un tableau : chaque valeur avec son effectif, c’est-à-dire le nombre de personnes qui la portent ; la somme des effectifs est le nombre total de personnes.',
