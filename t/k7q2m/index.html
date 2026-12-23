@@ -612,7 +612,12 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
     $('d-id').textContent = s.id;
     $('d-suspend').textContent = s.status === 'suspended' ? 'إعادة التفعيل' : 'إيقاف الحساب';
     $('d-suspend').className = 'btn' + (s.status === 'suspended' ? ' btn-primary' : '');
-    $('d-device-btn').textContent = s.deviceBound ? 'تحرير الجهاز' : 'تحرير الجهاز (بلا جهاز)';
+    var bound = !!s.deviceBound;
+    $('d-device-btn').textContent = 'تحرير الجهاز';
+    $('d-device-btn').disabled = !bound;
+    $('d-device-note').textContent = bound
+      ? 'الحساب مربوط بجهاز واحد. إذا بدّل الطالب تلفونه، حرّر الجهاز ليقدر يدخل من الجهاز الجديد.'
+      : 'ما في جهاز مربوط حالياً. الحساب بينربط تلقائياً عند أول تسجيل دخول للطالب.';
   }
 
   function closeDrawer() {
