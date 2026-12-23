@@ -12498,9 +12498,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     checkingIntro: "\u0646\u062A\u0623\u0643\u062F \u0645\u0646 \u0627\u0634\u062A\u0631\u0627\u0643\u0643 \u0642\u0628\u0644 \u0623\u0646 \u064A\u0641\u062A\u062D \u0627\u0644\u062A\u0637\u0628\u064A\u0642.",
     loginTitle: "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644",
     loginFact: "\u0644\u0637\u0644\u0627\u0628 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643",
-    loginIntro: "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643 \u0648\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631 \u0627\u0644\u062A\u064A \u0623\u0639\u0637\u0627\u0643 \u0625\u064A\u0627\u0647\u0627 \u0627\u0644\u0645\u0639\u0644\u0651\u0645. \u064A\u0641\u062A\u062D \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0627\u0634\u062A\u0631\u0627\u0643\u0643 \u0641\u0639\u0651\u0627\u0644\u0627\u064B.",
+    loginIntro: "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643 \u0648\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631. \u064A\u0641\u062A\u062D \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0627\u0634\u062A\u0631\u0627\u0643\u0643 \u0641\u0639\u0651\u0627\u0644\u0627\u064B.",
     fieldName: "\u0627\u0644\u0627\u0633\u0645",
     fieldPassword: "\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631",
+    fieldPasswordConfirm: "\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631 \u0645\u0631\u0629 \u062A\u0627\u0646\u064A\u0629",
     signIn: "\u062F\u062E\u0648\u0644",
     signingIn: "\u062C\u0627\u0631\u064D \u0627\u0644\u062A\u062D\u0642\u0642\u2026",
     errInvalidLogin: "\u0627\u0644\u0627\u0633\u0645 \u0623\u0648 \u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631 \u063A\u064A\u0631 \u0635\u062D\u064A\u062D\u0629.",
@@ -12512,16 +12513,37 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     groupYourData: "\u0628\u064A\u0627\u0646\u0627\u062A\u0643",
     groupNoAccount: "\u0644\u064A\u0633 \u0639\u0646\u062F\u0643 \u0627\u0634\u062A\u0631\u0627\u0643",
     calloutSubTitle: "\u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 \u0645\u0646 \u0627\u0644\u0645\u0639\u0644\u0651\u0645",
-    calloutSubBody: "\u0627\u0644\u062D\u0633\u0627\u0628 \u064A\u064F\u0646\u0634\u0626\u0647 \u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0648\u064A\u0639\u0637\u064A\u0643 \u0627\u0644\u0627\u0633\u0645 \u0648\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631. \u0648\u0625\u0630\u0627 \u0646\u0633\u064A\u062A \u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631\u060C \u064A\u062C\u062F\u0651\u062F\u0647\u0627 \u0644\u0643 \u0645\u0646 \u0644\u0648\u062D\u062A\u0647.",
+    calloutSubBody: "\u0625\u0630\u0627 \u0645\u0627 \u0639\u0646\u062F\u0643 \u062D\u0633\u0627\u0628\u060C \u0627\u0639\u0645\u0644 \u062D\u0633\u0627\u0628 \u062C\u062F\u064A\u062F \u0648\u0628\u064A\u0627\u062E\u062F \u0667 \u0623\u064A\u0627\u0645 \u062A\u062C\u0631\u0628\u0629. \u0648\u0625\u0630\u0627 \u0646\u0633\u064A\u062A \u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631\u060C \u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0628\u064A\u062C\u062F\u0651\u062F\u0647\u0627 \u0644\u0643 \u0645\u0646 \u0644\u0648\u062D\u062A\u0647.",
     gateClosing: "\u0627\u0633\u0645\u0643 \u0648\u0627\u0634\u062A\u0631\u0627\u0643\u0643 \u0645\u062D\u0641\u0648\u0638\u0627\u0646 \u0639\u0646\u062F \u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0641\u0642\u0637\u060C \u0648\u0644\u0627 \u064A\u064F\u0631\u0633\u0644 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u063A\u064A\u0631\u0647\u0645\u0627.",
+    /* self sign-up + whish payment */
+    registerTitle: "\u062D\u0633\u0627\u0628 \u062C\u062F\u064A\u062F",
+    registerIntro: "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643 \u0648\u0643\u0644\u0645\u0629 \u0633\u0631 \u062A\u062E\u062A\u0627\u0631\u0647\u0627. \u0627\u0644\u062D\u0633\u0627\u0628 \u0628\u064A\u0628\u0644\u0651\u0634 \u0628\u0640{trial} \u0623\u064A\u0627\u0645 \u062A\u062C\u0631\u0628\u0629 \u0645\u062C\u0627\u0646\u064A\u0629\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0628\u062A\u062F\u0641\u0639 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 \u0639\u0628\u0631 Whish \u0648\u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0628\u064A\u0641\u0639\u0651\u0644\u0647.",
+    registerCta: "\u062D\u0633\u0627\u0628 \u062C\u062F\u064A\u062F \u2014 \u062A\u062C\u0631\u0628\u0629 {trial} \u0623\u064A\u0627\u0645",
+    registerBusy: "\u062C\u0627\u0631\u064D \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u062D\u0633\u0627\u0628\u2026",
+    registerBack: "\u0631\u062C\u0648\u0639 \u0644\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644",
+    errRegisterName: "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643 \u2014 \u062D\u0631\u0641\u064A\u0646 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.",
+    errRegisterPass: "\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631 \u0642\u0635\u064A\u0631\u0629 \u2014 \u0666 \u0623\u062D\u0631\u0641 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.",
+    errRegisterMatch: "\u0643\u0644\u0645\u062A\u0627 \u0627\u0644\u0633\u0631 \u0645\u0634 \u0645\u062A\u0637\u0627\u0628\u0642\u062A\u064A\u0646.",
+    errRegisterTaken: "\u0641\u064A \u062D\u0633\u0627\u0628 \u0628\u0647\u0630\u0627 \u0627\u0644\u0627\u0633\u0645. \u0633\u062C\u0651\u0644 \u062F\u062E\u0648\u0644\u060C \u0623\u0648 \u062C\u0631\u0651\u0628 \u0627\u0633\u0645\u0627\u064B \u062A\u0627\u0646\u064A.",
+    errRegisterTrial: "\u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632 \u0623\u062E\u062F \u062A\u062C\u0631\u0628\u0629 \u0642\u0628\u0644. \u0633\u062C\u0651\u0644 \u062F\u062E\u0648\u0644 \u0628\u062D\u0633\u0627\u0628\u0643\u060C \u0623\u0648 \u062A\u0648\u0627\u0635\u0644 \u0645\u0639 \u0627\u0644\u0645\u0639\u0644\u0651\u0645.",
+    groupPay: "\u062A\u062C\u062F\u064A\u062F \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643",
+    payIntro: "\u062D\u0648\u0651\u0644 \u0627\u0644\u0645\u0628\u0644\u063A \u0639\u0644\u0649 Whish \u0639\u0644\u0649 \u0627\u0644\u0631\u0642\u0645 {whish}\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0627\u0636\u063A\u0637 \u0627\u0644\u062E\u0637\u0629 \u064A\u0644\u064A \u062F\u0641\u0639\u062A \u0639\u0644\u064A\u0647\u0627. \u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0628\u064A\u0641\u062A\u062D \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 \u0628\u0639\u062F \u0645\u0627 \u064A\u062A\u0623\u0643\u062F \u0645\u0646 \u0627\u0644\u062A\u062D\u0648\u064A\u0644.",
+    payPlanMonthly: "\u0634\u0647\u0631\u064A \u2014 {usd}$",
+    payPlanTerm: "\u0663 \u0623\u0634\u0647\u0631 \u2014 {usd}$",
+    payPlanYearly: "\u0633\u0646\u0648\u064A \u2014 {usd}$",
+    payClaiming: "\u062C\u0627\u0631\u064D \u0627\u0644\u0625\u0631\u0633\u0627\u0644\u2026",
+    payClaimSentTitle: "\u0648\u0635\u0644 \u0637\u0644\u0628\u0643",
+    payClaimSentBody: "\u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0631\u062D \u064A\u062A\u0623\u0643\u062F \u0645\u0646 \u0627\u0644\u062A\u062D\u0648\u064A\u0644 \u0648\u064A\u0641\u062A\u062D \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643. \u062C\u0631\u0651\u0628 \u0627\u0644\u062F\u062E\u0648\u0644 \u0628\u0639\u062F \u0634\u0648\u064A.",
+    payClaimErr: "\u0645\u0627 \u0627\u0646\u0628\u0639\u062B \u0627\u0644\u0637\u0644\u0628. \u062C\u0631\u0651\u0628 \u0645\u0631\u0629 \u062A\u0627\u0646\u064A\u0629.",
+    trialBadge: "\u062A\u062C\u0631\u0628\u0629",
     blockedSuspended: "\u062D\u0633\u0627\u0628\u0643 \u0645\u0648\u0642\u0648\u0641",
     blockedExpired: "\u0627\u0646\u062A\u0647\u0649 \u0627\u0634\u062A\u0631\u0627\u0643\u0643",
     blockedStale: "\u0644\u0627 \u064A\u0645\u0643\u0646 \u0627\u0644\u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643",
     blockedDevice: "\u0627\u0644\u062D\u0633\u0627\u0628 \u0645\u0641\u062A\u0648\u062D \u0639\u0644\u0649 \u062C\u0647\u0627\u0632 \u0622\u062E\u0631",
     blockedUnauthorized: "\u0633\u062C\u0651\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0645\u0646 \u062C\u062F\u064A\u062F",
     bodySuspended: "\u0623\u0648\u0642\u0641 \u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0647\u0630\u0627 \u0627\u0644\u062D\u0633\u0627\u0628. \u0631\u0627\u062C\u0639\u0647 \u0644\u064A\u0639\u064A\u062F \u062A\u0641\u0639\u064A\u0644\u0647\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u064A\u0641\u062A\u062D \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0645\u0646 \u062C\u062F\u064A\u062F.",
-    bodyExpired: "\u0627\u0646\u062A\u0647\u0649 \u0627\u0634\u062A\u0631\u0627\u0643\u0643 \u0641\u064A {date}. \u0631\u0627\u062C\u0639 \u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0644\u0644\u062A\u062C\u062F\u064A\u062F\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u064A\u0641\u062A\u062D \u0627\u0644\u062A\u0637\u0628\u064A\u0642.",
-    bodyExpiredNoDate: "\u0627\u0646\u062A\u0647\u0649 \u0627\u0634\u062A\u0631\u0627\u0643\u0643. \u0631\u0627\u062C\u0639 \u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0644\u0644\u062A\u062C\u062F\u064A\u062F\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u064A\u0641\u062A\u062D \u0627\u0644\u062A\u0637\u0628\u064A\u0642.",
+    bodyExpired: "\u0627\u0646\u062A\u0647\u0649 \u0627\u0634\u062A\u0631\u0627\u0643\u0643 \u0641\u064A {date}. \u062D\u0648\u0651\u0644 \u0639\u0644\u0649 Whish \u0645\u0646 \u062A\u062D\u062A \u0648\u0627\u0636\u063A\u0637 \u0627\u0644\u062E\u0637\u0629\u060C \u0648\u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0628\u064A\u0641\u062A\u062D \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 \u0628\u0639\u062F \u0645\u0627 \u064A\u062A\u0623\u0643\u062F \u0645\u0646 \u0627\u0644\u062A\u062D\u0648\u064A\u0644.",
+    bodyExpiredNoDate: "\u0627\u0646\u062A\u0647\u0649 \u0627\u0634\u062A\u0631\u0627\u0643\u0643. \u062D\u0648\u0651\u0644 \u0639\u0644\u0649 Whish \u0645\u0646 \u062A\u062D\u062A \u0648\u0627\u0636\u063A\u0637 \u0627\u0644\u062E\u0637\u0629\u060C \u0648\u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0628\u064A\u0641\u062A\u062D \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 \u0628\u0639\u062F \u0645\u0627 \u064A\u062A\u0623\u0643\u062F \u0645\u0646 \u0627\u0644\u062A\u062D\u0648\u064A\u0644.",
     bodyStale: "\u0645\u0631\u0651 \u0648\u0642\u062A \u0637\u0648\u064A\u0644 \u0639\u0644\u0649 \u0622\u062E\u0631 \u0645\u0631\u0629 \u0641\u062A\u062D\u062A \u0641\u064A\u0647\u0627 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0639\u0644\u0649 \u0627\u0644\u0634\u0628\u0643\u0629\u060C \u0648\u0644\u0645 \u0646\u0633\u062A\u0637\u0639 \u0627\u0644\u062A\u0623\u0643\u062F \u0645\u0646 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643. \u0627\u062A\u0635\u0644 \u0628\u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629 \u0644\u064A\u0641\u062A\u062D.",
     bodyDevice: "\u0633\u064F\u062C\u0651\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0628\u0647\u0630\u0627 \u0627\u0644\u062D\u0633\u0627\u0628 \u0645\u0646 \u062C\u0647\u0627\u0632 \u0622\u062E\u0631\u060C \u0641\u0623\u064F\u0642\u0641\u0644 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632. \u0625\u0646 \u0643\u0627\u0646 \u0627\u0644\u062D\u0633\u0627\u0628 \u062D\u0633\u0627\u0628\u0643\u060C \u0627\u0637\u0644\u0628 \u0645\u0646 \u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u062A\u062D\u0631\u064A\u0631 \u0627\u0644\u062C\u0647\u0627\u0632.",
     bodyUnauthorized: "\u0627\u0646\u062A\u0647\u062A \u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0644\u062C\u0644\u0633\u0629 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632. \u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643 \u0648\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649.",
@@ -12746,9 +12768,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     checkingIntro: "Nous v\xE9rifions votre abonnement avant d\u2019ouvrir l\u2019application.",
     loginTitle: "Connexion",
     loginFact: "\xE9l\xE8ves abonn\xE9s",
-    loginIntro: "\xC9crivez votre nom et le mot de passe donn\xE9 par votre professeur. L\u2019application s\u2019ouvre si votre abonnement est actif.",
+    loginIntro: "\xC9crivez votre nom et votre mot de passe. L\u2019application s\u2019ouvre si votre abonnement est actif.",
     fieldName: "Nom",
     fieldPassword: "Mot de passe",
+    fieldPasswordConfirm: "Confirmez le mot de passe",
     signIn: "Entrer",
     signingIn: "V\xE9rification\u2026",
     errInvalidLogin: "Nom ou mot de passe incorrect.",
@@ -12760,16 +12783,37 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     groupYourData: "Vos donn\xE9es",
     groupNoAccount: "Pas encore d\u2019abonnement",
     calloutSubTitle: "L\u2019abonnement vient du professeur",
-    calloutSubBody: "C\u2019est le professeur qui cr\xE9e le compte et qui vous donne le nom et le mot de passe. Si vous l\u2019oubliez, il le renouvelle depuis son tableau de bord.",
+    calloutSubBody: "Sans compte, cr\xE9ez-en un et vous aurez 7 jours d\u2019essai. Si vous oubliez votre mot de passe, le professeur le renouvelle depuis son tableau de bord.",
     gateClosing: "Votre nom et votre abonnement restent chez le professeur ; l\u2019application n\u2019envoie rien d\u2019autre.",
+    /* inscription + paiement Whish */
+    registerTitle: "Nouveau compte",
+    registerIntro: "Choisissez un nom et un mot de passe. Le compte commence par {trial} jours d\u2019essai gratuit, puis vous payez par Whish et le professeur active l\u2019abonnement.",
+    registerCta: "Nouveau compte \u2014 essai de {trial} jours",
+    registerBusy: "Cr\xE9ation du compte\u2026",
+    registerBack: "Retour \xE0 la connexion",
+    errRegisterName: "\xC9crivez votre nom \u2014 deux lettres au moins.",
+    errRegisterPass: "Mot de passe trop court \u2014 six caract\xE8res au moins.",
+    errRegisterMatch: "Les deux mots de passe ne sont pas identiques.",
+    errRegisterTaken: "Un compte porte d\xE9j\xE0 ce nom. Connectez-vous, ou essayez un autre nom.",
+    errRegisterTrial: "Cet appareil a d\xE9j\xE0 utilis\xE9 l\u2019essai. Connectez-vous \xE0 votre compte, ou contactez le professeur.",
+    groupPay: "Renouveler l\u2019abonnement",
+    payIntro: "Envoyez le montant par Whish au {whish}, puis appuyez sur la formule pay\xE9e. Le professeur ouvre l\u2019abonnement apr\xE8s v\xE9rification.",
+    payPlanMonthly: "Mensuel \u2014 {usd}$",
+    payPlanTerm: "3 mois \u2014 {usd}$",
+    payPlanYearly: "Annuel \u2014 {usd}$",
+    payClaiming: "Envoi\u2026",
+    payClaimSentTitle: "Demande re\xE7ue",
+    payClaimSentBody: "Le professeur v\xE9rifie le transfert et ouvre l\u2019abonnement. R\xE9essayez dans un moment.",
+    payClaimErr: "La demande n\u2019est pas partie. R\xE9essayez.",
+    trialBadge: "Essai",
     blockedSuspended: "Votre compte est suspendu",
     blockedExpired: "Votre abonnement est termin\xE9",
     blockedStale: "Impossible de v\xE9rifier l\u2019abonnement",
     blockedDevice: "Compte ouvert sur un autre appareil",
     blockedUnauthorized: "Reconnectez-vous",
     bodySuspended: "Le professeur a suspendu ce compte. Voyez-le pour le r\xE9activer ; l\u2019application se rouvrira ensuite.",
-    bodyExpired: "Votre abonnement a pris fin le {date}. Voyez le professeur pour le renouveler ; l\u2019application se rouvrira ensuite.",
-    bodyExpiredNoDate: "Votre abonnement a pris fin. Voyez le professeur pour le renouveler ; l\u2019application se rouvrira ensuite.",
+    bodyExpired: "Votre abonnement a pris fin le {date}. Faites le transfert Whish ci-dessous et choisissez une formule ; le professeur rouvre l\u2019abonnement apr\xE8s v\xE9rification.",
+    bodyExpiredNoDate: "Votre abonnement a pris fin. Faites le transfert Whish ci-dessous et choisissez une formule ; le professeur rouvre l\u2019abonnement apr\xE8s v\xE9rification.",
     bodyStale: "Trop de temps s\u2019est \xE9coul\xE9 depuis la derni\xE8re v\xE9rification en ligne. Connectez-vous une fois \xE0 Internet pour ouvrir l\u2019application.",
     bodyDevice: "Ce compte a \xE9t\xE9 ouvert sur un autre appareil, il est donc verrouill\xE9 sur celui-ci. Si le compte est le v\xF4tre, demandez au professeur de lib\xE9rer l\u2019appareil.",
     bodyUnauthorized: "La session a expir\xE9 sur cet appareil. \xC9crivez de nouveau votre nom et votre mot de passe.",
@@ -12991,9 +13035,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     checkingIntro: "We are checking your subscription before the app opens.",
     loginTitle: "Sign in",
     loginFact: "subscribed students",
-    loginIntro: "Type your name and the password your teacher gave you. The app opens if your subscription is active.",
+    loginIntro: "Type your name and your password. The app opens if your subscription is active.",
     fieldName: "Name",
     fieldPassword: "Password",
+    fieldPasswordConfirm: "Password again",
     signIn: "Enter",
     signingIn: "Checking\u2026",
     errInvalidLogin: "Wrong name or password.",
@@ -13005,16 +13050,37 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     groupYourData: "Your details",
     groupNoAccount: "No subscription yet",
     calloutSubTitle: "The subscription comes from your teacher",
-    calloutSubBody: "Your teacher creates the account and gives you the name and password. If you forget it, the teacher renews it from the dashboard.",
+    calloutSubBody: "No account yet? Create one and get a 7-day trial. If you forget your password, your teacher renews it from the dashboard.",
     gateClosing: "Your name and subscription stay with the teacher; the app sends nothing else.",
+    /* self sign-up + Whish payment */
+    registerTitle: "New account",
+    registerIntro: "Pick a name and a password. The account starts with a {trial}-day free trial, then you pay by Whish and the teacher activates the subscription.",
+    registerCta: "New account \u2014 {trial}-day trial",
+    registerBusy: "Creating the account\u2026",
+    registerBack: "Back to sign in",
+    errRegisterName: "Type your name \u2014 at least two letters.",
+    errRegisterPass: "Password too short \u2014 at least six characters.",
+    errRegisterMatch: "The two passwords do not match.",
+    errRegisterTaken: "An account already has this name. Sign in, or try another name.",
+    errRegisterTrial: "This device already used the trial. Sign in to your account, or contact the teacher.",
+    groupPay: "Renew the subscription",
+    payIntro: "Send the amount by Whish to {whish}, then tap the plan you paid for. The teacher opens the subscription after checking the transfer.",
+    payPlanMonthly: "Monthly \u2014 ${usd}",
+    payPlanTerm: "3 months \u2014 ${usd}",
+    payPlanYearly: "Yearly \u2014 ${usd}",
+    payClaiming: "Sending\u2026",
+    payClaimSentTitle: "Request received",
+    payClaimSentBody: "The teacher checks the transfer and opens the subscription. Try again shortly.",
+    payClaimErr: "The request did not go through. Try again.",
+    trialBadge: "Trial",
     blockedSuspended: "Your account is suspended",
     blockedExpired: "Your subscription has ended",
     blockedStale: "Cannot verify the subscription",
     blockedDevice: "Account open on another device",
     blockedUnauthorized: "Sign in again",
     bodySuspended: "Your teacher suspended this account. See them to reactivate it; the app opens again afterwards.",
-    bodyExpired: "Your subscription ended on {date}. See your teacher to renew it; the app opens again afterwards.",
-    bodyExpiredNoDate: "Your subscription has ended. See your teacher to renew it; the app opens again afterwards.",
+    bodyExpired: "Your subscription ended on {date}. Send the Whish transfer below and pick a plan; your teacher reopens the subscription after checking it.",
+    bodyExpiredNoDate: "Your subscription has ended. Send the Whish transfer below and pick a plan; your teacher reopens the subscription after checking it.",
     bodyStale: "It has been too long since the app last checked online, so we could not confirm the subscription. Connect to the internet once to open it.",
     bodyDevice: "This account was signed in on another device, so it is locked on this one. If the account is yours, ask your teacher to release the device.",
     bodyUnauthorized: "The session on this device has expired. Type your name and password again.",
@@ -14152,6 +14218,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
   // src/gate.tsx
   var import_jsx_runtime32 = __toESM(require_jsx_runtime());
+  var CONFIG_FALLBACK = {
+    whish: "",
+    whishLocal: "",
+    currency: "USD",
+    prices: { monthly: 20, term: 50, yearly: 120 },
+    trialDays: 7
+  };
   var SESSION_KEY = "g9.session.v1";
   var DEVICE_KEY = "g9.device.v1";
   var STATUS_KEY = "g9.status.v1";
@@ -14243,6 +14316,77 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       clearTimeout(timer);
     }
   }
+  async function fetchConfig() {
+    const base = apiBase();
+    if (!base) return CONFIG_FALLBACK;
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+      let response;
+      try {
+        response = await fetch(`${base}/api/config`, { signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+      if (!response.ok) return CONFIG_FALLBACK;
+      const data2 = await response.json().catch(() => ({}));
+      return {
+        whish: String(data2.whish || CONFIG_FALLBACK.whish),
+        whishLocal: String(data2.whishLocal || data2.whish || CONFIG_FALLBACK.whishLocal),
+        currency: String(data2.currency || CONFIG_FALLBACK.currency),
+        prices: { ...CONFIG_FALLBACK.prices, ...data2.prices || {} },
+        trialDays: Number(data2.trialDays) || CONFIG_FALLBACK.trialDays
+      };
+    } catch (error) {
+      return CONFIG_FALLBACK;
+    }
+  }
+  async function registerAccount(name, password) {
+    const base = apiBase();
+    const hash = await clientHash(password, normName(name));
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    let response;
+    try {
+      response = await fetch(`${base}/api/register`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-g9-device": deviceId() },
+        body: JSON.stringify({ name, hash }),
+        signal: controller.signal
+      });
+    } catch (error) {
+      return { ok: false, error: "network" };
+    } finally {
+      clearTimeout(timer);
+    }
+    const data2 = await response.json().catch(() => ({}));
+    if (!response.ok || !data2.token || !data2.student) {
+      return { ok: false, error: data2.error || `server_${response.status}` };
+    }
+    return { ok: true, token: data2.token, student: data2.student };
+  }
+  async function claimPayment(plan) {
+    const base = apiBase();
+    const raw = storageGet(SESSION_KEY);
+    let token = "";
+    try {
+      token = JSON.parse(raw || "{}").token || "";
+    } catch (error) {
+      token = "";
+    }
+    if (!token) return { ok: false, error: "unauthorized" };
+    try {
+      const response = await fetch(`${base}/api/payment-claim`, {
+        method: "POST",
+        headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+        body: JSON.stringify({ plan })
+      });
+      const data2 = await response.json().catch(() => ({}));
+      return { ok: response.ok && !!data2.ok, error: data2.error };
+    } catch (error) {
+      return { ok: false, error: "network" };
+    }
+  }
   function Frame({ children }) {
     const { lang, dir } = useI18n();
     return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "app-shell", children }) });
@@ -14256,6 +14400,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     detail,
     busy,
     onLogin,
+    onRegister,
+    trialDays,
     lang,
     onLangChange
   }) {
@@ -14311,9 +14457,80 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "app-actions", children: [
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ne2, { variant: "primary", onClick: submit, children: busy ? t("signingIn") : t("signIn") }),
           (error === "errServer" || error === "errNetwork") && !busy && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ne2, { variant: "secondary", onClick: submit, children: t("retry") })
-        ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "app-actions", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ne2, { variant: "secondary", onClick: onRegister, children: t("registerCta", { trial: trialDays }) }) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Fo, { label: t("groupNoAccount"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Ko, { title: t("calloutSubTitle"), tone: "note", children: t("calloutSubBody") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Xo, { children: t("gateClosing") })
+    ] }) });
+  }
+  function RegisterScreen({
+    error,
+    busy,
+    trialDays,
+    onRegister,
+    onBack,
+    lang,
+    onLangChange
+  }) {
+    const { t, dir } = useI18n();
+    const [name, setName] = (0, import_react33.useState)("");
+    const [password, setPassword] = (0, import_react33.useState)("");
+    const [confirm, setConfirm] = (0, import_react33.useState)("");
+    const [localError, setLocalError] = (0, import_react33.useState)("");
+    const submit = () => {
+      if (busy) return;
+      if (name.trim().length < 2) {
+        setLocalError("errRegisterName");
+        return;
+      }
+      if (password.length < 6) {
+        setLocalError("errRegisterPass");
+        return;
+      }
+      if (password !== confirm) {
+        setLocalError("errRegisterMatch");
+        return;
+      }
+      setLocalError("");
+      onRegister(name.trim(), password);
+    };
+    const shown = localError || error;
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "app-shell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "app-topline", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(LangSwitch, { lang, onChange: onLangChange })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "app-brand-block", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(BrandMark, { size: "lg" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Do, { title: t("registerTitle"), fact: t("trialBadge"), intro: t("registerIntro", { trial: trialDays }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Fo, { label: t("groupYourData"), heading: true, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "app-field", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Kc, { label: t("fieldName"), value: name, onChange: setName, autoComplete: "username", inputMode: "text" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "app-field", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+          Kc,
+          {
+            label: t("fieldPassword"),
+            value: password,
+            onChange: setPassword,
+            autoComplete: "new-password",
+            inputMode: "text"
+          }
+        ) }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "app-field", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+          Kc,
+          {
+            label: t("fieldPasswordConfirm"),
+            value: confirm,
+            onChange: setConfirm,
+            autoComplete: "new-password",
+            inputMode: "text"
+          }
+        ) }),
+        shown && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "app-feedback", "data-verdict": "wrong", role: "status", children: t(shown) }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "app-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ne2, { variant: "primary", onClick: submit, children: busy ? t("registerBusy") : t("registerCta", { trial: trialDays }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ne2, { variant: "ghost", onClick: onBack, children: t("registerBack") })
+        ] })
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Xo, { children: t("gateClosing") })
     ] }) });
   }
@@ -14322,6 +14539,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     student,
     onRetry,
     onLogout,
+    config,
+    claim,
+    onClaim,
     lang,
     onLangChange
   }) {
@@ -14347,6 +14567,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ] }) : null
         ] })
       ] }),
+      reason === "expired" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Fo, { label: t("groupPay"), heading: true, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "app-progress-note", children: t("payIntro", { whish: (lang === "ar" ? config.whishLocal || config.whish : config.whish) || "\u2014" }) }),
+        claim === "sent" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Ko, { title: t("payClaimSentTitle"), tone: "note", children: t("payClaimSentBody") }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "app-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ne2, { variant: "primary", onClick: () => onClaim("monthly"), children: t("payPlanMonthly", { usd: config.prices.monthly }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ne2, { variant: "secondary", onClick: () => onClaim("term"), children: t("payPlanTerm", { usd: config.prices.term }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ne2, { variant: "secondary", onClick: () => onClaim("yearly"), children: t("payPlanYearly", { usd: config.prices.yearly }) })
+        ] }),
+        claim === "sending" && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "app-progress-note", children: t("payClaiming") }),
+        claim === "error" && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "app-feedback", "data-verdict": "wrong", role: "status", children: t("payClaimErr") })
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Xo, { children: t("closingTeacher") })
     ] }) });
   }
@@ -14362,6 +14592,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const base = apiBase();
     const [state, setState] = (0, import_react33.useState)(base ? { phase: "checking" } : { phase: "login", error: "" });
     const [busy, setBusy] = (0, import_react33.useState)(false);
+    const [config, setConfig] = (0, import_react33.useState)(CONFIG_FALLBACK);
+    const [claim, setClaim] = (0, import_react33.useState)("idle");
+    (0, import_react33.useEffect)(() => {
+      let alive = true;
+      void fetchConfig().then((next) => {
+        if (alive) setConfig(next);
+      });
+      return () => {
+        alive = false;
+      };
+    }, []);
     const logout = (0, import_react33.useCallback)(() => {
       storageDrop(SESSION_KEY);
       storageDrop(STATUS_KEY);
@@ -14475,6 +14716,34 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       [base]
     );
+    const register = (0, import_react33.useCallback)(async (name, password) => {
+      setBusy(true);
+      const result = await registerAccount(name, password);
+      setBusy(false);
+      if (!result.ok) {
+        const code = result.error || "";
+        if (code === "name_taken") {
+          setState({ phase: "register", error: "errRegisterTaken" });
+        } else if (code === "trial_used") {
+          setState({ phase: "register", error: "errRegisterTrial" });
+        } else if (code === "rate_limited") {
+          setState({ phase: "register", error: "errRateLimited" });
+        } else if (code === "network") {
+          setState({ phase: "register", error: "errNetwork" });
+        } else {
+          setState({ phase: "register", error: "errServer" });
+        }
+        return;
+      }
+      storageSet(SESSION_KEY, JSON.stringify({ token: result.token, at: Date.now() }));
+      storageSet(STATUS_KEY, JSON.stringify({ student: result.student, at: Date.now() }));
+      setState({ phase: "open", student: result.student, offline: false });
+    }, []);
+    const sendClaim = (0, import_react33.useCallback)(async (plan) => {
+      setClaim("sending");
+      const result = await claimPayment(plan);
+      setClaim(result.ok || result.error === "pending" ? "sent" : "error");
+    }, []);
     if (!base) {
       return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_jsx_runtime32.Fragment, { children: children(
         { id: "local", name: "", status: "active", paidUntil: "", daysLeft: 0 },
@@ -14492,6 +14761,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           detail: state.detail,
           busy,
           onLogin: login,
+          onRegister: () => setState({ phase: "register", error: "" }),
+          trialDays: config.trialDays,
+          lang,
+          onLangChange
+        }
+      );
+    }
+    if (state.phase === "register") {
+      return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+        RegisterScreen,
+        {
+          error: state.error,
+          busy,
+          trialDays: config.trialDays,
+          onRegister: register,
+          onBack: () => setState({ phase: "login", error: "" }),
           lang,
           onLangChange
         }
@@ -14505,6 +14790,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           student: state.student,
           onRetry: () => void check(),
           onLogout: logout,
+          config,
+          claim,
+          onClaim: sendClaim,
           lang,
           onLangChange
         }
