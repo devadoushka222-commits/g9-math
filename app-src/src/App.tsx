@@ -408,7 +408,10 @@ function Home({
 
                 <header className="app-hero is-compact">
                     <p className="app-hero-kicker">{t('heroKicker')}</p>
-                    <h1 className="app-hero-title">{t('heroTitle')}</h1>
+                    <h1 className="app-hero-title">
+                        {/* the app name stays Arabic in every language, so it is isolated from the LTR page */}
+                        <bdi dir="rtl" lang="ar">{t('heroTitle')}</bdi>
+                    </h1>
                     <p className="app-hero-sub">{t('heroSub')}</p>
                 </header>
 

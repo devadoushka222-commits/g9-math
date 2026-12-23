@@ -51404,7 +51404,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime177.jsx)(StudentBar, { student, onMarks, onSwitch, onLogout, onHelp }),
       /* @__PURE__ */ (0, import_jsx_runtime177.jsxs)("header", { className: "app-hero is-compact", children: [
         /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("p", { className: "app-hero-kicker", children: t("heroKicker") }),
-        /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("h1", { className: "app-hero-title", children: t("heroTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("h1", { className: "app-hero-title", children: /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("bdi", { dir: "rtl", lang: "ar", children: t("heroTitle") }) }),
         /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("p", { className: "app-hero-sub", children: t("heroSub") })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("p", { className: "app-choose", children: t("chooseSubject") }),

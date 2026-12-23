@@ -388,6 +388,12 @@ body { background: var(--ds-page); }
     font-weight: 700;
     color: var(--ds-ink);
 }
+/* the name is Arabic in every language: keep it on one line, unflipped, in an LTR page */
+.app-hero-title bdi,
+.app-brand-name {
+    unicode-bidi: isolate;
+    white-space: nowrap;
+}
 .app-hero-sub {
     margin: 0;
     font-size: 16px;
