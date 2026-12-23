@@ -14,8 +14,27 @@ export type GateStudent = {
     daysLeft: number;
 };
 
+export type Plan = 'monthly' | 'term' | 'yearly';
+
+export type GateConfig = {
+    whish: string;
+    whishLocal: string;
+    currency: string;
+    prices: Record<Plan, number>;
+    trialDays: number;
+};
+
+const CONFIG_FALLBACK: GateConfig = {
+    whish: '',
+    whishLocal: '',
+    currency: 'USD',
+    prices: { monthly: 20, term: 50, yearly: 120 },
+    trialDays: 7,
+};
+
 type GateState =
     | { phase: 'checking' }
+    | { phase: 'register'; error: string }
     | { phase: 'login'; error: string; detail?: string }
     | { phase: 'blocked'; reason: 'expired' | 'suspended' | 'stale' | 'unauthorized'; student?: GateStudent }
     | { phase: 'open'; student: GateStudent; offline: boolean };
@@ -144,6 +163,83 @@ async function fetchStatus(
 
 /* ---------- screens ---------- */
 
+async function fetchConfig(): Promise<GateConfig> {
+    const base = apiBase();
+    if (!base) return CONFIG_FALLBACK;
+    try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+        let response: Response;
+        try {
+            response = await fetch(`${base}/api/config`, { signal: controller.signal });
+        } finally {
+            clearTimeout(timer);
+        }
+        if (!response.ok) return CONFIG_FALLBACK;
+        const data = (await response.json().catch(() => ({}))) as Partial<GateConfig>;
+        return {
+            whish: String(data.whish || CONFIG_FALLBACK.whish),
+            whishLocal: String(data.whishLocal || data.whish || CONFIG_FALLBACK.whishLocal),
+            currency: String(data.currency || CONFIG_FALLBACK.currency),
+            prices: { ...CONFIG_FALLBACK.prices, ...(data.prices || {}) },
+            trialDays: Number(data.trialDays) || CONFIG_FALLBACK.trialDays,
+        };
+    } catch (error) {
+        return CONFIG_FALLBACK;
+    }
+}
+
+async function registerAccount(
+    name: string,
+    password: string,
+): Promise<{ ok: true; token: string; student: GateStudent } | { ok: false; error: string }> {
+    const base = apiBase();
+    const hash = await clientHash(password, normName(name));
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    let response: Response;
+    try {
+        response = await fetch(`${base}/api/register`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', 'x-g9-device': deviceId() },
+            body: JSON.stringify({ name, hash }),
+            signal: controller.signal,
+        });
+    } catch (error) {
+        return { ok: false, error: 'network' };
+    } finally {
+        clearTimeout(timer);
+    }
+    const data = (await response.json().catch(() => ({}))) as { token?: string; student?: GateStudent; error?: string };
+    if (!response.ok || !data.token || !data.student) {
+        return { ok: false, error: data.error || `server_${response.status}` };
+    }
+    return { ok: true, token: data.token, student: data.student };
+}
+
+async function claimPayment(plan: Plan): Promise<{ ok: boolean; error?: string }> {
+    const base = apiBase();
+    const raw = storageGet(SESSION_KEY);
+    let token = '';
+    try {
+        token = (JSON.parse(raw || '{}') as { token?: string }).token || '';
+    } catch (error) {
+        token = '';
+    }
+    if (!token) return { ok: false, error: 'unauthorized' };
+    try {
+        const response = await fetch(`${base}/api/payment-claim`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+            body: JSON.stringify({ plan }),
+        });
+        const data = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+        return { ok: response.ok && !!data.ok, error: data.error };
+    } catch (error) {
+        return { ok: false, error: 'network' };
+    }
+}
+
 function Frame({ children }: { children: React.ReactNode }) {
     const { lang, dir } = useI18n();
     return (
@@ -167,6 +263,8 @@ function LoginScreen({
     detail,
     busy,
     onLogin,
+    onRegister,
+    trialDays,
     lang,
     onLangChange,
 }: {
@@ -174,6 +272,8 @@ function LoginScreen({
     detail?: string;
     busy: boolean;
     onLogin: (name: string, password: string) => void;
+    onRegister: () => void;
+    trialDays: number;
     lang: Lang;
     onLangChange: (lang: Lang) => void;
 }) {
@@ -244,6 +344,11 @@ function LoginScreen({
                             </FileButton>
                         )}
                     </div>
+                    <div className="app-actions">
+                        <FileButton variant="secondary" onClick={onRegister}>
+                            {t('registerCta', { trial: trialDays })}
+                        </FileButton>
+                    </div>
                 </Group>
                 <Group label={t('groupNoAccount')} heading>
                     <Callout title={t('calloutSubTitle')} tone="note">
@@ -256,11 +361,110 @@ function LoginScreen({
     );
 }
 
+function RegisterScreen({
+    error,
+    busy,
+    trialDays,
+    onRegister,
+    onBack,
+    lang,
+    onLangChange,
+}: {
+    error: string;
+    busy: boolean;
+    trialDays: number;
+    onRegister: (name: string, password: string) => void;
+    onBack: () => void;
+    lang: Lang;
+    onLangChange: (lang: Lang) => void;
+}) {
+    const { t, dir } = useI18n();
+    const [name, setName] = useState('');
+    const [password, setPassword] = useState('');
+    const [confirm, setConfirm] = useState('');
+    const [localError, setLocalError] = useState('');
+
+    const submit = () => {
+        if (busy) return;
+        if (name.trim().length < 2) {
+            setLocalError('errRegisterName');
+            return;
+        }
+        if (password.length < 6) {
+            setLocalError('errRegisterPass');
+            return;
+        }
+        if (password !== confirm) {
+            setLocalError('errRegisterMatch');
+            return;
+        }
+        setLocalError('');
+        onRegister(name.trim(), password);
+    };
+
+    const shown = localError || error;
+
+    return (
+        <FileCard lang={lang} dir={dir}>
+            <div className="app-shell">
+                <div className="app-topline">
+                    <span />
+                    <LangSwitch lang={lang} onChange={onLangChange} />
+                </div>
+                <div className="app-brand-block">
+                    <BrandMark size="lg" />
+                </div>
+                <Header title={t('registerTitle')} fact={t('trialBadge')} intro={t('registerIntro', { trial: trialDays })} />
+                <Group label={t('groupYourData')} heading>
+                    <div className="app-field">
+                        <TextField label={t('fieldName')} value={name} onChange={setName} autoComplete="username" inputMode="text" />
+                    </div>
+                    <div className="app-field">
+                        <TextField
+                            label={t('fieldPassword')}
+                            value={password}
+                            onChange={setPassword}
+                            autoComplete="new-password"
+                            inputMode="text"
+                        />
+                    </div>
+                    <div className="app-field">
+                        <TextField
+                            label={t('fieldPasswordConfirm')}
+                            value={confirm}
+                            onChange={setConfirm}
+                            autoComplete="new-password"
+                            inputMode="text"
+                        />
+                    </div>
+                    {shown && (
+                        <p className="app-feedback" data-verdict="wrong" role="status">
+                            {t(shown)}
+                        </p>
+                    )}
+                    <div className="app-actions">
+                        <FileButton variant="primary" onClick={submit}>
+                            {busy ? t('registerBusy') : t('registerCta', { trial: trialDays })}
+                        </FileButton>
+                        <FileButton variant="ghost" onClick={onBack}>
+                            {t('registerBack')}
+                        </FileButton>
+                    </div>
+                </Group>
+                <Closing>{t('gateClosing')}</Closing>
+            </div>
+        </FileCard>
+    );
+}
+
 function BlockedScreen({
     reason,
     student,
     onRetry,
     onLogout,
+    config,
+    claim,
+    onClaim,
     lang,
     onLangChange,
 }: {
@@ -268,6 +472,9 @@ function BlockedScreen({
     student?: GateStudent;
     onRetry: () => void;
     onLogout: () => void;
+    config: GateConfig;
+    claim: 'idle' | 'sending' | 'sent' | 'error';
+    onClaim: (plan: Plan) => void;
     lang: Lang;
     onLangChange: (lang: Lang) => void;
 }) {
@@ -327,6 +534,34 @@ function BlockedScreen({
                         </p>
                     )}
                 </Group>
+                {reason === 'expired' && (
+                    <Group label={t('groupPay')} heading>
+                        <p className="app-progress-note">{t('payIntro', { whish: (lang === 'ar' ? config.whishLocal || config.whish : config.whish) || '—' })}</p>
+                        {claim === 'sent' ? (
+                            <Callout title={t('payClaimSentTitle')} tone="note">
+                                {t('payClaimSentBody')}
+                            </Callout>
+                        ) : (
+                            <div className="app-actions">
+                                <FileButton variant="primary" onClick={() => onClaim('monthly')}>
+                                    {t('payPlanMonthly', { usd: config.prices.monthly })}
+                                </FileButton>
+                                <FileButton variant="secondary" onClick={() => onClaim('term')}>
+                                    {t('payPlanTerm', { usd: config.prices.term })}
+                                </FileButton>
+                                <FileButton variant="secondary" onClick={() => onClaim('yearly')}>
+                                    {t('payPlanYearly', { usd: config.prices.yearly })}
+                                </FileButton>
+                            </div>
+                        )}
+                        {claim === 'sending' && <p className="app-progress-note">{t('payClaiming')}</p>}
+                        {claim === 'error' && (
+                            <p className="app-feedback" data-verdict="wrong" role="status">
+                                {t('payClaimErr')}
+                            </p>
+                        )}
+                    </Group>
+                )}
                 <Closing>{t('closingTeacher')}</Closing>
             </div>
         </FileCard>
@@ -356,6 +591,18 @@ export function Gate({
     const base = apiBase();
     const [state, setState] = useState<GateState>(base ? { phase: 'checking' } : { phase: 'login', error: '' });
     const [busy, setBusy] = useState(false);
+    const [config, setConfig] = useState<GateConfig>(CONFIG_FALLBACK);
+    const [claim, setClaim] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+
+    useEffect(() => {
+        let alive = true;
+        void fetchConfig().then((next) => {
+            if (alive) setConfig(next);
+        });
+        return () => {
+            alive = false;
+        };
+    }, []);
 
     const logout = useCallback(() => {
         storageDrop(SESSION_KEY);
@@ -480,6 +727,36 @@ export function Gate({
         [base],
     );
 
+    const register = useCallback(async (name: string, password: string) => {
+        setBusy(true);
+        const result = await registerAccount(name, password);
+        setBusy(false);
+        if (!result.ok) {
+            const code = result.error || '';
+            if (code === 'name_taken') {
+                setState({ phase: 'register', error: 'errRegisterTaken' });
+            } else if (code === 'trial_used') {
+                setState({ phase: 'register', error: 'errRegisterTrial' });
+            } else if (code === 'rate_limited') {
+                setState({ phase: 'register', error: 'errRateLimited' });
+            } else if (code === 'network') {
+                setState({ phase: 'register', error: 'errNetwork' });
+            } else {
+                setState({ phase: 'register', error: 'errServer' });
+            }
+            return;
+        }
+        storageSet(SESSION_KEY, JSON.stringify({ token: result.token, at: Date.now() }));
+        storageSet(STATUS_KEY, JSON.stringify({ student: result.student, at: Date.now() }));
+        setState({ phase: 'open', student: result.student, offline: false });
+    }, []);
+
+    const sendClaim = useCallback(async (plan: Plan) => {
+        setClaim('sending');
+        const result = await claimPayment(plan);
+        setClaim(result.ok || result.error === 'pending' ? 'sent' : 'error');
+    }, []);
+
     if (!base) {
         return (
             <>
@@ -511,6 +788,21 @@ export function Gate({
                 detail={state.detail}
                 busy={busy}
                 onLogin={login}
+                onRegister={() => setState({ phase: 'register', error: '' })}
+                trialDays={config.trialDays}
+                lang={lang}
+                onLangChange={onLangChange}
+            />
+        );
+    }
+    if (state.phase === 'register') {
+        return (
+            <RegisterScreen
+                error={state.error}
+                busy={busy}
+                trialDays={config.trialDays}
+                onRegister={register}
+                onBack={() => setState({ phase: 'login', error: '' })}
                 lang={lang}
                 onLangChange={onLangChange}
             />
@@ -523,6 +815,9 @@ export function Gate({
                 student={state.student}
                 onRetry={() => void check()}
                 onLogout={logout}
+                config={config}
+                claim={claim}
+                onClaim={sendClaim}
                 lang={lang}
                 onLangChange={onLangChange}
             />

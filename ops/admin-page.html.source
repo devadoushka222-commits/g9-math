@@ -133,6 +133,19 @@ input[type=password],input.ltr{text-align:left}
 .pill-soon{background:var(--gold-wash);color:var(--gold-ink);border-color:var(--gold-line)}
 .pill-expired{background:var(--raised);color:#5d4d4a;border-color:rgba(77,53,51,.16)}
 .pill-suspended{background:var(--navy-wash);color:var(--navy);border-color:var(--navy-line)}
+.bell{position:relative}
+.bell .badge{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+.notif-panel{background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.notif-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.notif-head h2{margin:0;font-size:15px;font-weight:800;color:var(--green-ink)}
+.notif{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;background:var(--raised)}
+.notif.is-new{background:var(--gold-wash)}
+.notif-ico{flex:none;width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:var(--card);color:var(--green-ink)}
+.notif-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.notif-name{font-size:14px;font-weight:700;color:var(--ink)}
+.notif-meta{font-size:12px;color:var(--ink-2)}
+.notif-empty{font-size:13px;color:var(--ink-2);padding:6px 2px}
+.pill-trial{background:var(--gold-wash);color:var(--gold-ink);border-color:var(--gold-line)}
 .page-head{display:flex;flex-direction:column;gap:6px;padding:16px 2px 14px}
 .page-head h1{margin:0;font-size:24px;line-height:1.25;font-weight:800;color:var(--green-ink)}
 .page-head .back{align-self:flex-start;padding-inline:0;min-height:36px;color:var(--ink-2);text-decoration:none;font-weight:700;font-size:14px}
@@ -212,7 +225,13 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
         <span class="brand-sub">لوحة المعلّم · الاشتراكات</span>
       </span>
     </div>
-    <button class="btn btn-ghost hidden" id="logout" type="button">خروج</button>
+    <div class="actions hidden" id="topbar-actions">
+      <button class="icon-btn bell" id="bell" type="button" aria-label="الإشعارات">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+        <span class="badge hidden" id="bell-count">0</span>
+      </button>
+      <button class="btn btn-ghost" id="logout" type="button">خروج</button>
+    </div>
   </header>
 
   <section id="login-view" class="login-wrap hidden">
@@ -233,6 +252,14 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
       <h1>لوحة المعلّم</h1>
       <p>كل طالب واشتراكه بمكان واحد: شوف الأيام الباقية، افتح ملف الطالب، وجدّد أو أوقف أو حرّر الجهاز بضغطة.</p>
     </div>
+
+    <section class="notif-panel hidden" id="notif-panel" aria-live="polite">
+      <div class="notif-head">
+        <h2>الإشعارات</h2>
+        <button class="btn btn-ghost btn-sm" id="notif-close" type="button">إخفاء</button>
+      </div>
+      <div id="notif-list"></div>
+    </section>
 
     <div class="stats" aria-label="ملخّص الاشتراكات">
       <div class="stat"><span class="stat-num" id="c-total">0</span><span class="stat-label">كل الطلاب</span></div>
@@ -417,6 +444,8 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
   var state = { students: [], q: '', filter: 'all', sort: 'soon', openId: null, busy: false };
   var authed = false;
   var resultStudent = null;
+  var notif = [];
+  var unseen = 0;
 
   function $(id) { return document.getElementById(id); }
   function show(node) { if (node) node.classList.remove('hidden'); }
@@ -589,6 +618,8 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
       var top = el('span', 'row-top');
       top.appendChild(el('span', 'row-name', s.name));
       top.appendChild(pill(vs));
+      if (s.isTrial) top.appendChild(el('span', 'pill pill-trial', 'تجربة'));
+      if (s.pendingPayment) top.appendChild(el('span', 'pill pill-soon', 'طلب دفع'));
 
       var meta = el('span', 'row-meta');
       meta.appendChild(el('b', 'days-' + vs, daysText(s)));
@@ -627,6 +658,91 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
       hide(empty);
     }
     $('q-clear').classList.toggle('hidden', !state.q);
+  }
+
+
+  /* ---------- notifications ---------- */
+
+  function timeAgo(iso) {
+    var then = Date.parse(iso || '');
+    if (!isFinite(then)) return '';
+    var mins = Math.max(0, Math.round((Date.now() - then) / 60000));
+    if (mins < 1) return 'الآن';
+    if (mins < 60) return 'منذ ' + mins + ' دقيقة';
+    var hours = Math.round(mins / 60);
+    if (hours < 24) return 'منذ ' + hours + ' ساعة';
+    var days = Math.round(hours / 24);
+    if (days < 30) return 'منذ ' + days + ' يوم';
+    return fmtDate(String(iso).slice(0, 10));
+  }
+
+  function notifLabel(entry) {
+    if (entry.type === 'payment_claim') {
+      var meta = {};
+      try { meta = JSON.parse(entry.meta || '{}'); } catch (e) { meta = {}; }
+      var planName = meta.plan === 'yearly' ? 'سنوي' : meta.plan === 'term' ? '٣ أشهر' : 'شهري';
+      return 'أرسل تحويل — ' + planName + (meta.usd ? ' (' + meta.usd + '$)' : '');
+    }
+    return 'سجّل حساب جديد';
+  }
+
+  function renderNotifications() {
+    var badge = $('bell-count');
+    if (unseen > 0) { badge.textContent = unseen; badge.classList.remove('hidden'); }
+    else { badge.classList.add('hidden'); }
+
+    var list = $('notif-list');
+    list.replaceChildren();
+    if (!notif.length) {
+      list.appendChild(el('p', 'notif-empty', 'ما في إشعارات بعد.'));
+      return;
+    }
+    notif.slice(0, 20).forEach(function (entry) {
+      var row = el('div', 'notif' + (entry.seen_at ? '' : ' is-new'));
+      var ico = el('span', 'notif-ico');
+      ico.innerHTML = entry.type === 'payment_claim'
+        ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>'
+        : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 014-4h6a4 4 0 014 4v2M19 8v6M22 11h-6"/></svg>';
+      var body = el('div', 'notif-body');
+      body.appendChild(el('span', 'notif-name', entry.name || '—'));
+      body.appendChild(el('span', 'notif-meta', notifLabel(entry) + ' · ' + timeAgo(entry.created_at) + (entry.resolved_at ? ' · مفعّل' : '')));
+      var open = el('button', 'btn btn-sm', 'افتح الملف');
+      open.type = 'button';
+      open.addEventListener('click', function () {
+        if (studentById(entry.student_id)) openDrawer(entry.student_id);
+        else toast('هذا الطالب مش باللائحة.', true);
+      });
+      row.appendChild(ico);
+      row.appendChild(body);
+      row.appendChild(open);
+      list.appendChild(row);
+    });
+  }
+
+  function loadNotifications() {
+    if (!authed) return Promise.resolve();
+    return api('/api/admin/notifications').then(function (res) {
+      if (res.status === 401) { unauth(); return; }
+      if (!res.ok) return;
+      return res.json().then(function (data) {
+        notif = data.events || [];
+        unseen = Number(data.unseen) || 0;
+        renderNotifications();
+      });
+    }).catch(function () {});
+  }
+
+  function markSeen() {
+    api('/api/admin/notifications/seen', { method: 'POST' }).then(function () { return loadNotifications(); }).catch(function () {});
+  }
+
+  function toggleNotifications() {
+    var panel = $('notif-panel');
+    var opening = panel.classList.contains('hidden');
+    panel.classList.toggle('hidden', !opening);
+    if (opening) {
+      loadNotifications().then(function () { if (unseen > 0) markSeen(); });
+    }
   }
 
   /* ---------- drawer ---------- */
@@ -709,6 +825,7 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
         }
         if (doneMessage) toast(doneMessage);
         return load().then(function () {
+          loadNotifications();
           if (state.openId) {
             var s = studentById(state.openId);
             if (s) fillDrawer(s); else closeDrawer();
@@ -902,6 +1019,8 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
 
   function unauth() {
     authed = false;
+    hide($('topbar-actions'));
+    hide($('notif-panel'));
     setToken('');
     hide($('dash-view'));
     hide($('new-view'));
@@ -913,8 +1032,9 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
   function showDash() {
     authed = true;
     hide($('login-view'));
-    show($('logout'));
+    show($('topbar-actions'));
     route();
+    loadNotifications();
   }
 
   function route() {
@@ -1023,6 +1143,9 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
   $('d-pass').addEventListener('click', resetPassword);
   $('d-delete').addEventListener('click', removeStudent);
 
+  $('bell').addEventListener('click', toggleNotifications);
+  $('notif-close').addEventListener('click', function () { hide($('notif-panel')); });
+  setInterval(function () { if (authed) loadNotifications(); }, 60000);
   $('add-open').addEventListener('click', function () { location.hash = '#/new'; });
   window.addEventListener('hashchange', route);
   $('new-form').addEventListener('submit', submitNew);

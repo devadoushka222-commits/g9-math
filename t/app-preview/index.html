@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+    <head>
+        <base href="/g9-math/" />
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <title>تحدي التاسع</title>
+        <meta name="description" content="تطبيق دراسة للصف التاسع الأساسي: ثمان وعشرون وحدة في الرياضيات والفيزياء والكيمياء، بمصطلحات وقواعد ومثال محلول وخمسة تمارين تتحقق فوراً." />
+        <script>
+            /* The tab description follows the language the student picked, so a French or English
+               student never reads an Arabic summary in a browser tab or a search result. */
+            (function () {
+                try {
+                    var lang = localStorage.getItem('g9.lang.v1');
+                    var text = {
+                        ar: 'تطبيق دراسة للصف التاسع الأساسي: ثمان وعشرون وحدة في الرياضيات والفيزياء والكيمياء، بمصطلحات وقواعد ومثال محلول وخمسة تمارين تتحقق فوراً.',
+                        fr: 'Une application d’étude pour la classe de 9e : vingt-huit unités en mathématiques, physique et chimie, avec les termes, les règles, un exemple résolu et cinq exercices corrigés aussitôt.',
+                        en: 'A study app for grade 9: twenty-eight units in mathematics, physics and chemistry, with the terms, the rules, a worked example and five exercises checked instantly.'
+                    };
+                    if (text[lang]) {
+                        var meta = document.querySelector('meta[name="description"]');
+                        if (meta) meta.setAttribute('content', text[lang]);
+                    }
+                } catch (error) {}
+            })();
+        </script>
+        <meta name="theme-color" content="#fbfafa" />
+        <meta name="color-scheme" content="light" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content="تحدي التاسع" />
+        <link rel="manifest" href="./manifest.webmanifest" />
+        <link rel="icon" href="./icons/favicon.ico" sizes="any" />
+        <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+        <link rel="stylesheet" href="/g9-math/t/app-preview/main.css" />
+        <style>
+            html, body, #root { margin: 0; min-height: 100%; }
+            body { background: var(--ds-page, #fbfafa); -webkit-text-size-adjust: 100%; }
+        </style>
+    </head>
+    <body>
+        <div id="root"></div>
+        <noscript>هذا التطبيق يحتاج جافاسكريبت في المتصفح. This app needs JavaScript in the browser. Cette application a besoin de JavaScript dans le navigateur.</noscript>
+        <script>
+            (function () {
+                var initial = (location.hash || '').replace(/^#/, '') || new URLSearchParams(location.search).get('route') || '/';
+                window.instinctFile = {
+                    initialRoute: initial,
+                    route: function (path) {
+                        try { history.replaceState(null, '', '#' + path); } catch (error) {}
+                    }
+                };
+                window.addEventListener('hashchange', function () {
+                    window.dispatchEvent(new CustomEvent('instinct-route', { detail: (location.hash || '').replace(/^#/, '') || '/' }));
+                });
+            })();
+        </script>
+        <script>window.G9_API = "https://c075b9d2-g9-subs.g9-8b4e72d5.workers.dev";</script>
+        <script type="module" src="/g9-math/t/app-preview/main.js"></script>
+        <!-- service worker disabled in preview -->
+    </body>
+</html>
