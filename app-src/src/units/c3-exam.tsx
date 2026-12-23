@@ -40,7 +40,7 @@ const ar: Exam = {
             questions: [
                 { prompt: <>ما صيغة المركب الناتج من <F>Ca²⁺</F> و <F>Cl⁻</F>؟</>, fields: [{ id: 's3q1', label: 'الصيغة', accept: ['cacl2'], marks: 3, answer: <><F>CaCl2</F>، لأن <F>(+2) + 2 × (−1) = 0</F>.</> }] },
                 { prompt: <>لماذا يوصل محلول <F>NaCl</F> التيار الكهربائي؟</>, fields: [{ id: 's3q2', label: 'السبب', accept: ['لأن الشوارد حرة الحركة', 'شوارد حرة', 'الشوارد'], marks: 2, answer: <>لأن شوارده حرة الحركة في المحلول فتحمل التيار.</> }] },
-                { prompt: <>لماذا يكون الغاز النبيل خاملاً كيميائياً؟</>, fields: [{ id: 's3q3', label: 'السبب', accept: ['طبقته الخارجية ممتلئة', 'طبقه ممتلئه', 'ممتلئة'], marks: 2, answer: <>لأن طبقته الخارجية ممتلئة، فلا يحتاج إلى كسب إلكترونات أو فقدانها.</> }] },
+                { prompt: <>لماذا تتكون الرابطة الأيونية بين فلز ولافلز؟</>, fields: [{ id: 's3q3', label: 'السبب', accept: ['لأن الفلز يفقد واللافلز يكسب', 'انتقال الإلكترونات', 'تجاذب الشاردتين'], marks: 2, answer: <>لأن الفلز يفقد إلكترونات فيصير شاردة موجبة، واللافلز يكسبها فيصير شاردة سالبة، فيتجاذبان كهربائياً.</> }] },
             ],
         },
     ],
@@ -82,7 +82,7 @@ const fr: Exam = {
             questions: [
                 { prompt: <>Quelle est la formule du composé formé de <F>Ca²⁺</F> et <F>Cl⁻</F> ?</>, fields: [{ id: 's3q1', label: 'Formule', accept: ['cacl2'], marks: 3, answer: <><F>CaCl2</F>, car <F>(+2) + 2 × (−1) = 0</F>.</> }] },
                 { prompt: <>Pourquoi une solution de <F>NaCl</F> conduit-elle le courant ?</>, fields: [{ id: 's3q2', label: 'Raison', accept: ['ions libres', 'les ions sont libres', 'ions'], marks: 2, answer: <>Parce que ses ions sont libres de se déplacer dans la solution et portent le courant.</> }] },
-                { prompt: <>Pourquoi un gaz noble est-il chimiquement inerte ?</>, fields: [{ id: 's3q3', label: 'Raison', accept: ['couche externe saturee', 'couche saturee', 'saturee'], marks: 2, answer: <>Parce que sa couche externe est saturée : il n’a besoin ni de gagner ni de perdre d’électrons.</> }] },
+                { prompt: <>Pourquoi une liaison ionique se forme-t-elle entre un métal et un non-métal ?</>, fields: [{ id: 's3q3', label: 'Raison', accept: ['le metal perd des electrons', 'transfert delectrons', 'attraction des ions'], marks: 2, answer: <>Le métal perd des électrons et devient un ion positif, le non-métal en gagne et devient un ion négatif : les deux ions s’attirent.</> }] },
             ],
         },
     ],
@@ -124,7 +124,7 @@ const en: Exam = {
             questions: [
                 { prompt: <>What is the formula of the compound formed from <F>Ca²⁺</F> and <F>Cl⁻</F>?</>, fields: [{ id: 's3q1', label: 'Formula', accept: ['cacl2'], marks: 3, answer: <><F>CaCl2</F>, because <F>(+2) + 2 × (−1) = 0</F>.</> }] },
                 { prompt: <>Why does a <F>NaCl</F> solution conduct electricity?</>, fields: [{ id: 's3q2', label: 'Reason', accept: ['free ions', 'ions are free', 'ions'], marks: 2, answer: <>Because its ions move freely in the solution and carry the current.</> }] },
-                { prompt: <>Why is a noble gas chemically inert?</>, fields: [{ id: 's3q3', label: 'Reason', accept: ['full outer shell', 'outer shell is full', 'full shell'], marks: 2, answer: <>Because its outer shell is full: it needs neither to gain nor to lose electrons.</> }] },
+                { prompt: <>Why does an ionic bond form between a metal and a non-metal?</>, fields: [{ id: 's3q3', label: 'Reason', accept: ['the metal loses electrons', 'electron transfer', 'ions attract'], marks: 2, answer: <>The metal loses electrons and becomes a positive ion, the non-metal gains them and becomes a negative ion: the two ions attract.</> }] },
             ],
         },
     ],

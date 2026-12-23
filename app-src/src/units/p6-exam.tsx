@@ -40,7 +40,7 @@ const ar: Exam = {
             questions: [
                 { prompt: <>ما هي المسافة البؤرية لعدسة مجمعة؟</>, fields: [{ id: 's3q1', label: 'التعريف', accept: ['المسافة بين المركز البصري والبؤرة', 'بين المركز البصري والبؤرة', 'المسافه بين المركز البصري والبؤره'], marks: 3, answer: <>المسافة بين المركز البصري <F>O</F> والبؤرة <F>F</F>، وتُقاس بالمتر أو بالسنتيمتر.</> }] },
                 { prompt: <>بعد رسم شعاعين: تقاطعا بعد العدسة. الصورة حقيقية أم افتراضية؟</>, fields: [{ id: 's3q2', label: 'النوع', accept: ['حقيقية', 'حقيقيه'], marks: 2, answer: <>حقيقية، لأن الأشعة نفسها تتقاطع بعد العدسة.</> }] },
-                { prompt: <>كم عنصراً يُحدَّد بها شعاع القوة؟ اكتب العدد.</>, fields: [{ id: 's3q3', label: 'العدد', accept: ['4', 'اربعة', 'أربعة', '٤'], target: '4', marks: 2, answer: <>أربعة عناصر: نقطة التأثير، والحامل، والجهة، والشدة.</> }] },
+                { prompt: <>عدسة مجمعة مسافتها البؤرية <F>f = 10 cm</F>. ما بُعد بؤرتها عن المركز البصري بالسنتيمتر؟</>, fields: [{ id: 's3q3', label: 'البعد', accept: ['10', '10 cm', '10cm'], target: '10', marks: 2, answer: <>البؤرة <F>F</F> على المحور البصري على بعد <F>10 cm</F> من المركز البصري <F>O</F>، وهي المسافة البؤرية <F>f</F>.</> }] },
             ],
         },
     ],
@@ -82,7 +82,7 @@ const fr: Exam = {
             questions: [
                 { prompt: <>Qu’appelle-t-on distance focale d’une lentille convergente ?</>, fields: [{ id: 's3q1', label: 'Définition', accept: ['distance entre le centre optique et le foyer', 'entre le centre optique et le foyer'], marks: 3, answer: <>La distance entre le centre optique <F>O</F> et le foyer <F>F</F>, en mètres ou en centimètres.</> }] },
                 { prompt: <>Après construction, deux rayons se croisent derrière la lentille. L’image est-elle réelle ou virtuelle ?</>, fields: [{ id: 's3q2', label: 'Type', accept: ['reelle'], marks: 2, answer: <>Réelle, car les rayons eux-mêmes se croisent derrière la lentille.</> }] },
-                { prompt: <>Combien d’éléments définissent le vecteur force ? Donnez le nombre.</>, fields: [{ id: 's3q3', label: 'Nombre', accept: ['4', 'quatre'], target: '4', marks: 2, answer: <>Quatre : point d’application, support, sens et valeur.</> }] },
+                { prompt: <>Une lentille convergente a une distance focale <F>f = 10 cm</F>. À quelle distance de son centre optique se trouve son foyer, en centimètres ?</>, fields: [{ id: 's3q3', label: 'Distance', accept: ['10', '10 cm', '10cm'], target: '10', marks: 2, answer: <>Le foyer <F>F</F> est sur l’axe optique, à <F>10 cm</F> du centre optique <F>O</F> : c’est la distance focale <F>f</F>.</> }] },
             ],
         },
     ],
@@ -124,7 +124,7 @@ const en: Exam = {
             questions: [
                 { prompt: <>What is the focal length of a converging lens?</>, fields: [{ id: 's3q1', label: 'Definition', accept: ['distance between the optical centre and the focus', 'centre to focus'], marks: 3, answer: <>The distance between the optical centre <F>O</F> and the focus <F>F</F>, in metres or centimetres.</> }] },
                 { prompt: <>After a ray construction, two rays cross behind the lens. Is the image real or virtual?</>, fields: [{ id: 's3q2', label: 'Type', accept: ['real'], marks: 2, answer: <>Real, because the rays themselves cross behind the lens.</> }] },
-                { prompt: <>How many elements define a force vector? Give the number.</>, fields: [{ id: 's3q3', label: 'Number', accept: ['4', 'four'], target: '4', marks: 2, answer: <>Four: point of application, line of action, direction and magnitude.</> }] },
+                { prompt: <>A converging lens has focal length <F>f = 10 cm</F>. How far is its focus from the optical centre, in centimetres?</>, fields: [{ id: 's3q3', label: 'Distance', accept: ['10', '10 cm', '10cm'], target: '10', marks: 2, answer: <>The focus <F>F</F> is on the optical axis, <F>10 cm</F> from the optical centre <F>O</F>: that is the focal length <F>f</F>.</> }] },
             ],
         },
     ],

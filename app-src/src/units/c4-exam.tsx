@@ -38,7 +38,7 @@ const ar: Exam = {
         {
             n: 3, title: 'التمرين الثالث', marks: 7, lead: 'أجب عن الأسئلة الثلاثة.',
             questions: [
-                { prompt: <>ما الشاردة التي تتكون عند المهبط في خلية الزنك والنحاس؟</>, fields: [{ id: 's3q1', label: 'الشاردة', accept: ['cu', 'النحاس', 'cu2+'], marks: 2, answer: <>شوارد النحاس <F>Cu²⁺</F> تكتسب إلكترونات وتتحول إلى نحاس معدني.</> }] },
+                { prompt: <>ما الذي يحدث لشوارد النحاس عند المهبط في خلية الزنك والنحاس؟</>, fields: [{ id: 's3q1', label: 'الشاردة', accept: ['تكتسب إلكترونات', 'تتحول إلى نحاس', 'نحاس معدني', 'cu', 'النحاس', 'cu2+'], marks: 2, answer: <>شوارد النحاس <F>Cu²⁺</F> تكتسب إلكترونات وتتحول إلى نحاس معدني.</> }] },
                 { prompt: <>كم إلكتروناً تكتسب شاردة النحاس <F>Cu²⁺</F> لتصبح ذرة نحاس؟</>, fields: [{ id: 's3q2', label: 'الإلكترونات', accept: ['2'], target: '2', marks: 2, answer: <>إلكترونان: <F>Cu²⁺ + 2e⁻ → Cu</F>.</> }] },
                 { prompt: <>لماذا يحدث التفاعل من تلقاء نفسه في الخلية الغلفانية؟</>, fields: [{ id: 's3q3', label: 'السبب', accept: ['الزنك أكثر ميلا لفقدان الإلكترونات', 'الزنك أكثر فعالية', 'فرق الفعالية'], marks: 3, answer: <>لأن الزنك أكثر ميلاً لفقدان الإلكترونات من النحاس، فيتأكسد ويسير التيار في الدارة.</> }] },
             ],
@@ -80,7 +80,7 @@ const fr: Exam = {
         {
             n: 3, title: 'Exercice 3', marks: 7, lead: 'Répondez aux trois questions.',
             questions: [
-                { prompt: <>Quel ion se forme à la cathode dans la pile zinc-cuivre ?</>, fields: [{ id: 's3q1', label: 'Ion', accept: ['cu2+', 'cuivre', 'cu'], marks: 2, answer: <>Les ions <F>Cu²⁺</F> gagnent des électrons et donnent du cuivre métal.</> }] },
+                { prompt: <>Que devient l’ion cuivre à la cathode dans la pile zinc-cuivre ?</>, fields: [{ id: 's3q1', label: 'Ion', accept: ['gagnent des electrons', 'devient du cuivre', 'cuivre metal', 'cu2+', 'cuivre', 'cu'], marks: 2, answer: <>Les ions <F>Cu²⁺</F> gagnent des électrons et donnent du cuivre métal.</> }] },
                 { prompt: <>Combien d’électrons un ion <F>Cu²⁺</F> gagne-t-il pour devenir un atome de cuivre ?</>, fields: [{ id: 's3q2', label: 'Électrons', accept: ['2'], target: '2', marks: 2, answer: <>Deux : <F>Cu²⁺ + 2e⁻ → Cu</F>.</> }] },
                 { prompt: <>Pourquoi la réaction se produit-elle spontanément dans la pile ?</>, fields: [{ id: 's3q3', label: 'Raison', accept: ['le zinc perd plus facilement ses electrons', 'zinc plus reactif', 'difference de reactivite'], marks: 3, answer: <>Parce que le zinc perd ses électrons plus facilement que le cuivre : il s’oxyde et le courant circule.</> }] },
             ],
@@ -122,7 +122,7 @@ const en: Exam = {
         {
             n: 3, title: 'Exercise 3', marks: 7, lead: 'Answer the three questions.',
             questions: [
-                { prompt: <>Which ion forms at the cathode in the zinc-copper cell?</>, fields: [{ id: 's3q1', label: 'Ion', accept: ['cu2+', 'copper', 'cu'], marks: 2, answer: <>The <F>Cu²⁺</F> ions gain electrons and become copper metal.</> }] },
+                { prompt: <>What happens to the copper ions at the cathode in the zinc-copper cell?</>, fields: [{ id: 's3q1', label: 'Ion', accept: ['gain electrons', 'become copper', 'copper metal', 'cu2+', 'copper', 'cu'], marks: 2, answer: <>The <F>Cu²⁺</F> ions gain electrons and become copper metal.</> }] },
                 { prompt: <>How many electrons does a <F>Cu²⁺</F> ion gain to become a copper atom?</>, fields: [{ id: 's3q2', label: 'Electrons', accept: ['2'], target: '2', marks: 2, answer: <>Two: <F>Cu²⁺ + 2e⁻ → Cu</F>.</> }] },
                 { prompt: <>Why does the reaction happen on its own in the cell?</>, fields: [{ id: 's3q3', label: 'Reason', accept: ['zinc loses electrons more easily', 'zinc is more reactive', 'difference in reactivity'], marks: 3, answer: <>Because zinc loses electrons more easily than copper: it is oxidised and the current flows.</> }] },
             ],
