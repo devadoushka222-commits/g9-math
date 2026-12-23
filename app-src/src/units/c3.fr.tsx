@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { c3Figures } from './c3-figures';
 import { c3 } from './c3';
 
 /* French version of chemistry unit 3. The Arabic original is c3.tsx; the English version is c3.en.tsx. */
@@ -9,6 +10,7 @@ export const c3fr: Lesson = {
     fact: 'Chimie · Unité 3 · Liaison chimique',
     intro:
         'Cette unité présente la liaison ionique et la liaison covalente, et la façon dont se forment les ions et les formules chimiques. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: c3Figures,
     explain: [
         'Les atomes se lient pour compléter leur couche externe et devenir plus stables ; la liaison chimique est la force qui les attire l’un vers l’autre.',
         <>Dans la liaison ionique, des électrons passent d’un métal à un non-métal, formant un ion positif et un ion négatif qui s’attirent électriquement, comme dans <F>NaCl</F>.</>,

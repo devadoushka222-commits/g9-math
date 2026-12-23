@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { c6Figures } from './c6-figures';
 import { c6 } from './c6';
 
 /* French version of chemistry unit 6. The Arabic original is c6.tsx; the English version is c6.en.tsx. */
@@ -9,6 +10,7 @@ export const c6fr: Lesson = {
     fact: 'Chimie · Unité 6 · Effets de la pollution',
     intro:
         'Cette unité présente les types de pollution et les principaux polluants, les pluies acides, l’effet de serre et la couche d’ozone, et les moyens de réduire la pollution. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: c6Figures,
     explain: [
         'La pollution est l’introduction dans le milieu naturel de matières ou d’énergie qui en perturbent l’équilibre et nuisent aux êtres vivants ; elle peut être naturelle ou venir de l’activité humaine.',
         <>Les principaux polluants de l’air viennent de la combustion des combustibles fossiles : <F>CO2</F>, <F>CO</F>, les oxydes de soufre <F>SO2</F>, les oxydes d’azote <F>NOx</F> et des particules.</>,

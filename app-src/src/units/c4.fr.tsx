@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { c4Figures } from './c4-figures';
 import { c4 } from './c4';
 
 /* French version of chemistry unit 4. The Arabic original is c4.tsx; the English version is c4.en.tsx. */
@@ -9,6 +10,7 @@ export const c4fr: Lesson = {
     fact: 'Chimie · Unité 4 · Électrochimie',
     intro:
         'Cette unité présente l’oxydation et la réduction, l’anode et la cathode d’une pile, le passage des électrons et le rôle du pont salin. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: c4Figures,
     explain: [
         'L’oxydation est une perte d’électrons et la réduction un gain d’électrons ; les deux se produisent ensemble dans la même réaction.',
         <>Dans une pile, la réaction se produit d’elle-même et fournit un courant électrique : l’anode est l’électrode d’oxydation et la cathode l’électrode de réduction.</>,

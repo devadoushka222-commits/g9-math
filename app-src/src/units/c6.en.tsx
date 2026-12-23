@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { c6Figures } from './c6-figures';
 import { c6 } from './c6';
 
 /* English version of chemistry unit 6. The Arabic original is c6.tsx; the French version is c6.fr.tsx. */
@@ -9,6 +10,7 @@ export const c6en: Lesson = {
     fact: 'Chemistry · Unit 6 · Effects of pollution',
     intro:
         'This unit presents the kinds of pollution and the main pollutants, acid rain, the greenhouse effect and the ozone layer, and ways to reduce pollution. It ends with five exercises checked instantly.',
+    figures: c6Figures,
     explain: [
         'Pollution is the release into the natural environment of materials or energy that upset its balance and harm living things; it can be natural or come from human activity.',
         <>The main air pollutants come from burning fossil fuels: <F>CO2</F>, <F>CO</F>, sulphur oxides <F>SO2</F>, nitrogen oxides <F>NOx</F> and particles.</>,

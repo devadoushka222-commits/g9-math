@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { c2Figures } from './c2-figures';
 import { c2 } from './c2';
 
 /* French version of chemistry unit 2. The Arabic original is c2.tsx; the English version is c2.en.tsx. */
@@ -9,6 +10,7 @@ export const c2fr: Lesson = {
     fact: 'Chimie · Unité 2 · Répartition des électrons et tableau périodique',
     intro:
         'Cette unité présente la répartition des électrons en couches, les électrons externes, et le lien entre cette répartition et la place dans le tableau périodique. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: c2Figures,
     explain: [
         'Les électrons se répartissent autour du noyau en couches : la couche K en contient deux, la couche L huit, et la couche M huit également à ce niveau.',
         <>On remplit d’abord la couche la plus proche du noyau, puis la suivante, et on n’ouvre pas de nouvelle couche avant d’avoir rempli la précédente.</>,

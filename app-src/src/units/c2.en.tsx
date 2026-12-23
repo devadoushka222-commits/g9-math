@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { c2Figures } from './c2-figures';
 import { c2 } from './c2';
 
 /* English version of chemistry unit 2. The Arabic original is c2.tsx; the French version is c2.fr.tsx. */
@@ -9,6 +10,7 @@ export const c2en: Lesson = {
     fact: 'Chemistry · Unit 2 · Electron arrangement and the periodic table',
     intro:
         'This unit presents how electrons fill the shells, the outer electrons, and how the arrangement relates to a place in the periodic table. It ends with five exercises checked instantly.',
+    figures: c2Figures,
     explain: [
         'Electrons are arranged around the nucleus in shells: shell K holds two, shell L holds eight, and shell M holds eight at this stage.',
         <>We fill the shell nearest the nucleus first, then the next one, and we do not open a new shell before the previous one is full.</>,

@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { p9Figures } from './p9-figures';
 import { p9 } from './p9';
 
 /* French version of physics unit 9. The Arabic original is p9.tsx; the English version is p9.en.tsx. */
@@ -9,6 +10,7 @@ export const p9fr: Lesson = {
     fact: 'Physique · Chapitre 9 · Poussée d’Archimède',
     intro:
         'Ce chapitre présente la poussée d’Archimède et les facteurs qui fixent son intensité, le poids apparent, et les conditions de flottaison et d’immersion. Il se termine par cinq exercices corrigés aussitôt.',
+    figures: p9Figures,
     explain: [
         'Un corps plongé dans un liquide reçoit de sa part une force verticale vers le haut appelée poussée d’Archimède : c’est elle qui allège son poids dans l’eau.',
         <>L’intensité de cette poussée dépend de la masse volumique du liquide et du volume de la partie immergée : <F>F = ρ × V × g</F> ; elle ne dépend ni de la masse du corps ni de sa profondeur.</>,

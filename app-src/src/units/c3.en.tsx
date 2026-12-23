@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { c3Figures } from './c3-figures';
 import { c3 } from './c3';
 
 /* English version of chemistry unit 3. The Arabic original is c3.tsx; the French version is c3.fr.tsx. */
@@ -9,6 +10,7 @@ export const c3en: Lesson = {
     fact: 'Chemistry · Unit 3 · Chemical bond',
     intro:
         'This unit presents the ionic bond and the covalent bond, and how ions and chemical formulas form. It ends with five exercises checked instantly.',
+    figures: c3Figures,
     explain: [
         'Atoms bond to complete their outer shell and become more stable; the chemical bond is the force that pulls them together.',
         <>In an ionic bond, electrons pass from a metal to a non-metal, forming a positive ion and a negative ion that attract each other electrically, as in <F>NaCl</F>.</>,

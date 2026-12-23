@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { c5Figures } from './c5-figures';
 import { c5 } from './c5';
 
 /* French version of chemistry unit 5. The Arabic original is c5.tsx; the English version is c5.en.tsx. */
@@ -9,6 +10,7 @@ export const c5fr: Lesson = {
     fact: 'Chimie · Unité 5 · Hydrocarbures aliphatiques',
     intro:
         'Cette unité présente l’hydrocarbure et la chaîne carbonée, les alcanes, les alcènes et les alcynes avec leurs formules générales, et leur combustion. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: c5Figures,
     explain: [
         'Un hydrocarbure est un composé organique formé uniquement de carbone et d’hydrogène, et le carbone est tétravalent : il forme quatre liaisons.',
         'La chaîne d’un hydrocarbure aliphatique est ouverte, non cyclique, et les composés se nomment d’après le nombre de leurs atomes de carbone.',

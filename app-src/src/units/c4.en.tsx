@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { c4Figures } from './c4-figures';
 import { c4 } from './c4';
 
 /* English version of chemistry unit 4. The Arabic original is c4.tsx; the French version is c4.fr.tsx. */
@@ -9,6 +10,7 @@ export const c4en: Lesson = {
     fact: 'Chemistry · Unit 4 · Electrochemistry',
     intro:
         'This unit presents oxidation and reduction, the anode and cathode of a galvanic cell, the movement of electrons and the job of the salt bridge. It ends with five exercises checked instantly.',
+    figures: c4Figures,
     explain: [
         'Oxidation is a loss of electrons and reduction a gain of electrons; both happen together in the same reaction.',
         <>In a galvanic cell the reaction happens by itself and produces an electric current: the anode is the electrode of oxidation and the cathode the electrode of reduction.</>,

@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { p10Figures } from './p10-figures';
 import { p10 } from './p10';
 
 /* English version of physics unit 10. The Arabic original is p10.tsx; the French version is p10.fr.tsx. */
@@ -9,6 +10,7 @@ export const p10en: Lesson = {
     fact: 'Physics · Chapter 10 · Pressure in liquids',
     intro:
         'This chapter presents pressure and its unit, the pressure inside a liquid and how it grows with depth, communicating vessels and Pascal’s principle. It ends with five exercises checked instantly.',
+    figures: p10Figures,
     explain: [
         'Pressure is the force pressing perpendicularly on unit area; its unit is the pascal: one newton per square metre.',
         <>It is worked out as <F>P = F ÷ S</F>: the same force on a smaller area gives a larger pressure.</>,

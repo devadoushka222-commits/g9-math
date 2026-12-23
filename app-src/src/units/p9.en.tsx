@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { p9Figures } from './p9-figures';
 import { p9 } from './p9';
 
 /* English version of physics unit 9. The Arabic original is p9.tsx; the French version is p9.fr.tsx. */
@@ -9,6 +10,7 @@ export const p9en: Lesson = {
     fact: 'Physics · Chapter 9 · Archimedes’ upthrust',
     intro:
         'This chapter presents Archimedes’ upthrust and the factors that set its size, apparent weight, and the conditions for floating and sinking. It ends with five exercises checked instantly.',
+    figures: p9Figures,
     explain: [
         'A body placed in a liquid receives from it an upward vertical force called Archimedes’ upthrust: it is what makes the body seem lighter in water.',
         <>The size of that upthrust depends on the density of the liquid and the volume of the immersed part: <F>F = ρ × V × g</F>. It does not depend on the mass of the body or on its depth.</>,

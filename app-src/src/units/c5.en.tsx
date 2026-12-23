@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { c5Figures } from './c5-figures';
 import { c5 } from './c5';
 
 /* English version of chemistry unit 5. The Arabic original is c5.tsx; the French version is c5.fr.tsx. */
@@ -9,6 +10,7 @@ export const c5en: Lesson = {
     fact: 'Chemistry · Unit 5 · Aliphatic hydrocarbons',
     intro:
         'This unit presents the hydrocarbon and the carbon chain, the alkanes, alkenes and alkynes with their general formulas, and their combustion. It ends with five exercises checked instantly.',
+    figures: c5Figures,
     explain: [
         'A hydrocarbon is an organic compound made only of carbon and hydrogen, and carbon is tetravalent: it forms four bonds.',
         'The chain of an aliphatic hydrocarbon is open, not cyclic, and the compounds are named after the number of carbon atoms they hold.',
