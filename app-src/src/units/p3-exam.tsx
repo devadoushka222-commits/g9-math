@@ -38,8 +38,8 @@ const ar: Exam = {
         {
             n: 3, title: 'التمرين الثالث', marks: 7, lead: 'أجب عن الأسئلة الثلاثة.',
             questions: [
-                { prompt: <>جهاز قدرته <F>2200 W</F> موصول على <F>220 V</F>. ما شدة التيار فيه؟</>, fields: [{ id: 's3q1', label: 'الشدة', accept: ['10'], target: '10', marks: 2, answer: <><F>I = 2200/220 = 10 A</F>.</> }] },
-                { prompt: <>مصباح يمر فيه تيار <F>0,5 A</F> على <F>220 V</F>. ما قدرته؟</>, fields: [{ id: 's3q2', label: 'القدرة', accept: ['110'], target: '110', marks: 2, answer: <><F>P = 220 × 0,5 = 110 W</F>.</> }] },
+                { prompt: <>مصباح قدرته <F>60 W</F> موصول على <F>220 V</F>. ما شدة التيار فيه بالأمبير (قرّب إلى جزء من مئة)؟</>, fields: [{ id: 's3q1', label: 'الشدة', accept: ['0.27', '0,27', '0.273', '0,273'], target: '0.27', marks: 2, answer: <><F>I = P ÷ U = 60 ÷ 220 ≈ 0,27 A</F>.</> }] },
+                { prompt: <>جهاز يمر فيه تيار <F>2 A</F> على توتر <F>220 V</F>. ما قدرته بالواط؟</>, fields: [{ id: 's3q2', label: 'القدرة', accept: ['440'], target: '440', marks: 2, answer: <><F>P = U × I = 220 × 2 = 440 W</F>.</> }] },
                 { prompt: <>ما وظيفة سلك الأرض في مأخذ التيار؟</>, fields: [{ id: 's3q3', label: 'الوظيفة', accept: ['الحماية', 'يحمي', 'حماية الشخص', 'التكهرب'], marks: 3, answer: <>يحمي الشخص: يوصل هيكل الجهاز بالأرض، فإذا لمس الطور سار التيار المتسرب إلى الأرض وقطع القاطع التفاضلي.</> }] },
             ],
         },
@@ -80,8 +80,8 @@ const fr: Exam = {
         {
             n: 3, title: 'Exercice 3', marks: 7, lead: 'Répondez aux trois questions.',
             questions: [
-                { prompt: <>Un appareil de <F>2200 W</F> branché sous <F>220 V</F>. Quelle est l’intensité du courant ?</>, fields: [{ id: 's3q1', label: 'Intensité', accept: ['10'], target: '10', marks: 2, answer: <><F>I = 2200/220 = 10 A</F>.</> }] },
-                { prompt: <>Une lampe traversée par <F>0,5 A</F> sous <F>220 V</F>. Quelle est sa puissance ?</>, fields: [{ id: 's3q2', label: 'Puissance', accept: ['110'], target: '110', marks: 2, answer: <><F>P = 220 × 0,5 = 110 W</F>.</> }] },
+                { prompt: <>Une lampe de <F>60 W</F> branchée sur <F>220 V</F>. Quelle est l’intensité du courant, arrondie au centième ?</>, fields: [{ id: 's3q1', label: 'Intensité', accept: ['0.27', '0,27', '0.273', '0,273'], target: '0.27', marks: 2, answer: <><F>I = P ÷ U = 60 ÷ 220 ≈ 0,27 A</F>.</> }] },
+                { prompt: <>Un appareil traversé par <F>2 A</F> sous <F>220 V</F>. Quelle est sa puissance en watts ?</>, fields: [{ id: 's3q2', label: 'Puissance', accept: ['440'], target: '440', marks: 2, answer: <><F>P = U × I = 220 × 2 = 440 W</F>.</> }] },
                 { prompt: <>Quel est le rôle du fil de terre dans la prise ?</>, fields: [{ id: 's3q3', label: 'Rôle', accept: ['protection', 'proteger', 'securite'], marks: 3, answer: <>Protéger la personne : il relie le boîtier métallique à la terre, et si le fil de phase le touche, le courant de fuite s’écoule et le disjoncteur différentiel coupe.</> }] },
             ],
         },
@@ -122,8 +122,8 @@ const en: Exam = {
         {
             n: 3, title: 'Exercise 3', marks: 7, lead: 'Answer the three questions.',
             questions: [
-                { prompt: <>A <F>2200 W</F> appliance on <F>220 V</F>. What is the current?</>, fields: [{ id: 's3q1', label: 'Current', accept: ['10'], target: '10', marks: 2, answer: <><F>I = 2200/220 = 10 A</F>.</> }] },
-                { prompt: <>A lamp draws <F>0.5 A</F> at <F>220 V</F>. What is its power?</>, fields: [{ id: 's3q2', label: 'Power', accept: ['110'], target: '110', marks: 2, answer: <><F>P = 220 × 0.5 = 110 W</F>.</> }] },
+                { prompt: <>A <F>60 W</F> lamp on <F>220 V</F>. What current flows, to the nearest hundredth?</>, fields: [{ id: 's3q1', label: 'Current', accept: ['0.27', '0,27', '0.273', '0,273'], target: '0.27', marks: 2, answer: <><F>I = P ÷ U = 60 ÷ 220 ≈ 0,27 A</F>.</> }] },
+                { prompt: <>An appliance carrying <F>2 A</F> at <F>220 V</F>. What is its power in watts?</>, fields: [{ id: 's3q2', label: 'Power', accept: ['440'], target: '440', marks: 2, answer: <><F>P = U × I = 220 × 2 = 440 W</F>.</> }] },
                 { prompt: <>What is the job of the earth wire in the socket?</>, fields: [{ id: 's3q3', label: 'Job', accept: ['protection', 'protect', 'safety'], marks: 3, answer: <>To protect the person: it links the metal case to earth, so a live fault sends the leakage current away and the residual-current breaker trips.</> }] },
             ],
         },

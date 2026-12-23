@@ -6641,4 +6641,25 @@ body {
   line-height: 1.6;
   opacity: 0.85;
 }
+.app-exam-input-wrap.is-review {
+  border-color: #b98b2e;
+}
+.app-exam-input-wrap.is-review .app-exam-tick {
+  color: #b98b2e;
+}
+.app-exam-review-note {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #b98b2e;
+}
+.app-exam-review-line {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #8a6a1f;
+}
+.app-exam-model li.is-review .app-exam-model-marks {
+  color: #b98b2e;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/

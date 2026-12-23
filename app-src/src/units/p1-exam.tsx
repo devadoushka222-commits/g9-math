@@ -66,14 +66,8 @@ const ar: Exam = {
             marks: 7,
             lead: 'أجب عن الأسئلة الثلاثة.',
             questions: [
-                {
-                    prompt: <>مجموعة من عنصرين على التسلسل توترها <F>12 V</F>، وتوتر الأول <F>5 V</F>. ما توتر الثاني؟</>,
-                    fields: [{ id: 's3q1', label: 'التوتر', accept: ['7'], target: '7', marks: 2, answer: <><F>12 − 5 = 7 V</F>.</> }],
-                },
-                {
-                    prompt: <>ثلاث بطاريات <F>1,5 V</F> على التسلسل. ما التوتر الكلي؟</>,
-                    fields: [{ id: 's3q2', label: 'التوتر', accept: ['4.5', '4,5'], target: '4.5', marks: 2, answer: <><F>1,5 + 1,5 + 1,5 = 4,5 V</F>.</> }],
-                },
+                { prompt: <>مجموعة من ثلاث بطاريات متماثلة على التسلسل توترها الكلي <F>4,5 V</F>. ما توتر البطارية الواحدة؟</>, fields: [{ id: 's3q1', label: 'التوتر', accept: ['1.5', '1,5'], target: '1.5', marks: 2, answer: <><F>4,5 ÷ 3 = 1,5 V</F>.</> }] },
+                { prompt: <>بطاريتان متماثلتان على التسلسل، توتر كل واحدة <F>4,5 V</F>. ما التوتر بين طرفي المجموعة؟</>, fields: [{ id: 's3q2', label: 'التوتر', accept: ['9'], target: '9', marks: 2, answer: <><F>4,5 + 4,5 = 9 V</F>.</> }] },
                 {
                     prompt: <>عنصران على التسلسل توتراهما <F>2,5 V</F> و <F>3,5 V</F>. ما التوتر بين طرفي المجموعة؟</>,
                     fields: [{ id: 's3q3', label: 'التوتر', accept: ['6'], target: '6', marks: 3, answer: <><F>2,5 + 3,5 = 6 V</F>.</> }],
@@ -145,14 +139,8 @@ const fr: Exam = {
             marks: 7,
             lead: 'Répondez aux trois questions.',
             questions: [
-                {
-                    prompt: <>Un groupe de deux dipôles en série a une tension de <F>12 V</F>, le premier est sous <F>5 V</F>. Quelle est la tension du second ?</>,
-                    fields: [{ id: 's3q1', label: 'Tension', accept: ['7'], target: '7', marks: 2, answer: <><F>12 − 5 = 7 V</F>.</> }],
-                },
-                {
-                    prompt: <>Trois piles de <F>1,5 V</F> en série. Quelle est la tension totale ?</>,
-                    fields: [{ id: 's3q2', label: 'Tension', accept: ['4.5', '4,5'], target: '4.5', marks: 2, answer: <><F>1,5 + 1,5 + 1,5 = 4,5 V</F>.</> }],
-                },
+                { prompt: <>Trois piles identiques en série donnent <F>4,5 V</F> au total. Quelle est la tension d’une seule pile ?</>, fields: [{ id: 's3q1', label: 'Tension', accept: ['1.5', '1,5'], target: '1.5', marks: 2, answer: <><F>4,5 ÷ 3 = 1,5 V</F>.</> }] },
+                { prompt: <>Deux piles identiques de <F>4,5 V</F> chacune, en série. Quelle est la tension aux bornes du groupe ?</>, fields: [{ id: 's3q2', label: 'Tension', accept: ['9'], target: '9', marks: 2, answer: <><F>4,5 + 4,5 = 9 V</F>.</> }] },
                 {
                     prompt: <>Deux dipôles en série sous <F>2,5 V</F> et <F>3,5 V</F>. Quelle est la tension aux bornes du groupe ?</>,
                     fields: [{ id: 's3q3', label: 'Tension', accept: ['6'], target: '6', marks: 3, answer: <><F>2,5 + 3,5 = 6 V</F>.</> }],
@@ -224,14 +212,8 @@ const en: Exam = {
             marks: 7,
             lead: 'Answer the three questions.',
             questions: [
-                {
-                    prompt: <>Two components in series across <F>12 V</F>, the first under <F>5 V</F>. What is the voltage across the second?</>,
-                    fields: [{ id: 's3q1', label: 'Voltage', accept: ['7'], target: '7', marks: 2, answer: <><F>12 − 5 = 7 V</F>.</> }],
-                },
-                {
-                    prompt: <>Three <F>1.5 V</F> batteries in series. What is the total voltage?</>,
-                    fields: [{ id: 's3q2', label: 'Voltage', accept: ['4.5', '4,5'], target: '4.5', marks: 2, answer: <><F>1.5 + 1.5 + 1.5 = 4.5 V</F>.</> }],
-                },
+                { prompt: <>Three identical cells in series give <F>4.5 V</F> in total. What is the voltage of one cell?</>, fields: [{ id: 's3q1', label: 'Voltage', accept: ['1.5', '1,5'], target: '1.5', marks: 2, answer: <><F>4,5 ÷ 3 = 1,5 V</F>.</> }] },
+                { prompt: <>Two identical <F>4.5 V</F> cells in series. What is the total voltage?</>, fields: [{ id: 's3q2', label: 'Voltage', accept: ['9'], target: '9', marks: 2, answer: <><F>4,5 + 4,5 = 9 V</F>.</> }] },
                 {
                     prompt: <>Two components in series under <F>2.5 V</F> and <F>3.5 V</F>. What is the voltage across the pair?</>,
                     fields: [{ id: 's3q3', label: 'Voltage', accept: ['6'], target: '6', marks: 3, answer: <><F>2.5 + 3.5 = 6 V</F>.</> }],

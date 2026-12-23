@@ -52,14 +52,28 @@ function fieldsOf(exam: Exam): ExamField[] {
     return out;
 }
 
-function correct(field: ExamField, raw: string): boolean {
+type Verdict = 'right' | 'review' | 'wrong';
+
+/* Numeric answers are marked exactly. An open answer is marked by its key words: if the student
+   hits the idea it earns the marks; if not, it is not counted as lost, only sent back to the model
+   answer. */
+function verdictOf(field: ExamField, raw: string): Verdict {
     const typed = norm(raw);
-    if (!typed) return false;
-    if (field.accept.some((entry) => norm(entry) === typed)) return true;
-    if (!field.target) return false;
-    const wanted = Number(norm(field.target));
-    const got = Number(typed);
-    return Number.isFinite(wanted) && Number.isFinite(got) && Math.abs(got - wanted) < 1e-6;
+    if (!typed) return 'wrong';
+    if (field.accept.some((entry) => norm(entry) === typed)) return 'right';
+    if (field.target) {
+        const wanted = Number(norm(field.target));
+        const got = Number(typed);
+        if (Number.isFinite(wanted) && Number.isFinite(got) && Math.abs(got - wanted) < 1e-6) return 'right';
+        return 'wrong';
+    }
+    const keys = field.accept.map((entry) => norm(entry)).filter((entry) => entry.length > 1);
+    if (keys.some((key) => typed.indexOf(key) >= 0)) return 'right';
+    return 'review';
+}
+
+function correct(field: ExamField, raw: string): boolean {
+    return verdictOf(field, raw) === 'right';
 }
 
 function ExamInput({
@@ -67,16 +81,17 @@ function ExamInput({
     value,
     onChange,
     locked,
-    right,
+    verdict,
 }: {
     field: ExamField;
     value: string;
     onChange: (next: string) => void;
     locked: boolean;
-    right?: boolean;
+    verdict?: Verdict;
 }) {
+    const state = verdict === undefined ? '' : verdict === 'right' ? ' is-right' : verdict === 'review' ? ' is-review' : ' is-wrong';
     return (
-        <span className={right === undefined ? 'app-exam-input-wrap' : right ? 'app-exam-input-wrap is-right' : 'app-exam-input-wrap is-wrong'}>
+        <span className={'app-exam-input-wrap' + state}>
             <input
                 className="app-exam-input"
                 type="text"
@@ -88,7 +103,9 @@ function ExamInput({
                 disabled={locked}
                 onChange={(event) => onChange(event.target.value)}
             />
-            {right !== undefined && <span className="app-exam-tick" aria-hidden="true">{right ? '✓' : '✗'}</span>}
+            {verdict !== undefined && (
+                <span className="app-exam-tick" aria-hidden="true">{verdict === 'right' ? '✓' : verdict === 'review' ? '≈' : '✗'}</span>
+            )}
         </span>
     );
 }
@@ -102,14 +119,32 @@ export function ExamBlock({ exam, onScored }: { exam: Exam; onScored?: (earned: 
     const [answers, setAnswers] = useState<Record<string, string>>({});
     const [checked, setChecked] = useState(false);
     const all = fieldsOf(exam);
-    const earned = all.reduce((sum, field) => sum + (correct(field, answers[field.id] ?? '') ? field.marks : 0), 0);
     const round = (value: number) => Math.round(value * 100) / 100;
+    const marksFor = (fields: ExamField[]) => {
+        let score = 0;
+        let counted = 0;
+        let review = 0;
+        fields.forEach((field) => {
+            const verdict = verdictOf(field, answers[field.id] ?? '');
+            if (verdict === 'review') {
+                review += 1;
+                return;
+            }
+            counted += field.marks;
+            if (verdict === 'right') score += field.marks;
+        });
+        return { score: round(score), counted: round(counted), review };
+    };
+    const total = marksFor(all);
+    const earned = total.score;
+    const counted = total.counted;
+    const reviewCount = total.review;
     const sectionScore = (section: ExamSection) => {
         const fields = [
             ...(section.questions ?? []).flatMap((question) => question.fields),
             ...(section.table?.rows ?? []).flatMap((row) => row.filter(isField) as ExamField[]),
         ];
-        return round(fields.reduce((sum, field) => sum + (correct(field, answers[field.id] ?? '') ? field.marks : 0), 0));
+        return marksFor(fields);
     };
     const band = earned >= 17 ? t('examBandHigh') : earned >= 12 ? t('examBandMid') : earned >= 8 ? t('examBandLow') : t('examBandWeak');
 
@@ -176,10 +211,13 @@ export function ExamBlock({ exam, onScored }: { exam: Exam; onScored?: (earned: 
                                             field={field}
                                             value={answers[field.id] ?? ''}
                                             locked={checked}
-                                            right={checked ? correct(field, answers[field.id] ?? '') : undefined}
+                                            verdict={checked ? verdictOf(field, answers[field.id] ?? '') : undefined}
                                             onChange={(next) => setAnswers((current) => ({ ...current, [field.id]: next }))}
                                         />
                                         <span className="app-exam-field-marks">{t('examMarksShort', { n: field.marks })}</span>
+                                        {checked && verdictOf(field, answers[field.id] ?? '') === 'review' && (
+                                            <span className="app-exam-review-note">{t('examReviewNote')}</span>
+                                        )}
                                     </label>
                                 ))}
                             </div>
@@ -188,7 +226,7 @@ export function ExamBlock({ exam, onScored }: { exam: Exam; onScored?: (earned: 
 
                     {checked && (
                         <p className="app-exam-section-score">
-                            {t('examSectionScore', { n: sectionScore(section), m: section.marks })}
+                            {t('examSectionScore', { n: sectionScore(section).score, m: sectionScore(section).counted })}
                         </p>
                     )}
                 </div>
@@ -223,13 +261,16 @@ export function ExamBlock({ exam, onScored }: { exam: Exam; onScored?: (earned: 
             {checked && (
                 <div className="app-exam-result" role="status">
                     <p className="app-exam-total">
-                        {t('examTotal', { n: round(earned), m: exam.total })}
+                        {t('examTotal', { n: round(earned), m: round(counted) })}
                     </p>
+                    {reviewCount > 0 && (
+                        <p className="app-exam-review-line">{t('examReviewLine', { n: reviewCount })}</p>
+                    )}
                     <p className="app-exam-band">{band}</p>
                     <p className="app-exam-model-title">{t('examModelTitle')}</p>
                     <ol className="app-exam-model">
                         {all.map((field) => (
-                            <li key={field.id} className={correct(field, answers[field.id] ?? '') ? 'is-right' : 'is-wrong'}>
+                            <li key={field.id} className={'is-' + verdictOf(field, answers[field.id] ?? '')}>
                                 <span className="app-exam-model-marks">{t('examMarksShort', { n: field.marks })}</span>
                                 <span className="app-exam-model-body">{field.answer}</span>
                             </li>

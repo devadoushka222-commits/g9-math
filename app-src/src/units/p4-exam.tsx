@@ -31,8 +31,8 @@ const ar: Exam = {
                 ],
             },
             questions: [
-                { prompt: <>ما المقاومة المكافئة لناقلين <F>4 Ω</F> و <F>6 Ω</F> على التسلسل؟</>, fields: [{ id: 's2q1', label: 'المكافئة', accept: ['10'], target: '10', marks: 2, answer: <><F>4 + 6 = 10 Ω</F>.</> }] },
-                { prompt: <>ما المقاومة المكافئة لناقلين <F>6 Ω</F> و <F>3 Ω</F> على التوازي؟</>, fields: [{ id: 's2q2', label: 'المكافئة', accept: ['2'], target: '2', marks: 2, answer: <><F>18/9 = 2 Ω</F>، وهي أصغر من <F>3 Ω</F>.</> }] },
+                { prompt: <>ما المقاومة المكافئة لناقلين <F>5 Ω</F> و <F>10 Ω</F> على التسلسل؟</>, fields: [{ id: 's2q1', label: 'المقاومة', accept: ['15'], target: '15', marks: 2, answer: <><F>R = 5 + 10 = 15 Ω</F>.</> }] },
+                { prompt: <>ما المقاومة المكافئة لناقلين <F>12 Ω</F> و <F>6 Ω</F> على التوازي؟</>, fields: [{ id: 's2q2', label: 'المقاومة', accept: ['4'], target: '4', marks: 2, answer: <><F>R = (12 × 6) ÷ (12 + 6) = 72 ÷ 18 = 4 Ω</F>.</> }] },
             ],
         },
         {
@@ -73,8 +73,8 @@ const fr: Exam = {
                 ],
             },
             questions: [
-                { prompt: <>Quelle est la résistance équivalente de <F>4 Ω</F> et <F>6 Ω</F> en série ?</>, fields: [{ id: 's2q1', label: 'Équivalente', accept: ['10'], target: '10', marks: 2, answer: <><F>4 + 6 = 10 Ω</F>.</> }] },
-                { prompt: <>Quelle est la résistance équivalente de <F>6 Ω</F> et <F>3 Ω</F> en dérivation ?</>, fields: [{ id: 's2q2', label: 'Équivalente', accept: ['2'], target: '2', marks: 2, answer: <><F>18/9 = 2 Ω</F>, plus petite que <F>3 Ω</F>.</> }] },
+                { prompt: <>Quelle est la résistance équivalente de <F>5 Ω</F> et <F>10 Ω</F> en série ?</>, fields: [{ id: 's2q1', label: 'Résistance', accept: ['15'], target: '15', marks: 2, answer: <><F>R = 5 + 10 = 15 Ω</F>.</> }] },
+                { prompt: <>Quelle est la résistance équivalente de <F>12 Ω</F> et <F>6 Ω</F> en dérivation ?</>, fields: [{ id: 's2q2', label: 'Résistance', accept: ['4'], target: '4', marks: 2, answer: <><F>R = (12 × 6) ÷ (12 + 6) = 72 ÷ 18 = 4 Ω</F>.</> }] },
             ],
         },
         {
@@ -115,8 +115,8 @@ const en: Exam = {
                 ],
             },
             questions: [
-                { prompt: <>What is the equivalent resistance of <F>4 Ω</F> and <F>6 Ω</F> in series?</>, fields: [{ id: 's2q1', label: 'Equivalent', accept: ['10'], target: '10', marks: 2, answer: <><F>4 + 6 = 10 Ω</F>.</> }] },
-                { prompt: <>What is the equivalent resistance of <F>6 Ω</F> and <F>3 Ω</F> in parallel?</>, fields: [{ id: 's2q2', label: 'Equivalent', accept: ['2'], target: '2', marks: 2, answer: <><F>18/9 = 2 Ω</F>, smaller than <F>3 Ω</F>.</> }] },
+                { prompt: <>What is the equivalent resistance of <F>5 Ω</F> and <F>10 Ω</F> in series?</>, fields: [{ id: 's2q1', label: 'Resistance', accept: ['15'], target: '15', marks: 2, answer: <><F>R = 5 + 10 = 15 Ω</F>.</> }] },
+                { prompt: <>What is the equivalent resistance of <F>12 Ω</F> and <F>6 Ω</F> in parallel?</>, fields: [{ id: 's2q2', label: 'Resistance', accept: ['4'], target: '4', marks: 2, answer: <><F>R = (12 × 6) ÷ (12 + 6) = 72 ÷ 18 = 4 Ω</F>.</> }] },
             ],
         },
         {

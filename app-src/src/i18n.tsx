@@ -229,6 +229,9 @@ const ar: Dict = {
     examBandMid: 'جيد، راجع الأسئلة التي أخطأت فيها.',
     examBandLow: 'راجع الوحدة ثم أعد المحاولة.',
     examBandWeak: 'أعد قراءة الشرح والقواعد قبل إعادة المحاولة.',
+    examReviewNote: 'راجع الجواب النموذجي',
+    examReviewLine: '{n} سؤالاً نصياً ما انحسب، لأنو الجواب ما طابق الكلمات المفتاحية. راجع الجواب النموذجي — ما خسرت عليها علامة.',
+
     examsGroup: 'الامتحانات',
     examsGroupGuide: 'امتحان قصير لكل وحدة: ثلاثة تمارين وعلامة من عشرين.',
     examsTitle: 'امتحانات صغيرة',
@@ -478,6 +481,9 @@ const fr: Dict = {
     examBandMid: 'Bien, revoyez les questions manquées.',
     examBandLow: 'Revoyez l’unité puis recommencez.',
     examBandWeak: 'Relisez l’explication et les règles avant de recommencer.',
+    examReviewNote: 'à revoir',
+    examReviewLine: '{n} réponse(s) ouverte(s) non comptée(s) : le corrigé est à comparer. Vous ne perdez pas de point dessus.',
+
     examsGroup: 'Examens',
     examsGroupGuide: 'Un contrôle court par unité : trois exercices, noté sur vingt.',
     examsTitle: 'Mini-examens',
@@ -727,6 +733,9 @@ const en: Dict = {
     examBandMid: 'Good, go back over the questions you missed.',
     examBandLow: 'Review the unit, then try again.',
     examBandWeak: 'Read the explanation and the rules again before retrying.',
+    examReviewNote: 'review the model answer',
+    examReviewLine: '{n} open answer(s) not counted: compare with the model answer. You lose no mark for them.',
+
     examsGroup: 'Exams',
     examsGroupGuide: 'A short test for each unit: three exercises, marked out of twenty.',
     examsTitle: 'Mini exams',

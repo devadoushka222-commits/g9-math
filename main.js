@@ -12671,6 +12671,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     examBandMid: "\u062C\u064A\u062F\u060C \u0631\u0627\u062C\u0639 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u062A\u064A \u0623\u062E\u0637\u0623\u062A \u0641\u064A\u0647\u0627.",
     examBandLow: "\u0631\u0627\u062C\u0639 \u0627\u0644\u0648\u062D\u062F\u0629 \u062B\u0645 \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629.",
     examBandWeak: "\u0623\u0639\u062F \u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0634\u0631\u062D \u0648\u0627\u0644\u0642\u0648\u0627\u0639\u062F \u0642\u0628\u0644 \u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629.",
+    examReviewNote: "\u0631\u0627\u062C\u0639 \u0627\u0644\u062C\u0648\u0627\u0628 \u0627\u0644\u0646\u0645\u0648\u0630\u062C\u064A",
+    examReviewLine: "{n} \u0633\u0624\u0627\u0644\u0627\u064B \u0646\u0635\u064A\u0627\u064B \u0645\u0627 \u0627\u0646\u062D\u0633\u0628\u060C \u0644\u0623\u0646\u0648 \u0627\u0644\u062C\u0648\u0627\u0628 \u0645\u0627 \u0637\u0627\u0628\u0642 \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u0627\u0644\u0645\u0641\u062A\u0627\u062D\u064A\u0629. \u0631\u0627\u062C\u0639 \u0627\u0644\u062C\u0648\u0627\u0628 \u0627\u0644\u0646\u0645\u0648\u0630\u062C\u064A \u2014 \u0645\u0627 \u062E\u0633\u0631\u062A \u0639\u0644\u064A\u0647\u0627 \u0639\u0644\u0627\u0645\u0629.",
     examsGroup: "\u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646\u0627\u062A",
     examsGroupGuide: "\u0627\u0645\u062A\u062D\u0627\u0646 \u0642\u0635\u064A\u0631 \u0644\u0643\u0644 \u0648\u062D\u062F\u0629: \u062B\u0644\u0627\u062B\u0629 \u062A\u0645\u0627\u0631\u064A\u0646 \u0648\u0639\u0644\u0627\u0645\u0629 \u0645\u0646 \u0639\u0634\u0631\u064A\u0646.",
     examsTitle: "\u0627\u0645\u062A\u062D\u0627\u0646\u0627\u062A \u0635\u063A\u064A\u0631\u0629",
@@ -12914,6 +12916,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     examBandMid: "Bien, revoyez les questions manqu\xE9es.",
     examBandLow: "Revoyez l\u2019unit\xE9 puis recommencez.",
     examBandWeak: "Relisez l\u2019explication et les r\xE8gles avant de recommencer.",
+    examReviewNote: "\xE0 revoir",
+    examReviewLine: "{n} r\xE9ponse(s) ouverte(s) non compt\xE9e(s) : le corrig\xE9 est \xE0 comparer. Vous ne perdez pas de point dessus.",
     examsGroup: "Examens",
     examsGroupGuide: "Un contr\xF4le court par unit\xE9 : trois exercices, not\xE9 sur vingt.",
     examsTitle: "Mini-examens",
@@ -13157,6 +13161,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     examBandMid: "Good, go back over the questions you missed.",
     examBandLow: "Review the unit, then try again.",
     examBandWeak: "Read the explanation and the rules again before retrying.",
+    examReviewNote: "review the model answer",
+    examReviewLine: "{n} open answer(s) not counted: compare with the model answer. You lose no mark for them.",
     examsGroup: "Exams",
     examsGroupGuide: "A short test for each unit: three exercises, marked out of twenty.",
     examsTitle: "Mini exams",
@@ -13511,23 +13517,32 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     });
     return out;
   }
-  function correct(field, raw) {
+  function verdictOf(field, raw) {
     const typed = norm(raw);
-    if (!typed) return false;
-    if (field.accept.some((entry) => norm(entry) === typed)) return true;
-    if (!field.target) return false;
-    const wanted = Number(norm(field.target));
-    const got = Number(typed);
-    return Number.isFinite(wanted) && Number.isFinite(got) && Math.abs(got - wanted) < 1e-6;
+    if (!typed) return "wrong";
+    if (field.accept.some((entry) => norm(entry) === typed)) return "right";
+    if (field.target) {
+      const wanted = Number(norm(field.target));
+      const got = Number(typed);
+      if (Number.isFinite(wanted) && Number.isFinite(got) && Math.abs(got - wanted) < 1e-6) return "right";
+      return "wrong";
+    }
+    const keys = field.accept.map((entry) => norm(entry)).filter((entry) => entry.length > 1);
+    if (keys.some((key) => typed.indexOf(key) >= 0)) return "right";
+    return "review";
+  }
+  function correct(field, raw) {
+    return verdictOf(field, raw) === "right";
   }
   function ExamInput({
     field,
     value,
     onChange,
     locked,
-    right
+    verdict
   }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: right === void 0 ? "app-exam-input-wrap" : right ? "app-exam-input-wrap is-right" : "app-exam-input-wrap is-wrong", children: [
+    const state = verdict === void 0 ? "" : verdict === "right" ? " is-right" : verdict === "review" ? " is-review" : " is-wrong";
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "app-exam-input-wrap" + state, children: [
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
         "input",
         {
@@ -13542,7 +13557,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           onChange: (event) => onChange(event.target.value)
         }
       ),
-      right !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "app-exam-tick", "aria-hidden": "true", children: right ? "\u2713" : "\u2717" })
+      verdict !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "app-exam-tick", "aria-hidden": "true", children: verdict === "right" ? "\u2713" : verdict === "review" ? "\u2248" : "\u2717" })
     ] });
   }
   function countQuestions(exam) {
@@ -13553,14 +13568,32 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [answers, setAnswers] = (0, import_react32.useState)({});
     const [checked, setChecked] = (0, import_react32.useState)(false);
     const all = fieldsOf(exam);
-    const earned = all.reduce((sum, field) => sum + (correct(field, answers[field.id] ?? "") ? field.marks : 0), 0);
     const round = (value) => Math.round(value * 100) / 100;
+    const marksFor = (fields) => {
+      let score = 0;
+      let counted2 = 0;
+      let review = 0;
+      fields.forEach((field) => {
+        const verdict = verdictOf(field, answers[field.id] ?? "");
+        if (verdict === "review") {
+          review += 1;
+          return;
+        }
+        counted2 += field.marks;
+        if (verdict === "right") score += field.marks;
+      });
+      return { score: round(score), counted: round(counted2), review };
+    };
+    const total = marksFor(all);
+    const earned = total.score;
+    const counted = total.counted;
+    const reviewCount = total.review;
     const sectionScore = (section) => {
       const fields = [
         ...(section.questions ?? []).flatMap((question) => question.fields),
         ...(section.table?.rows ?? []).flatMap((row) => row.filter(isField))
       ];
-      return round(fields.reduce((sum, field) => sum + (correct(field, answers[field.id] ?? "") ? field.marks : 0), 0));
+      return marksFor(fields);
     };
     const band = earned >= 17 ? t("examBandHigh") : earned >= 12 ? t("examBandMid") : earned >= 8 ? t("examBandLow") : t("examBandWeak");
     return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "app-exam", children: [
@@ -13605,14 +13638,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                 field,
                 value: answers[field.id] ?? "",
                 locked: checked,
-                right: checked ? correct(field, answers[field.id] ?? "") : void 0,
+                verdict: checked ? verdictOf(field, answers[field.id] ?? "") : void 0,
                 onChange: (next) => setAnswers((current) => ({ ...current, [field.id]: next }))
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "app-exam-field-marks", children: t("examMarksShort", { n: field.marks }) })
+            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "app-exam-field-marks", children: t("examMarksShort", { n: field.marks }) }),
+            checked && verdictOf(field, answers[field.id] ?? "") === "review" && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "app-exam-review-note", children: t("examReviewNote") })
           ] }, field.id)) })
         ] }, index)),
-        checked && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "app-exam-section-score", children: t("examSectionScore", { n: sectionScore(section), m: section.marks }) })
+        checked && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "app-exam-section-score", children: t("examSectionScore", { n: sectionScore(section).score, m: sectionScore(section).counted }) })
       ] }, section.n)),
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "app-actions app-exam-actions", children: !checked ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
         ne2,
@@ -13636,10 +13670,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
       ) }) }),
       checked && /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "app-exam-result", role: "status", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "app-exam-total", children: t("examTotal", { n: round(earned), m: exam.total }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "app-exam-total", children: t("examTotal", { n: round(earned), m: round(counted) }) }),
+        reviewCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "app-exam-review-line", children: t("examReviewLine", { n: reviewCount }) }),
         /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "app-exam-band", children: band }),
         /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "app-exam-model-title", children: t("examModelTitle") }),
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("ol", { className: "app-exam-model", children: all.map((field) => /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("li", { className: correct(field, answers[field.id] ?? "") ? "is-right" : "is-wrong", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("ol", { className: "app-exam-model", children: all.map((field) => /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("li", { className: "is-" + verdictOf(field, answers[field.id] ?? ""), children: [
           /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "app-exam-model-marks", children: t("examMarksShort", { n: field.marks }) }),
           /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "app-exam-model-body", children: field.answer })
         ] }, field.id)) })
@@ -30862,30 +30897,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         marks: 7,
         lead: "\u0623\u062C\u0628 \u0639\u0646 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u062B\u0644\u0627\u062B\u0629.",
         questions: [
-          {
-            prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
-              "\u0645\u062C\u0645\u0648\u0639\u0629 \u0645\u0646 \u0639\u0646\u0635\u0631\u064A\u0646 \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644 \u062A\u0648\u062A\u0631\u0647\u0627 ",
-              /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "12 V" }),
-              "\u060C \u0648\u062A\u0648\u062A\u0631 \u0627\u0644\u0623\u0648\u0644 ",
-              /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "5 V" }),
-              ". \u0645\u0627 \u062A\u0648\u062A\u0631 \u0627\u0644\u062B\u0627\u0646\u064A\u061F"
-            ] }),
-            fields: [{ id: "s3q1", label: "\u0627\u0644\u062A\u0648\u062A\u0631", accept: ["7"], target: "7", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "12 \u2212 5 = 7 V" }),
-              "."
-            ] }) }]
-          },
-          {
-            prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
-              "\u062B\u0644\u0627\u062B \u0628\u0637\u0627\u0631\u064A\u0627\u062A ",
-              /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "1,5 V" }),
-              " \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644. \u0645\u0627 \u0627\u0644\u062A\u0648\u062A\u0631 \u0627\u0644\u0643\u0644\u064A\u061F"
-            ] }),
-            fields: [{ id: "s3q2", label: "\u0627\u0644\u062A\u0648\u062A\u0631", accept: ["4.5", "4,5"], target: "4.5", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "1,5 + 1,5 + 1,5 = 4,5 V" }),
-              "."
-            ] }) }]
-          },
+          { prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+            "\u0645\u062C\u0645\u0648\u0639\u0629 \u0645\u0646 \u062B\u0644\u0627\u062B \u0628\u0637\u0627\u0631\u064A\u0627\u062A \u0645\u062A\u0645\u0627\u062B\u0644\u0629 \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644 \u062A\u0648\u062A\u0631\u0647\u0627 \u0627\u0644\u0643\u0644\u064A ",
+            /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "4,5 V" }),
+            ". \u0645\u0627 \u062A\u0648\u062A\u0631 \u0627\u0644\u0628\u0637\u0627\u0631\u064A\u0629 \u0627\u0644\u0648\u0627\u062D\u062F\u0629\u061F"
+          ] }), fields: [{ id: "s3q1", label: "\u0627\u0644\u062A\u0648\u062A\u0631", accept: ["1.5", "1,5"], target: "1.5", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "4,5 \xF7 3 = 1,5 V" }),
+            "."
+          ] }) }] },
+          { prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+            "\u0628\u0637\u0627\u0631\u064A\u062A\u0627\u0646 \u0645\u062A\u0645\u0627\u062B\u0644\u062A\u0627\u0646 \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644\u060C \u062A\u0648\u062A\u0631 \u0643\u0644 \u0648\u0627\u062D\u062F\u0629 ",
+            /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "4,5 V" }),
+            ". \u0645\u0627 \u0627\u0644\u062A\u0648\u062A\u0631 \u0628\u064A\u0646 \u0637\u0631\u0641\u064A \u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0629\u061F"
+          ] }), fields: [{ id: "s3q2", label: "\u0627\u0644\u062A\u0648\u062A\u0631", accept: ["9"], target: "9", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "4,5 + 4,5 = 9 V" }),
+            "."
+          ] }) }] },
           {
             prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
               "\u0639\u0646\u0635\u0631\u0627\u0646 \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644 \u062A\u0648\u062A\u0631\u0627\u0647\u0645\u0627 ",
@@ -31015,30 +31042,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         marks: 7,
         lead: "R\xE9pondez aux trois questions.",
         questions: [
-          {
-            prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
-              "Un groupe de deux dip\xF4les en s\xE9rie a une tension de ",
-              /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "12 V" }),
-              ", le premier est sous ",
-              /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "5 V" }),
-              ". Quelle est la tension du second ?"
-            ] }),
-            fields: [{ id: "s3q1", label: "Tension", accept: ["7"], target: "7", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "12 \u2212 5 = 7 V" }),
-              "."
-            ] }) }]
-          },
-          {
-            prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
-              "Trois piles de ",
-              /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "1,5 V" }),
-              " en s\xE9rie. Quelle est la tension totale ?"
-            ] }),
-            fields: [{ id: "s3q2", label: "Tension", accept: ["4.5", "4,5"], target: "4.5", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "1,5 + 1,5 + 1,5 = 4,5 V" }),
-              "."
-            ] }) }]
-          },
+          { prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+            "Trois piles identiques en s\xE9rie donnent ",
+            /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "4,5 V" }),
+            " au total. Quelle est la tension d\u2019une seule pile ?"
+          ] }), fields: [{ id: "s3q1", label: "Tension", accept: ["1.5", "1,5"], target: "1.5", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "4,5 \xF7 3 = 1,5 V" }),
+            "."
+          ] }) }] },
+          { prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+            "Deux piles identiques de ",
+            /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "4,5 V" }),
+            " chacune, en s\xE9rie. Quelle est la tension aux bornes du groupe ?"
+          ] }), fields: [{ id: "s3q2", label: "Tension", accept: ["9"], target: "9", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "4,5 + 4,5 = 9 V" }),
+            "."
+          ] }) }] },
           {
             prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
               "Deux dip\xF4les en s\xE9rie sous ",
@@ -31171,30 +31190,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         marks: 7,
         lead: "Answer the three questions.",
         questions: [
-          {
-            prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
-              "Two components in series across ",
-              /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "12 V" }),
-              ", the first under ",
-              /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "5 V" }),
-              ". What is the voltage across the second?"
-            ] }),
-            fields: [{ id: "s3q1", label: "Voltage", accept: ["7"], target: "7", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "12 \u2212 5 = 7 V" }),
-              "."
-            ] }) }]
-          },
-          {
-            prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
-              "Three ",
-              /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "1.5 V" }),
-              " batteries in series. What is the total voltage?"
-            ] }),
-            fields: [{ id: "s3q2", label: "Voltage", accept: ["4.5", "4,5"], target: "4.5", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "1.5 + 1.5 + 1.5 = 4.5 V" }),
-              "."
-            ] }) }]
-          },
+          { prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+            "Three identical cells in series give ",
+            /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "4.5 V" }),
+            " in total. What is the voltage of one cell?"
+          ] }), fields: [{ id: "s3q1", label: "Voltage", accept: ["1.5", "1,5"], target: "1.5", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "4,5 \xF7 3 = 1,5 V" }),
+            "."
+          ] }) }] },
+          { prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+            "Two identical ",
+            /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "4.5 V" }),
+            " cells in series. What is the total voltage?"
+          ] }), fields: [{ id: "s3q2", label: "Voltage", accept: ["9"], target: "9", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(F2, { children: "4,5 + 4,5 = 9 V" }),
+            "."
+          ] }) }] },
           {
             prompt: /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
               "Two components in series under ",
@@ -31686,23 +31697,23 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         lead: "\u0623\u062C\u0628 \u0639\u0646 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u062B\u0644\u0627\u062B\u0629.",
         questions: [
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
-            "\u062C\u0647\u0627\u0632 \u0642\u062F\u0631\u062A\u0647 ",
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "2200 W" }),
+            "\u0645\u0635\u0628\u0627\u062D \u0642\u062F\u0631\u062A\u0647 ",
+            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "60 W" }),
             " \u0645\u0648\u0635\u0648\u0644 \u0639\u0644\u0649 ",
             /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "220 V" }),
-            ". \u0645\u0627 \u0634\u062F\u0629 \u0627\u0644\u062A\u064A\u0627\u0631 \u0641\u064A\u0647\u061F"
-          ] }), fields: [{ id: "s3q1", label: "\u0627\u0644\u0634\u062F\u0629", accept: ["10"], target: "10", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "I = 2200/220 = 10 A" }),
+            ". \u0645\u0627 \u0634\u062F\u0629 \u0627\u0644\u062A\u064A\u0627\u0631 \u0641\u064A\u0647 \u0628\u0627\u0644\u0623\u0645\u0628\u064A\u0631 (\u0642\u0631\u0651\u0628 \u0625\u0644\u0649 \u062C\u0632\u0621 \u0645\u0646 \u0645\u0626\u0629)\u061F"
+          ] }), fields: [{ id: "s3q1", label: "\u0627\u0644\u0634\u062F\u0629", accept: ["0.27", "0,27", "0.273", "0,273"], target: "0.27", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "I = P \xF7 U = 60 \xF7 220 \u2248 0,27 A" }),
             "."
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
-            "\u0645\u0635\u0628\u0627\u062D \u064A\u0645\u0631 \u0641\u064A\u0647 \u062A\u064A\u0627\u0631 ",
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "0,5 A" }),
-            " \u0639\u0644\u0649 ",
+            "\u062C\u0647\u0627\u0632 \u064A\u0645\u0631 \u0641\u064A\u0647 \u062A\u064A\u0627\u0631 ",
+            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "2 A" }),
+            " \u0639\u0644\u0649 \u062A\u0648\u062A\u0631 ",
             /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "220 V" }),
-            ". \u0645\u0627 \u0642\u062F\u0631\u062A\u0647\u061F"
-          ] }), fields: [{ id: "s3q2", label: "\u0627\u0644\u0642\u062F\u0631\u0629", accept: ["110"], target: "110", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "P = 220 \xD7 0,5 = 110 W" }),
+            ". \u0645\u0627 \u0642\u062F\u0631\u062A\u0647 \u0628\u0627\u0644\u0648\u0627\u0637\u061F"
+          ] }), fields: [{ id: "s3q2", label: "\u0627\u0644\u0642\u062F\u0631\u0629", accept: ["440"], target: "440", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "P = U \xD7 I = 220 \xD7 2 = 440 W" }),
             "."
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(import_jsx_runtime105.Fragment, { children: "\u0645\u0627 \u0648\u0638\u064A\u0641\u0629 \u0633\u0644\u0643 \u0627\u0644\u0623\u0631\u0636 \u0641\u064A \u0645\u0623\u062E\u0630 \u0627\u0644\u062A\u064A\u0627\u0631\u061F" }), fields: [{ id: "s3q3", label: "\u0627\u0644\u0648\u0638\u064A\u0641\u0629", accept: ["\u0627\u0644\u062D\u0645\u0627\u064A\u0629", "\u064A\u062D\u0645\u064A", "\u062D\u0645\u0627\u064A\u0629 \u0627\u0644\u0634\u062E\u0635", "\u0627\u0644\u062A\u0643\u0647\u0631\u0628"], marks: 3, answer: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(import_jsx_runtime105.Fragment, { children: "\u064A\u062D\u0645\u064A \u0627\u0644\u0634\u062E\u0635: \u064A\u0648\u0635\u0644 \u0647\u064A\u0643\u0644 \u0627\u0644\u062C\u0647\u0627\u0632 \u0628\u0627\u0644\u0623\u0631\u0636\u060C \u0641\u0625\u0630\u0627 \u0644\u0645\u0633 \u0627\u0644\u0637\u0648\u0631 \u0633\u0627\u0631 \u0627\u0644\u062A\u064A\u0627\u0631 \u0627\u0644\u0645\u062A\u0633\u0631\u0628 \u0625\u0644\u0649 \u0627\u0644\u0623\u0631\u0636 \u0648\u0642\u0637\u0639 \u0627\u0644\u0642\u0627\u0637\u0639 \u0627\u0644\u062A\u0641\u0627\u0636\u0644\u064A." }) }] }
@@ -31804,23 +31815,23 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         lead: "R\xE9pondez aux trois questions.",
         questions: [
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
-            "Un appareil de ",
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "2200 W" }),
-            " branch\xE9 sous ",
+            "Une lampe de ",
+            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "60 W" }),
+            " branch\xE9e sur ",
             /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "220 V" }),
-            ". Quelle est l\u2019intensit\xE9 du courant ?"
-          ] }), fields: [{ id: "s3q1", label: "Intensit\xE9", accept: ["10"], target: "10", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "I = 2200/220 = 10 A" }),
+            ". Quelle est l\u2019intensit\xE9 du courant, arrondie au centi\xE8me ?"
+          ] }), fields: [{ id: "s3q1", label: "Intensit\xE9", accept: ["0.27", "0,27", "0.273", "0,273"], target: "0.27", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "I = P \xF7 U = 60 \xF7 220 \u2248 0,27 A" }),
             "."
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
-            "Une lampe travers\xE9e par ",
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "0,5 A" }),
+            "Un appareil travers\xE9 par ",
+            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "2 A" }),
             " sous ",
             /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "220 V" }),
-            ". Quelle est sa puissance ?"
-          ] }), fields: [{ id: "s3q2", label: "Puissance", accept: ["110"], target: "110", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "P = 220 \xD7 0,5 = 110 W" }),
+            ". Quelle est sa puissance en watts ?"
+          ] }), fields: [{ id: "s3q2", label: "Puissance", accept: ["440"], target: "440", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "P = U \xD7 I = 220 \xD7 2 = 440 W" }),
             "."
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(import_jsx_runtime105.Fragment, { children: "Quel est le r\xF4le du fil de terre dans la prise ?" }), fields: [{ id: "s3q3", label: "R\xF4le", accept: ["protection", "proteger", "securite"], marks: 3, answer: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(import_jsx_runtime105.Fragment, { children: "Prot\xE9ger la personne : il relie le bo\xEEtier m\xE9tallique \xE0 la terre, et si le fil de phase le touche, le courant de fuite s\u2019\xE9coule et le disjoncteur diff\xE9rentiel coupe." }) }] }
@@ -31923,22 +31934,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         questions: [
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
             "A ",
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "2200 W" }),
-            " appliance on ",
+            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "60 W" }),
+            " lamp on ",
             /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "220 V" }),
-            ". What is the current?"
-          ] }), fields: [{ id: "s3q1", label: "Current", accept: ["10"], target: "10", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "I = 2200/220 = 10 A" }),
+            ". What current flows, to the nearest hundredth?"
+          ] }), fields: [{ id: "s3q1", label: "Current", accept: ["0.27", "0,27", "0.273", "0,273"], target: "0.27", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "I = P \xF7 U = 60 \xF7 220 \u2248 0,27 A" }),
             "."
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
-            "A lamp draws ",
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "0.5 A" }),
+            "An appliance carrying ",
+            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "2 A" }),
             " at ",
             /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "220 V" }),
-            ". What is its power?"
-          ] }), fields: [{ id: "s3q2", label: "Power", accept: ["110"], target: "110", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "P = 220 \xD7 0.5 = 110 W" }),
+            ". What is its power in watts?"
+          ] }), fields: [{ id: "s3q2", label: "Power", accept: ["440"], target: "440", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(F2, { children: "P = U \xD7 I = 220 \xD7 2 = 440 W" }),
             "."
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(import_jsx_runtime105.Fragment, { children: "What is the job of the earth wire in the socket?" }), fields: [{ id: "s3q3", label: "Job", accept: ["protection", "protect", "safety"], marks: 3, answer: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(import_jsx_runtime105.Fragment, { children: "To protect the person: it links the metal case to earth, so a live fault sends the leakage current away and the residual-current breaker trips." }) }] }
@@ -32030,24 +32041,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         questions: [
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
             "\u0645\u0627 \u0627\u0644\u0645\u0642\u0627\u0648\u0645\u0629 \u0627\u0644\u0645\u0643\u0627\u0641\u0626\u0629 \u0644\u0646\u0627\u0642\u0644\u064A\u0646 ",
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "4 \u03A9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "5 \u03A9" }),
             " \u0648 ",
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "6 \u03A9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "10 \u03A9" }),
             " \u0639\u0644\u0649 \u0627\u0644\u062A\u0633\u0644\u0633\u0644\u061F"
-          ] }), fields: [{ id: "s2q1", label: "\u0627\u0644\u0645\u0643\u0627\u0641\u0626\u0629", accept: ["10"], target: "10", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "4 + 6 = 10 \u03A9" }),
+          ] }), fields: [{ id: "s2q1", label: "\u0627\u0644\u0645\u0642\u0627\u0648\u0645\u0629", accept: ["15"], target: "15", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "R = 5 + 10 = 15 \u03A9" }),
             "."
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
             "\u0645\u0627 \u0627\u0644\u0645\u0642\u0627\u0648\u0645\u0629 \u0627\u0644\u0645\u0643\u0627\u0641\u0626\u0629 \u0644\u0646\u0627\u0642\u0644\u064A\u0646 ",
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "6 \u03A9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "12 \u03A9" }),
             " \u0648 ",
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "3 \u03A9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "6 \u03A9" }),
             " \u0639\u0644\u0649 \u0627\u0644\u062A\u0648\u0627\u0632\u064A\u061F"
-          ] }), fields: [{ id: "s2q2", label: "\u0627\u0644\u0645\u0643\u0627\u0641\u0626\u0629", accept: ["2"], target: "2", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "18/9 = 2 \u03A9" }),
-            "\u060C \u0648\u0647\u064A \u0623\u0635\u063A\u0631 \u0645\u0646 ",
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "3 \u03A9" }),
+          ] }), fields: [{ id: "s2q2", label: "\u0627\u0644\u0645\u0642\u0627\u0648\u0645\u0629", accept: ["4"], target: "4", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "R = (12 \xD7 6) \xF7 (12 + 6) = 72 \xF7 18 = 4 \u03A9" }),
             "."
           ] }) }] }
         ]
@@ -32172,24 +32181,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         questions: [
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
             "Quelle est la r\xE9sistance \xE9quivalente de ",
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "4 \u03A9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "5 \u03A9" }),
             " et ",
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "6 \u03A9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "10 \u03A9" }),
             " en s\xE9rie ?"
-          ] }), fields: [{ id: "s2q1", label: "\xC9quivalente", accept: ["10"], target: "10", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "4 + 6 = 10 \u03A9" }),
+          ] }), fields: [{ id: "s2q1", label: "R\xE9sistance", accept: ["15"], target: "15", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "R = 5 + 10 = 15 \u03A9" }),
             "."
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
             "Quelle est la r\xE9sistance \xE9quivalente de ",
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "6 \u03A9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "12 \u03A9" }),
             " et ",
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "3 \u03A9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "6 \u03A9" }),
             " en d\xE9rivation ?"
-          ] }), fields: [{ id: "s2q2", label: "\xC9quivalente", accept: ["2"], target: "2", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "18/9 = 2 \u03A9" }),
-            ", plus petite que ",
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "3 \u03A9" }),
+          ] }), fields: [{ id: "s2q2", label: "R\xE9sistance", accept: ["4"], target: "4", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "R = (12 \xD7 6) \xF7 (12 + 6) = 72 \xF7 18 = 4 \u03A9" }),
             "."
           ] }) }] }
         ]
@@ -32312,24 +32319,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         questions: [
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
             "What is the equivalent resistance of ",
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "4 \u03A9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "5 \u03A9" }),
             " and ",
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "6 \u03A9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "10 \u03A9" }),
             " in series?"
-          ] }), fields: [{ id: "s2q1", label: "Equivalent", accept: ["10"], target: "10", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "4 + 6 = 10 \u03A9" }),
+          ] }), fields: [{ id: "s2q1", label: "Resistance", accept: ["15"], target: "15", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "R = 5 + 10 = 15 \u03A9" }),
             "."
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
             "What is the equivalent resistance of ",
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "6 \u03A9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "12 \u03A9" }),
             " and ",
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "3 \u03A9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "6 \u03A9" }),
             " in parallel?"
-          ] }), fields: [{ id: "s2q2", label: "Equivalent", accept: ["2"], target: "2", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "18/9 = 2 \u03A9" }),
-            ", smaller than ",
-            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "3 \u03A9" }),
+          ] }), fields: [{ id: "s2q2", label: "Resistance", accept: ["4"], target: "4", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(import_jsx_runtime106.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(F2, { children: "R = (12 \xD7 6) \xF7 (12 + 6) = 72 \xF7 18 = 4 \u03A9" }),
             "."
           ] }) }] }
         ]
@@ -34368,10 +34373,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
             "\u062C\u0633\u0645 \u0643\u062A\u0644\u062A\u0647 ",
-            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "3 kg" }),
-            ". \u0645\u0627 \u0648\u0632\u0646\u0647 \u0628\u0627\u0644\u0646\u064A\u0648\u062A\u0646\u061F"
-          ] }), fields: [{ id: "s2q2", label: "\u0627\u0644\u0648\u0632\u0646", accept: ["29.4", "29,4"], target: "29.4", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "3 \xD7 9,8 = 29,4 N" }),
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "5 kg" }),
+            ". \u0645\u0627 \u0648\u0632\u0646\u0647 \u0628\u0627\u0644\u0646\u064A\u0648\u062A\u0646\u060C \u0628\u0627\u0639\u062A\u0645\u0627\u062F ",
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "g = 9,8 N/kg" }),
+            "\u061F"
+          ] }), fields: [{ id: "s2q2", label: "\u0627\u0644\u0648\u0632\u0646", accept: ["49"], target: "49", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "P = m \xD7 g = 5 \xD7 9,8 = 49 N" }),
             "."
           ] }) }] }
         ]
@@ -34393,15 +34400,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             "."
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
-            "\u062C\u0633\u0645 \u062A\u0624\u062B\u0631 \u0641\u064A\u0647 \u0642\u0648\u062A\u0627\u0646 ",
-            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "30 N" }),
+            "\u0642\u0648\u062A\u0627\u0646 ",
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "10 N" }),
             " \u0648 ",
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "15 N" }),
+            " \u0639\u0644\u0649 \u0627\u0644\u062D\u0627\u0645\u0644 \u0646\u0641\u0633\u0647 \u0648\u0628\u0646\u0641\u0633 \u0627\u0644\u062C\u0647\u0629\u060C \u0648\u0642\u0648\u0629 \u062B\u0627\u0644\u062B\u0629 ",
             /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "20 N" }),
-            " \u0639\u0644\u0649 \u0627\u0644\u062D\u0627\u0645\u0644 \u0646\u0641\u0633\u0647 \u0645\u062A\u0639\u0627\u0643\u0633\u062A\u0627\u0646. \u0647\u0644 \u064A\u062A\u0648\u0627\u0632\u0646\u061F"
-          ] }), fields: [{ id: "s3q2", label: "\u0627\u0644\u062C\u0648\u0627\u0628", accept: ["\u0644\u0627", "\u063A\u064A\u0631 \u0645\u062A\u0648\u0627\u0632\u0646", "no", "non"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
-            "\u0644\u0627\u060C \u0641\u0634\u0631\u0637 \u0627\u0644\u062A\u0648\u0627\u0632\u0646 \u0623\u0646 \u062A\u062A\u0633\u0627\u0648\u0649 \u0627\u0644\u0634\u062F\u062A\u0627\u0646 \u0648\u062A\u062A\u0639\u0627\u0643\u0633 \u0627\u0644\u062C\u0647\u062A\u0627\u0646\u060C \u0648\u0647\u0646\u0627 ",
-            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "30 \u2260 20" }),
-            "."
+            " \u0639\u0644\u0649 \u0627\u0644\u062D\u0627\u0645\u0644 \u0646\u0641\u0633\u0647 \u0641\u064A \u0627\u0644\u062C\u0647\u0629 \u0627\u0644\u0645\u0639\u0627\u0643\u0633\u0629. \u0645\u0627 \u0634\u062F\u0629 \u0627\u0644\u0645\u062D\u0635\u0644\u0629\u061F"
+          ] }), fields: [{ id: "s3q2", label: "\u0627\u0644\u0645\u062D\u0635\u0644\u0629", accept: ["5"], target: "5", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "10 + 15 \u2212 20 = 5 N" }),
+            "\u060C \u0648\u062C\u0647\u062A\u0647\u0627 \u062C\u0647\u0629 \u0627\u0644\u0642\u0648\u062A\u064A\u0646 \u0627\u0644\u0635\u063A\u064A\u0631\u062A\u064A\u0646."
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(import_jsx_runtime112.Fragment, { children: "\u0642\u0648\u062A\u0627\u0646 \u0645\u062A\u0639\u0627\u0643\u0633\u062A\u0627\u0646 \u0639\u0644\u0649 \u0627\u0644\u062D\u0627\u0645\u0644 \u0646\u0641\u0633\u0647 \u0648\u0645\u062A\u0633\u0627\u0648\u064A\u062A\u0627\u0646 \u0641\u064A \u0627\u0644\u0634\u062F\u0629. \u0645\u0627 \u0634\u062F\u0629 \u0645\u062D\u0635\u0644\u062A\u0647\u0645\u0627\u061F" }), fields: [{ id: "s3q3", label: "\u0627\u0644\u0645\u062D\u0635\u0644\u0629", accept: ["0", "\u0635\u0641\u0631", "\u0645\u0639\u062F\u0648\u0645\u0629"], target: "0", marks: 3, answer: /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(import_jsx_runtime112.Fragment, { children: "\u0635\u0641\u0631: \u0627\u0644\u0642\u0648\u062A\u0627\u0646 \u0645\u062A\u0648\u0627\u0632\u0646\u062A\u0627\u0646\u060C \u0641\u0627\u0644\u062C\u0633\u0645 \u064A\u0628\u0642\u0649 \u0633\u0627\u0643\u0646\u0627\u064B \u0623\u0648 \u0641\u064A \u062D\u0631\u0643\u0629 \u0645\u0633\u062A\u0642\u064A\u0645\u0629 \u0645\u0646\u062A\u0638\u0645\u0629." }) }] }
         ]
@@ -34495,10 +34503,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
             "Un corps de masse ",
-            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "3 kg" }),
-            ". Quel est son poids ?"
-          ] }), fields: [{ id: "s2q2", label: "Poids", accept: ["29.4", "29,4"], target: "29.4", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "3 \xD7 9,8 = 29,4 N" }),
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "5 kg" }),
+            ". Quel est son poids en newtons, avec ",
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "g = 9,8 N/kg" }),
+            " ?"
+          ] }), fields: [{ id: "s2q2", label: "Poids", accept: ["49"], target: "49", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "P = m \xD7 g = 5 \xD7 9,8 = 49 N" }),
             "."
           ] }) }] }
         ]
@@ -34520,15 +34530,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             "."
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
-            "Un corps soumis \xE0 ",
-            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "30 N" }),
+            "Deux forces de ",
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "10 N" }),
             " et ",
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "15 N" }),
+            " sur le m\xEAme support et dans le m\xEAme sens, une troisi\xE8me de ",
             /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "20 N" }),
-            " oppos\xE9es est-il en \xE9quilibre ?"
-          ] }), fields: [{ id: "s3q2", label: "R\xE9ponse", accept: ["non", "no"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
-            "Non : il faut des valeurs \xE9gales et des sens oppos\xE9s, or ",
-            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "30 \u2260 20" }),
-            "."
+            " sur le m\xEAme support en sens contraire. Quelle est l\u2019intensit\xE9 de la r\xE9sultante ?"
+          ] }), fields: [{ id: "s3q2", label: "R\xE9sultante", accept: ["5"], target: "5", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "10 + 15 \u2212 20 = 5 N" }),
+            ", dans le sens des deux premi\xE8res."
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(import_jsx_runtime112.Fragment, { children: "Deux forces oppos\xE9es de m\xEAme valeur sur le m\xEAme support. Quelle est leur r\xE9sultante ?" }), fields: [{ id: "s3q3", label: "R\xE9sultante", accept: ["0", "zero", "nulle"], target: "0", marks: 3, answer: /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(import_jsx_runtime112.Fragment, { children: "Nulle : elles se compensent, le corps reste immobile ou en mouvement rectiligne uniforme." }) }] }
         ]
@@ -34622,10 +34633,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
             "A body of mass ",
-            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "3 kg" }),
-            ". What is its weight?"
-          ] }), fields: [{ id: "s2q2", label: "Weight", accept: ["29.4", "29,4"], target: "29.4", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "3 \xD7 9.8 = 29.4 N" }),
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "5 kg" }),
+            ". What is its weight in newtons, taking ",
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "g = 9.8 N/kg" }),
+            "?"
+          ] }), fields: [{ id: "s2q2", label: "Weight", accept: ["49"], target: "49", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "P = m \xD7 g = 5 \xD7 9,8 = 49 N" }),
             "."
           ] }) }] }
         ]
@@ -34647,15 +34660,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             "."
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
-            "A body under ",
-            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "30 N" }),
+            "Two forces of ",
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "10 N" }),
             " and ",
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "15 N" }),
+            " on the same line in one direction, and a third of ",
             /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "20 N" }),
-            " in opposite directions: is it in equilibrium?"
-          ] }), fields: [{ id: "s3q2", label: "Answer", accept: ["no", "non"], marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
-            "No: equal values in opposite directions are needed, but ",
-            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "30 \u2260 20" }),
-            "."
+            " on the same line the other way. What is the resultant?"
+          ] }), fields: [{ id: "s3q2", label: "Resultant", accept: ["5"], target: "5", marks: 2, answer: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(F2, { children: "10 + 15 \u2212 20 = 5 N" }),
+            ", in the direction of the first two."
           ] }) }] },
           { prompt: /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(import_jsx_runtime112.Fragment, { children: "Two equal forces in opposite directions on the same line. What is their resultant?" }), fields: [{ id: "s3q3", label: "Resultant", accept: ["0", "zero", "nil"], target: "0", marks: 3, answer: /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(import_jsx_runtime112.Fragment, { children: "Zero: they cancel, so the body stays at rest or moves in a straight line at constant speed." }) }] }
         ]
