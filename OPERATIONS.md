@@ -96,10 +96,10 @@ The sandbox is rebuilt from time to time and `/downloads` comes back empty; the 
 6. Commit and push with the vault token: `tools vault write-file --key password --name "GitHub token" --return-channel app_chat --json`, same for `--key username`, then `git push "https://$USER:$TOKEN@github.com/devadoushka222-commits/g9-math.git" HEAD:main`. Delete the token files afterwards.
 7. The Pages build takes three to four minutes. `sw.js` updates first; `main.js` can sit on the CDN a minute or two longer, so check it with `Cache-Control: no-cache` before concluding the build failed.
 
-## The unit mini exam (pilot)
+## The unit mini exam (released)
 
 - Content lives in `app-src/src/units/c1-exam.tsx` (`ar`, `fr`, `en`), the UI in `app-src/src/exam.tsx`, and `LessonPage` renders it after the exercises when a unit is released.
-- `examsByUnit` in `App.tsx` maps units to their exam; `RELEASED_EXAMS` decides which units show it to students. It is empty until the teacher approves the pilot, so no student sees any exam.
+- `examsByUnit` in `App.tsx` maps units to their exam; `RELEASED_EXAMS` decides which units show it to students. All 28 units (math 1-12, physics 1-10, chemistry 1-6) are released and students see the mini exam on every unit page. That is deliberate: the teacher released the whole set. To hide one again, remove its `subject/number` entry from `RELEASED_EXAMS`; an empty list hides every exam.
 - Teacher preview route: `#/exam/<subject>/<number>?k=<token>&lang=<ar|fr|en>`. The token is `EXAM_PREVIEW_TOKEN` in `App.tsx`. The route renders the unit page without the student gate, so the teacher does not need a student account. It is hidden, not secured: the check is in the bundle and the repo is public.
 
 ## Gotchas that cost time

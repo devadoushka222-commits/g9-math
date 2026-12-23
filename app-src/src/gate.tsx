@@ -108,6 +108,25 @@ export function normName(value: string): string {
         .toLowerCase();
 }
 
+/* Dates reach the student from the server as 2026-12-22; show them the way the dashboard does,
+   in the language the student is reading. */
+const MONTHS: Record<string, string[]> = {
+    ar: [
+        'كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران',
+        'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول',
+    ],
+    fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+    en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+};
+
+export function formatDate(iso: string, lang: Lang): string {
+    const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+    if (!match) return String(iso || '');
+    const month = MONTHS[lang] && MONTHS[lang][Number(match[2]) - 1];
+    if (!month) return String(iso || '');
+    return `${Number(match[3])} ${month} ${match[1]}`;
+}
+
 function hex(buffer: ArrayBuffer): string {
     return Array.from(new Uint8Array(buffer))
         .map((byte) => byte.toString(16).padStart(2, '0'))
@@ -594,7 +613,7 @@ function BlockedScreen({
             ? t('bodySuspended')
             : reason === 'expired'
               ? student
-                  ? t('bodyExpired', { date: student.paidUntil })
+                  ? t('bodyExpired', { date: formatDate(student.paidUntil, lang) })
                   : t('bodyExpiredNoDate')
               : reason === 'device'
                 ? t('bodyDevice')
@@ -629,7 +648,7 @@ function BlockedScreen({
                     {student && (
                         <p className="app-progress-note">
                             {t('lastKnown')}: <F>{statusWord}</F>
-                            {student.paidUntil ? <> · {t('endsOn', { date: student.paidUntil })}</> : null}
+                            {student.paidUntil ? <> · {t('endsOn', { date: formatDate(student.paidUntil, lang) })}</> : null}
                         </p>
                     )}
                 </Group>

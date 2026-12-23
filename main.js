@@ -14293,6 +14293,31 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   function normName(value) {
     return String(value || "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآٱ]/g, "\u0627").replace(/ى/g, "\u064A").replace(/ة/g, "\u0647").replace(/\s+/g, " ").trim().toLowerCase();
   }
+  var MONTHS = {
+    ar: [
+      "\u0643\u0627\u0646\u0648\u0646 \u0627\u0644\u062B\u0627\u0646\u064A",
+      "\u0634\u0628\u0627\u0637",
+      "\u0622\u0630\u0627\u0631",
+      "\u0646\u064A\u0633\u0627\u0646",
+      "\u0623\u064A\u0627\u0631",
+      "\u062D\u0632\u064A\u0631\u0627\u0646",
+      "\u062A\u0645\u0648\u0632",
+      "\u0622\u0628",
+      "\u0623\u064A\u0644\u0648\u0644",
+      "\u062A\u0634\u0631\u064A\u0646 \u0627\u0644\u0623\u0648\u0644",
+      "\u062A\u0634\u0631\u064A\u0646 \u0627\u0644\u062B\u0627\u0646\u064A",
+      "\u0643\u0627\u0646\u0648\u0646 \u0627\u0644\u0623\u0648\u0644"
+    ],
+    fr: ["janvier", "f\xE9vrier", "mars", "avril", "mai", "juin", "juillet", "ao\xFBt", "septembre", "octobre", "novembre", "d\xE9cembre"],
+    en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+  };
+  function formatDate(iso, lang) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+    if (!match) return String(iso || "");
+    const month = MONTHS[lang] && MONTHS[lang][Number(match[2]) - 1];
+    if (!month) return String(iso || "");
+    return `${Number(match[3])} ${month} ${match[1]}`;
+  }
   function hex(buffer) {
     return Array.from(new Uint8Array(buffer)).map((byte) => byte.toString(16).padStart(2, "0")).join("");
   }
@@ -14620,7 +14645,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }) {
     const { t, dir } = useI18n();
     const title = reason === "suspended" ? t("blockedSuspended") : reason === "expired" ? t("blockedExpired") : reason === "device" ? t("blockedDevice") : reason === "stale" ? t("blockedStale") : t("blockedUnauthorized");
-    const body = reason === "suspended" ? t("bodySuspended") : reason === "expired" ? student ? t("bodyExpired", { date: student.paidUntil }) : t("bodyExpiredNoDate") : reason === "device" ? t("bodyDevice") : reason === "stale" ? t("bodyStale") : t("bodyUnauthorized");
+    const body = reason === "suspended" ? t("bodySuspended") : reason === "expired" ? student ? t("bodyExpired", { date: formatDate(student.paidUntil, lang) }) : t("bodyExpiredNoDate") : reason === "device" ? t("bodyDevice") : reason === "stale" ? t("bodyStale") : t("bodyUnauthorized");
     const statusWord = student ? student.status === "active" ? t("statusActive") : student.status === "suspended" ? t("statusSuspended") : t("statusExpired") : "";
     return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "app-shell", children: [
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "app-topline", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(LangSwitch, { lang, onChange: onLangChange }) }),
@@ -14636,7 +14661,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(F2, { children: statusWord }),
           student.paidUntil ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
             " \xB7 ",
-            t("endsOn", { date: student.paidUntil })
+            t("endsOn", { date: formatDate(student.paidUntil, lang) })
           ] }) : null
         ] })
       ] }),
