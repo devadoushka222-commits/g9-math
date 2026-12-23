@@ -133,6 +133,17 @@ input[type=password],input.ltr{text-align:left}
 .pill-soon{background:var(--gold-wash);color:var(--gold-ink);border-color:var(--gold-line)}
 .pill-expired{background:var(--raised);color:#5d4d4a;border-color:rgba(77,53,51,.16)}
 .pill-suspended{background:var(--navy-wash);color:var(--navy);border-color:var(--navy-line)}
+.page-head{display:flex;flex-direction:column;gap:6px;padding:16px 2px 14px}
+.page-head h1{margin:0;font-size:24px;line-height:1.25;font-weight:800;color:var(--green-ink)}
+.page-head .back{align-self:flex-start;padding-inline:0;min-height:36px;color:var(--ink-2);text-decoration:none;font-weight:700;font-size:14px}
+.page-head .back:hover{color:var(--ink)}
+.form-card{background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:12px}
+.result-card{background:var(--card);border:1px solid var(--green-line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.result-card h2{margin:0;font-size:18px;font-weight:800;color:var(--green-ink)}
+.cred{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--raised);border-radius:10px;padding:10px 12px}
+.cred-k{font-size:12px;font-weight:700;color:var(--ink-2)}
+.cred-v{font-size:15px;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
+.cred-v.ltr{font-family:"GT America",ui-monospace,monospace;letter-spacing:.04em}
 .empty{background:var(--card);border:1px dashed var(--hairline-strong);border-radius:var(--radius-sm);padding:26px 18px;text-align:center;color:var(--ink-2);font-size:14px}
 
 /* drawer */
@@ -299,6 +310,17 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
       <button class="btn" id="d-device-btn" type="button">تحرير الجهاز</button>
     </section>
 
+    <section class="act-group hidden" id="d-activate-group">
+      <h3>تفعيل الاشتراك</h3>
+      <p class="hint">بيبدأ من اليوم وبيحوّل الحساب لفعّال بضغطة.</p>
+      <div class="chips" id="d-activate">
+        <button class="chip" data-days="7" type="button">7 أيام</button>
+        <button class="chip" data-days="30" type="button">30 يوماً</button>
+        <button class="chip" data-days="90" type="button">90 يوماً</button>
+        <button class="chip" data-days="365" type="button">365 يوماً</button>
+      </div>
+    </section>
+
     <section class="act-group">
       <h3>الحالة</h3>
       <button class="btn" id="d-suspend" type="button">إيقاف الحساب</button>
@@ -319,37 +341,55 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
   </div>
 </aside>
 
-<dialog id="add-dlg">
-  <form class="dlg-card" id="add-form" method="dialog">
-    <h2>طالب جديد</h2>
-    <p>اكتب الاسم، وخُد كلمة السر الجاهزة وسلّمها للطالب. الاشتراك يبدأ من اليوم.</p>
+<section id="new-view" class="hidden">
+  <div class="page-head">
+    <a class="back" href="#/">‹ رجوع للائحة</a>
+    <h1>طالب جديد</h1>
+    <p class="muted small">اكتب الاسم، خُد كلمة السر الجاهزة، وسلّمها للطالب.</p>
+  </div>
+  <form class="form-card" id="new-form">
     <div>
-      <label class="fld" for="add-name">اسم الطالب</label>
-      <input id="add-name" type="text" autocomplete="off" placeholder="مثال: سارة خليل">
+      <label class="fld" for="new-name">اسم الطالب</label>
+      <input id="new-name" type="text" autocomplete="off" placeholder="مثال: سارة خليل">
     </div>
     <div>
-      <label class="fld" for="add-pass">كلمة السر</label>
+      <label class="fld" for="new-pass">كلمة السر</label>
       <div class="inline">
-        <input id="add-pass" type="text" class="ltr" autocomplete="off" spellcheck="false">
-        <button class="btn btn-sm" id="add-regen" type="button">جديدة</button>
+        <input id="new-pass" type="text" class="ltr" autocomplete="off" spellcheck="false">
+        <button class="btn btn-sm" id="new-regen" type="button">جديدة</button>
       </div>
     </div>
     <div>
-      <label class="fld" for="add-days">المدة</label>
-      <select id="add-days">
+      <label class="fld" for="new-days">الاشتراك عند الإنشاء</label>
+      <select id="new-days">
+        <option value="0" selected>بلا اشتراك — يتفعّل بعدين</option>
         <option value="7">تجربة — 7 أيام</option>
-        <option value="30" selected>شهري — 30 يوماً</option>
+        <option value="30">شهري — 30 يوماً</option>
         <option value="90">فصلي — 90 يوماً</option>
         <option value="365">سنوي — 365 يوماً</option>
       </select>
     </div>
-    <p class="msg is-error hidden" id="add-msg"></p>
-    <div class="dlg-actions">
-      <button class="btn" id="add-cancel" type="button">إلغاء</button>
-      <button class="btn btn-primary" id="add-submit" type="submit">أضف الطالب</button>
-    </div>
+    <p class="msg is-error hidden" id="new-msg"></p>
+    <button class="btn btn-primary btn-block" id="new-submit" type="submit">أضف الطالب</button>
   </form>
-</dialog>
+
+  <section class="result-card hidden" id="new-result">
+    <h2>تمّ الإنشاء — سلّم هالبيانات</h2>
+    <div class="cred"><span class="cred-k">الاسم</span><span class="cred-v" id="res-name"></span></div>
+    <div class="cred"><span class="cred-k">كلمة السر</span><span class="cred-v ltr" id="res-pass"></span></div>
+    <button class="btn btn-sm" id="res-copy" type="button">انسخ البيانات</button>
+    <div class="act-group">
+      <h3>تفعيل الاشتراك</h3>
+      <p class="hint" id="res-status"></p>
+      <div class="chips" id="res-activate">
+        <button class="chip" data-days="7" type="button">7 أيام</button>
+        <button class="chip" data-days="30" type="button">30 يوماً</button>
+        <button class="chip" data-days="90" type="button">90 يوماً</button>
+        <button class="chip" data-days="365" type="button">365 يوماً</button>
+      </div>
+    </div>
+  </section>
+</section>
 
 <dialog id="confirm-dlg">
   <div class="dlg-card">
@@ -374,6 +414,8 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
   var SAME_ORIGIN = location.origin === API;
   var MONTHS = ['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
   var state = { students: [], q: '', filter: 'all', sort: 'soon', openId: null, busy: false };
+  var authed = false;
+  var resultStudent = null;
 
   function $(id) { return document.getElementById(id); }
   function show(node) { if (node) node.classList.remove('hidden'); }
@@ -624,6 +666,7 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
     $('d-suspend').textContent = s.status === 'suspended' ? 'إعادة التفعيل' : 'إيقاف الحساب';
     $('d-suspend').className = 'btn' + (s.status === 'suspended' ? ' btn-primary' : '');
     var bound = !!s.deviceBound;
+    $('d-activate-group').classList.toggle('hidden', !(vs === 'suspended' || vs === 'expired'));
     $('d-device-btn').textContent = 'تحرير الجهاز';
     $('d-device-btn').disabled = !bound;
     $('d-device-note').textContent = bound
@@ -757,41 +800,86 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
 
   /* ---------- add student ---------- */
 
-  function openAdd() {
-    $('add-name').value = '';
-    $('add-pass').value = makePassword();
-    $('add-days').value = '30';
-    hide($('add-msg'));
-    $('add-dlg').showModal();
-    setTimeout(function () { $('add-name').focus(); }, 60);
+  function openNewPage() {
+    $('new-name').value = '';
+    $('new-pass').value = makePassword();
+    $('new-days').value = '0';
+    hide($('new-msg'));
+    hide($('new-result'));
+    resultStudent = null;
+    setTimeout(function () { if (!$('new-view').classList.contains('hidden')) $('new-name').focus(); }, 80);
   }
 
-  function submitAdd(event) {
+  function showResult(student, name, password) {
+    resultStudent = student;
+    $('res-name').textContent = name;
+    $('res-pass').textContent = password;
+    updateResultStatus();
+    show($('new-result'));
+    $('new-result').scrollIntoView({ block: 'nearest' });
+  }
+
+  function updateResultStatus() {
+    var s = resultStudent;
+    var node = $('res-status');
+    if (!s) { node.textContent = ''; return; }
+    var vs = viewState(s);
+    if (vs === 'suspended' || vs === 'expired') {
+      node.textContent = 'الحساب جاهز بس الاشتراك مش فعّال — اضغط مدة لتفعيله من اليوم.';
+    } else {
+      node.textContent = 'الاشتراك فعّال — ' + daysText(s) + ' · ينتهي في ' + fmtDate(s.paidUntil) + '.';
+    }
+  }
+
+  function activateTo(days) {
+    var s = resultStudent;
+    if (!s || state.busy) return;
+    var left = Number(s.daysLeft);
+    if (!isFinite(left)) left = 0;
+    var delta = Math.max(1, days - Math.max(left, 0));
+    act({ action: 'renew', id: s.id, days: delta }, 'تفعّل اشتراك ' + s.name + ' — ' + days + ' يوماً').then(function (data) {
+      if (data && data.student) {
+        resultStudent = data.student;
+        updateResultStatus();
+      }
+    });
+  }
+
+  function submitNew(event) {
     event.preventDefault();
-    var name = $('add-name').value.trim();
-    var password = $('add-pass').value.trim();
-    var days = Number($('add-days').value);
-    var msg = $('add-msg');
+    var name = $('new-name').value.trim();
+    var password = $('new-pass').value.trim();
+    var chosen = Number($('new-days').value) || 0;
+    var msg = $('new-msg');
     if (!name) { msg.textContent = 'اكتب اسم الطالب.'; show(msg); return; }
     if (password.length < 6) { msg.textContent = 'كلمة السر قصيرة. اضغط «جديدة».'; show(msg); return; }
     hide(msg);
-    var button = $('add-submit');
+    var button = $('new-submit');
     button.disabled = true;
     clientHash(password, normName(name)).then(function (hash) {
-      return api('/api/admin/action', { method: 'POST', body: { action: 'add', name: name, hash: hash, days: days } });
+      return api('/api/admin/action', { method: 'POST', body: { action: 'add', name: name, hash: hash, days: chosen || 1 } });
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
-        if (res.ok && !(data && data.error)) {
-          $('add-dlg').close();
-          toast('أُضيف ' + name + ' — كلمة السر: ' + password);
-          load();
-        } else if (data && data.error === 'name_taken') {
-          msg.textContent = 'في طالب بهذا الاسم.';
+        if (!res.ok || (data && data.error) || !data.student) {
+          msg.textContent = (data && data.error === 'name_taken') ? 'في طالب بهذا الاسم.' : 'لم تتم الإضافة. جرّب مرة تانية.';
           show(msg);
-        } else {
-          msg.textContent = 'لم تتم الإضافة. جرّب مرة تانية.';
-          show(msg);
+          return null;
         }
+        var student = data.student;
+        if (chosen) {
+          toast('أُضيف ' + name);
+          showResult(student, name, password);
+          load();
+          return null;
+        }
+        return api('/api/admin/action', { method: 'POST', body: { action: 'suspend', id: student.id } })
+          .then(function (r) { return r.json().catch(function () { return {}; }); })
+          .then(function (s) {
+            var locked = (s && s.student) ? s.student : Object.assign({}, student, { status: 'suspended' });
+            toast('أُضيف ' + name + ' — بلا اشتراك');
+            showResult(locked, name, password);
+            load();
+          });
       });
     }).catch(function () {
       msg.textContent = 'تعذّر الاتصال بالخادم.';
@@ -799,20 +887,46 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
     }).then(function () { button.disabled = false; });
   }
 
+  function copyCredentials() {
+    var text = 'الاسم: ' + $('res-name').textContent + '\nكلمة السر: ' + $('res-pass').textContent;
+    var done = function () { toast('انسخت البيانات'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { toast('ما قدرت أنسخ — انسخها بإيدك.', true); });
+    } else {
+      toast('ما قدرت أنسخ — انسخها بإيدك.', true);
+    }
+  }
+
   /* ---------- auth views ---------- */
 
   function unauth() {
+    authed = false;
     setToken('');
     hide($('dash-view'));
+    hide($('new-view'));
     hide($('logout'));
     show($('login-view'));
     $('pass').value = '';
   }
 
   function showDash() {
+    authed = true;
     hide($('login-view'));
-    show($('dash-view'));
     show($('logout'));
+    route();
+  }
+
+  function route() {
+    if (!authed) return;
+    var wantsNew = /^#\/?new$/.test(location.hash);
+    if (wantsNew) {
+      hide($('dash-view'));
+      show($('new-view'));
+      openNewPage();
+    } else {
+      hide($('new-view'));
+      show($('dash-view'));
+    }
   }
 
   function load() {
@@ -892,15 +1006,31 @@ dialog::backdrop{background:rgba(42,28,26,.42)}
     setRenewDays(Number(chip.getAttribute('data-days')));
   });
   $('d-renew').addEventListener('click', function () { renew(Number($('d-renew-days').value)); });
+  $('d-activate').addEventListener('click', function (event) {
+    var chip = event.target.closest('.chip');
+    if (!chip) return;
+    var s = studentById(state.openId);
+    if (!s) return;
+    var days = Number(chip.getAttribute('data-days'));
+    var left = Number(s.daysLeft);
+    if (!isFinite(left)) left = 0;
+    var delta = Math.max(1, days - Math.max(left, 0));
+    act({ action: 'renew', id: s.id, days: delta }, 'تفعّل اشتراك ' + s.name + ' — ' + days + ' يوماً');
+  });
   $('d-suspend').addEventListener('click', toggleSuspend);
   $('d-device-btn').addEventListener('click', resetDevice);
   $('d-pass').addEventListener('click', resetPassword);
   $('d-delete').addEventListener('click', removeStudent);
 
-  $('add-open').addEventListener('click', openAdd);
-  $('add-cancel').addEventListener('click', function () { $('add-dlg').close(); });
-  $('add-regen').addEventListener('click', function () { $('add-pass').value = makePassword(); });
-  $('add-form').addEventListener('submit', submitAdd);
+  $('add-open').addEventListener('click', function () { location.hash = '#/new'; });
+  window.addEventListener('hashchange', route);
+  $('new-form').addEventListener('submit', submitNew);
+  $('new-regen').addEventListener('click', function () { $('new-pass').value = makePassword(); });
+  $('res-copy').addEventListener('click', copyCredentials);
+  $('res-activate').addEventListener('click', function (event) {
+    var chip = event.target.closest('.chip');
+    if (chip) activateTo(Number(chip.getAttribute('data-days')));
+  });
 
   /* ---------- boot ---------- */
 
