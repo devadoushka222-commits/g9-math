@@ -57,6 +57,11 @@ import { c4 } from './units/c4';
 import { c5 } from './units/c5';
 import { c6 } from './units/c6';
 import { c1Exam } from './units/c1-exam';
+import { m1Exam } from './units/m1-exam';
+import { m2Exam } from './units/m2-exam';
+import { m3Exam } from './units/m3-exam';
+import { m4Exam } from './units/m4-exam';
+import { m5Exam } from './units/m5-exam';
 import { Exam } from './exam';
 import { mathsTranslations } from './units/maths-translations';
 import { chemistryTranslations, physicsTranslations } from './units/science-translations';
@@ -118,6 +123,11 @@ export function pickLesson(lesson: LocalizedLesson, lang: Lang): { lesson: Lesso
 /* Written for chemistry unit 1 so far. The rest of the units follow once the shape is approved. */
 const examsByUnit: Record<string, { ar: Exam; fr: Exam; en: Exam }> = {
     'chemistry/1': c1Exam,
+    'math/1': m1Exam,
+    'math/2': m2Exam,
+    'math/3': m3Exam,
+    'math/4': m4Exam,
+    'math/5': m5Exam,
 };
 
 /* Units whose exam students see. Empty until the teacher approves the pilot. */
