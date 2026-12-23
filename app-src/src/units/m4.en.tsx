@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m4Figures } from './m4-figures';
 import { m4 } from './m4';
 
 /* English version of unit 4. Arabic original: m4.tsx. French version: m4.fr.tsx.
@@ -10,6 +11,7 @@ export const m4en: Lesson = {
     fact: 'Mathematics · Unit 4 · Proportionnalité et repère',
     intro:
         'This unit covers proportion in a table, the algebraic relation that writes it, and its graph in a coordinate system. It ends with five exercises checked instantly.',
+    figures: m4Figures,
     explain: [
         'Two quantities are in proportion when they change by the same factor: if one doubles, the other doubles; if one is halved, the other is halved.',
         'We check a table by dividing each number in the second row by the number above it: if every quotient gives the same number, the table is a table of proportion.',

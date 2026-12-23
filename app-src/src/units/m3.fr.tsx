@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m3Figures } from './m3-figures';
 import { m3 } from './m3';
 
 /* French version of unit 3. Arabic original: m3.tsx. English version: m3.en.tsx.
@@ -10,6 +11,7 @@ export const m3fr: Lesson = {
     fact: 'Mathématiques · Unité 3 · Droites et cercles',
     intro:
         'Cette unité présente les positions relatives d’une droite et d’un cercle, la distance d’un point à une droite et les tangentes menées d’un point à un cercle. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: m3Figures,
     explain: [
         'Une droite et un cercle peuvent se rencontrer en deux points, en un seul point, ou pas du tout. Ce qui décide, c’est la distance du centre du cercle à la droite.',
         'La distance d’un point à une droite est la longueur du segment perpendiculaire abaissé du point sur la droite : c’est la plus courte distance entre les deux.',

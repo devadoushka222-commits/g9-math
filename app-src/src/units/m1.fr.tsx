@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m1Figures } from './m1-figures';
 import { m1 } from './m1';
 
 /* French version of unit 1. The Arabic original is m1.tsx; the English version is m1.en.tsx.
@@ -11,6 +12,7 @@ export const m1fr: Lesson = {
     fact: 'Mathématiques · Unité 1 · Les nombres réels',
     intro:
         'Cette unité présente les ensembles de nombres, la différence entre un nombre rationnel et un nombre irrationnel, la valeur absolue et la place des nombres sur une droite graduée. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: m1Figures,
     explain: [
         'Tout nombre utilisé cette année est un nombre réel : il correspond à un seul point de la droite graduée.',
         'Les quatre ensembles s’emboîtent : tout entier naturel est un entier relatif, tout entier relatif est rationnel, et tout rationnel est réel.',

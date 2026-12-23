@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m5Figures } from './m5-figures';
 import { m5 } from './m5';
 
 /* French version of unit 5. Arabic original: m5.tsx. English version: m5.en.tsx.
@@ -10,6 +11,7 @@ export const m5fr: Lesson = {
     fact: 'Mathématiques · Unité 5 · Droites dans un repère',
     intro:
         'Cette unité présente l’équation d’une droite dans un repère, le coefficient directeur et l’ordonnée à l’origine, puis les conditions de parallélisme et de perpendicularité. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: m5Figures,
     explain: [
         'Dans un repère, une droite est décrite par une équation qui relie l’abscisse x et l’ordonnée y : tout point de la droite vérifie l’équation, et tout point qui la vérifie appartient à la droite.',
         'La forme la plus courante est y = mx + p : le nombre m est le coefficient directeur, c’est-à-dire l’inclinaison de la droite, et p est l’ordonnée du point où la droite coupe l’axe des ordonnées.',

@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m1Figures } from './m1-figures';
 import { m1 } from './m1';
 
 /* English version of unit 1. The Arabic original is m1.tsx; the French version is m1.fr.tsx.
@@ -11,6 +12,7 @@ export const m1en: Lesson = {
     fact: 'Mathematics · Unit 1 · Real numbers',
     intro:
         'This unit covers the sets of numbers, the difference between a rational and an irrational number, absolute value, and where numbers sit on the number line. It ends with five exercises checked instantly.',
+    figures: m1Figures,
     explain: [
         'Every number you use this year is a real number: it sits at exactly one point on the number line.',
         'The four sets fit inside one another: every natural number is an integer, every integer is rational, and every rational number is real.',

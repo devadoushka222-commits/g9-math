@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m3Figures } from './m3-figures';
 import { m3 } from './m3';
 
 /* English version of unit 3. Arabic original: m3.tsx. French version: m3.fr.tsx.
@@ -10,6 +11,7 @@ export const m3en: Lesson = {
     fact: 'Mathematics · Unit 3 · Lines and circles',
     intro:
         'This unit covers how a line and a circle can meet, the distance from a point to a line, and the tangents drawn from a point to a circle. It ends with five exercises checked instantly.',
+    figures: m3Figures,
     explain: [
         'A line and a circle can meet at two points, at one point, or not at all. What decides it is the distance from the centre of the circle to the line.',
         'The distance from a point to a line is the length of the perpendicular dropped from the point onto the line: it is the shortest distance between the two.',

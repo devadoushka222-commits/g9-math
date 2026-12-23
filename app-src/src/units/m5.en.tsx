@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m5Figures } from './m5-figures';
 import { m5 } from './m5';
 
 /* English version of unit 5. Arabic original: m5.tsx. French version: m5.fr.tsx.
@@ -10,6 +11,7 @@ export const m5en: Lesson = {
     fact: 'Mathematics · Unit 5 · Straight lines in a coordinate plane',
     intro:
         'This unit covers the equation of a straight line in a coordinate plane, its gradient and its y-intercept, then the conditions for two lines to be parallel or perpendicular. It ends with five exercises checked instantly.',
+    figures: m5Figures,
     explain: [
         'In a coordinate plane a straight line is described by an equation linking the x-coordinate and the y-coordinate: every point on the line satisfies the equation, and every point that satisfies it lies on the line.',
         'The usual form is y = mx + p: the number m is the gradient, meaning how steep the line is, and p is the y-coordinate of the point where the line crosses the y-axis.',

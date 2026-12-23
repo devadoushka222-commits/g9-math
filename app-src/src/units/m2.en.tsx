@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m2Figures } from './m2-figures';
 import { m2 } from './m2';
 
 /* English version of unit 2. Arabic original: m2.tsx. French version: m2.fr.tsx.
@@ -10,6 +11,7 @@ export const m2en: Lesson = {
     fact: 'Mathematics · Unit 2 · Algebraic expressions',
     intro:
         'This unit covers polynomials and their parts, operations on polynomials, numerical value and roots, then fractional expressions and the equation (ax+b)/(cx+d)=0. It ends with five exercises checked instantly.',
+    figures: m2Figures,
     explain: [
         'A polynomial is a sum of terms, each term a number multiplied by the unknown raised to a whole-number power.',
         'Its degree is the highest power whose coefficient is not zero; if the top term disappears after simplifying, the degree drops.',

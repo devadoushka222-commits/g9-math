@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m4Figures } from './m4-figures';
 import { m4 } from './m4';
 
 /* French version of unit 4. Arabic original: m4.tsx. English version: m4.en.tsx.
@@ -10,6 +11,7 @@ export const m4fr: Lesson = {
     fact: 'Mathématiques · Unité 4 · Proportionnalité et repère',
     intro:
         'Cette unité présente la proportionnalité dans un tableau, la relation algébrique qui l’écrit et sa représentation dans un repère. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: m4Figures,
     explain: [
         'Deux grandeurs sont proportionnelles lorsqu’elles varient dans le même rapport : si l’une double, l’autre double ; si l’une est divisée par deux, l’autre aussi.',
         'On vérifie la proportionnalité en divisant chaque nombre de la deuxième ligne par celui qui est au-dessus : si tous les quotients donnent le même nombre, le tableau est un tableau de proportionnalité.',

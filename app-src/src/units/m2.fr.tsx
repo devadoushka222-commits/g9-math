@@ -1,5 +1,6 @@
 import React from 'react';
 import { F, Lesson } from '../lesson';
+import { m2Figures } from './m2-figures';
 import { m2 } from './m2';
 
 /* French version of unit 2. Arabic original: m2.tsx. English version: m2.en.tsx.
@@ -10,6 +11,7 @@ export const m2fr: Lesson = {
     fact: 'Mathématiques · Unité 2 · Expressions algébriques',
     intro:
         'Cette unité présente le polynôme et ses éléments, les opérations sur les polynômes, la valeur numérique et les racines, puis les expressions fractionnaires et l’équation (ax+b)/(cx+d)=0. Elle se termine par cinq exercices corrigés aussitôt.',
+    figures: m2Figures,
     explain: [
         'Un polynôme est une somme de termes, chaque terme étant un nombre multiplié par l’inconnue élevée à une puissance entière naturelle.',
         'Son degré est la plus grande puissance dont le coefficient n’est pas nul ; si le terme de plus haut degré disparaît après simplification, le degré baisse.',
