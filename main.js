@@ -13531,9 +13531,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (keys.some((key) => typed.indexOf(key) >= 0)) return "right";
     return "review";
   }
-  function correct(field, raw) {
-    return verdictOf(field, raw) === "right";
-  }
   function ExamInput({
     field,
     value,
@@ -13622,7 +13619,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                 field: cell,
                 value: answers[cell.id] ?? "",
                 locked: checked,
-                right: checked ? correct(cell, answers[cell.id] ?? "") : void 0,
+                verdict: checked ? verdictOf(cell, answers[cell.id] ?? "") : void 0,
                 onChange: (next) => setAnswers((current) => ({ ...current, [cell.id]: next }))
               }
             ) }, cellIndex) : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("td", { className: "app-exam-cell-fixed", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("bdi", { children: cell }) }, cellIndex)
@@ -51453,13 +51450,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] }),
       examCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime177.jsxs)(Fo, { label: t("examsGroup"), heading: true, children: [
         /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("p", { className: "app-guide", children: t("examsGroupGuide") }),
-        /* @__PURE__ */ (0, import_jsx_runtime177.jsxs)("button", { type: "button", className: "app-unit is-open", onClick: onOpenExams, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("span", { className: "app-unit-number", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime177.jsx)(F2, { children: examCount }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime177.jsxs)("div", { className: "app-unit-body", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("div", { className: "app-unit-name", children: t("examsTitle") }),
-            /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("div", { className: "app-unit-meta", children: /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("span", { className: "app-badge is-exam", children: t("examsBadge", { n: examCount }) }) })
-          ] })
-        ] })
+        /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("button", { type: "button", className: "app-unit is-open", onClick: onOpenExams, children: /* @__PURE__ */ (0, import_jsx_runtime177.jsxs)("div", { className: "app-unit-body", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("div", { className: "app-unit-name", children: t("examsTitle") }),
+          /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("div", { className: "app-unit-meta", children: /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("span", { className: "app-badge is-exam", children: t("examsBadge", { n: examCount }) }) })
+        ] }) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime177.jsxs)(Fo, { label: t("groupUnits"), heading: true, children: [
         /* @__PURE__ */ (0, import_jsx_runtime177.jsx)("p", { className: "app-guide", children: t("guideUnits") }),

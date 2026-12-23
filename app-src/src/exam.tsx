@@ -185,7 +185,7 @@ export function ExamBlock({ exam, onScored }: { exam: Exam; onScored?: (earned: 
                                                             field={cell}
                                                             value={answers[cell.id] ?? ''}
                                                             locked={checked}
-                                                            right={checked ? correct(cell, answers[cell.id] ?? '') : undefined}
+                                                            verdict={checked ? verdictOf(cell, answers[cell.id] ?? '') : undefined}
                                                             onChange={(next) => setAnswers((current) => ({ ...current, [cell.id]: next }))}
                                                         />
                                                     </td>

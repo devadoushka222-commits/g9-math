@@ -479,9 +479,6 @@ function SubjectPage({
                     <Group label={t('examsGroup')} heading>
                         <p className="app-guide">{t('examsGroupGuide')}</p>
                         <button type="button" className="app-unit is-open" onClick={onOpenExams}>
-                            <span className="app-unit-number" aria-hidden="true">
-                                <F>{examCount}</F>
-                            </span>
                             <div className="app-unit-body">
                                 <div className="app-unit-name">{t('examsTitle')}</div>
                                 <div className="app-unit-meta">
