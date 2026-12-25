@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Callout, Closing, FileButton, FileCard, Group, Header, TextField } from '@instinct/files';
 import { F } from './lesson';
-import { Lang, LangSwitch, dirOf, useI18n } from './i18n';
+import { Lang, LangSwitch, dirOf, trialLabel, useI18n } from './i18n';
 import { BrandMark } from './brand';
 
 /* The subscription gate: the app asks the Worker whether this student may open it. */
@@ -302,6 +302,7 @@ function LoginScreen({
     const [name, setName] = useState('');
     const [password, setPassword] = useState('');
     const ready = name.trim().length > 1 && password.length > 2;
+    const trialText = trialLabel(trialDays, lang);
 
     const submit = () => {
         if (!ready || busy) return;
@@ -310,7 +311,7 @@ function LoginScreen({
 
     return (
         <FileCard lang={lang} dir={dir}>
-            <div className="app-shell">
+            <div className="app-shell app-gate">
                 <div className="app-topline">
                     <span />
                     <LangSwitch lang={lang} onChange={onLangChange} />
@@ -318,7 +319,18 @@ function LoginScreen({
                 <div className="app-brand-block">
                     <BrandMark size="lg" />
                 </div>
-                <Header title={t('loginTitle')} fact={t('loginFact')} intro={t('loginIntro')} />
+                <Header title={t('loginTitle')} intro={t('loginIntro')} />
+                <div className="app-newstudent">
+                    <p className="app-newstudent-guide">
+                        <span className="app-newstudent-arrow" aria-hidden="true">↓</span>
+                        <span>{t('newStudentLine', { trial: trialText })}</span>
+                    </p>
+                    <div className="app-newstudent-cta">
+                        <FileButton variant="primary" onClick={onRegister}>
+                            {t('registerCta', { trial: trialText })}
+                        </FileButton>
+                    </div>
+                </div>
                 <Group label={t('groupYourData')} heading>
                     <div className="app-field">
                         <TextField
@@ -355,6 +367,7 @@ function LoginScreen({
                             {error === 'errServer' ? t('errServer', { code: detail || '' }) : t(error)}
                         </p>
                     )}
+                    {error === 'errInvalidLogin' && <p className="app-feedback-hint">{t('errNoAccountHint')}</p>}
                     <div className="app-actions">
                         <FileButton variant="primary" onClick={submit}>
                             {busy ? t('signingIn') : t('signIn')}
@@ -364,11 +377,6 @@ function LoginScreen({
                                 {t('retry')}
                             </FileButton>
                         )}
-                    </div>
-                    <div className="app-actions">
-                        <FileButton variant="secondary" onClick={onRegister}>
-                            {t('registerCta', { trial: trialDays })}
-                        </FileButton>
                     </div>
                 </Group>
                 <Group label={t('groupNoAccount')} heading>
@@ -404,6 +412,7 @@ function RegisterScreen({
     const [password, setPassword] = useState('');
     const [confirm, setConfirm] = useState('');
     const [localError, setLocalError] = useState('');
+    const trialText = trialLabel(trialDays, lang);
 
     const submit = () => {
         if (busy) return;
@@ -427,7 +436,7 @@ function RegisterScreen({
 
     return (
         <FileCard lang={lang} dir={dir}>
-            <div className="app-shell">
+            <div className="app-shell app-gate">
                 <div className="app-topline">
                     <span />
                     <LangSwitch lang={lang} onChange={onLangChange} />
@@ -435,7 +444,7 @@ function RegisterScreen({
                 <div className="app-brand-block">
                     <BrandMark size="lg" />
                 </div>
-                <Header title={t('registerTitle')} fact={t('trialBadge')} intro={t('registerIntro', { trial: trialDays })} />
+                <Header title={t('registerTitle')} fact={t('trialBadge')} intro={t('registerIntro', { trial: trialText })} />
                 <Group label={t('groupYourData')} heading>
                     <div className="app-field">
                         <TextField label={t('fieldName')} value={name} onChange={setName} autoComplete="username" inputMode="text" />
@@ -465,7 +474,7 @@ function RegisterScreen({
                     )}
                     <div className="app-actions">
                         <FileButton variant="primary" onClick={submit}>
-                            {busy ? t('registerBusy') : t('registerCta', { trial: trialDays })}
+                            {busy ? t('registerBusy') : t('registerCta', { trial: trialText })}
                         </FileButton>
                         <FileButton variant="ghost" onClick={onBack}>
                             {t('registerBack')}

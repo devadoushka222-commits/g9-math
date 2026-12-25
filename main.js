@@ -12462,6 +12462,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   function dirOf(lang) {
     return lang === "ar" ? "rtl" : "ltr";
   }
+  function trialLabel(value, lang) {
+    const count = Math.max(0, Math.floor(Number(value) || 0));
+    if (lang !== "ar") return String(count);
+    return String(count).replace(/[0-9]/g, (digit) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[Number(digit)]);
+  }
   var ar = {
     langLabel: "\u0627\u0644\u0644\u063A\u0629",
     appName: "\u062A\u062D\u062F\u064A \u0627\u0644\u062A\u0627\u0633\u0639",
@@ -12499,12 +12504,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     loginTitle: "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644",
     loginFact: "\u0644\u0637\u0644\u0627\u0628 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643",
     loginIntro: "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643 \u0648\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631. \u064A\u0641\u062A\u062D \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0627\u0634\u062A\u0631\u0627\u0643\u0643 \u0641\u0639\u0651\u0627\u0644\u0627\u064B.",
+    newStudentLine: "\u0637\u0627\u0644\u0628 \u062C\u062F\u064A\u062F\u061F \u0627\u0636\u063A\u0637 \u0647\u0648\u0646 \u0648\u0628\u062A\u0627\u062E\u062F \u0667 \u0623\u064A\u0627\u0645 \u062A\u062C\u0631\u0628\u0629 \u0645\u062C\u0627\u0646\u064A\u0629.",
     fieldName: "\u0627\u0644\u0627\u0633\u0645",
     fieldPassword: "\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631",
     fieldPasswordConfirm: "\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631 \u0645\u0631\u0629 \u062A\u0627\u0646\u064A\u0629",
     signIn: "\u062F\u062E\u0648\u0644",
     signingIn: "\u062C\u0627\u0631\u064D \u0627\u0644\u062A\u062D\u0642\u0642\u2026",
     errInvalidLogin: "\u0627\u0644\u0627\u0633\u0645 \u0623\u0648 \u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631 \u063A\u064A\u0631 \u0635\u062D\u064A\u062D\u0629.",
+    errNoAccountHint: "\u0645\u0627 \u0639\u0646\u062F\u0643 \u062D\u0633\u0627\u0628 \u0628\u0639\u062F\u061F \u0627\u0636\u063A\u0637 \xAB\u062D\u0633\u0627\u0628 \u062C\u062F\u064A\u062F\xBB \u0641\u0648\u0642\u060C \u0648\u0628\u062A\u0627\u062E\u062F \u0667 \u0623\u064A\u0627\u0645 \u062A\u062C\u0631\u0628\u0629 \u0645\u062C\u0627\u0646\u064A\u0629.",
     errRateLimited: "\u0645\u062D\u0627\u0648\u0644\u0627\u062A \u0643\u062B\u064A\u0631\u0629. \u062C\u0631\u0651\u0628 \u0628\u0639\u062F \u0631\u0628\u0639 \u0633\u0627\u0639\u0629.",
     errNetwork: "\u062A\u0639\u0630\u0651\u0631 \u0627\u0644\u0648\u0635\u0648\u0644 \u0625\u0644\u0649 \u0627\u0644\u062E\u0627\u062F\u0645. \u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u0627\u062A\u0635\u0627\u0644.",
     errServer: "\u0631\u0641\u0636 \u0627\u0644\u062E\u0627\u062F\u0645 \u0627\u0644\u0637\u0644\u0628 ({code}). \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0628\u0639\u062F \u0644\u062D\u0638\u0627\u062A\u060C \u0648\u0625\u0646 \u062A\u0643\u0631\u0651\u0631 \u0631\u0627\u062C\u0639\u0647 \u0627\u0644\u0645\u0639\u0644\u0651\u0645.",
@@ -12518,7 +12525,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     /* self sign-up + whish payment */
     registerTitle: "\u062D\u0633\u0627\u0628 \u062C\u062F\u064A\u062F",
     registerIntro: "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643 \u0648\u0643\u0644\u0645\u0629 \u0633\u0631 \u062A\u062E\u062A\u0627\u0631\u0647\u0627. \u0627\u0644\u062D\u0633\u0627\u0628 \u0628\u064A\u0628\u0644\u0651\u0634 \u0628\u0640{trial} \u0623\u064A\u0627\u0645 \u062A\u062C\u0631\u0628\u0629 \u0645\u062C\u0627\u0646\u064A\u0629\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0628\u062A\u062F\u0641\u0639 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 \u0639\u0628\u0631 Whish \u0648\u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0628\u064A\u0641\u0639\u0651\u0644\u0647.",
-    registerCta: "\u062D\u0633\u0627\u0628 \u062C\u062F\u064A\u062F \u2014 \u062A\u062C\u0631\u0628\u0629 {trial} \u0623\u064A\u0627\u0645",
+    registerCta: "\u062D\u0633\u0627\u0628 \u062C\u062F\u064A\u062F \u2014 {trial} \u0623\u064A\u0627\u0645 \u062A\u062C\u0631\u0628\u0629 \u0645\u062C\u0627\u0646\u064A\u0629",
     registerBusy: "\u062C\u0627\u0631\u064D \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u062D\u0633\u0627\u0628\u2026",
     registerBack: "\u0631\u062C\u0648\u0639 \u0644\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644",
     errRegisterName: "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643 \u2014 \u062D\u0631\u0641\u064A\u0646 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.",
@@ -12776,12 +12783,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     loginTitle: "Connexion",
     loginFact: "\xE9l\xE8ves abonn\xE9s",
     loginIntro: "\xC9crivez votre nom et votre mot de passe. L\u2019application s\u2019ouvre si votre abonnement est actif.",
+    newStudentLine: "Nouvel \xE9l\xE8ve ? Appuyez ici : 7 jours d\u2019essai gratuit.",
     fieldName: "Nom",
     fieldPassword: "Mot de passe",
     fieldPasswordConfirm: "Confirmez le mot de passe",
     signIn: "Entrer",
     signingIn: "V\xE9rification\u2026",
     errInvalidLogin: "Nom ou mot de passe incorrect.",
+    errNoAccountHint: "Pas encore de compte ? Appuyez sur \xAB Nouveau compte \xBB ci-dessus : 7 jours d\u2019essai gratuit.",
     errRateLimited: "Trop de tentatives. R\xE9essayez dans un quart d\u2019heure.",
     errNetwork: "Serveur injoignable. V\xE9rifiez la connexion.",
     errServer: "Le serveur a refus\xE9 la demande ({code}). R\xE9essayez dans un instant ; si cela se r\xE9p\xE8te, pr\xE9venez le professeur.",
@@ -12795,7 +12804,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     /* inscription + paiement Whish */
     registerTitle: "Nouveau compte",
     registerIntro: "Choisissez un nom et un mot de passe. Le compte commence par {trial} jours d\u2019essai gratuit, puis vous payez par Whish et le professeur active l\u2019abonnement.",
-    registerCta: "Nouveau compte \u2014 essai de {trial} jours",
+    registerCta: "Nouveau compte \u2014 {trial} jours d\u2019essai gratuit",
     registerBusy: "Cr\xE9ation du compte\u2026",
     registerBack: "Retour \xE0 la connexion",
     errRegisterName: "\xC9crivez votre nom \u2014 deux lettres au moins.",
@@ -13050,12 +13059,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     loginTitle: "Sign in",
     loginFact: "subscribed students",
     loginIntro: "Type your name and your password. The app opens if your subscription is active.",
+    newStudentLine: "New student? Press here for a 7-day free trial.",
     fieldName: "Name",
     fieldPassword: "Password",
     fieldPasswordConfirm: "Password again",
     signIn: "Enter",
     signingIn: "Checking\u2026",
     errInvalidLogin: "Wrong name or password.",
+    errNoAccountHint: "No account yet? Tap \u201CNew account\u201D above for 7 days free.",
     errRateLimited: "Too many attempts. Try again in a quarter of an hour.",
     errNetwork: "Cannot reach the server. Check your connection.",
     errServer: "The server refused the request ({code}). Try again in a moment; if it repeats, tell your teacher.",
@@ -13069,7 +13080,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     /* self sign-up + Whish payment */
     registerTitle: "New account",
     registerIntro: "Pick a name and a password. The account starts with a {trial}-day free trial, then you pay by Whish and the teacher activates the subscription.",
-    registerCta: "New account \u2014 {trial}-day trial",
+    registerCta: "New account \u2014 {trial}-day free trial",
     registerBusy: "Creating the account\u2026",
     registerBack: "Back to sign in",
     errRegisterName: "Type your name \u2014 at least two letters.",
@@ -14456,17 +14467,25 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [name, setName] = (0, import_react33.useState)("");
     const [password, setPassword] = (0, import_react33.useState)("");
     const ready = name.trim().length > 1 && password.length > 2;
+    const trialText = trialLabel(trialDays, lang);
     const submit = () => {
       if (!ready || busy) return;
       onLogin(name, password);
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "app-shell", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "app-shell app-gate", children: [
       /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "app-topline", children: [
         /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", {}),
         /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(LangSwitch, { lang, onChange: onLangChange })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "app-brand-block", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(BrandMark, { size: "lg" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Do, { title: t("loginTitle"), fact: t("loginFact"), intro: t("loginIntro") }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Do, { title: t("loginTitle"), intro: t("loginIntro") }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "app-newstudent", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "app-newstudent-guide", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "app-newstudent-arrow", "aria-hidden": "true", children: "\u2193" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: t("newStudentLine", { trial: trialText }) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "app-newstudent-cta", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ne2, { variant: "primary", onClick: onRegister, children: t("registerCta", { trial: trialText }) }) })
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Fo, { label: t("groupYourData"), heading: true, children: [
         /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "app-field", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           Kc,
@@ -14501,11 +14520,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         ) }),
         error && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "app-feedback", "data-verdict": "wrong", role: "status", children: error === "errServer" ? t("errServer", { code: detail || "" }) : t(error) }),
+        error === "errInvalidLogin" && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "app-feedback-hint", children: t("errNoAccountHint") }),
         /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "app-actions", children: [
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ne2, { variant: "primary", onClick: submit, children: busy ? t("signingIn") : t("signIn") }),
           (error === "errServer" || error === "errNetwork") && !busy && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ne2, { variant: "secondary", onClick: submit, children: t("retry") })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "app-actions", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ne2, { variant: "secondary", onClick: onRegister, children: t("registerCta", { trial: trialDays }) }) })
+        ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Fo, { label: t("groupNoAccount"), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Ko, { title: t("calloutSubTitle"), tone: "note", children: t("calloutSubBody") }) }),
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Xo, { children: t("gateClosing") })
@@ -14525,6 +14544,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [password, setPassword] = (0, import_react33.useState)("");
     const [confirm, setConfirm] = (0, import_react33.useState)("");
     const [localError, setLocalError] = (0, import_react33.useState)("");
+    const trialText = trialLabel(trialDays, lang);
     const submit = () => {
       if (busy) return;
       if (name.trim().length < 2) {
@@ -14543,13 +14563,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       onRegister(name.trim(), password);
     };
     const shown = localError || error;
-    return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "app-shell", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(cu, { lang, dir, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "app-shell app-gate", children: [
       /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "app-topline", children: [
         /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", {}),
         /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(LangSwitch, { lang, onChange: onLangChange })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "app-brand-block", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(BrandMark, { size: "lg" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Do, { title: t("registerTitle"), fact: t("trialBadge"), intro: t("registerIntro", { trial: trialDays }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Do, { title: t("registerTitle"), fact: t("trialBadge"), intro: t("registerIntro", { trial: trialText }) }),
       /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Fo, { label: t("groupYourData"), heading: true, children: [
         /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "app-field", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Kc, { label: t("fieldName"), value: name, onChange: setName, autoComplete: "username", inputMode: "text" }) }),
         /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "app-field", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
@@ -14574,7 +14594,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ) }),
         shown && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "app-feedback", "data-verdict": "wrong", role: "status", children: t(shown) }),
         /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "app-actions", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ne2, { variant: "primary", onClick: submit, children: busy ? t("registerBusy") : t("registerCta", { trial: trialDays }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ne2, { variant: "primary", onClick: submit, children: busy ? t("registerBusy") : t("registerCta", { trial: trialText }) }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ne2, { variant: "ghost", onClick: onBack, children: t("registerBack") })
         ] })
       ] }),

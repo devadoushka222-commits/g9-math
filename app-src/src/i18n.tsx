@@ -12,6 +12,13 @@ export function dirOf(lang: Lang): 'rtl' | 'ltr' {
     return lang === 'ar' ? 'rtl' : 'ltr';
 }
 
+/* Arabic copy carries its numbers in Arabic-Indic digits: ٧, not 7. */
+export function trialLabel(value: number, lang: Lang): string {
+    const count = Math.max(0, Math.floor(Number(value) || 0));
+    if (lang !== 'ar') return String(count);
+    return String(count).replace(/[0-9]/g, (digit) => '٠١٢٣٤٥٦٧٨٩'[Number(digit)]);
+}
+
 /* Every interface string lives here in the three languages, one key per line group. */
 
 export type Dict = Record<string, string>;
@@ -54,12 +61,14 @@ const ar: Dict = {
     loginTitle: 'تسجيل الدخول',
     loginFact: 'لطلاب الاشتراك',
     loginIntro: 'اكتب اسمك وكلمة السر. يفتح التطبيق إذا كان اشتراكك فعّالاً.',
+    newStudentLine: 'طالب جديد؟ اضغط هون وبتاخد ٧ أيام تجربة مجانية.',
     fieldName: 'الاسم',
     fieldPassword: 'كلمة السر',
     fieldPasswordConfirm: 'كلمة السر مرة تانية',
     signIn: 'دخول',
     signingIn: 'جارٍ التحقق…',
     errInvalidLogin: 'الاسم أو كلمة السر غير صحيحة.',
+    errNoAccountHint: 'ما عندك حساب بعد؟ اضغط «حساب جديد» فوق، وبتاخد ٧ أيام تجربة مجانية.',
     errRateLimited: 'محاولات كثيرة. جرّب بعد ربع ساعة.',
     errNetwork: 'تعذّر الوصول إلى الخادم. تحقق من الاتصال.',
     errServer: 'رفض الخادم الطلب ({code}). أعد المحاولة بعد لحظات، وإن تكرّر راجعه المعلّم.',
@@ -74,7 +83,7 @@ const ar: Dict = {
     /* self sign-up + whish payment */
     registerTitle: 'حساب جديد',
     registerIntro: 'اكتب اسمك وكلمة سر تختارها. الحساب بيبلّش بـ{trial} أيام تجربة مجانية، وبعدها بتدفع الاشتراك عبر Whish والمعلّم بيفعّله.',
-    registerCta: 'حساب جديد — تجربة {trial} أيام',
+    registerCta: 'حساب جديد — {trial} أيام تجربة مجانية',
     registerBusy: 'جارٍ إنشاء الحساب…',
     registerBack: 'رجوع لتسجيل الدخول',
     errRegisterName: 'اكتب اسمك — حرفين على الأقل.',
@@ -339,12 +348,14 @@ const fr: Dict = {
     loginTitle: 'Connexion',
     loginFact: 'élèves abonnés',
     loginIntro: 'Écrivez votre nom et votre mot de passe. L’application s’ouvre si votre abonnement est actif.',
+    newStudentLine: 'Nouvel élève ? Appuyez ici : 7 jours d’essai gratuit.',
     fieldName: 'Nom',
     fieldPassword: 'Mot de passe',
     fieldPasswordConfirm: 'Confirmez le mot de passe',
     signIn: 'Entrer',
     signingIn: 'Vérification…',
     errInvalidLogin: 'Nom ou mot de passe incorrect.',
+    errNoAccountHint: 'Pas encore de compte ? Appuyez sur « Nouveau compte » ci-dessus : 7 jours d’essai gratuit.',
     errRateLimited: 'Trop de tentatives. Réessayez dans un quart d’heure.',
     errNetwork: 'Serveur injoignable. Vérifiez la connexion.',
     errServer: 'Le serveur a refusé la demande ({code}). Réessayez dans un instant ; si cela se répète, prévenez le professeur.',
@@ -359,7 +370,7 @@ const fr: Dict = {
     /* inscription + paiement Whish */
     registerTitle: 'Nouveau compte',
     registerIntro: 'Choisissez un nom et un mot de passe. Le compte commence par {trial} jours d’essai gratuit, puis vous payez par Whish et le professeur active l’abonnement.',
-    registerCta: 'Nouveau compte — essai de {trial} jours',
+    registerCta: 'Nouveau compte — {trial} jours d’essai gratuit',
     registerBusy: 'Création du compte…',
     registerBack: 'Retour à la connexion',
     errRegisterName: 'Écrivez votre nom — deux lettres au moins.',
@@ -621,12 +632,14 @@ const en: Dict = {
     loginTitle: 'Sign in',
     loginFact: 'subscribed students',
     loginIntro: 'Type your name and your password. The app opens if your subscription is active.',
+    newStudentLine: 'New student? Press here for a 7-day free trial.',
     fieldName: 'Name',
     fieldPassword: 'Password',
     fieldPasswordConfirm: 'Password again',
     signIn: 'Enter',
     signingIn: 'Checking…',
     errInvalidLogin: 'Wrong name or password.',
+    errNoAccountHint: 'No account yet? Tap “New account” above for 7 days free.',
     errRateLimited: 'Too many attempts. Try again in a quarter of an hour.',
     errNetwork: 'Cannot reach the server. Check your connection.',
     errServer: 'The server refused the request ({code}). Try again in a moment; if it repeats, tell your teacher.',
@@ -641,7 +654,7 @@ const en: Dict = {
     /* self sign-up + Whish payment */
     registerTitle: 'New account',
     registerIntro: 'Pick a name and a password. The account starts with a {trial}-day free trial, then you pay by Whish and the teacher activates the subscription.',
-    registerCta: 'New account — {trial}-day trial',
+    registerCta: 'New account — {trial}-day free trial',
     registerBusy: 'Creating the account…',
     registerBack: 'Back to sign in',
     errRegisterName: 'Type your name — at least two letters.',

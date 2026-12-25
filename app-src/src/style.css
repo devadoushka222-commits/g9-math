@@ -1268,3 +1268,72 @@ body { background: var(--ds-page); }
 .app-renew .app-actions {
     margin: 0;
 }
+
+/* ---------- the gate: the door a new student has to see ---------- */
+
+/* The new-account path sits above the fields, so nobody has to scroll to find it,
+   and a visible cue points straight at it. */
+.app-newstudent {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(115, 168, 154, 0.45);
+    background: rgba(115, 168, 154, 0.14);
+}
+
+.app-newstudent-guide {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 21px;
+    font-weight: 700;
+    color: var(--ds-ink);
+}
+
+.app-newstudent-arrow {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--ds-teal);
+    color: var(--ds-white);
+    font-size: 16px;
+    line-height: 1;
+    font-weight: 700;
+}
+
+.app-newstudent-cta .file-button { width: 100%; }
+
+/* A secondary button must read as a button: a white box with a hairline border
+   is exactly what a text field looks like on this page. */
+.app-actions .file-button[data-variant='secondary'],
+.app-newstudent-cta .file-button[data-variant='secondary'] {
+    border-color: var(--ds-ink);
+    font-weight: 600;
+}
+
+.app-feedback-hint {
+    margin: 0;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--ds-ink-2);
+}
+
+/* A phone screen is short. Keep the logo small enough that the heading, the guide,
+   the new-account button, both fields and the sign-in button all fit without scrolling. */
+@media (max-width: 420px) {
+    .app-gate { gap: 8px; }
+    .app-gate .app-brand-block { margin: 0; }
+    .app-gate .app-brand-logo { max-width: 76px; border-radius: 10px; }
+    .app-gate .file-group { gap: 14px; }
+    .app-gate .file-control { gap: 8px; }
+    .app-newstudent { padding: 8px 10px 10px; }
+    .app-newstudent-guide { font-size: 13px; line-height: 19px; }
+}
