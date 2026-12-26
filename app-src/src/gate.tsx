@@ -531,11 +531,15 @@ function PayGroup({
 }
 
 /* Last three days of a subscription: a thin bar above the app, never a pop-up. */
-function RenewBar({ days, onOpen }: { days: number; onOpen: () => void }) {
+function RenewBar({ days, config, lang, onOpen }: { days: number; config: GateConfig; lang: Lang; onOpen: () => void }) {
     const { t } = useI18n();
+    /* The teacher never gets the student's phone number, so the number they can pay to sits in the
+       reminder itself: the student sees it without tapping anything. */
+    const whish = (lang === 'ar' ? config.whishLocal || config.whish : config.whish) || '—';
+    const text = days <= 0 ? t('renewBarToday', { whish }) : days === 1 ? t('renewBarOne', { whish }) : t('renewBar', { days, whish });
     return (
         <div className="app-renew" role="status">
-            <span>{days <= 1 ? t('renewBarOne') : t('renewBar', { days })}</span>
+            <span>{text}</span>
             <FileButton variant="primary" onClick={onOpen}>
                 {t('renewCta')}
             </FileButton>
@@ -568,7 +572,13 @@ function RenewScreen({
                     <LangSwitch lang={lang} onChange={onLangChange} />
                 </div>
                 <Header
-                    title={days <= 1 ? t('renewBarOne') : t('renewTitleDays', { days })}
+                    title={
+                        days <= 0
+                            ? t('renewBarToday', { whish: (lang === 'ar' ? config.whishLocal || config.whish : config.whish) || '—' })
+                            : days <= 1
+                              ? t('renewBarOne', { whish: (lang === 'ar' ? config.whishLocal || config.whish : config.whish) || '—' })
+                              : t('renewTitleDays', { days })
+                    }
                     fact={t('renewTitle')}
                     intro={t('renewIntro')}
                 />
@@ -995,7 +1005,7 @@ export function Gate({
 
     const daysLeft = state.student.daysLeft;
     const showRenew = state.student.status === 'active' && daysLeft <= 3;
-    const renewDays = Math.max(1, Math.min(3, daysLeft));
+    const renewDays = Math.max(0, Math.min(3, daysLeft));
 
     return (
         <>
@@ -1003,6 +1013,8 @@ export function Gate({
             {showRenew && (
                 <RenewBar
                     days={renewDays}
+                    config={config}
+                    lang={lang}
                     onOpen={() => setState({ phase: 'renew', student: state.student })}
                 />
             )}

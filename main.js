@@ -12535,8 +12535,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     errRegisterTrial: "\u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632 \u0623\u062E\u062F \u062A\u062C\u0631\u0628\u0629 \u0642\u0628\u0644. \u0633\u062C\u0651\u0644 \u062F\u062E\u0648\u0644 \u0628\u062D\u0633\u0627\u0628\u0643\u060C \u0623\u0648 \u062A\u0648\u0627\u0635\u0644 \u0645\u0639 \u0627\u0644\u0645\u0639\u0644\u0651\u0645.",
     groupPay: "\u062A\u062C\u062F\u064A\u062F \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643",
     payIntro: "\u062D\u0648\u0651\u0644 \u0627\u0644\u0645\u0628\u0644\u063A \u0639\u0644\u0649 Whish \u0639\u0644\u0649 \u0627\u0644\u0631\u0642\u0645 {whish}\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0627\u0636\u063A\u0637 \u0627\u0644\u062E\u0637\u0629 \u064A\u0644\u064A \u062F\u0641\u0639\u062A \u0639\u0644\u064A\u0647\u0627. \u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0628\u064A\u0641\u062A\u062D \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 \u0628\u0639\u062F \u0645\u0627 \u064A\u062A\u0623\u0643\u062F \u0645\u0646 \u0627\u0644\u062A\u062D\u0648\u064A\u0644.",
-    renewBarOne: "\u0628\u0627\u0642\u064A \u064A\u0648\u0645 \u0648\u0627\u062D\u062F \u0639\u0644\u0649 \u0627\u0634\u062A\u0631\u0627\u0643\u0643",
-    renewBar: "\u0628\u0627\u0642\u064A {days} \u0623\u064A\u0627\u0645 \u0639\u0644\u0649 \u0627\u0634\u062A\u0631\u0627\u0643\u0643",
+    renewBarOne: "\u0628\u0627\u0642\u064A \u064A\u0648\u0645 \u0648\u0627\u062D\u062F \u0639\u0644\u0649 \u0627\u0634\u062A\u0631\u0627\u0643\u0643 \xB7 Whish {whish}",
+    renewBarToday: "\u0627\u0634\u062A\u0631\u0627\u0643\u0643 \u0628\u064A\u062E\u0644\u0635 \u0627\u0644\u064A\u0648\u0645 \xB7 Whish {whish}",
+    renewBar: "\u0628\u0627\u0642\u064A {days} \u0623\u064A\u0627\u0645 \u0639\u0644\u0649 \u0627\u0634\u062A\u0631\u0627\u0643\u0643 \xB7 Whish {whish}",
     renewCta: "\u062C\u062F\u0651\u062F \u0627\u0644\u0622\u0646",
     renewTitle: "\u0627\u0634\u062A\u0631\u0627\u0643\u0643 \u0642\u0631\u064A\u0628 \u064A\u062E\u0644\u0635",
     renewTitleDays: "\u0628\u0627\u0642\u064A {days} \u0623\u064A\u0627\u0645 \u0639\u0644\u0649 \u0627\u0634\u062A\u0631\u0627\u0643\u0643",
@@ -12814,8 +12815,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     errRegisterTrial: "Cet appareil a d\xE9j\xE0 utilis\xE9 l\u2019essai. Connectez-vous \xE0 votre compte, ou contactez le professeur.",
     groupPay: "Renouveler l\u2019abonnement",
     payIntro: "Envoyez le montant par Whish au {whish}, puis appuyez sur la formule pay\xE9e. Le professeur ouvre l\u2019abonnement apr\xE8s v\xE9rification.",
-    renewBarOne: "Il reste 1 jour d\u2019abonnement",
-    renewBar: "Il reste {days} jours d\u2019abonnement",
+    renewBarOne: "Il reste 1 jour d\u2019abonnement \xB7 Whish {whish}",
+    renewBarToday: "Votre abonnement se termine aujourd\u2019hui \xB7 Whish {whish}",
+    renewBar: "Il reste {days} jours d\u2019abonnement \xB7 Whish {whish}",
     renewCta: "Renouveler",
     renewTitle: "Votre abonnement se termine bient\xF4t",
     renewTitleDays: "Il reste {days} jours d\u2019abonnement",
@@ -13090,8 +13092,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     errRegisterTrial: "This device already used the trial. Sign in to your account, or contact the teacher.",
     groupPay: "Renew the subscription",
     payIntro: "Send the amount by Whish to {whish}, then tap the plan you paid for. The teacher opens the subscription after checking the transfer.",
-    renewBarOne: "1 day left on your subscription",
-    renewBar: "{days} days left on your subscription",
+    renewBarOne: "1 day left on your subscription \xB7 Whish {whish}",
+    renewBarToday: "Your subscription ends today \xB7 Whish {whish}",
+    renewBar: "{days} days left on your subscription \xB7 Whish {whish}",
     renewCta: "Renew",
     renewTitle: "Your subscription ends soon",
     renewTitleDays: "{days} days left on your subscription",
@@ -14620,10 +14623,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       claim === "error" && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "app-feedback", "data-verdict": "wrong", role: "status", children: t("payClaimErr") })
     ] });
   }
-  function RenewBar({ days, onOpen }) {
+  function RenewBar({ days, config, lang, onOpen }) {
     const { t } = useI18n();
+    const whish = (lang === "ar" ? config.whishLocal || config.whish : config.whish) || "\u2014";
+    const text = days <= 0 ? t("renewBarToday", { whish }) : days === 1 ? t("renewBarOne", { whish }) : t("renewBar", { days, whish });
     return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "app-renew", role: "status", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: days <= 1 ? t("renewBarOne") : t("renewBar", { days }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: text }),
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ne2, { variant: "primary", onClick: onOpen, children: t("renewCta") })
     ] });
   }
@@ -14642,7 +14647,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
         Do,
         {
-          title: days <= 1 ? t("renewBarOne") : t("renewTitleDays", { days }),
+          title: days <= 0 ? t("renewBarToday", { whish: (lang === "ar" ? config.whishLocal || config.whish : config.whish) || "\u2014" }) : days <= 1 ? t("renewBarOne", { whish: (lang === "ar" ? config.whishLocal || config.whish : config.whish) || "\u2014" }) : t("renewTitleDays", { days }),
           fact: t("renewTitle"),
           intro: t("renewIntro")
         }
@@ -14971,13 +14976,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     const daysLeft = state.student.daysLeft;
     const showRenew = state.student.status === "active" && daysLeft <= 3;
-    const renewDays = Math.max(1, Math.min(3, daysLeft));
+    const renewDays = Math.max(0, Math.min(3, daysLeft));
     return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
       state.offline && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(OfflineBanner, { student: state.student }),
       showRenew && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
         RenewBar,
         {
           days: renewDays,
+          config,
+          lang,
           onOpen: () => setState({ phase: "renew", student: state.student })
         }
       ),
